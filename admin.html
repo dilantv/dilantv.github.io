@@ -192,7 +192,7 @@ html[data-theme="light"] .warnbox{background:#fdf1d6;border-color:#e6c76a;color:
     <div class="card"><h3>Agent IA — TokenHarbor</h3>
       <label>Clé API (thk_live_…)</label><input id="thkey" placeholder="thk_live_…">
       <label>Modèle</label><input id="thmodel" value="deepseek-v4.1-flash:free">
-      <label>2ᵉ clé TokenHarbor (traductions IA)</label>
+      <label>2ᵉ clé TokenHarbor (prioritaire pour l'agent IA)</label>
       <input id="thkey2" placeholder="thk_live_… (laisse vide pour utiliser la 1ʳᵉ clé)">
       <label>Modèle traductions</label>
       <input id="thmodel2" placeholder="vide = modèle principal">
@@ -204,10 +204,11 @@ html[data-theme="light"] .warnbox{background:#fdf1d6;border-color:#e6c76a;color:
       <button class="act" onclick="saveAI()">Enregistrer la clé</button>
       <button class="ghost" onclick="testAI()">Tester l'IA</button>
       <p class="small" id="aitest"></p>
-      <p class="small">L'IA <b>cherche de vraies sources de secours</b> : elle parcourt le
-      catalogue public (IPTV-ORG, ~19 000 flux libres) <b>plus</b> tes autres serveurs, associe le nom
-      de la chaîne morte à une source correspondante, <b>teste</b> la source puis remplace l'URL
-      automatiquement. Aucune URL inventée : seules des sources réellement accessibles et mesurées.</p>
+      <p class="small">L'agent tourne <b>automatiquement toutes les 2 h</b> : il parcourt
+      le catalogue public (IPTV-ORG) <b>+ les listes open-source trouvées sur le web</b>
+      (Free-TV, dépôts GitHub…), associe le nom de la chaîne morte à une source, <b>teste</b>
+      la source et <b>enregistre l'URL de secours</b> automatiquement. La 2ᵉ clé TokenHarbor
+      est utilisée en priorité.</p>
     </div>
     <div class="card"><h3>Journal</h3><div class="log" id="ailog"></div></div>
   </div>
