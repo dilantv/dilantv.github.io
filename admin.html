@@ -385,13 +385,14 @@ function tab(name){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
@@ -442,13 +443,14 @@ async function saveCreds(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
 }
 async function saveAdmin(){
   const b={admin_user:$('#admin-user').value};
@@ -478,13 +480,14 @@ async function delCat(id,kind){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
 }
 function statusPill(s,speed){
   const cls=s==='ok'?'ok':s==='slow'?'slow':s==='dead'?'dead':'unknown';
@@ -512,13 +515,14 @@ async function addStream(kind){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();toast('Ajouté');
+boot();toast('Ajouté');
 }
 async function enrichLogos(){
   $('#logo-report').textContent='Recherche des logos (téléchargement 8 Mo, patiente)…';
@@ -548,13 +552,14 @@ async function addSeries(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();toast('Série créée');
+boot();toast('Série créée');
 }
 async function delSeries(id){if(!confirm('Supprimer la série et ses épisodes ?'))return;await api('/api/series/'+id,{method:'DELETE'});state.epSeries=null;$('#ep-list').innerHTML='';$('#ep-title').textContent='';loadSeries();loadOverview()}
 async function selSeries(id){
@@ -577,13 +582,14 @@ async function addEpisode(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();toast('Épisode ajouté');
+boot();toast('Épisode ajouté');
 }
 async function delEpisode(id){if(!confirm('Supprimer ?'))return;await api('/api/episodes/'+id,{method:'DELETE'});selSeries(state.epSeries);loadOverview()}
 
@@ -702,13 +708,14 @@ async function refreshSports(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
   }catch(e){el.textContent='Erreur : '+e.message}
 }
 async function findBackups(){
@@ -725,13 +732,14 @@ async function findBackups(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();loadLog();
+boot();loadLog();
   }catch(e){el.textContent='Erreur : '+e.message}
 }
 async function stopScan(){await api('/api/health/stop',{method:'POST'});toast('Arrêt demandé');loadHealth();}
@@ -744,13 +752,14 @@ async function repairAll(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
   }catch(e){toast('Erreur : '+e.message)}
 }
 async function loadHealthList(){
@@ -770,13 +779,14 @@ async function testStream(id){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
   }catch(e){toast('Erreur : '+e.message)}
 }
 function loadAI(){
@@ -798,13 +808,14 @@ async function saveAI(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
 }
 async function testAI(){
   $('#aitest').textContent='Test…';
@@ -846,13 +857,14 @@ async function importSource(id){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
   }catch(e){toast('Erreur : '+e.message)}
 }
 async function loadSourceSelects(){
@@ -893,13 +905,14 @@ async function doImport(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
   }catch(e){$('#im-report').textContent='Erreur : '+e.message}
 }
 async function doM3u(){
@@ -913,13 +926,14 @@ async function doM3u(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
   }catch(e){$('#m3u-report').textContent='Erreur : '+e.message}
 }
 
@@ -929,11 +943,12 @@ function boot(){
   }).catch(function(){}).then(function(){
     if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
       + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    if(!getAuth()){ showLogin(""); return; }
     loadOverview().catch(function(e){
       if(String(e.message).indexOf('Authentification')<0)
         toast('Erreur : '+e.message);
     });
   });
 }
-if(!getAuth()) showLogin(""); else boot();
+boot();
 </script></body></html>
