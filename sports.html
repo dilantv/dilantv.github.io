@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Dilan TV — Sports</title>
+<meta name="theme-color" content="#0b1226">
+<style>
+  :root{--bg:#0b1226;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);
+    --txt:#f3f6ff;--muted:#9aa6cc;--a1:#20e3ff;--a2:#9b5cff;--a3:#ff4fa3}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:radial-gradient(900px 500px at 0% 0%,rgba(32,227,255,.12),transparent 60%),
+      radial-gradient(800px 460px at 100% 5%,rgba(155,92,255,.14),transparent 60%),
+      linear-gradient(160deg,var(--bg),#0a0f1f 60%,#0c1330);
+    padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  header{display:flex;align-items:center;gap:10px;padding:14px}
+  a.back{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
+    border:1px solid var(--line);background:var(--panel);color:var(--txt);text-decoration:none;font-size:20px}
+  header h1{font-size:22px;margin:0;background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .scroll{display:flex;gap:8px;overflow-x:auto;padding:4px 14px 8px;scrollbar-width:none}
+  .scroll::-webkit-scrollbar{display:none}
+  .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--muted);
+    padding:8px 14px;border-radius:999px;font-size:13px}
+  .chip.on{background:rgba(32,227,255,.16);border-color:rgba(32,227,255,.6);color:var(--txt)}
+  .status{padding:2px 16px 8px;color:var(--muted);font-size:12px;min-height:18px}
+  .list{padding:0 12px 90px;display:flex;flex-direction:column;gap:8px}
+  .match{padding:11px 13px;border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.08)}
+  .match b{font-size:14px;display:block}
+  .match small{color:var(--muted);font-size:12px}
+  .score{color:var(--a3);font-weight:700}
+  .table{padding:0 12px 90px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:8px 6px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+  th{color:var(--muted);font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:.06em}
+  td:first-child,th:first-child{width:34px;color:var(--muted)}
+  .spin{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.15);
+    border-top-color:var(--a1);animation:sp .8s linear infinite;margin:24px auto}
+  @keyframes sp{to{transform:rotate(360deg)}}
+  .empty{padding:30px 18px;text-align:center;color:var(--muted)}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="ios.html">‹</a>
+  <h1>SPORTS</h1>
+</header>
+<div class="scroll" id="sports"></div>
+<div class="scroll" id="leagues"></div>
+<div class="status" id="status"></div>
+<div class="list" id="list"></div>
+<div class="table" id="table" style="display:none"></div>
+
+<script>
+(function(){
+  var base="",user="dilan",pass="dilan",sport="soccer",league="all",seq=0;
+  var $=function(id){return document.getElementById(id)};
+  var SPORTS=[["soccer","Football"],["basketball","Basket"],["hockey","Hockey"],
+              ["football","Foot US"],["tennis","Tennis"],["mma","UFC"],["dz","🇩🇿 DZ"]];
+  var LEAGUES=[["all","Tous"],["uefa.champions","Champions"],["esp.1","Liga"],
+               ["eng.1","Premier"],["ita.1","Serie A"],["ger.1","Bundes"],
+               ["fra.1","Ligue 1"],["mar.1","Maroc"],["sau.1","Arabie"],["dz.1","Ligue 1 DZ"]];
+  function enc(s){return encodeURIComponent(s==null?"":s)}
+  function setStatus(t){$("status").textContent=t||""}
+
+  fetch("panel.json?x="+Date.now()).then(function(r){return r.json()}).then(function(p){
+    base=(p.url||"").replace(/\/$/,"");
+    renderSports();
+    load();
+  }).catch(function(e){setStatus("Serveur indisponible : "+e.message);});
+
+  function chip(txt,on,fn){
+    var b=document.createElement("button"); b.className="chip"+(on?" on":""); b.textContent=txt;
+    b.onclick=fn; return b;
+  }
+  function renderSports(){
+    var box=$("sports"); box.innerHTML="";
+    SPORTS.forEach(function(s){
+      box.appendChild(chip(s[1],s[0]===sport,function(){
+        sport=s[0]; league=s[0]==="dz"?"dz":"all"; renderSports(); renderLeagues(); load();
+      }));
+    });
+  }
+  function renderLeagues(){
+    var box=$("leagues"); box.innerHTML="";
+    if(sport==="dz"){ box.style.display="none"; return; }
+    box.style.display="flex";
+    LEAGUES.forEach(function(l){
+      if(sport!=="soccer" && ["uefa.champions","esp.1","eng.1","ita.1","ger.1","fra.1","mar.1","sau.1","dz.1"].indexOf(l[0])>=0) return;
+      box.appendChild(chip(l[1],l[0]===league,function(){ league=l[0]; renderLeagues(); load(); }));
+    });
+  }
+  var LEAGUE_MAP={basketball:"nba",hockey:"nhl",football:"nfl",tennis:"atp",mma:"ufc"};
+
+  function load(){
+    var my=++seq; $("table").style.display="none"; $("list").style.display="flex";
+    $("list").innerHTML='<div class="spin"></div>';
+    if(sport==="dz"){ return loadDz(); }
+    var lg = league==="all" ? (LEAGUE_MAP[sport]||"all") : (league==="live"?"all":league);
+    setStatus("Chargement des matchs…");
+    fetch(base+"/sports/scoreboard.json?username="+enc(user)+"&password="+enc(pass)
+      +"&sport="+enc(sport)+"&league="+enc(lg),{cache:"no-store"})
+      .then(function(r){return r.json()}).then(function(d){
+        if(my!==seq) return;
+        var ev=d.events||[]; if(league==="live") ev=ev.filter(function(e){return e.state==="in";});
+        renderMatches(ev);
+      }).catch(function(e){ if(my===seq){ $("list").innerHTML='<div class="empty">Erreur : '+e.message+'</div>'; }});
+  }
+
+  function renderMatches(ev){
+    var box=$("list"); box.innerHTML="";
+    if(!ev.length){ box.innerHTML='<div class="empty">Aucun match pour cette sélection.</div>'; setStatus("0 match"); return; }
+    setStatus(ev.length+" match(s)");
+    ev.forEach(function(e){
+      var d=document.createElement("div"); d.className="match";
+      var name=e.name||((e.home||"")+" - "+(e.away||""));
+      var sc=(e.home_score!=null&&e.away_score!=null&&e.home_score!=="")
+        ? ' <span class="score">'+e.home_score+" - "+e.away_score+'</span>' : "";
+      var when=e.date||""; var st=e.status||e.state||"";
+      d.innerHTML="<b>"+name+sc+"</b><small>"+st+(when?" • "+when:"")+"</small>";
+      box.appendChild(d);
+    });
+  }
+
+  function loadDz(){
+    setStatus("Classement Ligue 1 Algérie…");
+    fetch(base+"/sports/dz.json?username="+enc(user)+"&password="+enc(pass),{cache:"no-store"})
+      .then(function(r){return r.json()}).then(function(d){
+        var rows=d.standings||[];
+        $("list").style.display="none"; $("table").style.display="block";
+        if(!rows.length){ $("table").innerHTML='<div class="empty">Classement indisponible.</div>'; return; }
+        setStatus((d.season||"")+" • "+rows.length+" équipes");
+        var h="<table><tr><th>#</th><th>Équipe</th><th>Pts</th><th>J</th><th>Diff</th></tr>";
+        rows.forEach(function(r){
+          h+="<tr><td>"+r.rank+"</td><td>"+(r.team||"")+"</td><td><b>"+r.pts+"</b></td><td>"+r.played+"</td><td>"+(r.diff||"")+"</td></tr>";
+        });
+        $("table").innerHTML=h+"</table>";
+      }).catch(function(e){ $("table").innerHTML='<div class="empty">Erreur : '+e.message+'</div>'; });
+  }
+})();
+</script>
+</body>
+</html>
