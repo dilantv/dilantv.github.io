@@ -140,6 +140,24 @@
   </div>
 
   <div class="card">
+    <h2>📡 Décodeur satellite (StarSat, Tiger, QMAX…)</h2>
+    <p>L'APK Android <b>ne s'installe pas</b> sur un décodeur satellite classique (StarSat SR-5020HD,
+      Tiger, QMAX…). À la place, charge la liste <b>M3U</b> Dilan TV — version allégée à
+      <b>4 800 chaînes</b> pour tenir dans la mémoire de ces décodeurs :</p>
+    <p><a class="btn ghost" href="DilanTV.m3u">⬇︎ Télécharger DilanTV.m3u</a></p>
+    <ol>
+      <li>Copie <code>DilanTV.m3u</code> sur une clé USB formatée en <b>FAT32</b>.</li>
+      <li>Branche la clé sur le décodeur.</li>
+      <li>Menu → <b>Réseau / IPTV / Net Link</b> → <b>Load M3U file</b>, choisis le fichier.</li>
+      <li>Si le décodeur accepte une <b>URL</b>, colle :
+        <code id="m3uurl" style="word-break:break-all"></code></li>
+    </ol>
+    <p class="meta">Mode <b>Xtream Codes</b> (si ton décodeur le propose) : serveur
+      <b id="xtserver"></b>, utilisateur <b>dilan</b>, mot de passe <b>dilan</b>.
+      Une seule lecture à la fois.</p>
+  </div>
+
+  <div class="card">
     <h2>Utilisation</h2>
     <ul>
       <li>Écran d'accueil : <b>DIRECT</b>, <b>FILMS</b>, <b>SÉRIES</b> (et ⚙ pour le compte, 🌙/☀︎ pour le thème).</li>
@@ -162,6 +180,12 @@
     var a = document.getElementById("codeapk");
     if (c && d.short) c.textContent = d.short.replace(/^https?:\/\//, "");
     if (a && d.short_apk) a.textContent = d.short_apk.replace(/^https?:\/\//, "");
+  }).catch(function () {});
+  fetch("panel.json").then(function (r) { return r.json(); }).then(function (p) {
+    var s = document.getElementById("xtserver");
+    var m = document.getElementById("m3uurl");
+    if (s) s.textContent = p.url;
+    if (m) m.textContent = p.url + "/playlist.m3u?username=dilan&password=dilan";
   }).catch(function () {});
   document.getElementById("link").textContent = here;
   document.getElementById("url2").textContent = location.host;
