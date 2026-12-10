@@ -97,28 +97,44 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4242.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4239.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4194" group-title="beIN MAX",BeIN.MAX1.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/4194.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15071" group-title="beIN MAX",BeIN.MAX1.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/15071.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4195" group-title="beIN MAX",BeIN.MAX1.H265
 http://192.168.1.2:8088/p/live/dilan/dilan/4195.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15072" group-title="beIN MAX",BeIN.MAX1.H265
+http://192.168.1.2:8088/p/live/dilan/dilan/15072.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4192" group-title="beIN MAX",BeIN.MAX1.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/4192.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15069" group-title="beIN MAX",BeIN.MAX1.HD
+http://192.168.1.2:8088/p/live/dilan/dilan/15069.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4193" group-title="beIN MAX",BeIN.MAX1.QHD
 http://192.168.1.2:8088/p/live/dilan/dilan/4193.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15070" group-title="beIN MAX",BeIN.MAX1.QHD
+http://192.168.1.2:8088/p/live/dilan/dilan/15070.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4191" group-title="beIN MAX",BeIN.MAX1.QSD
 http://192.168.1.2:8088/p/live/dilan/dilan/4191.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4190" group-title="beIN MAX",BeIN.MAX1.SD
 http://192.168.1.2:8088/p/live/dilan/dilan/4190.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4200" group-title="beIN MAX",BeIN.MAX2.4K
 http://192.168.1.2:8088/p/live/dilan/dilan/4200.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15076" group-title="beIN MAX",BeIN.MAX2.4K
+http://192.168.1.2:8088/p/live/dilan/dilan/15076.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4201" group-title="beIN MAX",BeIN.MAX2.H265
 http://192.168.1.2:8088/p/live/dilan/dilan/4201.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4198" group-title="beIN MAX",BeIN.MAX2.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/4198.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15075" group-title="beIN MAX",BeIN.MAX2.HD
+http://192.168.1.2:8088/p/live/dilan/dilan/15075.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4199" group-title="beIN MAX",BeIN.MAX2.QHD
 http://192.168.1.2:8088/p/live/dilan/dilan/4199.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4197" group-title="beIN MAX",BeIN.MAX2.QSD
 http://192.168.1.2:8088/p/live/dilan/dilan/4197.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15074" group-title="beIN MAX",BeIN.MAX2.QSD
+http://192.168.1.2:8088/p/live/dilan/dilan/15074.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4196" group-title="beIN MAX",BeIN.MAX2.SD
 http://192.168.1.2:8088/p/live/dilan/dilan/4196.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15073" group-title="beIN MAX",BeIN.MAX2.SD
+http://192.168.1.2:8088/p/live/dilan/dilan/15073.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4204" group-title="beIN MAX",BeIN.MAX3.4K
 http://192.168.1.2:8088/p/live/dilan/dilan/4204.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4203" group-title="beIN MAX",BeIN.MAX3.HD
@@ -127,6 +143,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4203.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4202.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4207" group-title="beIN MAX",BeIN.MAX4.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/4207.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15077" group-title="beIN MAX",BeIN.MAX4.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/15077.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4206" group-title="beIN MAX",BeIN.MAX4.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/4206.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4205" group-title="beIN MAX",BeIN.MAX4.SD
@@ -149,6 +167,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1955.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1952.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1953" group-title="BEIN MEDIA",beIN:HG
 http://192.168.1.2:8088/p/live/dilan/dilan/1953.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14978" group-title="BEIN MEDIA",beIN:HG
+http://192.168.1.2:8088/p/live/dilan/dilan/14978.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1940" group-title="BEIN MEDIA",beIN:Movie1
 http://192.168.1.2:8088/p/live/dilan/dilan/1940.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1941" group-title="BEIN MEDIA",beIN:Movie2
@@ -443,6 +463,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1300.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1301.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1393" group-title="SPORTS AR",AR:Arriadia.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1393.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14958" group-title="SPORTS AR",AR:Arriadia.HD
+http://192.168.1.2:8088/p/live/dilan/dilan/14958.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1308" group-title="SPORTS AR",AR:Bahrain.Sport1.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1308.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1309" group-title="SPORTS AR",AR:Bahrain.Sport1.QHD
@@ -467,6 +489,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1305.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1330.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1322" group-title="SPORTS AR",AR:Iraqia.Sport.QHD
 http://192.168.1.2:8088/p/live/dilan/dilan/1322.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14957" group-title="SPORTS AR",AR:Iraqia.Sport.QHD
+http://192.168.1.2:8088/p/live/dilan/dilan/14957.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1321" group-title="SPORTS AR",AR:IraqiaSport.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1321.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1314" group-title="SPORTS AR",AR:Jordan.Sport.HD
@@ -751,6 +775,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/83.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/84.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/82" group-title="SPORTS FR",FR:Canal+360.SD
 http://192.168.1.2:8088/live/dilan/dilan/82.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14937" group-title="SPORTS FR",FR:Canal+360.SD
+http://192.168.1.2:8088/p/live/dilan/dilan/14937.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/93" group-title="SPORTS FR",FR:CANAL+4K
 http://192.168.1.2:8088/p/live/dilan/dilan/93.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14243" group-title="SPORTS FR",FR:CANAL+4K
@@ -1261,8 +1287,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1543.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1514.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1515" group-title="ARABIC",EGY:CBC.Drama
 http://192.168.1.2:8088/p/live/dilan/dilan/1515.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14968" group-title="ARABIC",EGY:CBC.Drama
+http://192.168.1.2:8088/p/live/dilan/dilan/14968.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1516" group-title="ARABIC",EGY:CBC.Sofra
 http://192.168.1.2:8088/p/live/dilan/dilan/1516.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14969" group-title="ARABIC",EGY:CBC.Sofra
+http://192.168.1.2:8088/p/live/dilan/dilan/14969.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1558" group-title="ARABIC",EGY:Cima
 http://192.168.1.2:8088/p/live/dilan/dilan/1558.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1580" group-title="ARABIC",EGY:Dar.Alshefa
@@ -1315,18 +1345,24 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1553.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1556.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1554" group-title="ARABIC",EGY:Nile.Drama
 http://192.168.1.2:8088/p/live/dilan/dilan/1554.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14972" group-title="ARABIC",EGY:Nile.Drama
+http://192.168.1.2:8088/p/live/dilan/dilan/14972.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1555" group-title="ARABIC",EGY:Nile.Family
 http://192.168.1.2:8088/p/live/dilan/dilan/1555.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1557" group-title="ARABIC",EGY:Nile.Life
 http://192.168.1.2:8088/p/live/dilan/dilan/1557.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1551" group-title="ARABIC",EGY:Nile.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/1551.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14971" group-title="ARABIC",EGY:Nile.TV
+http://192.168.1.2:8088/p/live/dilan/dilan/14971.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1530" group-title="ARABIC",EGY:ON.Drama
 http://192.168.1.2:8088/p/live/dilan/dilan/1530.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1529" group-title="ARABIC",EGY:ON.E
 http://192.168.1.2:8088/p/live/dilan/dilan/1529.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1520" group-title="ARABIC",EGY:Panorama.Drama
 http://192.168.1.2:8088/p/live/dilan/dilan/1520.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14970" group-title="ARABIC",EGY:Panorama.Drama
+http://192.168.1.2:8088/p/live/dilan/dilan/14970.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1521" group-title="ARABIC",EGY:Panorama.Drama2
 http://192.168.1.2:8088/p/live/dilan/dilan/1521.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1522" group-title="ARABIC",EGY:Panorama.Film
@@ -1337,6 +1373,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1523.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1567.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1568" group-title="ARABIC",EGY:Play.Drama
 http://192.168.1.2:8088/p/live/dilan/dilan/1568.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14973" group-title="ARABIC",EGY:Play.Drama
+http://192.168.1.2:8088/p/live/dilan/dilan/14973.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1569" group-title="ARABIC",EGY:Play.Hekayat
 http://192.168.1.2:8088/p/live/dilan/dilan/1569.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1570" group-title="ARABIC",EGY:Play.Today
@@ -1455,6 +1493,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1763.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1769.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1768" group-title="ARABIC",ISL:Al.Rahma
 http://192.168.1.2:8088/p/live/dilan/dilan/1768.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14976" group-title="ARABIC",ISL:Al.Rahma
+http://192.168.1.2:8088/p/live/dilan/dilan/14976.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1777" group-title="ARABIC",ISL:AL.Sirat
 http://192.168.1.2:8088/p/live/dilan/dilan/1777.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1750" group-title="ARABIC",ISL:Alanes.TV
@@ -1537,6 +1577,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1585.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1586.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1583" group-title="ARABIC",KSA:SBC
 http://192.168.1.2:8088/p/live/dilan/dilan/1583.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14974" group-title="ARABIC",KSA:SBC
+http://192.168.1.2:8088/p/live/dilan/dilan/14974.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1584" group-title="ARABIC",KSA:SBC.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1584.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1594" group-title="ARABIC",kuw:Al.Adalah.ATV
@@ -1567,6 +1609,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1478.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1475.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1462" group-title="ARABIC",LEB:LBC
 http://192.168.1.2:8088/p/live/dilan/dilan/1462.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14966" group-title="ARABIC",LEB:LBC
+http://192.168.1.2:8088/p/live/dilan/dilan/14966.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1463" group-title="ARABIC",LEB:LBC.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1463.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1464" group-title="ARABIC",LEB:LBCI.International.HD
@@ -1689,20 +1733,30 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1601.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1602.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1451" group-title="ARABIC",ROT:Rotana.Cinema.EGY
 http://192.168.1.2:8088/p/live/dilan/dilan/1451.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14962" group-title="ARABIC",ROT:Rotana.Cinema.EGY
+http://192.168.1.2:8088/p/live/dilan/dilan/14962.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1453" group-title="ARABIC",ROT:Rotana.Cinema.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1453.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1452" group-title="ARABIC",ROT:Rotana.Cinema.KSA
 http://192.168.1.2:8088/p/live/dilan/dilan/1452.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14963" group-title="ARABIC",ROT:Rotana.Cinema.KSA
+http://192.168.1.2:8088/p/live/dilan/dilan/14963.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1457" group-title="ARABIC",ROT:Rotana.Classic
 http://192.168.1.2:8088/p/live/dilan/dilan/1457.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14964" group-title="ARABIC",ROT:Rotana.Classic
+http://192.168.1.2:8088/p/live/dilan/dilan/14964.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1458" group-title="ARABIC",ROT:Rotana.Classic.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1458.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1461" group-title="ARABIC",ROT:Rotana.Clip
 http://192.168.1.2:8088/p/live/dilan/dilan/1461.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14965" group-title="ARABIC",ROT:Rotana.Clip
+http://192.168.1.2:8088/p/live/dilan/dilan/14965.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1454" group-title="ARABIC",ROT:Rotana.Comedy
 http://192.168.1.2:8088/p/live/dilan/dilan/1454.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1449" group-title="ARABIC",ROT:Rotana.Drama
 http://192.168.1.2:8088/p/live/dilan/dilan/1449.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14961" group-title="ARABIC",ROT:Rotana.Drama
+http://192.168.1.2:8088/p/live/dilan/dilan/14961.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1450" group-title="ARABIC",ROT:Rotana.Drama.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1450.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1456" group-title="ARABIC",ROT:Rotana.Khalijeah.HD
@@ -1761,6 +1815,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1483.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1487.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1486" group-title="ARABIC",UAE:Dubai.Zaman
 http://192.168.1.2:8088/p/live/dilan/dilan/1486.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14967" group-title="ARABIC",UAE:Dubai.Zaman
+http://192.168.1.2:8088/p/live/dilan/dilan/14967.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1494" group-title="ARABIC",UAE:Fujairah.TV 
 http://192.168.1.2:8088/p/live/dilan/dilan/1494.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1485" group-title="ARABIC",UAE:Noor.Dubai
@@ -2083,6 +2139,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1820.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1852.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1853" group-title="ARABE NEWS",NEW:Ca.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/1853.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14977" group-title="ARABE NEWS",NEW:Ca.TV
+http://192.168.1.2:8088/p/live/dilan/dilan/14977.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1848" group-title="ARABE NEWS",NEW:CGTN.Arabic
 http://192.168.1.2:8088/p/live/dilan/dilan/1848.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1844" group-title="ARABE NEWS",NEW:Cnbc.arabia
@@ -2135,6 +2193,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1821.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1733.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1734" group-title="MBC",KID:MBC3.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1734.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14975" group-title="MBC",KID:MBC3.HD
+http://192.168.1.2:8088/p/live/dilan/dilan/14975.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1445" group-title="MBC",MBC:Aflam1
 http://192.168.1.2:8088/p/live/dilan/dilan/1445.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1446" group-title="MBC",MBC:Aflam2
@@ -2175,6 +2235,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1419.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1420.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1425" group-title="MBC",MBC:MBC.Max
 http://192.168.1.2:8088/p/live/dilan/dilan/1425.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14960" group-title="MBC",MBC:MBC.Max
+http://192.168.1.2:8088/p/live/dilan/dilan/14960.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1428" group-title="MBC",MBC:MBC.Max.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1428.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1435" group-title="MBC",MBC:MBC.Movies
@@ -2201,6 +2263,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1406.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1407.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1423" group-title="MBC",MBC:MBC2
 http://192.168.1.2:8088/p/live/dilan/dilan/1423.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14959" group-title="MBC",MBC:MBC2
+http://192.168.1.2:8088/p/live/dilan/dilan/14959.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1424" group-title="MBC",MBC:MBC2.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/1424.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1410" group-title="MBC",MBC:MBC4
@@ -2239,6 +2303,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3037.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3035.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3038" group-title="BOSNIE",BiH:Hayat.Plus
 http://192.168.1.2:8088/p/live/dilan/dilan/3038.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15016" group-title="BOSNIE",BiH:Hayat.Plus
+http://192.168.1.2:8088/p/live/dilan/dilan/15016.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3036" group-title="BOSNIE",BiH:Hayat.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/3036.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3027" group-title="BOSNIE",BiH:Kanal6
@@ -2423,6 +2489,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/880.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/881.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/882" group-title="FRANCE VIP",FR:BBC.Earth
 http://192.168.1.2:8088/p/live/dilan/dilan/882.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14953" group-title="FRANCE VIP",FR:BBC.Earth
+http://192.168.1.2:8088/p/live/dilan/dilan/14953.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/830" group-title="FRANCE VIP",FR:BE.A.La.Demand
 http://192.168.1.2:8088/p/live/dilan/dilan/830.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/832" group-title="FRANCE VIP",FR:BE.Cinema1
@@ -2655,6 +2723,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/421.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/422.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/843" group-title="FRANCE VIP",FR:Cine.MAX
 http://192.168.1.2:8088/p/live/dilan/dilan/843.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14952" group-title="FRANCE VIP",FR:Cine.MAX
+http://192.168.1.2:8088/p/live/dilan/dilan/14952.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/848" group-title="FRANCE VIP",FR:Cine.Nanar
 http://192.168.1.2:8088/p/live/dilan/dilan/848.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/851" group-title="FRANCE VIP",FR:Cine.Western
@@ -3843,6 +3913,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1092.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1093.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1094" group-title="NETFLIX AR",AR:Netflix.Horr8
 http://192.168.1.2:8088/p/live/dilan/dilan/1094.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14954" group-title="NETFLIX AR",AR:Netflix.Horr8
+http://192.168.1.2:8088/p/live/dilan/dilan/14954.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1095" group-title="NETFLIX AR",AR:Netflix.Horr9
 http://192.168.1.2:8088/p/live/dilan/dilan/1095.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1098" group-title="NETFLIX AR",AR:Netflix.Kids1
@@ -4089,6 +4161,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3554.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3556.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/791" group-title="MUSIC TV",AF:Africa.Hits
 http://192.168.1.2:8088/p/live/dilan/dilan/791.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14951" group-title="MUSIC TV",AF:Africa.Hits
+http://192.168.1.2:8088/p/live/dilan/dilan/14951.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3615" group-title="AFRICA",AF:Africa.News
 http://192.168.1.2:8088/p/live/dilan/dilan/3615.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3568" group-title="AFRICA",AF:Africa24
@@ -4265,6 +4339,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3530.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3531.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3527" group-title="NO Category",AF:Novelas.Afro
 http://192.168.1.2:8088/p/live/dilan/dilan/3527.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15050" group-title="NO Category",AF:Novelas.Afro
+http://192.168.1.2:8088/p/live/dilan/dilan/15050.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3524" group-title="AFRICA",AF:Novelas.Bollywod
 http://192.168.1.2:8088/p/live/dilan/dilan/3524.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3521" group-title="NO Category",AF:Novelas.Channel
@@ -4273,10 +4349,14 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3521.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3522.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3526" group-title="NO Category",AF:Novelas.Nina
 http://192.168.1.2:8088/p/live/dilan/dilan/3526.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15049" group-title="NO Category",AF:Novelas.Nina
+http://192.168.1.2:8088/p/live/dilan/dilan/15049.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3523" group-title="AFRICA",AF:Novelas.Passion
 http://192.168.1.2:8088/p/live/dilan/dilan/3523.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3528" group-title="NO Category",AF:Novelas.Tele
 http://192.168.1.2:8088/p/live/dilan/dilan/3528.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15051" group-title="NO Category",AF:Novelas.Tele
+http://192.168.1.2:8088/p/live/dilan/dilan/15051.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3525" group-title="AFRICA",AF:Novelas.Televisa
 http://192.168.1.2:8088/p/live/dilan/dilan/3525.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3520" group-title="AFRICA",AF:Novelas.Tv
@@ -4399,6 +4479,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3612.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3577.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3690" group-title="AFRICA",AF:TV.Zimbo
 http://192.168.1.2:8088/p/live/dilan/dilan/3690.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15052" group-title="AFRICA",AF:TV.Zimbo
+http://192.168.1.2:8088/p/live/dilan/dilan/15052.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3627" group-title="AFRICA",AF:TV1
 http://192.168.1.2:8088/p/live/dilan/dilan/3627.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3608" group-title="AFRICA",AF:TV10
@@ -4543,6 +4625,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4075.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4071.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4125" group-title="ALBANIA",AL:ABC.Story
 http://192.168.1.2:8088/p/live/dilan/dilan/4125.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15067" group-title="ALBANIA",AL:ABC.Story
+http://192.168.1.2:8088/p/live/dilan/dilan/15067.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4117" group-title="ALBANIA",AL:Adria.Net
 http://192.168.1.2:8088/p/live/dilan/dilan/4117.ts
 #EXTINF:-1 tvg-logo="" group-title="ALBANIA",AL:ALB.UK
@@ -4633,6 +4717,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2957.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2956.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2958" group-title="ALBANIA",AL:Film.Gold
 http://192.168.1.2:8088/p/live/dilan/dilan/2958.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15003" group-title="ALBANIA",AL:Film.Gold
+http://192.168.1.2:8088/p/live/dilan/dilan/15003.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2955" group-title="ALBANIA",AL:Film.Hits
 http://192.168.1.2:8088/p/live/dilan/dilan/2955.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2953" group-title="ALBANIA",AL:Film.Komedi
@@ -4641,6 +4727,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2953.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2951.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2950" group-title="ALBANIA",AL:Film.NJE
 http://192.168.1.2:8088/p/live/dilan/dilan/2950.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15002" group-title="ALBANIA",AL:Film.NJE
+http://192.168.1.2:8088/p/live/dilan/dilan/15002.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2959" group-title="ALBANIA",AL:Film.Stinet
 http://192.168.1.2:8088/p/live/dilan/dilan/2959.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2954" group-title="ALBANIA",AL:Film.Thriller
@@ -4651,6 +4739,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4043.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4156.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4105" group-title="ALBANIA",AL:FOX
 http://192.168.1.2:8088/p/live/dilan/dilan/4105.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15065" group-title="ALBANIA",AL:FOX
+http://192.168.1.2:8088/p/live/dilan/dilan/15065.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4107" group-title="ALBANIA",AL:FOX.Crime
 http://192.168.1.2:8088/p/live/dilan/dilan/4107.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4106" group-title="ALBANIA",AL:FOX.Life
@@ -4787,6 +4877,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4068.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4160.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4066" group-title="ALBANIA",AL:RTV.Islam
 http://192.168.1.2:8088/p/live/dilan/dilan/4066.ts
+#EXTINF:-1 tvg-logo="" group-title="ALBANIA",AL:RTV.Islam
+http://192.168.1.2:8088/p/live/dilan/dilan/15062.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4085" group-title="ALBANIA",AL:RTV21.Junior
 http://192.168.1.2:8088/p/live/dilan/dilan/4085.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4031" group-title="ALBANIA",AL:RTV21.Maqedonia
@@ -4813,6 +4905,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4121.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4122.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4118" group-title="ALBANIA",AL:Sky.Shqip
 http://192.168.1.2:8088/p/live/dilan/dilan/4118.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15066" group-title="ALBANIA",AL:Sky.Shqip
+http://192.168.1.2:8088/p/live/dilan/dilan/15066.ts
 #EXTINF:-1 tvg-logo="" group-title="ALBANIA",AL:Sofia
 http://192.168.1.2:8088/p/live/dilan/dilan/4088.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2971" group-title="ALBANIA",AL:Sport.Klub1
@@ -4823,6 +4917,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2972.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2973.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2974" group-title="ALBANIA",AL:Sport.Klub4
 http://192.168.1.2:8088/p/live/dilan/dilan/2974.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15005" group-title="ALBANIA",AL:Sport.Klub4
+http://192.168.1.2:8088/p/live/dilan/dilan/15005.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2975" group-title="ALBANIA",AL:Sport.Klub5
 http://192.168.1.2:8088/p/live/dilan/dilan/2975.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2976" group-title="ALBANIA",AL:Sport.Klub6
@@ -4855,6 +4951,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4035.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4157.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4070" group-title="ALBANIA",AL:Top.News
 http://192.168.1.2:8088/p/live/dilan/dilan/4070.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15063" group-title="ALBANIA",AL:Top.News
+http://192.168.1.2:8088/p/live/dilan/dilan/15063.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4138" group-title="ALBANIA",AL:Travel.Channel
 http://192.168.1.2:8088/p/live/dilan/dilan/4138.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4102" group-title="ALBANIA",AL:Tring+3
@@ -4879,6 +4977,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4132.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4099.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4101" group-title="ALBANIA",AL:Tring.Smile
 http://192.168.1.2:8088/p/live/dilan/dilan/4101.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15064" group-title="ALBANIA",AL:Tring.Smile
+http://192.168.1.2:8088/p/live/dilan/dilan/15064.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4145" group-title="ALBANIA",AL:Tring.Sport.News
 http://192.168.1.2:8088/p/live/dilan/dilan/4145.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4141" group-title="ALBANIA",AL:Tring.Sport1
@@ -4891,10 +4991,14 @@ http://192.168.1.2:8088/p/live/dilan/dilan/4143.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/4144.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2961" group-title="ALBANIA",AL:Tring.Super
 http://192.168.1.2:8088/p/live/dilan/dilan/2961.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15004" group-title="ALBANIA",AL:Tring.Super
+http://192.168.1.2:8088/p/live/dilan/dilan/15004.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2960" group-title="ALBANIA",AL:Tring.World
 http://192.168.1.2:8088/p/live/dilan/dilan/2960.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4133" group-title="ALBANIA",AL:Tring.World
 http://192.168.1.2:8088/p/live/dilan/dilan/4133.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15068" group-title="ALBANIA",AL:Tring.World
+http://192.168.1.2:8088/p/live/dilan/dilan/15068.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4163" group-title="ALBANIA",AL:Turbo.Channel
 http://192.168.1.2:8088/p/live/dilan/dilan/4163.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4044" group-title="ALBANIA",AL:TV.Koha
@@ -5343,16 +5447,24 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1958.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1956.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4210" group-title="WORLD CUP 2026",beINSport1.4K
 http://192.168.1.2:8088/p/live/dilan/dilan/4210.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15079" group-title="WORLD CUP 2026",beINSport1.4K
+http://192.168.1.2:8088/p/live/dilan/dilan/15079.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4209" group-title="WORLD CUP 2026",beINSport1.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/4209.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4208" group-title="WORLD CUP 2026",beINSport1.SD
 http://192.168.1.2:8088/p/live/dilan/dilan/4208.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15078" group-title="WORLD CUP 2026",beINSport1.SD
+http://192.168.1.2:8088/p/live/dilan/dilan/15078.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4213" group-title="WORLD CUP 2026",beINSport2.4K
 http://192.168.1.2:8088/p/live/dilan/dilan/4213.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15081" group-title="WORLD CUP 2026",beINSport2.4K
+http://192.168.1.2:8088/p/live/dilan/dilan/15081.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4212" group-title="WORLD CUP 2026",beINSport2.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/4212.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4211" group-title="WORLD CUP 2026",beINSport2.SD
 http://192.168.1.2:8088/p/live/dilan/dilan/4211.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15080" group-title="WORLD CUP 2026",beINSport2.SD
+http://192.168.1.2:8088/p/live/dilan/dilan/15080.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14801" group-title="PUBLIC NEWS",BEK News (720p)
 http://192.168.1.2:8088/live/dilan/dilan/14801.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14802" group-title="PUBLIC NEWS",Belarus-24 (576p)
@@ -5425,6 +5537,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3898.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3900.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3895" group-title="BRESIL",BR:Discovery.World
 http://192.168.1.2:8088/p/live/dilan/dilan/3895.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15057" group-title="BRESIL",BR:Discovery.World
+http://192.168.1.2:8088/p/live/dilan/dilan/15057.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3911" group-title="BRESIL",BR:Disney.Channel
 http://192.168.1.2:8088/p/live/dilan/dilan/3911.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3912" group-title="BRESIL",BR:Disney.Junior
@@ -5461,6 +5575,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3920.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3921.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3922" group-title="BRESIL",BR:Globo.Minas
 http://192.168.1.2:8088/p/live/dilan/dilan/3922.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15058" group-title="BRESIL",BR:Globo.Minas
+http://192.168.1.2:8088/p/live/dilan/dilan/15058.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3923" group-title="BRESIL",BR:Globo.News
 http://192.168.1.2:8088/p/live/dilan/dilan/3923.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3924" group-title="BRESIL",BR:Globo.Nordeste
@@ -5469,6 +5585,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3924.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3925.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3926" group-title="BRESIL",BR:Globo.RJ
 http://192.168.1.2:8088/p/live/dilan/dilan/3926.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15059" group-title="BRESIL",BR:Globo.RJ
+http://192.168.1.2:8088/p/live/dilan/dilan/15059.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3927" group-title="BRESIL",BR:Globo.SP
 http://192.168.1.2:8088/p/live/dilan/dilan/3927.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3928" group-title="BRESIL",BR:Globo.TV.Sergipe
@@ -5481,6 +5599,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3935.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3906.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3861" group-title="BRESIL",BR:Hbo
 http://192.168.1.2:8088/p/live/dilan/dilan/3861.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15053" group-title="BRESIL",BR:Hbo
+http://192.168.1.2:8088/p/live/dilan/dilan/15053.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3864" group-title="BRESIL",BR:Hbo.Family
 http://192.168.1.2:8088/p/live/dilan/dilan/3864.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3863" group-title="BRESIL",BR:Hbo.Plus
@@ -5533,6 +5653,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3939.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3855.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3886" group-title="BRESIL",BR:Sport.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/3886.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15056" group-title="BRESIL",BR:Sport.TV
+http://192.168.1.2:8088/p/live/dilan/dilan/15056.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3887" group-title="BRESIL",BR:Sport.TV2
 http://192.168.1.2:8088/p/live/dilan/dilan/3887.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3888" group-title="BRESIL",BR:Sport.TV3
@@ -5551,12 +5673,16 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3866.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3867.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3868" group-title="BRESIL",BR:Telecine.Fun
 http://192.168.1.2:8088/p/live/dilan/dilan/3868.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15054" group-title="BRESIL",BR:Telecine.Fun
+http://192.168.1.2:8088/p/live/dilan/dilan/15054.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3869" group-title="BRESIL",BR:Telecine.Pipoca
 http://192.168.1.2:8088/p/live/dilan/dilan/3869.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3870" group-title="BRESIL",BR:Telecine.Premium
 http://192.168.1.2:8088/p/live/dilan/dilan/3870.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3871" group-title="BRESIL",BR:Telecine.Touch
 http://192.168.1.2:8088/p/live/dilan/dilan/3871.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15055" group-title="BRESIL",BR:Telecine.Touch
+http://192.168.1.2:8088/p/live/dilan/dilan/15055.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3846" group-title="BRESIL",BR:Tlc
 http://192.168.1.2:8088/p/live/dilan/dilan/3846.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3847" group-title="BRESIL",BR:Tnt
@@ -6155,6 +6281,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2395.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2378.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2379" group-title="GERMANY",DE:SkySport.Golf
 http://192.168.1.2:8088/p/live/dilan/dilan/2379.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14981" group-title="GERMANY",DE:SkySport.Golf
+http://192.168.1.2:8088/p/live/dilan/dilan/14981.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2372" group-title="GERMANY",DE:SkySport.Mix
 http://192.168.1.2:8088/p/live/dilan/dilan/2372.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2373" group-title="GERMANY",DE:SkySport.Premier.League
@@ -6225,6 +6353,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3215.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3258.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3259" group-title="DANEMARK",DK:BBC.World
 http://192.168.1.2:8088/p/live/dilan/dilan/3259.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15038" group-title="DANEMARK",DK:BBC.World
+http://192.168.1.2:8088/p/live/dilan/dilan/15038.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3273" group-title="DANEMARK",DK:Bloomberg
 http://192.168.1.2:8088/p/live/dilan/dilan/3273.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3261" group-title="DANEMARK",DK:Discovery.Science
@@ -6269,6 +6399,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3276.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3264.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3265" group-title="DANEMARK",DK:NatGeo.Wild
 http://192.168.1.2:8088/p/live/dilan/dilan/3265.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15039" group-title="DANEMARK",DK:NatGeo.Wild
+http://192.168.1.2:8088/p/live/dilan/dilan/15039.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3272" group-title="DANEMARK",DK:Nick.Junior
 http://192.168.1.2:8088/p/live/dilan/dilan/3272.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3271" group-title="DANEMARK",DK:Nickelodeon
@@ -6299,8 +6431,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3225.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3226.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3228" group-title="DANEMARK",DK:TV2.ST
 http://192.168.1.2:8088/p/live/dilan/dilan/3228.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15034" group-title="DANEMARK",DK:TV2.ST
+http://192.168.1.2:8088/p/live/dilan/dilan/15034.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3229" group-title="DANEMARK",DK:TV2.Syd
 http://192.168.1.2:8088/p/live/dilan/dilan/3229.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15035" group-title="DANEMARK",DK:TV2.Syd
+http://192.168.1.2:8088/p/live/dilan/dilan/15035.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3230" group-title="DANEMARK",DK:TV2.Zulu
 http://192.168.1.2:8088/p/live/dilan/dilan/3230.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3221" group-title="DANEMARK",DK:TV2.Østjylland
@@ -6309,6 +6445,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3221.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3233.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3234" group-title="DANEMARK",DK:TV3+
 http://192.168.1.2:8088/p/live/dilan/dilan/3234.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15036" group-title="DANEMARK",DK:TV3+
+http://192.168.1.2:8088/p/live/dilan/dilan/15036.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3232" group-title="DANEMARK",DK:TV3.Danmark
 http://192.168.1.2:8088/p/live/dilan/dilan/3232.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3239" group-title="DANEMARK",DK:TV3.Max
@@ -6317,6 +6455,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3239.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3235.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3236" group-title="DANEMARK",DK:TV3.Sport
 http://192.168.1.2:8088/p/live/dilan/dilan/3236.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15037" group-title="DANEMARK",DK:TV3.Sport
+http://192.168.1.2:8088/p/live/dilan/dilan/15037.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3237" group-title="DANEMARK",DK:TV3.Sport1
 http://192.168.1.2:8088/p/live/dilan/dilan/3237.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3238" group-title="DANEMARK",DK:TV3.SPORT2
@@ -6709,6 +6849,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/790.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/745.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/728" group-title="NO Category",FR:Boomerang.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/728.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14944" group-title="NO Category",FR:Boomerang.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14944.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/932" group-title="BOX OFFICE FR",FR:Box.Office1
 http://192.168.1.2:8088/p/live/dilan/dilan/932.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/941" group-title="BOX OFFICE FR",FR:Box.Office10
@@ -6777,6 +6919,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/207.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/14925.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/730" group-title="NO Category",FR:Canal.J.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/730.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14945" group-title="NO Category",FR:Canal.J.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14945.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/951" group-title="BOX OFFICE FR",FR:Canalplay1
 http://192.168.1.2:8088/p/live/dilan/dilan/951.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/960" group-title="BOX OFFICE FR",FR:Canalplay10
@@ -6799,6 +6943,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/958.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/959.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/726" group-title="NO Category",FR:Cartoon.Network.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/726.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14943" group-title="NO Category",FR:Cartoon.Network.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14943.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/768" group-title="MUSIC TV",FR:Clubbing.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/768.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/233" group-title="DAZN DISNEY+",FR:DAZN1.HD
@@ -6853,8 +6999,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/665.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/14936.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/714" group-title="NO Category",FR:Disney.Channel.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/714.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14939" group-title="NO Category",FR:Disney.Channel.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14939.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/716" group-title="NO Category",FR:Disney.Junior.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/716.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14940" group-title="NO Category",FR:Disney.Junior.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14940.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/230" group-title="DAZN DISNEY+",FR:Disny+1.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/230.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/231" group-title="DAZN DISNEY+",FR:Disny+2.HD
@@ -6889,6 +7039,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/282.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/709.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/736" group-title="NO Category",FR:Gulli.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/736.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14948" group-title="NO Category",FR:Gulli.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14948.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/742" group-title="NO Category",FR:J.ONE FHD
 http://192.168.1.2:8088/p/live/dilan/dilan/742.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/705" group-title="NO Category",FR:J.One.HD
@@ -6961,12 +7113,16 @@ http://192.168.1.2:8088/p/live/dilan/dilan/763.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/762.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/712" group-title="NO Category",FR:Mangas.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/712.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14938" group-title="NO Category",FR:Mangas.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14938.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/758" group-title="MUSIC TV",FR:MCM.FHD
 http://192.168.1.2:8088/p/live/dilan/dilan/758.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/757" group-title="MUSIC TV",FR:MCM.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/757.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/756" group-title="MUSIC TV",FR:MCM.SD
 http://192.168.1.2:8088/p/live/dilan/dilan/756.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14950" group-title="MUSIC TV",FR:MCM.SD
+http://192.168.1.2:8088/p/live/dilan/dilan/14950.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/761" group-title="MUSIC TV",FR:MCM.TOP.FHD
 http://192.168.1.2:8088/p/live/dilan/dilan/761.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/760" group-title="MUSIC TV",FR:MCM.TOP.HD
@@ -6999,8 +7155,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/750.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/749.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/720" group-title="NO Category",FR:Nickelodeon.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/720.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14941" group-title="NO Category",FR:Nickelodeon.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14941.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/722" group-title="NO Category",FR:Nickelodeon.Junior.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/722.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14942" group-title="NO Category",FR:Nickelodeon.Junior.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14942.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/723" group-title="NO Category",FR:Nickelodeon.Teen.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/723.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/670" group-title="NO Category",FR:Nickelodeon1.SD
@@ -7019,6 +7179,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/299.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/779.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/732" group-title="NO Category",FR:Piwi+.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/732.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14946" group-title="NO Category",FR:Piwi+.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14946.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/981" group-title="AMAZON FR",FR:Prime.Video1
 http://192.168.1.2:8088/p/live/dilan/dilan/981.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/990" group-title="AMAZON FR",FR:Prime.Video10
@@ -7073,8 +7235,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/286.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/738.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/734" group-title="NO Category",FR:Tiji.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/734.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14947" group-title="NO Category",FR:Tiji.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14947.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/740" group-title="NO Category",FR:Toonami.4k
 http://192.168.1.2:8088/p/live/dilan/dilan/740.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14949" group-title="NO Category",FR:Toonami.4k
+http://192.168.1.2:8088/p/live/dilan/dilan/14949.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/782" group-title="MUSIC TV",FR:Trace.Africa.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/782.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/788" group-title="MUSIC TV",FR:Trace.Brasil.HD
@@ -7211,30 +7377,42 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2997.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2999.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3000" group-title="INDIA",IN:B4U.Plus
 http://192.168.1.2:8088/p/live/dilan/dilan/3000.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15012" group-title="INDIA",IN:B4U.Plus
+http://192.168.1.2:8088/p/live/dilan/dilan/15012.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2998" group-title="INDIA",IN:Colors
 http://192.168.1.2:8088/p/live/dilan/dilan/2998.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3011" group-title="INDIA",IN:India.News
 http://192.168.1.2:8088/p/live/dilan/dilan/3011.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3009" group-title="INDIA",IN:India.Today
 http://192.168.1.2:8088/p/live/dilan/dilan/3009.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15014" group-title="INDIA",IN:India.Today
+http://192.168.1.2:8088/p/live/dilan/dilan/15014.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3002" group-title="INDIA",IN:NDTV.News
 http://192.168.1.2:8088/p/live/dilan/dilan/3002.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2977" group-title="INDIA",IN:Sony
 http://192.168.1.2:8088/p/live/dilan/dilan/2977.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2978" group-title="INDIA",IN:Sony.Espn
 http://192.168.1.2:8088/p/live/dilan/dilan/2978.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15006" group-title="INDIA",IN:Sony.Espn
+http://192.168.1.2:8088/p/live/dilan/dilan/15006.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2979" group-title="INDIA",IN:Sony.Max
 http://192.168.1.2:8088/p/live/dilan/dilan/2979.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15007" group-title="INDIA",IN:Sony.Max
+http://192.168.1.2:8088/p/live/dilan/dilan/15007.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2980" group-title="INDIA",IN:Sony.Max.2
 http://192.168.1.2:8088/p/live/dilan/dilan/2980.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2981" group-title="INDIA",IN:Sony.Mix
 http://192.168.1.2:8088/p/live/dilan/dilan/2981.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15008" group-title="INDIA",IN:Sony.Mix
+http://192.168.1.2:8088/p/live/dilan/dilan/15008.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2982" group-title="INDIA",IN:Sony.pix
 http://192.168.1.2:8088/p/live/dilan/dilan/2982.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2985" group-title="INDIA",IN:Sony.Sab.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/2985.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2986" group-title="INDIA",IN:Sony.Six
 http://192.168.1.2:8088/p/live/dilan/dilan/2986.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15009" group-title="INDIA",IN:Sony.Six
+http://192.168.1.2:8088/p/live/dilan/dilan/15009.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3005" group-title="INDIA",IN:Star.Bharat
 http://192.168.1.2:8088/p/live/dilan/dilan/3005.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3014" group-title="INDIA",IN:Star.Gold
@@ -7243,6 +7421,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3014.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3015.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3013" group-title="INDIA",IN:Star.Plus
 http://192.168.1.2:8088/p/live/dilan/dilan/3013.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15015" group-title="INDIA",IN:Star.Plus
+http://192.168.1.2:8088/p/live/dilan/dilan/15015.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3020" group-title="INDIA",IN:Starsport1
 http://192.168.1.2:8088/p/live/dilan/dilan/3020.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3021" group-title="INDIA",IN:Starsport2
@@ -7253,6 +7433,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3022.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3023.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3004" group-title="INDIA",IN:Sun.Music
 http://192.168.1.2:8088/p/live/dilan/dilan/3004.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15013" group-title="INDIA",IN:Sun.Music
+http://192.168.1.2:8088/p/live/dilan/dilan/15013.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3003" group-title="INDIA",IN:Sun.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/3003.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3019" group-title="INDIA",IN:Ten.Sports
@@ -7269,6 +7451,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3010.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2990.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2991" group-title="INDIA",IN:ZEE.Anmol
 http://192.168.1.2:8088/p/live/dilan/dilan/2991.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15010" group-title="INDIA",IN:ZEE.Anmol
+http://192.168.1.2:8088/p/live/dilan/dilan/15010.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2994" group-title="INDIA",IN:Zee.Anmol.Cinema
 http://192.168.1.2:8088/p/live/dilan/dilan/2994.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2992" group-title="INDIA",IN:ZEE.Bollywood
@@ -7279,6 +7463,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2988.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2989.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2996" group-title="INDIA",IN:ZEE.ETC
 http://192.168.1.2:8088/p/live/dilan/dilan/2996.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15011" group-title="INDIA",IN:ZEE.ETC
+http://192.168.1.2:8088/p/live/dilan/dilan/15011.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2995" group-title="INDIA",IN:ZEE.News
 http://192.168.1.2:8088/p/live/dilan/dilan/2995.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2993" group-title="INDIA",IN:Zee.Salaam
@@ -7459,6 +7645,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2263.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2229.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2265" group-title="ITALY",IT:SkySport.Arena
 http://192.168.1.2:8088/p/live/dilan/dilan/2265.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14980" group-title="ITALY",IT:SkySport.Arena
+http://192.168.1.2:8088/p/live/dilan/dilan/14980.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2266" group-title="ITALY",IT:SkySport.Calcio
 http://192.168.1.2:8088/p/live/dilan/dilan/2266.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2267" group-title="ITALY",IT:SkySport.F1
@@ -7473,6 +7661,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2271.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2268.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2262" group-title="ITALY",IT:SkySport.Uno
 http://192.168.1.2:8088/p/live/dilan/dilan/2262.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14979" group-title="ITALY",IT:SkySport.Uno
+http://192.168.1.2:8088/p/live/dilan/dilan/14979.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2273" group-title="ITALY",IT:Sport.italia
 http://192.168.1.2:8088/p/live/dilan/dilan/2273.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2226" group-title="ITALY",IT:Super
@@ -7851,6 +8041,8 @@ http://192.168.1.2:8088/live/dilan/dilan/14440.ts
 http://192.168.1.2:8088/live/dilan/dilan/14441.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4216" group-title="WORLD CUP 2026",M6.4K
 http://192.168.1.2:8088/p/live/dilan/dilan/4216.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15082" group-title="WORLD CUP 2026",M6.4K
+http://192.168.1.2:8088/p/live/dilan/dilan/15082.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4215" group-title="WORLD CUP 2026",M6.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/4215.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4214" group-title="WORLD CUP 2026",M6.SD
@@ -7951,6 +8143,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2431.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2427.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2428" group-title="NETHERLAND",NL:Discovery.ID
 http://192.168.1.2:8088/p/live/dilan/dilan/2428.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14982" group-title="NETHERLAND",NL:Discovery.ID
+http://192.168.1.2:8088/p/live/dilan/dilan/14982.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2434" group-title="NETHERLAND",NL:Disney.Channel
 http://192.168.1.2:8088/p/live/dilan/dilan/2434.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2426" group-title="NETHERLAND",NL:Film1.Action
@@ -8153,8 +8347,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3361.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3362.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3363" group-title="POLOGNE",PL:AXN.White
 http://192.168.1.2:8088/p/live/dilan/dilan/3363.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15042" group-title="POLOGNE",PL:AXN.White
+http://192.168.1.2:8088/p/live/dilan/dilan/15042.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3365" group-title="POLOGNE",PL:BBC
 http://192.168.1.2:8088/p/live/dilan/dilan/3365.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15043" group-title="POLOGNE",PL:BBC
+http://192.168.1.2:8088/p/live/dilan/dilan/15043.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3364" group-title="POLOGNE",PL:BBC.Earth
 http://192.168.1.2:8088/p/live/dilan/dilan/3364.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3366" group-title="POLOGNE",PL:Boomerang
@@ -8267,8 +8465,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3338.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3339.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3340" group-title="POLOGNE",PL:Polsat.Super
 http://192.168.1.2:8088/p/live/dilan/dilan/3340.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15040" group-title="POLOGNE",PL:Polsat.Super
+http://192.168.1.2:8088/p/live/dilan/dilan/15040.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3341" group-title="POLOGNE",PL:Polsat.TLC
 http://192.168.1.2:8088/p/live/dilan/dilan/3341.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15041" group-title="POLOGNE",PL:Polsat.TLC
+http://192.168.1.2:8088/p/live/dilan/dilan/15041.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3342" group-title="POLOGNE",PL:Polsat.Viasat.Explore
 http://192.168.1.2:8088/p/live/dilan/dilan/3342.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3343" group-title="POLOGNE",PL:Polsat.Viasat.Nature
@@ -8487,6 +8689,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3413.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3414.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3427" group-title="ROMANIA",RO:AXN.Black
 http://192.168.1.2:8088/p/live/dilan/dilan/3427.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15045" group-title="ROMANIA",RO:AXN.Black
+http://192.168.1.2:8088/p/live/dilan/dilan/15045.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3428" group-title="ROMANIA",RO:AXN.Spin
 http://192.168.1.2:8088/p/live/dilan/dilan/3428.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3429" group-title="ROMANIA",RO:AXN.White
@@ -8519,12 +8723,16 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3449.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3450.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3446" group-title="ROMANIA",RO:Digi.World
 http://192.168.1.2:8088/p/live/dilan/dilan/3446.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15047" group-title="ROMANIA",RO:Digi.World
+http://192.168.1.2:8088/p/live/dilan/dilan/15047.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3445" group-title="ROMANIA",RO:Digi24
 http://192.168.1.2:8088/p/live/dilan/dilan/3445.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3456" group-title="ROMANIA",RO:Discovery
 http://192.168.1.2:8088/p/live/dilan/dilan/3456.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3458" group-title="ROMANIA",RO:Discovery.DTX
 http://192.168.1.2:8088/p/live/dilan/dilan/3458.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15048" group-title="ROMANIA",RO:Discovery.DTX
+http://192.168.1.2:8088/p/live/dilan/dilan/15048.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3457" group-title="ROMANIA",RO:Discovery.Science
 http://192.168.1.2:8088/p/live/dilan/dilan/3457.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3467" group-title="ROMANIA",RO:Disney.Channel
@@ -8547,6 +8755,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3423.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3444.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3443" group-title="ROMANIA",RO:Film.Now
 http://192.168.1.2:8088/p/live/dilan/dilan/3443.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15046" group-title="ROMANIA",RO:Film.Now
+http://192.168.1.2:8088/p/live/dilan/dilan/15046.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3431" group-title="ROMANIA",RO:Filmbox
 http://192.168.1.2:8088/p/live/dilan/dilan/3431.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3433" group-title="ROMANIA",RO:FilmBox.Family
@@ -8601,6 +8811,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3477.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3418.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3419" group-title="ROMANIA",RO:PRO.Gold
 http://192.168.1.2:8088/p/live/dilan/dilan/3419.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15044" group-title="ROMANIA",RO:PRO.Gold
+http://192.168.1.2:8088/p/live/dilan/dilan/15044.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3416" group-title="ROMANIA",RO:PRO.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/3416.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3454" group-title="ROMANIA",RO:Pro.TV
@@ -8759,6 +8971,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3946.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3963.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3985" group-title="RUSSIE",RU:RT
 http://192.168.1.2:8088/p/live/dilan/dilan/3985.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15060" group-title="RUSSIE",RU:RT
+http://192.168.1.2:8088/p/live/dilan/dilan/15060.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3983" group-title="RUSSIE",RU:RT.Doc
 http://192.168.1.2:8088/p/live/dilan/dilan/3983.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3967" group-title="RUSSIE",RU:RTG
@@ -8769,6 +8983,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3941.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3942.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3989" group-title="RUSSIE",RU:Sony
 http://192.168.1.2:8088/p/live/dilan/dilan/3989.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15061" group-title="RUSSIE",RU:Sony
+http://192.168.1.2:8088/p/live/dilan/dilan/15061.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3995" group-title="RUSSIE",RU:Sony.Sci.Fi
 http://192.168.1.2:8088/p/live/dilan/dilan/3995.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3996" group-title="RUSSIE",RU:Sony.Turbo
@@ -8813,18 +9029,26 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3186.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3197.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3188" group-title="SWEDEN",SE:BBC.Brit
 http://192.168.1.2:8088/p/live/dilan/dilan/3188.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15032" group-title="SWEDEN",SE:BBC.Brit
+http://192.168.1.2:8088/p/live/dilan/dilan/15032.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3189" group-title="SWEDEN",SE:BBC.Earth
 http://192.168.1.2:8088/p/live/dilan/dilan/3189.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3199" group-title="SWEDEN",SE:Boomerang
 http://192.168.1.2:8088/p/live/dilan/dilan/3199.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3172" group-title="SWEDEN",SE:C.More.First
 http://192.168.1.2:8088/p/live/dilan/dilan/3172.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15029" group-title="SWEDEN",SE:C.More.First
+http://192.168.1.2:8088/p/live/dilan/dilan/15029.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3175" group-title="SWEDEN",SE:C.More.Fotboll
 http://192.168.1.2:8088/p/live/dilan/dilan/3175.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3176" group-title="SWEDEN",SE:C.More.Golf
 http://192.168.1.2:8088/p/live/dilan/dilan/3176.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15030" group-title="SWEDEN",SE:C.More.Golf
+http://192.168.1.2:8088/p/live/dilan/dilan/15030.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3171" group-title="SWEDEN",SE:C.More.Hits
 http://192.168.1.2:8088/p/live/dilan/dilan/3171.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15028" group-title="SWEDEN",SE:C.More.Hits
+http://192.168.1.2:8088/p/live/dilan/dilan/15028.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3177" group-title="SWEDEN",SE:C.More.Hockey
 http://192.168.1.2:8088/p/live/dilan/dilan/3177.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3173" group-title="SWEDEN",SE:C.More.Series
@@ -8865,6 +9089,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3165.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3210.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3211" group-title="SWEDEN",SE:MTV.Hits
 http://192.168.1.2:8088/p/live/dilan/dilan/3211.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15033" group-title="SWEDEN",SE:MTV.Hits
+http://192.168.1.2:8088/p/live/dilan/dilan/15033.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3193" group-title="SWEDEN",SE:National.Geographic
 http://192.168.1.2:8088/p/live/dilan/dilan/3193.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3194" group-title="SWEDEN",SE:National.Geographic.Wild
@@ -8893,6 +9119,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3166.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3168.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3155" group-title="SWEDEN",SE:TV3
 http://192.168.1.2:8088/p/live/dilan/dilan/3155.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15026" group-title="SWEDEN",SE:TV3
+http://192.168.1.2:8088/p/live/dilan/dilan/15026.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3156" group-title="SWEDEN",SE:TV3.Sport
 http://192.168.1.2:8088/p/live/dilan/dilan/3156.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3157" group-title="SWEDEN",SE:TV4
@@ -8903,6 +9131,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3158.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3159.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3160" group-title="SWEDEN",SE:TV4.Guld
 http://192.168.1.2:8088/p/live/dilan/dilan/3160.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15027" group-title="SWEDEN",SE:TV4.Guld
+http://192.168.1.2:8088/p/live/dilan/dilan/15027.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3162" group-title="SWEDEN",SE:TV6
 http://192.168.1.2:8088/p/live/dilan/dilan/3162.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3164" group-title="SWEDEN",SE:TV8
@@ -8921,6 +9151,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3179.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3184.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3185" group-title="SWEDEN",SE:Viasat.Golf
 http://192.168.1.2:8088/p/live/dilan/dilan/3185.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15031" group-title="SWEDEN",SE:Viasat.Golf
+http://192.168.1.2:8088/p/live/dilan/dilan/15031.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3183" group-title="SWEDEN",SE:Viasat.Sport
 http://192.168.1.2:8088/p/live/dilan/dilan/3183.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3182" group-title="SWEDEN",SE:Viasat.Sport.Premium
@@ -8969,6 +9201,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3083.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3080.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3079" group-title="SERBIE",SR:Film.BOX.Plus
 http://192.168.1.2:8088/p/live/dilan/dilan/3079.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15019" group-title="SERBIE",SR:Film.BOX.Plus
+http://192.168.1.2:8088/p/live/dilan/dilan/15019.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3061" group-title="SERBIE",SR:Happy.Tv
 http://192.168.1.2:8088/p/live/dilan/dilan/3061.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3078" group-title="SERBIE",SR:HBO
@@ -9027,6 +9261,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3110.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3113.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3120" group-title="SERBIE",SR:Pink.Extra
 http://192.168.1.2:8088/p/live/dilan/dilan/3120.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15022" group-title="SERBIE",SR:Pink.Extra
+http://192.168.1.2:8088/p/live/dilan/dilan/15022.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3123" group-title="SERBIE",SR:Pink.Fantasy
 http://192.168.1.2:8088/p/live/dilan/dilan/3123.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3108" group-title="SERBIE",SR:Pink.Film
@@ -9039,24 +9275,34 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3129.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3130.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3132" group-title="SERBIE",SR:Pink.Hits
 http://192.168.1.2:8088/p/live/dilan/dilan/3132.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15025" group-title="SERBIE",SR:Pink.Hits
+http://192.168.1.2:8088/p/live/dilan/dilan/15025.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3126" group-title="SERBIE",SR:Pink.Horror
 http://192.168.1.2:8088/p/live/dilan/dilan/3126.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3119" group-title="SERBIE",SR:Pink.Kids
 http://192.168.1.2:8088/p/live/dilan/dilan/3119.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15021" group-title="SERBIE",SR:Pink.Kids
+http://192.168.1.2:8088/p/live/dilan/dilan/15021.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3133" group-title="SERBIE",SR:Pink.Koncert
 http://192.168.1.2:8088/p/live/dilan/dilan/3133.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3112" group-title="SERBIE",SR:Pink.Kuvar
 http://192.168.1.2:8088/p/live/dilan/dilan/3112.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3131" group-title="SERBIE",SR:Pink.LOL
 http://192.168.1.2:8088/p/live/dilan/dilan/3131.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15024" group-title="SERBIE",SR:Pink.LOL
+http://192.168.1.2:8088/p/live/dilan/dilan/15024.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3105" group-title="SERBIE",SR:Pink.M
 http://192.168.1.2:8088/p/live/dilan/dilan/3105.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3118" group-title="SERBIE",SR:Pink.Movies
 http://192.168.1.2:8088/p/live/dilan/dilan/3118.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3121" group-title="SERBIE",SR:Pink.Music
 http://192.168.1.2:8088/p/live/dilan/dilan/3121.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15023" group-title="SERBIE",SR:Pink.Music
+http://192.168.1.2:8088/p/live/dilan/dilan/15023.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3115" group-title="SERBIE",SR:Pink.Pedia
 http://192.168.1.2:8088/p/live/dilan/dilan/3115.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15020" group-title="SERBIE",SR:Pink.Pedia
+http://192.168.1.2:8088/p/live/dilan/dilan/15020.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3104" group-title="SERBIE",SR:Pink.Plus
 http://192.168.1.2:8088/p/live/dilan/dilan/3104.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3109" group-title="SERBIE",SR:Pink.Premium
@@ -9089,6 +9335,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3070.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3052.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3055" group-title="SERBIE",SR:Prva.Kick
 http://192.168.1.2:8088/p/live/dilan/dilan/3055.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15018" group-title="SERBIE",SR:Prva.Kick
+http://192.168.1.2:8088/p/live/dilan/dilan/15018.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3054" group-title="SERBIE",SR:Prva.Max
 http://192.168.1.2:8088/p/live/dilan/dilan/3054.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3053" group-title="SERBIE",SR:Prva.Plus
@@ -9109,6 +9357,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3049.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3048.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3068" group-title="SERBIE",SR:RTS.Svet
 http://192.168.1.2:8088/p/live/dilan/dilan/3068.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15017" group-title="SERBIE",SR:RTS.Svet
+http://192.168.1.2:8088/p/live/dilan/dilan/15017.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3045" group-title="SERBIE",SR:RTS1
 http://192.168.1.2:8088/p/live/dilan/dilan/3045.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3046" group-title="SERBIE",SR:RTS2
@@ -9167,6 +9417,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1147.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1161.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1160" group-title="SWISS",SW:SRF.zwei
 http://192.168.1.2:8088/p/live/dilan/dilan/1160.ts
+#EXTINF:-1 tvg-logo="" group-title="SWISS",SW:SRF.zwei
+http://192.168.1.2:8088/p/live/dilan/dilan/14955.ts
 #EXTINF:-1 tvg-logo="" group-title="SWISS",SW:SRF1
 http://192.168.1.2:8088/p/live/dilan/dilan/1162.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1175" group-title="SWISS",SW:Tele.Basel
@@ -9177,6 +9429,8 @@ http://192.168.1.2:8088/p/live/dilan/dilan/1171.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/1174.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1164" group-title="SWISS",SW:Tele.Swizz
 http://192.168.1.2:8088/p/live/dilan/dilan/1164.ts
+#EXTINF:-1 tvg-logo="" group-title="SWISS",SW:Tele.Swizz
+http://192.168.1.2:8088/p/live/dilan/dilan/14956.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1176" group-title="SWISS",SW:Tele.Zueri
 http://192.168.1.2:8088/p/live/dilan/dilan/1176.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1173" group-title="SWISS",SW:Tele1
@@ -9237,12 +9491,16 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2918.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2826.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2909" group-title="TURKEY",TR:Beinsport2.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/2909.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14999" group-title="TURKEY",TR:Beinsport2.HD
+http://192.168.1.2:8088/p/live/dilan/dilan/14999.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2827" group-title="TURKEY",TR:Beinsport3
 http://192.168.1.2:8088/p/live/dilan/dilan/2827.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2906" group-title="TURKEY",TR:Beinsport3.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/2906.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2828" group-title="TURKEY",TR:Beinsport4
 http://192.168.1.2:8088/p/live/dilan/dilan/2828.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14994" group-title="TURKEY",TR:Beinsport4
+http://192.168.1.2:8088/p/live/dilan/dilan/14994.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2905" group-title="TURKEY",TR:Beinsport4.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/2905.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2837" group-title="TURKEY",TR:Beyaz.Tv
@@ -9301,8 +9559,12 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2882.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2928.ts
 #EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:Exxen.Spor2
 http://192.168.1.2:8088/p/live/dilan/dilan/2929.ts
+#EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:Exxen.Spor2
+http://192.168.1.2:8088/p/live/dilan/dilan/15000.ts
 #EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:Exxen.Spor3
 http://192.168.1.2:8088/p/live/dilan/dilan/2930.ts
+#EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:Exxen.Spor3
+http://192.168.1.2:8088/p/live/dilan/dilan/15001.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2927" group-title="TURKEY",TR:FB.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/2927.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2832" group-title="TURKEY",TR:Fox
@@ -9333,269 +9595,7 @@ http://192.168.1.2:8088/p/live/dilan/dilan/2844.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/2900.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2841" group-title="TURKEY",TR:MoviesSmart.Turk
 http://192.168.1.2:8088/p/live/dilan/dilan/2841.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14996" group-title="TURKEY",TR:MoviesSmart.Turk
+http://192.168.1.2:8088/p/live/dilan/dilan/14996.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2858" group-title="TURKEY",TR:Nat.Geo.
 http://192.168.1.2:8088/p/live/dilan/dilan/2858.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2859" group-title="TURKEY",TR:Nat.Geo.People
-http://192.168.1.2:8088/p/live/dilan/dilan/2859.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2857" group-title="TURKEY",TR:Nat.Geo.Wild
-http://192.168.1.2:8088/p/live/dilan/dilan/2857.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2910" group-title="TURKEY",TR:Nick.JR 
-http://192.168.1.2:8088/p/live/dilan/dilan/2910.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2911" group-title="TURKEY",TR:Nickelodeon
-http://192.168.1.2:8088/p/live/dilan/dilan/2911.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2840" group-title="TURKEY",TR:NTV
-http://192.168.1.2:8088/p/live/dilan/dilan/2840.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2921" group-title="TURKEY",TR:PowerTv
-http://192.168.1.2:8088/p/live/dilan/dilan/2921.ts
-#EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:S.Sport1
-http://192.168.1.2:8088/p/live/dilan/dilan/2931.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2932" group-title="TURKEY",TR:S.Sport2
-http://192.168.1.2:8088/p/live/dilan/dilan/2932.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2836" group-title="TURKEY",TR:Show.Max
-http://192.168.1.2:8088/p/live/dilan/dilan/2836.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2834" group-title="TURKEY",TR:Show.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2834.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2875" group-title="TURKEY",TR:Sinema.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2875.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2878" group-title="TURKEY",TR:Sinema.TV.1001
-http://192.168.1.2:8088/p/live/dilan/dilan/2878.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2877" group-title="TURKEY",TR:Sinema.TV.Aile
-http://192.168.1.2:8088/p/live/dilan/dilan/2877.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2879" group-title="TURKEY",TR:Sinema.TV.Aksiyson
-http://192.168.1.2:8088/p/live/dilan/dilan/2879.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2868" group-title="TURKEY",TR:Sinema.TV.Aksiyson2
-http://192.168.1.2:8088/p/live/dilan/dilan/2868.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2874" group-title="TURKEY",TR:Sinema.TV.Yerli
-http://192.168.1.2:8088/p/live/dilan/dilan/2874.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2876" group-title="TURKEY",TR:Sinema.TV2
-http://192.168.1.2:8088/p/live/dilan/dilan/2876.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2847" group-title="TURKEY",TR:Smart.Spor
-http://192.168.1.2:8088/p/live/dilan/dilan/2847.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2848" group-title="TURKEY",TR:Smart.Spor2
-http://192.168.1.2:8088/p/live/dilan/dilan/2848.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2860" group-title="TURKEY",TR:Sports.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2860.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2830" group-title="TURKEY",TR:Star.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2830.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2895" group-title="TURKEY",TR:TEVE2
-http://192.168.1.2:8088/p/live/dilan/dilan/2895.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2893" group-title="TURKEY",TR:TGRT.Haber
-http://192.168.1.2:8088/p/live/dilan/dilan/2893.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2846" group-title="TURKEY",TR:Tivibu.Sport1
-http://192.168.1.2:8088/p/live/dilan/dilan/2846.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2845" group-title="TURKEY",TR:Tivibu.Sport2
-http://192.168.1.2:8088/p/live/dilan/dilan/2845.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2867" group-title="TURKEY",TR:TLC
-http://192.168.1.2:8088/p/live/dilan/dilan/2867.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2862" group-title="TURKEY",TR:TR:Discovery.ID
-http://192.168.1.2:8088/p/live/dilan/dilan/2862.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2925" group-title="TURKEY",TR:TRT.4K 
-http://192.168.1.2:8088/p/live/dilan/dilan/2925.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2869" group-title="TURKEY",TR:TRT.Avaz
-http://192.168.1.2:8088/p/live/dilan/dilan/2869.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2863" group-title="TURKEY",TR:TRT.Belgesel
-http://192.168.1.2:8088/p/live/dilan/dilan/2863.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2886" group-title="TURKEY",TR:TRT.Cocuk
-http://192.168.1.2:8088/p/live/dilan/dilan/2886.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2872" group-title="TURKEY",TR:TRT.Diyanet
-http://192.168.1.2:8088/p/live/dilan/dilan/2872.ts
-#EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:TRT.EBA.Ilkokul
-http://192.168.1.2:8088/p/live/dilan/dilan/2926.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2842" group-title="TURKEY",TR:TRT.Haber
-http://192.168.1.2:8088/p/live/dilan/dilan/2842.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2920" group-title="TURKEY",TR:TRT.Muzik
-http://192.168.1.2:8088/p/live/dilan/dilan/2920.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2829" group-title="TURKEY",TR:TRT.Sport
-http://192.168.1.2:8088/p/live/dilan/dilan/2829.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2902" group-title="TURKEY",TR:TRT1.HD
-http://192.168.1.2:8088/p/live/dilan/dilan/2902.ts
-#EXTINF:-1 tvg-logo="" group-title="TURKEY",TR:TRT2 
-http://192.168.1.2:8088/p/live/dilan/dilan/2924.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2922" group-title="TURKEY",TR:TV100
-http://192.168.1.2:8088/p/live/dilan/dilan/2922.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2870" group-title="TURKEY",TR:TV360
-http://192.168.1.2:8088/p/live/dilan/dilan/2870.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2835" group-title="TURKEY",TR:TV8
-http://192.168.1.2:8088/p/live/dilan/dilan/2835.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2923" group-title="TURKEY",TR:TV8.INT
-http://192.168.1.2:8088/p/live/dilan/dilan/2923.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2890" group-title="TURKEY",TR:Ulke.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2890.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2873" group-title="TURKEY",TR:Yaban.Tv
-http://192.168.1.2:8088/p/live/dilan/dilan/2873.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14529" group-title="PUBLIC AR",TRT Arabi (1080p) [Not 24/7]
-http://192.168.1.2:8088/live/dilan/dilan/14529.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14530" group-title="PUBLIC AR",Turkmenistan (406p) [Not 24/7]
-http://192.168.1.2:8088/live/dilan/dilan/14530.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2448" group-title="UK",UK: ITV1
-http://192.168.1.2:8088/p/live/dilan/dilan/2448.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2449" group-title="UK",UK: ITV2
-http://192.168.1.2:8088/p/live/dilan/dilan/2449.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2450" group-title="UK",UK: ITV3
-http://192.168.1.2:8088/p/live/dilan/dilan/2450.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2451" group-title="UK",UK: ITV4
-http://192.168.1.2:8088/p/live/dilan/dilan/2451.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2480" group-title="UK",UK:3E
-http://192.168.1.2:8088/p/live/dilan/dilan/2480.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2461" group-title="UK",UK:4.Seven
-http://192.168.1.2:8088/p/live/dilan/dilan/2461.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2460" group-title="UK",UK:5.Star
-http://192.168.1.2:8088/p/live/dilan/dilan/2460.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2476" group-title="UK",UK:Alibi
-http://192.168.1.2:8088/p/live/dilan/dilan/2476.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2524" group-title="UK",UK:Animal.Planet
-http://192.168.1.2:8088/p/live/dilan/dilan/2524.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2553" group-title="UK",UK:Baby.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2553.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2559" group-title="UK",UK:BBC.News
-http://192.168.1.2:8088/p/live/dilan/dilan/2559.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2457" group-title="UK",UK:BBC.Parliament
-http://192.168.1.2:8088/p/live/dilan/dilan/2457.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2561" group-title="UK",UK:BBC.World.News
-http://192.168.1.2:8088/p/live/dilan/dilan/2561.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2453" group-title="UK",UK:BBC1
-http://192.168.1.2:8088/p/live/dilan/dilan/2453.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2454" group-title="UK",UK:BBC2
-http://192.168.1.2:8088/p/live/dilan/dilan/2454.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2455" group-title="UK",UK:BBC3
-http://192.168.1.2:8088/p/live/dilan/dilan/2455.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2456" group-title="UK",UK:BBC4
-http://192.168.1.2:8088/p/live/dilan/dilan/2456.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2535" group-title="UK",UK:Blaze
-http://192.168.1.2:8088/p/live/dilan/dilan/2535.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2560" group-title="UK",UK:Bloomberg.News
-http://192.168.1.2:8088/p/live/dilan/dilan/2560.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2554" group-title="UK",UK:Boomerang
-http://192.168.1.2:8088/p/live/dilan/dilan/2554.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2587" group-title="UK",UK:Box.Nation
-http://192.168.1.2:8088/p/live/dilan/dilan/2587.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2572" group-title="UK",UK:BT.Sport1
-http://192.168.1.2:8088/p/live/dilan/dilan/2572.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2573" group-title="UK",UK:BT.Sport2
-http://192.168.1.2:8088/p/live/dilan/dilan/2573.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2575" group-title="UK",UK:BT.Sports.Espn
-http://192.168.1.2:8088/p/live/dilan/dilan/2575.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2576" group-title="UK",UK:BTSport.Espn
-http://192.168.1.2:8088/p/live/dilan/dilan/2576.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2577" group-title="UK",UK:BTSport.Extra2
-http://192.168.1.2:8088/p/live/dilan/dilan/2577.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2574" group-title="UK",UK:BTSport3
-http://192.168.1.2:8088/p/live/dilan/dilan/2574.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2544" group-title="UK",UK:Cartoon.Network
-http://192.168.1.2:8088/p/live/dilan/dilan/2544.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2545" group-title="UK",UK:Cartoonito
-http://192.168.1.2:8088/p/live/dilan/dilan/2545.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2465" group-title="UK",UK:CBS.Drama
-http://192.168.1.2:8088/p/live/dilan/dilan/2465.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2466" group-title="UK",UK:CBS.justice
-http://192.168.1.2:8088/p/live/dilan/dilan/2466.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2464" group-title="UK",UK:CBS.Reality
-http://192.168.1.2:8088/p/live/dilan/dilan/2464.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2458" group-title="UK",UK:Channel4
-http://192.168.1.2:8088/p/live/dilan/dilan/2458.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2459" group-title="UK",UK:Channel5
-http://192.168.1.2:8088/p/live/dilan/dilan/2459.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2585" group-title="UK",UK:Chelsea.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2585.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2558" group-title="UK",UK:CNN.News
-http://192.168.1.2:8088/p/live/dilan/dilan/2558.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2488" group-title="UK",UK:Comedy.Central
-http://192.168.1.2:8088/p/live/dilan/dilan/2488.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2489" group-title="UK",UK:Comedy.Central.extra
-http://192.168.1.2:8088/p/live/dilan/dilan/2489.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2523" group-title="UK",UK:Crime.and.Investication
-http://192.168.1.2:8088/p/live/dilan/dilan/2523.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2474" group-title="UK",UK:Dave
-http://192.168.1.2:8088/p/live/dilan/dilan/2474.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2514" group-title="UK",UK:Discovery
-http://192.168.1.2:8088/p/live/dilan/dilan/2514.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2520" group-title="UK",UK:Discovery.History
-http://192.168.1.2:8088/p/live/dilan/dilan/2520.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2517" group-title="UK",UK:Discovery.ID
-http://192.168.1.2:8088/p/live/dilan/dilan/2517.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2516" group-title="UK",UK:Discovery.Investigation
-http://192.168.1.2:8088/p/live/dilan/dilan/2516.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2515" group-title="UK",UK:Discovery.Science
-http://192.168.1.2:8088/p/live/dilan/dilan/2515.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2519" group-title="UK",UK:Discovery.Shed
-http://192.168.1.2:8088/p/live/dilan/dilan/2519.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2518" group-title="UK",UK:Discovery.Turbo
-http://192.168.1.2:8088/p/live/dilan/dilan/2518.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2550" group-title="UK",UK:Disney
-http://192.168.1.2:8088/p/live/dilan/dilan/2550.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2551" group-title="UK",UK:Disney.Junior
-http://192.168.1.2:8088/p/live/dilan/dilan/2551.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2552" group-title="UK",UK:Disney.XD
-http://192.168.1.2:8088/p/live/dilan/dilan/2552.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2534" group-title="UK",UK:Dmax
-http://192.168.1.2:8088/p/live/dilan/dilan/2534.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2477" group-title="UK",UK:Drama
-http://192.168.1.2:8088/p/live/dilan/dilan/2477.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2536" group-title="UK",UK:E!
-http://192.168.1.2:8088/p/live/dilan/dilan/2536.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2473" group-title="UK",UK:E4
-http://192.168.1.2:8088/p/live/dilan/dilan/2473.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2475" group-title="UK",UK:Eden
-http://192.168.1.2:8088/p/live/dilan/dilan/2475.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2578" group-title="UK",UK:Eir.Sport1
-http://192.168.1.2:8088/p/live/dilan/dilan/2578.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2579" group-title="UK",UK:Eir.Sport2
-http://192.168.1.2:8088/p/live/dilan/dilan/2579.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2557" group-title="UK",UK:Euronews
-http://192.168.1.2:8088/p/live/dilan/dilan/2557.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2487" group-title="UK",UK:Film4
-http://192.168.1.2:8088/p/live/dilan/dilan/2487.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2529" group-title="UK",UK:Food.Network
-http://192.168.1.2:8088/p/live/dilan/dilan/2529.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2483" group-title="UK",UK:Fox
-http://192.168.1.2:8088/p/live/dilan/dilan/2483.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2586" group-title="UK",UK:Free.Sports
-http://192.168.1.2:8088/p/live/dilan/dilan/2586.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2528" group-title="UK",UK:Good.Food
-http://192.168.1.2:8088/p/live/dilan/dilan/2528.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2525" group-title="UK",UK:History
-http://192.168.1.2:8088/p/live/dilan/dilan/2525.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2526" group-title="UK",UK:History2
-http://192.168.1.2:8088/p/live/dilan/dilan/2526.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2530" group-title="UK",UK:Home
-http://192.168.1.2:8088/p/live/dilan/dilan/2530.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2531" group-title="UK",UK:Home&Health
-http://192.168.1.2:8088/p/live/dilan/dilan/2531.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2490" group-title="UK",UK:Horror.Channel
-http://192.168.1.2:8088/p/live/dilan/dilan/2490.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2532" group-title="UK",UK:Horse.Country
-http://192.168.1.2:8088/p/live/dilan/dilan/2532.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2452" group-title="UK",UK:ITV.BE
-http://192.168.1.2:8088/p/live/dilan/dilan/2452.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2484" group-title="UK",UK:Lifetime
-http://192.168.1.2:8088/p/live/dilan/dilan/2484.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2580" group-title="UK",UK:Liverpool.TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2580.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2470" group-title="UK",UK:London.Live
-http://192.168.1.2:8088/p/live/dilan/dilan/2470.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2581" group-title="UK",UK:Manutd .TV
-http://192.168.1.2:8088/p/live/dilan/dilan/2581.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2467" group-title="UK",UK:More4
-http://192.168.1.2:8088/p/live/dilan/dilan/2467.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2584" group-title="UK",UK:Motor.Sport.tv
-http://192.168.1.2:8088/p/live/dilan/dilan/2584.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2491" group-title="UK",UK:Movie.4.Men
-http://192.168.1.2:8088/p/live/dilan/dilan/2491.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2537" group-title="UK",UK:MTV
-http://192.168.1.2:8088/p/live/dilan/dilan/2537.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2542" group-title="UK",UK:MTV.Base
-http://192.168.1.2:8088/p/live/dilan/dilan/2542.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2543" group-title="UK",UK:MTV.Classic
-http://192.168.1.2:8088/p/live/dilan/dilan/2543.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2539" group-title="UK",UK:MTV.Dance
-http://192.168.1.2:8088/p/live/dilan/dilan/2539.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2540" group-title="UK",UK:MTV.Hits
-http://192.168.1.2:8088/p/live/dilan/dilan/2540.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2538" group-title="UK",UK:MTV.Music
-http://192.168.1.2:8088/p/live/dilan/dilan/2538.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2541" group-title="UK",UK:MTV.Rocks
-http://192.168.1.2:8088/p/live/dilan/dilan/2541.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2522" group-title="UK",UK:NatGeo.Wild
-http://192.168.1.2:8088/p/live/dilan/dilan/2522.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2521" group-title="UK",UK:National.Geo
-http://192.168.1.2:8088/p/live/dilan/dilan/2521.ts
