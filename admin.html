@@ -241,7 +241,7 @@ html[data-theme="light"] .warnbox{background:#fdf1d6;border-color:#e6c76a;color:
     Le panneau peut la tester et l'ajouter comme serveur. Un hôte mort (NXDOMAIN) sera marqué.</p>
     <div class="row">
       <div style="flex:3"><label>URL du résolveur d'hôtes</label>
-        <input id="resolver" value="http://api.apkir.biz/api/host.php"></div>
+        <input id="resolver" placeholder="(optionnel) laisser vide = découverte automatique"></div>
       <div style="flex:0 0 auto;align-self:end"><button class="act" style="margin:0" onclick="saveResolver()">Enregistrer</button></div>
       <div style="flex:0 0 auto;align-self:end"><button class="ghost" style="margin:0" onclick="discover()">Tester maintenant</button></div>
     </div>
@@ -895,13 +895,18 @@ async function loadHosts(){
     const d=await api('/api/hosts');
     const r=$('#resolver'); if(r && d.resolver) r.value=d.resolver;
     const hs=d.hosts||[];
-    $('#hosts').innerHTML = hs.length ? ('<table><tr><th>Hôte</th><th>État</th><th>Latence</th><th>Vérifié</th><th></th></tr>'+
+    const doms=(d.domains||[]).map(x=>'<code>'+esc(x)+'</code>').join(' ') || '—';
+    const htable = hs.length ? ('<table><tr><th>Hôte</th><th>État</th><th>Latence</th><th>Vérifié</th><th></th></tr>'+
       hs.map(h=>`<tr><td class="small" style="word-break:break-all">${esc(h.url)}</td>
         <td><span class="pill ${pillClass(h.status)}">${esc(h.status)}</span></td>
         <td class="small">${h.latency?h.latency+' ms':'—'}</td>
         <td class="small">${h.checked?new Date(h.checked*1000).toLocaleString():'—'}</td>
         <td>${(h.status==='ok'||h.status==='slow')?`<button class="ghost" style="padding:4px 9px;margin:0" onclick="applyHost('${esc(h.url)}')">Ajouter comme source</button>`:''}</td></tr>`).join('')+'</table>')
-      : '<p class="small">Aucun hôte découvert pour le moment. Lance « Tester maintenant ».</p>';
+      : '<p class="small">Aucun hôte pour le moment. Lance « Tester maintenant ».</p>';
+    const rs=d.resolvers||[];
+    const rtable = rs.length ? ('<h3 style="margin-top:16px">Résolveurs testés</h3><table><tr><th>Résolveur</th><th>État</th><th>Vérifié</th></tr>'+
+      rs.map(x=>`<tr><td class="small" style="word-break:break-all">${esc(x.url)}</td><td><span class="pill ${pillClass(x.status)}">${esc(x.status)}</span></td><td class="small">${x.checked?new Date(x.checked*1000).toLocaleString():'—'}</td></tr>`).join('')+'</table>') : '';
+    $('#hosts').innerHTML = '<p class="small">Domaines fournisseurs détectés automatiquement : '+doms+'</p>' + htable + rtable;
   }catch(e){$('#hosts').innerHTML='<p class="small">Erreur : '+esc(e.message)+'</p>'}
 }
 function pillClass(s){return s==='ok'?'ok':s==='slow'?'slow':(s==='dead'||s==='nxdomain')?'dead':'unknown'}
