@@ -46,12 +46,25 @@ code{background:#0e1626;padding:2px 6px;border-radius:6px;font-size:12px}
 .log{font:12px/1.5 ui-monospace,monospace;max-height:260px;overflow:auto;background:#0e1626;border-radius:9px;padding:10px}
 .log div{border-bottom:1px solid #162036;padding:3px 0}
 .warnbox{background:#3b2f0d;border:1px solid #6b5410;color:#ffcf6b;border-radius:10px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+html[data-theme="light"]{--bg:#f3f6fc;--panel:#ffffff;--line:#d9e2f0;--txt:#101a2e;--muted:#5a6a86;--acc:#0a7fc4;--red:#d64545;--amber:#b7791f;--blue:#2b6cb0}
+html[data-theme="light"] body{background:var(--bg);color:var(--txt)}
+html[data-theme="light"] input,html[data-theme="light"] select,html[data-theme="light"] textarea,
+html[data-theme="light"] code,html[data-theme="light"] .log,html[data-theme="light"] .stat,
+html[data-theme="light"] .urlbox{background:#f7f9fd;color:var(--txt)}
+html[data-theme="light"] tr:hover td{background:#eef3fb}
+html[data-theme="light"] .ok{background:#d6f5e9;color:#0a6b4a}
+html[data-theme="light"] .dead{background:#fde2e2;color:#a32b2b}
+html[data-theme="light"] .slow{background:#fdf1d6;color:#8a6100}
+html[data-theme="light"] .unknown{background:#e9edf5;color:#63708a}
+html[data-theme="light"] button.act,html[data-theme="light"] nav button.on{color:#04202f}
+html[data-theme="light"] .warnbox{background:#fdf1d6;border-color:#e6c76a;color:#7a5b00}
 </style></head><body>
 <header>
   <h1>Dilan TV Panel</h1>
   <span class="badge" id="where">GitHub</span>
   <span class="badge" id="counts">…</span>
   <span class="badge" id="addr">…</span>
+  <button class="ghost" id="themeBtn" style="margin:0;margin-left:auto" onclick="toggleTheme()">☀️</button>
 </header>
 <nav>
   <button data-tab="dash" class="on">Tableau de bord</button>
@@ -226,9 +239,14 @@ code{background:#0e1626;padding:2px 6px;border-radius:6px;font-size:12px}
   <div class="card"><h3>Découverte du fournisseur</h3>
     <p class="small">Certains fournisseurs publient une adresse de secours via leur résolveur d'hôtes.
     Le panneau peut la tester et l'ajouter comme serveur. Un hôte mort (NXDOMAIN) sera marqué.</p>
-    <label>URL du résolveur d'hôtes</label><input id="resolver" value="http://api.milir.biz/api/host.php">
-    <button class="ghost" onclick="discover()">Chercher un hôte de secours</button>
+    <div class="row">
+      <div style="flex:3"><label>URL du résolveur d'hôtes</label>
+        <input id="resolver" value="http://api.apkir.biz/api/host.php"></div>
+      <div style="flex:0 0 auto;align-self:end"><button class="act" style="margin:0" onclick="saveResolver()">Enregistrer</button></div>
+      <div style="flex:0 0 auto;align-self:end"><button class="ghost" style="margin:0" onclick="discover()">Tester maintenant</button></div>
+    </div>
     <p class="small" id="discover-out"></p>
+    <div id="hosts"></div>
   </div>
 </section>
 
@@ -376,7 +394,7 @@ function tab(name){
   if(name==='movie')loadStreams('movie');
   if(name==='series')loadSeries();
   if(name==='health'){loadHealth();loadHealthList();loadAI();loadLog();}
-  if(name==='sources'){loadSources();}
+  if(name==='sources'){loadSources();loadHosts();}
   if(name==='subs'){loadSubs();}
   if(name==='import'){loadSourceSelects();}
   if(name==='dash'||name==='export')function boot(){
@@ -872,25 +890,48 @@ async function loadSourceSelects(){
   const opts='<option value="0">Principal</option>'+s.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');
   ['#im-source','#m3u-source'].forEach(sel=>{const el=$(sel);if(el)el.innerHTML=opts});
 }
-async function discover(){
-  $('#discover-out').textContent='Recherche…';
+async function loadHosts(){
   try{
-    const url=$('#resolver').value.trim();
-    const r=await fetch(url).then(x=>x.text());
-    let j;try{j=JSON.parse(r)}catch(e){j={raw:r.slice(0,300)}}
-    const hosts=[];
-    for(const k of ['su','su2','su3']){if(j[k]&&!hosts.includes(j[k]))hosts.push(j[k]);}
-    if(!hosts.length){$('#discover-out').textContent='Aucun hôte trouvé : '+JSON.stringify(j).slice(0,300);return}
-    $('#discover-out').innerHTML='Hôtes trouvés : '+hosts.map(h=>`<br><code>${esc(h)}</code> <button class="ghost" style="padding:2px 8px;margin:0" onclick="quickAddSource('${esc(h)}')">Ajouter</button>`).join('');
+    const d=await api('/api/hosts');
+    const r=$('#resolver'); if(r && d.resolver) r.value=d.resolver;
+    const hs=d.hosts||[];
+    $('#hosts').innerHTML = hs.length ? ('<table><tr><th>Hôte</th><th>État</th><th>Latence</th><th>Vérifié</th><th></th></tr>'+
+      hs.map(h=>`<tr><td class="small" style="word-break:break-all">${esc(h.url)}</td>
+        <td><span class="pill ${pillClass(h.status)}">${esc(h.status)}</span></td>
+        <td class="small">${h.latency?h.latency+' ms':'—'}</td>
+        <td class="small">${h.checked?new Date(h.checked*1000).toLocaleString():'—'}</td>
+        <td>${(h.status==='ok'||h.status==='slow')?`<button class="ghost" style="padding:4px 9px;margin:0" onclick="applyHost('${esc(h.url)}')">Ajouter comme source</button>`:''}</td></tr>`).join('')+'</table>')
+      : '<p class="small">Aucun hôte découvert pour le moment. Lance « Tester maintenant ».</p>';
+  }catch(e){$('#hosts').innerHTML='<p class="small">Erreur : '+esc(e.message)+'</p>'}
+}
+function pillClass(s){return s==='ok'?'ok':s==='slow'?'slow':(s==='dead'||s==='nxdomain')?'dead':'unknown'}
+async function saveResolver(){
+  const v=$('#resolver').value.trim();
+  await api('/api/hosts/save',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({resolver:v})});
+  toast('Résolveur enregistré');
+}
+async function discover(){
+  $('#discover-out').textContent='Recherche en cours (test des hôtes, quelques secondes)…';
+  try{
+    await api('/api/discover');
+    let n=0;
+    const t=setInterval(async()=>{ await loadHosts(); if(++n>=5){clearInterval(t);$('#discover-out').textContent='';} },4000);
   }catch(e){$('#discover-out').textContent='Erreur : '+e.message}
 }
-async function quickAddSource(host){
-  await api('/api/sources',{method:'POST',headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({name:'Secours '+host,host,user:'',pass:''})});
-  await loadSources();
-  const s=state.sources[state.sources.length-1];
-  toast('Ajouté — renseigne les identifiants dans Serveurs');
+async function applyHost(url){
+  try{
+    await api('/api/hosts/apply',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url})});
+    toast('Ajouté comme serveur de secours'); loadSources();
+  }catch(e){toast('Erreur : '+e.message)}
 }
+function toggleTheme(){
+  const cur=document.documentElement.dataset.theme==='light'?'light':'dark';
+  const next=cur==='light'?'dark':'light';
+  document.documentElement.dataset.theme=next; localStorage.setItem('dl_theme',next);
+  $('#themeBtn').textContent=next==='light'?'🌙':'☀️';
+}
+(function(){const t=localStorage.getItem('dl_theme')||'dark';document.documentElement.dataset.theme=t;
+  const b=$('#themeBtn'); if(b)b.textContent=t==='light'?'🌙':'☀️';})();
 
 /* ---------------- import ---------------- */
 async function doImport(){
