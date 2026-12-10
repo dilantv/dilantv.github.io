@@ -1,0 +1,401 @@
+#EXTM3U
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1364" group-title="ALGERIE",AR:AL.ANIS.TV
+http://192.168.1.2:8088/live/dilan/dilan/1364.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1350" group-title="ALGERIE",AR:Al.Hayat.alg
+http://192.168.1.2:8088/live/dilan/dilan/1350.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1351" group-title="ALGERIE",AR:Al.Hayat.alg.SD
+http://192.168.1.2:8088/live/dilan/dilan/1351.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1348" group-title="ALGERIE",AR:AL24.News
+http://192.168.1.2:8088/live/dilan/dilan/1348.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1334" group-title="ALGERIE",AR:Algerie.TV3
+http://192.168.1.2:8088/live/dilan/dilan/1334.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1335" group-title="ALGERIE",AR:Algerie.TV4
+http://192.168.1.2:8088/live/dilan/dilan/1335.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1336" group-title="ALGERIE",AR:Algerie.TV5
+http://192.168.1.2:8088/live/dilan/dilan/1336.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1338" group-title="ALGERIE",AR:Algerie.TV6.HD
+http://192.168.1.2:8088/live/dilan/dilan/1338.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1337" group-title="ALGERIE",AR:Algerie.TV6.SD
+http://192.168.1.2:8088/live/dilan/dilan/1337.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1339" group-title="ALGERIE",AR:Algerie.TV7
+http://192.168.1.2:8088/live/dilan/dilan/1339.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1340" group-title="ALGERIE",AR:Algerie.TV8
+http://192.168.1.2:8088/live/dilan/dilan/1340.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1341" group-title="ALGERIE",AR:Algerie.TV9 
+http://192.168.1.2:8088/live/dilan/dilan/1341.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1357" group-title="ALGERIE",AR:Alheddaf.TV
+http://192.168.1.2:8088/live/dilan/dilan/1357.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1358" group-title="ALGERIE",AR:Alheddaf.TV.SD
+http://192.168.1.2:8088/live/dilan/dilan/1358.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1366" group-title="ALGERIE",AR:Amou.Yazid.TV
+http://192.168.1.2:8088/live/dilan/dilan/1366.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1352" group-title="ALGERIE",AR:Bahia.Tv
+http://192.168.1.2:8088/live/dilan/dilan/1352.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1353" group-title="ALGERIE",AR:Bahia.Tv.SD
+http://192.168.1.2:8088/live/dilan/dilan/1353.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1365" group-title="ALGERIE",AR:Berbere.TV
+http://192.168.1.2:8088/live/dilan/dilan/1365.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1333" group-title="ALGERIE",AR:Canal.Algerie
+http://192.168.1.2:8088/live/dilan/dilan/1333.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1354" group-title="ALGERIE",AR:Dzair.TV
+http://192.168.1.2:8088/live/dilan/dilan/1354.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1347" group-title="ALGERIE",AR:Echourouk.News.HD
+http://192.168.1.2:8088/live/dilan/dilan/1347.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1346" group-title="ALGERIE",AR:Echourouk.News.SD
+http://192.168.1.2:8088/live/dilan/dilan/1346.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1345" group-title="ALGERIE",AR:Echourouk.TV.HD
+http://192.168.1.2:8088/live/dilan/dilan/1345.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1344" group-title="ALGERIE",AR:Echourouk.TV.SD
+http://192.168.1.2:8088/live/dilan/dilan/1344.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1349" group-title="ALGERIE",AR:Elbilad
+http://192.168.1.2:8088/live/dilan/dilan/1349.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1355" group-title="ALGERIE",AR:ELWatania.TV.Alg
+http://192.168.1.2:8088/live/dilan/dilan/1355.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1342" group-title="ALGERIE",AR:Ennahar.TV.HD
+http://192.168.1.2:8088/live/dilan/dilan/1342.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1343" group-title="ALGERIE",AR:Ennahar.TV.SD
+http://192.168.1.2:8088/live/dilan/dilan/1343.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1332" group-title="ALGERIE",AR:ENTV.Algerie.HD
+http://192.168.1.2:8088/live/dilan/dilan/1332.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1331" group-title="ALGERIE",AR:ENTV.Algerie.SD
+http://192.168.1.2:8088/live/dilan/dilan/1331.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1356" group-title="ALGERIE",AR:Fadjr.TV
+http://192.168.1.2:8088/live/dilan/dilan/1356.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1359" group-title="ALGERIE",AR:One.TV.Dz
+http://192.168.1.2:8088/live/dilan/dilan/1359.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1363" group-title="ALGERIE",AR:Salam.TV.Alg
+http://192.168.1.2:8088/live/dilan/dilan/1363.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1360" group-title="ALGERIE",AR:Samira.TV
+http://192.168.1.2:8088/live/dilan/dilan/1360.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1361" group-title="ALGERIE",AR:Samira.TV.SD
+http://192.168.1.2:8088/live/dilan/dilan/1361.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1362" group-title="ALGERIE",AR:Zahra.TV.Alg
+http://192.168.1.2:8088/live/dilan/dilan/1362.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4243" group-title="BEIN SPORT DZ",beIN:Sport1.4K+
+http://192.168.1.2:8088/live/dilan/dilan/4243.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4244" group-title="BEIN SPORT DZ",beIN:Sport1.H265+
+http://192.168.1.2:8088/live/dilan/dilan/4244.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4240" group-title="BEIN SPORT DZ",beIN:Sport1.QHD+
+http://192.168.1.2:8088/live/dilan/dilan/4240.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4237" group-title="BEIN SPORT DZ",beIN:Sport1.QSD+
+http://192.168.1.2:8088/live/dilan/dilan/4237.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4245" group-title="BEIN SPORT DZ",beIN:Sport2.4K+
+http://192.168.1.2:8088/live/dilan/dilan/4245.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4246" group-title="BEIN SPORT DZ",beIN:Sport2.H265+
+http://192.168.1.2:8088/live/dilan/dilan/4246.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4241" group-title="BEIN SPORT DZ",beIN:Sport2.QHD+
+http://192.168.1.2:8088/live/dilan/dilan/4241.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4238" group-title="BEIN SPORT DZ",beIN:Sport2.QSD+
+http://192.168.1.2:8088/live/dilan/dilan/4238.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4247" group-title="BEIN SPORT DZ",beIN:Sport3.4K+
+http://192.168.1.2:8088/live/dilan/dilan/4247.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4248" group-title="BEIN SPORT DZ",beIN:Sport3.H265+
+http://192.168.1.2:8088/live/dilan/dilan/4248.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4242" group-title="BEIN SPORT DZ",beIN:Sport3.QHD+
+http://192.168.1.2:8088/live/dilan/dilan/4242.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4239" group-title="BEIN SPORT DZ",beIN:Sport3.QSD+
+http://192.168.1.2:8088/live/dilan/dilan/4239.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4194" group-title="beIN MAX",BeIN.MAX1.4k
+http://192.168.1.2:8088/live/dilan/dilan/4194.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4195" group-title="beIN MAX",BeIN.MAX1.H265
+http://192.168.1.2:8088/live/dilan/dilan/4195.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4192" group-title="beIN MAX",BeIN.MAX1.HD
+http://192.168.1.2:8088/live/dilan/dilan/4192.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4193" group-title="beIN MAX",BeIN.MAX1.QHD
+http://192.168.1.2:8088/live/dilan/dilan/4193.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4191" group-title="beIN MAX",BeIN.MAX1.QSD
+http://192.168.1.2:8088/live/dilan/dilan/4191.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4190" group-title="beIN MAX",BeIN.MAX1.SD
+http://192.168.1.2:8088/live/dilan/dilan/4190.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4200" group-title="beIN MAX",BeIN.MAX2.4K
+http://192.168.1.2:8088/live/dilan/dilan/4200.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4201" group-title="beIN MAX",BeIN.MAX2.H265
+http://192.168.1.2:8088/live/dilan/dilan/4201.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4198" group-title="beIN MAX",BeIN.MAX2.HD
+http://192.168.1.2:8088/live/dilan/dilan/4198.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4199" group-title="beIN MAX",BeIN.MAX2.QHD
+http://192.168.1.2:8088/live/dilan/dilan/4199.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4197" group-title="beIN MAX",BeIN.MAX2.QSD
+http://192.168.1.2:8088/live/dilan/dilan/4197.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4196" group-title="beIN MAX",BeIN.MAX2.SD
+http://192.168.1.2:8088/live/dilan/dilan/4196.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4204" group-title="beIN MAX",BeIN.MAX3.4K
+http://192.168.1.2:8088/live/dilan/dilan/4204.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4203" group-title="beIN MAX",BeIN.MAX3.HD
+http://192.168.1.2:8088/live/dilan/dilan/4203.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4202" group-title="beIN MAX",BeIN.MAX3.SD
+http://192.168.1.2:8088/live/dilan/dilan/4202.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4207" group-title="beIN MAX",BeIN.MAX4.4k
+http://192.168.1.2:8088/live/dilan/dilan/4207.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4206" group-title="beIN MAX",BeIN.MAX4.HD
+http://192.168.1.2:8088/live/dilan/dilan/4206.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4205" group-title="beIN MAX",BeIN.MAX4.SD
+http://192.168.1.2:8088/live/dilan/dilan/4205.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1947" group-title="BEIN MEDIA",beIN:beIN.Cinema
+http://192.168.1.2:8088/live/dilan/dilan/1947.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1948" group-title="BEIN MEDIA",beIN:Box.Office 1
+http://192.168.1.2:8088/live/dilan/dilan/1948.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1949" group-title="BEIN MEDIA",beIN:Box.Office 2
+http://192.168.1.2:8088/live/dilan/dilan/1949.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1946" group-title="BEIN MEDIA",beIN:Drama
+http://192.168.1.2:8088/live/dilan/dilan/1946.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1954" group-title="BEIN MEDIA",beIN:DTX
+http://192.168.1.2:8088/live/dilan/dilan/1954.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1951" group-title="BEIN MEDIA",BeIN:Fatafeat
+http://192.168.1.2:8088/live/dilan/dilan/1951.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1955" group-title="BEIN MEDIA",beIN:FoodNetwork
+http://192.168.1.2:8088/live/dilan/dilan/1955.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1952" group-title="BEIN MEDIA",beIN:Groummet
+http://192.168.1.2:8088/live/dilan/dilan/1952.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1953" group-title="BEIN MEDIA",beIN:HG
+http://192.168.1.2:8088/live/dilan/dilan/1953.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1940" group-title="BEIN MEDIA",beIN:Movie1
+http://192.168.1.2:8088/live/dilan/dilan/1940.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1941" group-title="BEIN MEDIA",beIN:Movie2
+http://192.168.1.2:8088/live/dilan/dilan/1941.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1942" group-title="BEIN MEDIA",beIN:Movie3
+http://192.168.1.2:8088/live/dilan/dilan/1942.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1943" group-title="BEIN MEDIA",beIN:Movie4
+http://192.168.1.2:8088/live/dilan/dilan/1943.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1944" group-title="BEIN MEDIA",beIN:Series1
+http://192.168.1.2:8088/live/dilan/dilan/1944.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1945" group-title="BEIN MEDIA",beIN:Series2
+http://192.168.1.2:8088/live/dilan/dilan/1945.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/75" group-title="BEIN SPORT 4k",beIN:Sport.FHD10
+http://192.168.1.2:8088/live/dilan/dilan/75.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/2" group-title="BEIN SPORT",beIN:Sport.Global.HD
+http://192.168.1.2:8088/live/dilan/dilan/2.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/76" group-title="BEIN SPORT",beIN:Sport.Xtra1.HD
+http://192.168.1.2:8088/live/dilan/dilan/76.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/77" group-title="BEIN SPORT",beIN:Sport.Xtra2.HD
+http://192.168.1.2:8088/live/dilan/dilan/77.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/46" group-title="BEIN SPORT 4k",beIN:Sport1.4K
+http://192.168.1.2:8088/live/dilan/dilan/46.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14228" group-title="BEIN SPORT 4k",beIN:Sport1.4K
+http://192.168.1.2:8088/live/dilan/dilan/14228.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/43" group-title="BEIN SPORT",beIN:Sport1.EN.HD
+http://192.168.1.2:8088/live/dilan/dilan/43.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/66" group-title="BEIN SPORT 4k",beIN:Sport1.FHD
+http://192.168.1.2:8088/live/dilan/dilan/66.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/47" group-title="BEIN SPORT 4k",beIN:Sport1.H265
+http://192.168.1.2:8088/live/dilan/dilan/47.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14229" group-title="BEIN SPORT 4k",beIN:Sport1.H265
+http://192.168.1.2:8088/live/dilan/dilan/14229.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/23" group-title="BEIN SPORT",beIN:Sport1.HD
+http://192.168.1.2:8088/live/dilan/dilan/23.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14216" group-title="BEIN SPORT",beIN:Sport1.HD
+http://192.168.1.2:8088/live/dilan/dilan/14216.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/24" group-title="BEIN SPORT",beIN:Sport1.QHD
+http://192.168.1.2:8088/live/dilan/dilan/24.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14217" group-title="BEIN SPORT",beIN:Sport1.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14217.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4" group-title="BEIN SPORT",beIN:Sport1.QSD
+http://192.168.1.2:8088/live/dilan/dilan/4.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14207" group-title="BEIN SPORT",beIN:Sport1.QSD
+http://192.168.1.2:8088/live/dilan/dilan/14207.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3" group-title="BEIN SPORT",beIN:Sport1.SD
+http://192.168.1.2:8088/live/dilan/dilan/3.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14206" group-title="BEIN SPORT",beIN:Sport1.SD
+http://192.168.1.2:8088/live/dilan/dilan/14206.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/64" group-title="BEIN SPORT 4k",beIN:Sport10.4K
+http://192.168.1.2:8088/live/dilan/dilan/64.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/65" group-title="BEIN SPORT 4k",beIN:Sport10.H265
+http://192.168.1.2:8088/live/dilan/dilan/65.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/41" group-title="BEIN SPORT",beIN:Sport10.HD
+http://192.168.1.2:8088/live/dilan/dilan/41.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/42" group-title="BEIN SPORT",beIN:Sport10.QHD
+http://192.168.1.2:8088/live/dilan/dilan/42.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/22" group-title="BEIN SPORT",beIN:Sport10.QSD
+http://192.168.1.2:8088/live/dilan/dilan/22.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/21" group-title="BEIN SPORT",beIN:Sport10.SD
+http://192.168.1.2:8088/live/dilan/dilan/21.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/48" group-title="BEIN SPORT 4k",beIN:Sport2.4K
+http://192.168.1.2:8088/live/dilan/dilan/48.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14230" group-title="BEIN SPORT 4k",beIN:Sport2.4K
+http://192.168.1.2:8088/live/dilan/dilan/14230.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/44" group-title="BEIN SPORT",beIN:Sport2.EN.HD
+http://192.168.1.2:8088/live/dilan/dilan/44.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/67" group-title="BEIN SPORT 4k",beIN:Sport2.FHD
+http://192.168.1.2:8088/live/dilan/dilan/67.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/49" group-title="BEIN SPORT 4k",beIN:Sport2.H265
+http://192.168.1.2:8088/live/dilan/dilan/49.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14231" group-title="BEIN SPORT 4k",beIN:Sport2.H265
+http://192.168.1.2:8088/live/dilan/dilan/14231.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/25" group-title="BEIN SPORT",beIN:Sport2.HD
+http://192.168.1.2:8088/live/dilan/dilan/25.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14218" group-title="BEIN SPORT",beIN:Sport2.HD
+http://192.168.1.2:8088/live/dilan/dilan/14218.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/26" group-title="BEIN SPORT",beIN:Sport2.QHD
+http://192.168.1.2:8088/live/dilan/dilan/26.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14219" group-title="BEIN SPORT",beIN:Sport2.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14219.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/6" group-title="BEIN SPORT",beIN:Sport2.QSD
+http://192.168.1.2:8088/live/dilan/dilan/6.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14209" group-title="BEIN SPORT",beIN:Sport2.QSD
+http://192.168.1.2:8088/live/dilan/dilan/14209.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/5" group-title="BEIN SPORT",beIN:Sport2.SD
+http://192.168.1.2:8088/live/dilan/dilan/5.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14208" group-title="BEIN SPORT",beIN:Sport2.SD
+http://192.168.1.2:8088/live/dilan/dilan/14208.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/50" group-title="BEIN SPORT 4k",beIN:Sport3.4K
+http://192.168.1.2:8088/live/dilan/dilan/50.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/68" group-title="BEIN SPORT 4k",beIN:Sport3.FHD
+http://192.168.1.2:8088/live/dilan/dilan/68.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/51" group-title="BEIN SPORT 4k",beIN:Sport3.H265
+http://192.168.1.2:8088/live/dilan/dilan/51.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14232" group-title="BEIN SPORT 4k",beIN:Sport3.H265
+http://192.168.1.2:8088/live/dilan/dilan/14232.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/27" group-title="BEIN SPORT",beIN:Sport3.HD
+http://192.168.1.2:8088/live/dilan/dilan/27.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14220" group-title="BEIN SPORT",beIN:Sport3.HD
+http://192.168.1.2:8088/live/dilan/dilan/14220.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/28" group-title="BEIN SPORT",beIN:Sport3.QHD
+http://192.168.1.2:8088/live/dilan/dilan/28.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14221" group-title="BEIN SPORT",beIN:Sport3.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14221.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/8" group-title="BEIN SPORT",beIN:Sport3.QSD
+http://192.168.1.2:8088/live/dilan/dilan/8.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14211" group-title="BEIN SPORT",beIN:Sport3.QSD
+http://192.168.1.2:8088/live/dilan/dilan/14211.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/7" group-title="BEIN SPORT",beIN:Sport3.SD
+http://192.168.1.2:8088/live/dilan/dilan/7.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14210" group-title="BEIN SPORT",beIN:Sport3.SD
+http://192.168.1.2:8088/live/dilan/dilan/14210.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/52" group-title="BEIN SPORT 4k",beIN:Sport4.4K
+http://192.168.1.2:8088/live/dilan/dilan/52.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/69" group-title="BEIN SPORT 4k",beIN:Sport4.FHD
+http://192.168.1.2:8088/live/dilan/dilan/69.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14238" group-title="BEIN SPORT 4k",beIN:Sport4.FHD
+http://192.168.1.2:8088/live/dilan/dilan/14238.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/53" group-title="BEIN SPORT 4k",beIN:Sport4.H265
+http://192.168.1.2:8088/live/dilan/dilan/53.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14233" group-title="BEIN SPORT 4k",beIN:Sport4.H265
+http://192.168.1.2:8088/live/dilan/dilan/14233.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/29" group-title="BEIN SPORT",beIN:Sport4.HD
+http://192.168.1.2:8088/live/dilan/dilan/29.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/30" group-title="BEIN SPORT",beIN:Sport4.QHD
+http://192.168.1.2:8088/live/dilan/dilan/30.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14222" group-title="BEIN SPORT",beIN:Sport4.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14222.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/10" group-title="BEIN SPORT",beIN:Sport4.QSD
+http://192.168.1.2:8088/live/dilan/dilan/10.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/9" group-title="BEIN SPORT",beIN:Sport4.SD
+http://192.168.1.2:8088/live/dilan/dilan/9.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/54" group-title="BEIN SPORT 4k",beIN:Sport5.4K
+http://192.168.1.2:8088/live/dilan/dilan/54.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/70" group-title="BEIN SPORT 4k",beIN:Sport5.FHD
+http://192.168.1.2:8088/live/dilan/dilan/70.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/55" group-title="BEIN SPORT 4k",beIN:Sport5.H265
+http://192.168.1.2:8088/live/dilan/dilan/55.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/31" group-title="BEIN SPORT",beIN:Sport5.HD
+http://192.168.1.2:8088/live/dilan/dilan/31.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14223" group-title="BEIN SPORT",beIN:Sport5.HD
+http://192.168.1.2:8088/live/dilan/dilan/14223.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/32" group-title="BEIN SPORT",beIN:Sport5.QHD
+http://192.168.1.2:8088/live/dilan/dilan/32.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14224" group-title="BEIN SPORT",beIN:Sport5.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14224.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/12" group-title="BEIN SPORT",beIN:Sport5.QSD
+http://192.168.1.2:8088/live/dilan/dilan/12.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/11" group-title="BEIN SPORT",beIN:Sport5.SD
+http://192.168.1.2:8088/live/dilan/dilan/11.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14212" group-title="BEIN SPORT",beIN:Sport5.SD
+http://192.168.1.2:8088/live/dilan/dilan/14212.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/56" group-title="BEIN SPORT 4k",beIN:Sport6.4K
+http://192.168.1.2:8088/live/dilan/dilan/56.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/71" group-title="BEIN SPORT 4k",beIN:Sport6.FHD
+http://192.168.1.2:8088/live/dilan/dilan/71.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14239" group-title="BEIN SPORT 4k",beIN:Sport6.FHD
+http://192.168.1.2:8088/live/dilan/dilan/14239.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/57" group-title="BEIN SPORT 4k",beIN:Sport6.H265
+http://192.168.1.2:8088/live/dilan/dilan/57.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14234" group-title="BEIN SPORT 4k",beIN:Sport6.H265
+http://192.168.1.2:8088/live/dilan/dilan/14234.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/33" group-title="BEIN SPORT",beIN:Sport6.HD
+http://192.168.1.2:8088/live/dilan/dilan/33.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14225" group-title="BEIN SPORT",beIN:Sport6.HD
+http://192.168.1.2:8088/live/dilan/dilan/14225.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/34" group-title="BEIN SPORT",beIN:Sport6.QHD
+http://192.168.1.2:8088/live/dilan/dilan/34.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14226" group-title="BEIN SPORT",beIN:Sport6.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14226.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14" group-title="BEIN SPORT",beIN:Sport6.QSD
+http://192.168.1.2:8088/live/dilan/dilan/14.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/13" group-title="BEIN SPORT",beIN:Sport6.SD
+http://192.168.1.2:8088/live/dilan/dilan/13.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/58" group-title="BEIN SPORT 4k",beIN:Sport7.4K
+http://192.168.1.2:8088/live/dilan/dilan/58.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/72" group-title="BEIN SPORT 4k",beIN:Sport7.FHD
+http://192.168.1.2:8088/live/dilan/dilan/72.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/59" group-title="BEIN SPORT 4k",beIN:Sport7.H265
+http://192.168.1.2:8088/live/dilan/dilan/59.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14235" group-title="BEIN SPORT 4k",beIN:Sport7.H265
+http://192.168.1.2:8088/live/dilan/dilan/14235.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/35" group-title="BEIN SPORT",beIN:Sport7.HD
+http://192.168.1.2:8088/live/dilan/dilan/35.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/36" group-title="BEIN SPORT",beIN:Sport7.QHD
+http://192.168.1.2:8088/live/dilan/dilan/36.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14227" group-title="BEIN SPORT",beIN:Sport7.QHD
+http://192.168.1.2:8088/live/dilan/dilan/14227.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16" group-title="BEIN SPORT",beIN:Sport7.QSD
+http://192.168.1.2:8088/live/dilan/dilan/16.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14213" group-title="BEIN SPORT",beIN:Sport7.QSD
+http://192.168.1.2:8088/live/dilan/dilan/14213.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15" group-title="BEIN SPORT",beIN:Sport7.SD
+http://192.168.1.2:8088/live/dilan/dilan/15.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/60" group-title="BEIN SPORT 4k",beIN:Sport8.4K
+http://192.168.1.2:8088/live/dilan/dilan/60.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/73" group-title="BEIN SPORT 4k",beIN:Sport8.FHD
+http://192.168.1.2:8088/live/dilan/dilan/73.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/61" group-title="BEIN SPORT 4k",beIN:Sport8.H265
+http://192.168.1.2:8088/live/dilan/dilan/61.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14236" group-title="BEIN SPORT 4k",beIN:Sport8.H265
+http://192.168.1.2:8088/live/dilan/dilan/14236.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/37" group-title="BEIN SPORT",beIN:Sport8.HD
+http://192.168.1.2:8088/live/dilan/dilan/37.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/38" group-title="BEIN SPORT",beIN:Sport8.QHD
+http://192.168.1.2:8088/live/dilan/dilan/38.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/18" group-title="BEIN SPORT",beIN:Sport8.QSD
+http://192.168.1.2:8088/live/dilan/dilan/18.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17" group-title="BEIN SPORT",beIN:Sport8.SD
+http://192.168.1.2:8088/live/dilan/dilan/17.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14214" group-title="BEIN SPORT",beIN:Sport8.SD
+http://192.168.1.2:8088/live/dilan/dilan/14214.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/62" group-title="BEIN SPORT 4k",beIN:Sport9.4K
+http://192.168.1.2:8088/live/dilan/dilan/62.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/74" group-title="BEIN SPORT 4k",beIN:Sport9.FHD
+http://192.168.1.2:8088/live/dilan/dilan/74.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14240" group-title="BEIN SPORT 4k",beIN:Sport9.FHD
+http://192.168.1.2:8088/live/dilan/dilan/14240.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/63" group-title="BEIN SPORT 4k",beIN:Sport9.H265
+http://192.168.1.2:8088/live/dilan/dilan/63.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14237" group-title="BEIN SPORT 4k",beIN:Sport9.H265
+http://192.168.1.2:8088/live/dilan/dilan/14237.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/39" group-title="BEIN SPORT",beIN:Sport9.HD
+http://192.168.1.2:8088/live/dilan/dilan/39.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14920" group-title="BEIN SPORT",beIN:Sport9.HD
+http://192.168.1.2:8088/live/dilan/dilan/14920.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/40" group-title="BEIN SPORT",beIN:Sport9.QHD
+http://192.168.1.2:8088/live/dilan/dilan/40.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/20" group-title="BEIN SPORT",beIN:Sport9.QSD
+http://192.168.1.2:8088/live/dilan/dilan/20.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14215" group-title="BEIN SPORT",beIN:Sport9.QSD
+http://192.168.1.2:8088/live/dilan/dilan/14215.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/19" group-title="BEIN SPORT",beIN:Sport9.SD
+http://192.168.1.2:8088/live/dilan/dilan/19.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1" group-title="BEIN SPORT",beIN:Sports.News.HD
+http://192.168.1.2:8088/live/dilan/dilan/1.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/1950" group-title="BEIN MEDIA",beIN:Sundance.TV
+http://192.168.1.2:8088/live/dilan/dilan/1950.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/4236" group-title="beIN MAX",TOD BEIN MAX
+http://192.168.1.2:8088/live/dilan/dilan/4236.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14539" group-title="PUBLIC SPORT",5Gold (1080p)
+http://192.168.1.2:8088/live/dilan/dilan/14539.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14540" group-title="PUBLIC SPORT",5Live (1080p)
+http://192.168.1.2:8088/live/dilan/dilan/14540.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14541" group-title="PUBLIC SPORT",5Max (1080p)
+http://192.168.1.2:8088/live/dilan/dilan/14541.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14542" group-title="PUBLIC SPORT",5Plus (1080p)
+http://192.168.1.2:8088/live/dilan/dilan/14542.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14543" group-title="PUBLIC SPORT",5Sport 4K (1080p)
+http://192.168.1.2:8088/live/dilan/dilan/14543.ts
