@@ -175,7 +175,7 @@
   }
 
   function loadCats(){
-    var my=++seq; catId=""; items=[]; render([]);
+    var my=++seq; catId=""; items=[]; list.innerHTML="";
     setStatus("Chargement des catégories…");
     var action = mode==="live"?"get_live_categories":mode==="movie"?"get_vod_categories":"get_series_categories";
     api(action).then(function(d){
