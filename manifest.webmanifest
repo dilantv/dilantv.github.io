@@ -1,0 +1,17 @@
+{
+  "name": "Dilan TV",
+  "short_name": "Dilan TV",
+  "description": "Dilan TV — direct, films, séries et sports",
+  "start_url": "ios.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0b1226",
+  "theme_color": "#0b1226",
+  "lang": "fr",
+  "icons": [
+    { "src": "app-icon.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "app-icon.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

@@ -8,6 +8,8 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Dilan TV">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <style>
   :root{
@@ -23,9 +25,8 @@
     font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
   header{display:flex;align-items:center;gap:10px;padding:14px 16px 6px}
-  .logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;
-    background:linear-gradient(135deg,rgba(32,227,255,.25),rgba(155,92,255,.25));
-    border:1px solid rgba(32,227,255,.45);font-size:22px}
+  .logoimg{width:48px;height:48px;object-fit:contain;
+    filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
   .brand{flex:1;min-width:0}
   .brand b{display:block;font-size:22px;letter-spacing:.2px;
     background:linear-gradient(90deg,var(--a1),var(--a2),var(--a3));
@@ -87,12 +88,17 @@
     border-top-color:var(--a1);animation:sp .8s linear infinite;margin:20px auto}
   @keyframes sp{to{transform:rotate(360deg)}}
   footer{padding:14px 16px 26px;color:var(--muted);font-size:11px;text-align:center}
+  .installlogo{width:88px;height:88px;object-fit:contain;display:block;margin:4px auto 12px}
+  #installModal .sheet{text-align:center}
+  #installModal .hint{text-align:left}
+  #installModal .actions{margin-top:14px}
 </style>
 </head>
 <body>
 <header>
-  <div class="logo">📺</div>
+  <img src="logo.png" class="logoimg" alt="Dilan TV">
   <div class="brand"><b>Dilan TV</b><span id="srv">iPhone · iPad · connexion…</span></div>
+  <button class="iconbtn" id="installBtn" aria-label="Installer">⤓</button>
   <button class="iconbtn" id="reload" aria-label="Recharger">⟳</button>
 </header>
 
@@ -130,6 +136,20 @@
     <button class="iconbtn close" id="closeSheet">✕</button>
     <h3 id="sheetTitle">Saisons</h3>
     <div class="eps" id="eps"></div>
+  </div>
+</div>
+
+<div class="modal hidden" id="installModal">
+  <div class="sheet">
+    <button class="iconbtn close" id="closeInstall">✕</button>
+    <img src="logo.png" class="installlogo" alt="">
+    <h3>Installer Dilan TV</h3>
+    <p class="hint" id="instmsg">Ajoute l'application à ton écran d'accueil : elle s'ouvrira en plein écran, avec son icône, comme une vraie app.</p>
+    <div class="actions">
+      <button class="btn primary" id="installNow">Installer maintenant</button>
+      <button class="btn" id="installLater">Plus tard</button>
+    </div>
+    <div class="hint" id="inststeps"></div>
   </div>
 </div>
 
@@ -358,6 +378,63 @@
   $("closeSheet").onclick=function(){ $("sheetModal").classList.add("hidden"); };
   player.addEventListener("click",function(e){ if(e.target===player){ video.pause(); player.classList.add("hidden"); }});
   video.addEventListener("ended",function(){ video.pause(); });
+
+  // ------------------------------------------------------------ PWA install
+  var deferredPrompt = null;
+  window.addEventListener("beforeinstallprompt", function (e) {
+    e.preventDefault();
+    deferredPrompt = e;
+  });
+  var installModal = document.getElementById("installModal");
+  function isStandalone() {
+    return window.navigator.standalone === true ||
+      window.matchMedia("(display-mode: standalone)").matches;
+  }
+  function openInstall() {
+    var ios = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    var steps = document.getElementById("inststeps");
+    var now = document.getElementById("installNow");
+    if (isStandalone()) {
+      document.getElementById("instmsg").textContent =
+        "Dilan TV est déjà installée sur cet appareil. Ouvre-la depuis l'écran d'accueil.";
+      steps.textContent = "";
+      now.style.display = "none";
+    } else if (ios) {
+      document.getElementById("instmsg").textContent =
+        "Sur iPhone / iPad, l'installation se fait en 2 étapes avec Safari :";
+      steps.innerHTML = "1. Appuie sur <b>Partager</b> (le carré avec une flèche).<br>" +
+        "2. Choisis <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.<br><br>" +
+        "L'icône Dilan TV apparaîtra sur ton écran d'accueil et l'app s'ouvrira en plein écran.";
+      now.style.display = "none";
+    } else {
+      document.getElementById("instmsg").textContent =
+        "Installe Dilan TV comme une application sur cet appareil :";
+      steps.innerHTML = "Utilise le bouton <b>Installer maintenant</b>, ou le menu du navigateur " +
+        "→ <b>Installer l'application</b>.";
+      now.style.display = deferredPrompt ? "" : "none";
+    }
+    installModal.classList.remove("hidden");
+  }
+  document.getElementById("installBtn").onclick = openInstall;
+  document.getElementById("closeInstall").onclick = function () {
+    installModal.classList.add("hidden");
+  };
+  document.getElementById("installLater").onclick = function () {
+    installModal.classList.add("hidden");
+  };
+  document.getElementById("installNow").onclick = function () {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      deferredPrompt = null;
+      installModal.classList.add("hidden");
+    } else {
+      openInstall();
+    }
+  };
+  if (new URLSearchParams(location.search).get("install") === "1") openInstall();
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  }
 
   init();
 })();
