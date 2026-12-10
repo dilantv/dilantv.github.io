@@ -316,13 +316,54 @@ const esc=s=>(s==null?'':String(s)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt
 let state={cats:[],series:[],epSeries:null,sources:[],scanTimer:null};
 
 var API_BASE="";
+var AUTH_KEY="dilantv_admin_auth";
+function getAuth(){try{return localStorage.getItem(AUTH_KEY)||""}catch(e){return ""}}
+function setAuth(v){try{if(v)localStorage.setItem(AUTH_KEY,v);else localStorage.removeItem(AUTH_KEY)}catch(e){}}
+
 async function api(u,o){
   if(u && u.charAt(0)==='/' ) u = API_BASE + u;
+  o = o || {};
+  o.headers = Object.assign({}, o.headers || {});
+  var a = getAuth();
+  if (a) o.headers['Authorization'] = 'Basic ' + a;
   const r=await fetch(u,o);
   const t=await r.text();
   let j; try{j=JSON.parse(t)}catch(e){j={error:t||('HTTP '+r.status)}}
+  if(r.status===401){ showLogin("Mot de passe incorrect."); throw new Error('Authentification requise'); }
   if(!r.ok)throw new Error(j.error||('HTTP '+r.status));
   return j;
+}
+
+function showLogin(msg){
+  var old=document.getElementById('login-overlay'); if(old) old.remove();
+  var ov=document.createElement('div');
+  ov.id='login-overlay';
+  ov.style.cssText='position:fixed;inset:0;background:rgba(6,10,22,.82);backdrop-filter:blur(6px);z-index:99;display:flex;align-items:center;justify-content:center';
+  ov.innerHTML='<div style="width:min(420px,92vw);background:#141c2f;border:1px solid #22304a;border-radius:16px;padding:22px 22px 18px;color:#e8eef9;font:15px system-ui,sans-serif;box-shadow:0 24px 60px rgba(0,0,0,.5)">'
+    + '<div style="font-size:19px;font-weight:700;margin-bottom:4px">Dilan TV — Admin</div>'
+    + '<div style="color:#8a97ad;font-size:13px;margin-bottom:16px">Connecte-toi pour gérer le panneau.</div>'
+    + '<label style="font-size:12px;color:#8a97ad">Utilisateur</label>'
+    + '<input id="lg-user" value="admin" style="width:100%;box-sizing:border-box;margin:6px 0 12px;padding:10px;border-radius:9px;border:1px solid #22304a;background:#0b1220;color:#e8eef9;font-size:15px">'
+    + '<label style="font-size:12px;color:#8a97ad">Mot de passe</label>'
+    + '<input id="lg-pass" type="password" style="width:100%;box-sizing:border-box;margin:6px 0 6px;padding:10px;border-radius:9px;border:1px solid #22304a;background:#0b1220;color:#e8eef9;font-size:15px">'
+    + '<div id="lg-msg" style="color:#ff8a8a;font-size:13px;min-height:18px;margin-bottom:8px">'+(msg||'')+'</div>'
+    + '<button id="lg-go" style="width:100%;padding:11px;border:0;border-radius:9px;background:#00d1b2;color:#06281f;font-weight:700;font-size:15px;cursor:pointer">Entrer</button>'
+    + '</div>';
+  document.body.appendChild(ov);
+  var go=function(){
+    var u=document.getElementById('lg-user').value.trim();
+    var pw=document.getElementById('lg-pass').value;
+    setAuth(btoa(u+':'+pw));
+    api('/api/overview').then(function(){
+      ov.remove(); boot();
+    }).catch(function(e){
+      setAuth('');
+      document.getElementById('lg-msg').textContent='Connexion refusée.';
+    });
+  };
+  document.getElementById('lg-go').onclick=go;
+  document.getElementById('lg-pass').onkeydown=function(e){if(e.key==='Enter')go()};
+  setTimeout(function(){document.getElementById('lg-pass').focus()},80);
 }
 function toast(m){const d=document.createElement('div');d.textContent=m;
   d.style.cssText='position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#00d1b2;color:#06281f;padding:10px 16px;border-radius:10px;font-weight:600;z-index:9';
@@ -338,13 +379,19 @@ function tab(name){
   if(name==='sources'){loadSources();}
   if(name==='subs'){loadSubs();}
   if(name==='import'){loadSourceSelects();}
-  if(name==='dash'||name==='export')fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+  if(name==='dash'||name==='export')function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
 }
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 
@@ -389,13 +436,19 @@ async function loadUsers(){
 async function saveCreds(){
   await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},
     body:JSON.stringify({panel_user:$('#pu').value,panel_pass:$('#pp').value})});
-  toast('Identifiants enregistrés');fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+  toast('Identifiants enregistrés');function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
 }
 async function saveAdmin(){
   const b={admin_user:$('#admin-user').value};
@@ -419,13 +472,19 @@ async function addCat(kind,input){
 }
 async function delCat(id,kind){
   if(!confirm('Supprimer cette catégorie et son contenu ?'))return;
-  await api('/api/cats/'+id,{method:'DELETE'});loadCats(kind);if(kind==='series')loadSeries();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+  await api('/api/cats/'+id,{method:'DELETE'});loadCats(kind);if(kind==='series')loadSeries();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
 }
 function statusPill(s,speed){
   const cls=s==='ok'?'ok':s==='slow'?'slow':s==='dead'?'dead':'unknown';
@@ -447,13 +506,19 @@ async function addStream(kind){
   const logo=$('#'+kind+'-logo').value.trim(), ext=kind==='movie'?($('#movie-ext').value.trim()||'mp4'):'ts';
   if(!name||!url)return toast('Nom et URL requis');
   await api('/api/streams',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,cat_id:cat,name,url,ext,logo})});
-  $('#'+kind+'-name').value='';$('#'+kind+'-url').value='';loadStreams(kind);fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});toast('Ajouté');
+  $('#'+kind+'-name').value='';$('#'+kind+'-url').value='';loadStreams(kind);function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();toast('Ajouté');
 }
 async function enrichLogos(){
   $('#logo-report').textContent='Recherche des logos (téléchargement 8 Mo, patiente)…';
@@ -477,13 +542,19 @@ async function addSeries(){
   const cat=$('#series-cat').value,name=$('#series-name').value.trim(),plot=$('#series-plot').value,cover=$('#series-cover').value;
   if(!name)return toast('Nom requis');
   await api('/api/series',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({cat_id:cat,name,plot,cover})});
-  $('#series-name').value='';$('#series-plot').value='';$('#series-cover').value='';loadSeries();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});toast('Série créée');
+  $('#series-name').value='';$('#series-plot').value='';$('#series-cover').value='';loadSeries();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();toast('Série créée');
 }
 async function delSeries(id){if(!confirm('Supprimer la série et ses épisodes ?'))return;await api('/api/series/'+id,{method:'DELETE'});state.epSeries=null;$('#ep-list').innerHTML='';$('#ep-title').textContent='';loadSeries();loadOverview()}
 async function selSeries(id){
@@ -500,13 +571,19 @@ async function addEpisode(){
   const season=+$('#ep-season').value||1,num=+$('#ep-num').value||1,title=$('#ep-name').value.trim(),url=$('#ep-url').value.trim(),ext=$('#ep-ext').value.trim()||'mp4';
   if(!url)return toast('URL requise');
   await api('/api/episodes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({series_id:state.epSeries,season,num,title,url,ext})});
-  $('#ep-name').value='';$('#ep-url').value='';$('#ep-num').value=num+1;selSeries(state.epSeries);fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});toast('Épisode ajouté');
+  $('#ep-name').value='';$('#ep-url').value='';$('#ep-num').value=num+1;selSeries(state.epSeries);function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();toast('Épisode ajouté');
 }
 async function delEpisode(id){if(!confirm('Supprimer ?'))return;await api('/api/episodes/'+id,{method:'DELETE'});selSeries(state.epSeries);loadOverview()}
 
@@ -619,13 +696,19 @@ async function refreshSports(){
     const r=await api('/api/sports/refresh',{method:'POST',headers:{'Content-Type':'application/json'},
       body:JSON.stringify({limit:8})});
     el.textContent=`${r.matches} match(s) • ${r.analyses} analyse(s) IA • ${r.news} actu(s) — ${r.date}`;
-    fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+    function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
   }catch(e){el.textContent='Erreur : '+e.message}
 }
 async function findBackups(){
@@ -636,26 +719,38 @@ async function findBackups(){
       body:JSON.stringify({limit:8,ai:true})});
     if(r.error){el.textContent='Erreur : '+r.error;return}
     el.textContent=`${r.found} source(s) de secours trouvée(s) sur ${r.tested} testée(s) — catalogue ${r.catalogue} flux publics.`;
-    loadHealthList();loadHealth();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});loadLog();
+    loadHealthList();loadHealth();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();loadLog();
   }catch(e){el.textContent='Erreur : '+e.message}
 }
 async function stopScan(){await api('/api/health/stop',{method:'POST'});toast('Arrêt demandé');loadHealth();}
 async function repairAll(){
   $('#scanmsg').textContent='Réparation en cours…';
   try{const r=await api('/api/health/repair',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({limit:15})});
-    toast('Réparation terminée');loadHealth();loadHealthList();loadLog();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+    toast('Réparation terminée');loadHealth();loadHealthList();loadLog();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
   }catch(e){toast('Erreur : '+e.message)}
 }
 async function loadHealthList(){
@@ -669,13 +764,19 @@ async function loadHealthList(){
 async function testStream(id){
   toast('Test en cours…');
   try{const r=await api('/api/stream/test',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,ai:true})});
-    toast('Résultat : '+r.status+' '+r.kbps+' kb/s ('+(r.detail||'')+')');loadHealthList();loadHealth();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+    toast('Résultat : '+r.status+' '+r.kbps+' kb/s ('+(r.detail||'')+')');loadHealthList();loadHealth();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
   }catch(e){toast('Erreur : '+e.message)}
 }
 function loadAI(){
@@ -691,13 +792,19 @@ async function saveAI(){
   await api('/api/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({
     th_key:$('#thkey').value,th_model:$('#thmodel').value,ai_enabled:$('#thaienabled').value,
     th_key2:$('#thkey2').value,th_model2:$('#thmodel2').value,app_lang:$('#applang').value})});
-  toast('Clé IA enregistrée');fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+  toast('Clé IA enregistrée');function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
 }
 async function testAI(){
   $('#aitest').textContent='Test…';
@@ -733,13 +840,19 @@ async function delSource(id){if(!confirm('Supprimer ce serveur ?'))return;await 
 async function importSource(id){
   toast('Import en cours…');
   try{const r=await api('/api/sources/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id,what:'all'})});
-    toast(`Importé : ${r.live} chaînes, ${r.movies} films, ${r.series} séries`);loadSources();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+    toast(`Importé : ${r.live} chaînes, ${r.movies} films, ${r.series} séries`);loadSources();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
   }catch(e){toast('Erreur : '+e.message)}
 }
 async function loadSourceSelects(){
@@ -774,13 +887,19 @@ async function doImport(){
   $('#im-report').textContent='Import en cours… (1–2 min)';
   try{const r=await api('/api/import',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
     $('#im-report').textContent=`Importé : ${r.live} chaînes, ${r.movies} films, ${r.series} séries.`;
-    loadCats('live');loadCats('movie');loadSeries();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+    loadCats('live');loadCats('movie');loadSeries();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
   }catch(e){$('#im-report').textContent='Erreur : '+e.message}
 }
 async function doM3u(){
@@ -788,21 +907,33 @@ async function doM3u(){
     source_id:+$('#m3u-source').value||0,backup_only:+$('#m3u-reserve').value||0};
   $('#m3u-report').textContent='Import…';
   try{const r=await api('/api/import_m3u',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
-    $('#m3u-report').textContent=r.imported+' entrées importées.';loadCats('live');loadCats('movie');loadSeries();fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+    $('#m3u-report').textContent=r.imported+' entrées importées.';loadCats('live');loadCats('movie');loadSeries();function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
   }catch(e){$('#m3u-report').textContent='Erreur : '+e.message}
 }
 
-fetch("panel.json").then(function(r){return r.json();}).then(function(d){
-  API_BASE=(d.url||"").replace(/\/$/,"");
-}).catch(function(){}).then(function(){
-  if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
-    + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
-  loadOverview();
-});
+function boot(){
+  fetch("panel.json").then(function(r){return r.json();}).then(function(d){
+    API_BASE=(d.url||"").replace(/\/$/,"");
+  }).catch(function(){}).then(function(){
+    if(!API_BASE){ document.body.innerHTML='<div style="padding:40px;font:16px system-ui;color:#e8eef9;background:#0b1226">'
+      + 'Panneau injoignable : démarre le panneau sur le téléphone (bash start.sh) puis recharge.</div>'; return; }
+    loadOverview().catch(function(e){
+      if(String(e.message).indexOf('Authentification')<0)
+        toast('Erreur : '+e.message);
+    });
+  });
+}
+if(!getAuth()) showLogin(""); else boot();
 </script></body></html>
