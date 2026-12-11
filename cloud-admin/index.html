@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dilan TV — Admin (Cloud)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo">✦</span> Dilan TV <small>Cloud Admin</small></div>
+  <div class="right">
+    <span id="who" class="muted"></span>
+    <button id="theme" class="ghost" onclick="toggleTheme()">☀️</button>
+    <button id="logout" class="ghost hidden" onclick="logout()">Déconnexion</button>
+  </div>
+</header>
+
+<section id="login" class="center">
+  <div class="card narrow">
+    <h2>Connexion administrateur</h2>
+    <p class="muted small">API : <code id="apibase"></code></p>
+    <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
+    <label>Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+    <div class="row" style="margin-top:12px">
+      <button class="act" onclick="login()">Se connecter</button>
+      <button class="ghost" onclick="registerFirst()">Créer le 1er admin</button>
+    </div>
+    <p id="logmsg" class="small"></p>
+  </div>
+</section>
+
+<main id="app" class="hidden">
+  <nav>
+    <button data-tab="dash" class="on">Tableau de bord</button>
+    <button data-tab="users">Utilisateurs</button>
+    <button data-tab="devices">Appareils</button>
+    <button data-tab="channels">Chaînes</button>
+    <button data-tab="playlists">Playlists</button>
+    <button data-tab="sources">IPTV Sources</button>
+    <button data-tab="maint">Maintenance</button>
+    <button data-tab="logs">Logs</button>
+    <button data-tab="version">App / Version</button>
+  </nav>
+
+  <div class="content">
+    <section id="tab-dash"><div class="card"><h3>Vue d'ensemble</h3><div class="stats" id="dashstats">—</div>
+      <p class="small muted">Données réelles de la production (D1).</p></div></section>
+
+    <section id="tab-users" class="hidden">
+      <div class="card"><h3>Utilisateurs</h3>
+        <div class="row"><input id="u-email" placeholder="email"><input id="u-pass" placeholder="mot de passe">
+          <select id="u-role"><option value="user">user</option><option value="admin">admin</option></select>
+          <button class="act" onclick="addUser()">Créer</button></div>
+        <div id="users" class="table"></div></div>
+    </section>
+
+    <section id="tab-devices" class="hidden"><div class="card"><h3>Appareils</h3><div id="devices" class="table"></div></div></section>
+
+    <section id="tab-channels" class="hidden"><div class="card"><h3>Chaînes</h3>
+      <div class="row"><input id="c-name" placeholder="nom"><input id="c-url" placeholder="https://.../index.m3u8">
+        <input id="c-cat" placeholder="catégorie"><button class="act" onclick="addChannel()">Ajouter</button></div>
+      <div id="channels" class="table"></div></div></section>
+
+    <section id="tab-playlists" class="hidden"><div class="card"><h3>Playlists</h3><div id="playlists" class="table"></div></div></section>
+
+    <section id="tab-sources" class="hidden">
+      <div class="card"><h3>IPTV Sources (registry)</h3>
+        <div class="row"><input id="s-name" placeholder="nom"><input id="s-url" placeholder="https://.../playlist.m3u">
+          <button class="act" onclick="addSource()">Ajouter</button></div>
+        <div id="sources" class="table"></div></div>
+    </section>
+
+    <section id="tab-maint" class="hidden"><div class="card"><h3>Maintenance</h3>
+      <button class="act" onclick="runMaintenance()">▶ Lancer un cycle</button>
+      <div id="maint" class="table" style="margin-top:12px"></div></div></section>
+
+    <section id="tab-logs" class="hidden"><div class="card"><h3>Logs maintenance</h3><div id="logs" class="table"></div></div></section>
+
+    <section id="tab-version" class="hidden"><div class="card"><h3>Application / Version</h3>
+      <div id="version" class="table"></div>
+      <p class="small muted">La dernière version est publiée via le pipeline (APK sur GitHub Pages).</p></div></section>
+  </div>
+</main>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
