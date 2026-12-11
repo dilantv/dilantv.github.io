@@ -7,8 +7,8 @@
     var q = new URLSearchParams(location.search).get("api");
     var stored = localStorage.getItem("dt_api");
     if (q) { localStorage.setItem("dt_api", q); }
-    window.DILANTV_API = q || stored || "https://dilantv-api.example.workers.dev";
+    window.DILANTV_API = q || stored || "https://dilantv-api.dilantv.workers.dev";
   } catch (e) {
-    window.DILANTV_API = "https://dilantv-api.example.workers.dev";
+    window.DILANTV_API = "https://dilantv-api.dilantv.workers.dev";
   }
 })();
