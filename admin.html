@@ -180,6 +180,10 @@ html[data-theme="light"] .warnbox{background:#fdf1d6;border-color:#e6c76a;color:
     <button class="ghost" onclick="repairAll()">Réparer les flux morts</button>
     <button class="ghost" onclick="optimizeAll()">Optimiser les flux lents</button>
     <button class="ghost" onclick="findBackups()">🔎 Chercher des sources de secours (IA)</button>
+    <button class="ghost" onclick="runDedupe()">🧹 Fusionner les doublons (même nom/qualité)</button>
+    <button class="ghost" onclick="refreshXtream()">🔑 Chercher des serveurs Xtream gratuits</button>
+    <p class="small" id="dedupe-report"></p>
+
     <button class="ghost" onclick="refreshSports()">⚽ Mettre à jour la section sports (IA)</button>
     <p class="small" id="sports-report"></p>
     <p class="small" id="backup-report"></p>
@@ -714,6 +718,23 @@ async function loadAccess(){
     $('#accesslog').innerHTML=(l||[]).slice().reverse().map(x=>`<div>${esc(x)}</div>`).join('')||'<div class="small">Vide.</div>';
   }catch(e){}
 }
+async function runDedupe(){
+  const el=$('#dedupe-report'); if(el)el.textContent='Fusion en cours… (test des URLs)';
+  try{
+    const r=await api('/api/dedupe/run',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    if(el)el.textContent=`${r.groups} groupes fusionnés, ${r.hidden} doublons masqués, ${r.backups} URLs de secours ajoutées.`;
+    loadStreams('live');loadOverview();
+  }catch(e){if(el)el.textContent='Erreur : '+e.message}
+}
+async function refreshXtream(){
+  const el=$('#dedupe-report'); if(el)el.textContent='Recherche de serveurs Xtream gratuits…';
+  try{
+    await api('/api/xtream/refresh',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
+    if(el)el.textContent='Recherche lancée — les serveurs qui marchent apparaîtront dans « Serveurs ».';
+    setTimeout(loadSources,8000);
+  }catch(e){if(el)el.textContent='Erreur : '+e.message}
+}
+
 async function refreshSports(){
   const el=$('#sports-report');
   el.textContent='L\'agent prépare les matchs, analyses et transferts…';
