@@ -124,7 +124,7 @@
   .prayer{display:flex;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}
   .prayer span{flex:1;min-width:64px;font-size:11px;color:var(--muted);text-align:center}
   .prayer span b{display:block;color:var(--txt);font-size:12px;margin-bottom:2px}
-  .ticker{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));background:rgba(0,0,0,.55);color:var(--txt);font-size:12px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:40}
+  .ticker{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));background:rgba(0,0,0,.55);color:#ffffff;font-weight:700;font-size:12px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:40}
   main{padding-bottom:54px}
 </style>
 </head>
@@ -142,7 +142,6 @@
 <main>
   <!-- ACCUEIL -->
   <section id="homeScreen">
-    <p class="hello">Que veux-tu regarder ?</p>
     <div id="prayer" class="prayer"></div>
     <button class="searchbar" id="homeSearch">
       <span>🔎</span><span>Rechercher une chaîne, un film, une série…</span>
@@ -571,7 +570,7 @@
   function apply(){ var c=document.body.className.replace(/\bt[1-4]\b/g,'').trim(); document.body.className=c; if(T[idx]) document.body.className=(c?c+' ':'')+T[idx]; }
   window.__islCycle=function(){ idx=(idx+1)%5; localStorage.setItem('isl_theme',String(idx)); apply(); };
   apply();
-  var ADH=[["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Gloire à Allah et louange à Lui"],["اللَّهُ أَكْبَرُ","Allah est le plus grand"],["الْحَمْدُ لِلَّهِ","Louange à Allah"],["لَا إِلَهَ إِلَّا اللَّهُ","Il n'y a de divinité qu'Allah"],["أَسْتَغْفِرُ اللَّهَ","Je demande pardon à Allah"]];
+  var ADH=[["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Gloire à Allah et louange à Lui"],["اللَّهُ أَكْبَرُ","Allah est le plus grand"],["الْحَمْدُ لِلَّهِ","Louange à Allah"],["لَا إِلَهَ إِلَّا اللَّهُ","Il n'y a de divinité qu'Allah"],["أَسْتَغْفِرُ اللَّهَ","Je demande pardon à Allah"],["سُبْحَانَ اللَّهِ","Gloire à Allah"],["لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ","Il n'y a de force ni de puissance qu'en Allah"],["اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ","Ô Allah, prie sur Muhammad"],["أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","Je demande pardon à Allah et je me repens"],["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","Au nom d'Allah, le Tout Miséricordieux"],["حَسْبِيَ اللَّهُ وَنِعْمَ الْوَكِيلُ","Allah me suffit, Il est le meilleur garant"],["اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","Ô Allah, aide-moi à T'évoquer et T'adorer"],["سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ","Gloire, louange, unicité et grandeur à Allah"],["اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ","Ô Allah, je Te demande le Paradis"],["رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً","Notre Seigneur, donne-nous le bien ici-bas et dans l'au-delà"]];
   var ai=0; function tick(){ var el=document.getElementById('adhkar'); if(el){ var a=ADH[ai%ADH.length]; el.textContent=a[0]+"  ·  "+a[1]; ai++; } }
   setInterval(tick,6000); tick();
   function renderPrayer(j){ try{
@@ -590,9 +589,9 @@
       rows+="<div style='display:flex;justify-content:space-between;padding:6px 2px;font-size:13px;"+sep+hl+"'><span>"+n[i]+"</span><b style='color:var(--a1)'>"+tm+"</b></div>"; }
     document.getElementById('prayer').innerHTML =
       "<div style='"+boxSm+"'><div style='font-size:15px;color:var(--a2)'>السَّلَامُ عَلَيْكُمْ</div>"+
-      "<div style='font-size:10px;color:var(--muted);margin-top:4px'>"+(hj||"—")+"</div>"+
-      "<div style='font-size:10px;color:var(--muted);margin-top:2px'>"+(gd||"")+"</div>"+
-      "<div style='font-size:10px;color:var(--a1);margin-top:5px'>Prochaine : "+nx+" "+nxt+"<br>Alger</div></div>"+
+      "<div style='font-size:12px;color:#ffffff;font-weight:700;margin-top:4px'>"+(hj||"—")+"</div>"+
+      "<div style='font-size:12px;color:#ffffff;font-weight:700;margin-top:2px'>"+(gd||"")+"</div>"+
+      "<div style='font-size:12px;color:#ffffff;font-weight:700;margin-top:5px'>Prochaine : "+nx+" "+nxt+"<br>Alger</div></div>"+
       "<div style='"+box+"'><div style='text-align:center;font-size:10px;color:var(--a1);letter-spacing:.1em;margin-bottom:2px'>HORAIRES DE PRIÈRE</div>"+rows+"</div>";
   }catch(e){} }
   function loadPrayer(){ var el=document.getElementById('prayer'); if(!el) return; var c=localStorage.getItem('prayer_json'); var w=parseInt(localStorage.getItem('prayer_t')||'0',10);
