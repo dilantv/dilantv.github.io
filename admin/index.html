@@ -41,6 +41,7 @@
     <button data-tab="maint">Maintenance</button>
     <button data-tab="logs">Logs</button>
     <button data-tab="ai">AI (TokenHarbor)</button>
+    <button data-tab="agents">AI Center</button>
     <button data-tab="version">App / Version</button>
   </nav>
 
@@ -90,6 +91,18 @@
           <button class="ghost" onclick="testAI()">Tester la connexion</button>
         </div>
         <p id="ai-status" class="small muted"></p>
+      </div>
+    </section>
+
+    <section id="tab-agents" class="hidden">
+      <div class="card"><h3>AI Center — Agents autonomes</h3>
+        <div id="agents" class="table"></div>
+        <p class="small muted" id="agentsum"></p>
+        <button class="ghost" onclick="loadAgents()">Actualiser</button>
+      </div>
+      <div class="grid">
+        <div class="card"><h3>Approbations en attente</h3><div id="approvals" class="table"></div></div>
+        <div class="card"><h3>Logs agents</h3><div id="agentlogs" class="log"></div></div>
       </div>
     </section>
 

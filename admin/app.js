@@ -67,7 +67,7 @@ function toggleTheme() { document.body.classList.toggle("light"); }
 
 function tab(name) {
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
-  ["dash","users","devices","channels","playlists","sources","maint","logs","ai","version"].forEach((t) =>
+  ["dash","users","devices","channels","playlists","sources","maint","logs","ai","agents","version"].forEach((t) =>
     $("#tab-" + t).classList.toggle("hidden", t !== name));
   if (name === "dash") loadDash();
   if (name === "users") loadUsers();
@@ -78,6 +78,7 @@ function tab(name) {
   if (name === "maint") loadMaint();
   if (name === "logs") loadLogs();
   if (name === "ai") loadAI();
+  if (name === "agents") { loadAgents(); }
   if (name === "version") loadVersion();
 }
 
@@ -161,6 +162,55 @@ async function loadLogs() {
   $("#logs").innerHTML = "<table><tr><th>ID</th><th>Type</th><th>Statut</th><th>Début</th><th>Fin</th><th>Note</th></tr>" +
     d.logs.map((l) => "<tr><td>" + l.id + "</td><td>" + esc(l.kind) + "</td><td>" + esc(l.status) + "</td><td>" +
       ts(l.started) + "</td><td>" + ts(l.finished) + "</td><td class='small'>" + esc(l.note || "") + "</td></tr>").join("") + "</table>";
+}
+
+
+async function loadAgents() {
+  const d = await api("/api/agents");
+  if (!d.ok) { $("#agents").textContent = d.error || "erreur"; return; }
+  const runs = {}; (d.runs||[]).forEach(r => runs[r.agent] = r);
+  $("#agents").innerHTML = "<table><tr><th>Agent</th><th>Mode</th><th>Dernier</th><th>Runs</th><th>Actions</th></tr>" +
+    (d.agents||[]).map(a => {
+      const r = runs[a.id] || {};
+      return "<tr><td>" + a.id + "</td><td>" +
+        "<select onchange=\"agentCfg('"+a.id+"','mode',this.value)\">" +
+        ["monitor","assisted","autonomous"].map(m=>"<option value='"+m+"'"+(a.mode===m?" selected":"")+">"+m+"</option>").join("") +
+        "</select></td><td>" + (a.last_run? new Date(a.last_run*1000).toLocaleString():"—") + "</td>" +
+        "<td>" + (r.ok||0) + " ok / " + (r.err||0) + " err</td><td>" +
+        "<button class='act' onclick=\"runAgent('"+a.id+"')\">▶ Exécuter</button> " +
+        "<button class='ghost' onclick=\"agentCfg('"+a.id+"','enabled',"+(a.enabled?0:1)+")\">"+(a.enabled?"Désactiver":"Activer")+"</button></td></tr>";
+    }).join("") + "</table>";
+  $("#agentsum").textContent = "Approbations en attente : " + (d.pending||0);
+  loadApprovals(); loadAgentLogs();
+}
+async function runAgent(id) {
+  $("#agentsum").textContent = "Exécution de " + id + "…";
+  const d = await api("/api/agents/run", { method:"POST", body: JSON.stringify({agent:id}) });
+  $("#agentsum").textContent = d.ok ? (id + " → " + d.status + " : " + (d.summary||"")) : ("Erreur: " + (d.error||""));
+  loadAgents();
+}
+async function agentCfg(id, field, val) {
+  const body = { agent:id }; body[field] = val;
+  await api("/api/agents/config", { method:"POST", body: JSON.stringify(body) });
+  loadAgents();
+}
+async function loadApprovals() {
+  const d = await api("/api/agents/approvals");
+  if (!d.ok) return;
+  $("#approvals").innerHTML = (d.approvals||[]).filter(a=>a.status==="pending").map(a =>
+    "<div class='small'><b>"+a.agent+"</b> "+(a.kind||"")+"<br>"+ (a.payload||"").slice(0,120) +
+    "<br><button class='act' onclick=\"approve("+a.id+",'approved')\">Approuver</button> " +
+    "<button class='ghost' onclick=\"approve("+a.id+",'rejected')\">Rejeter</button></div><hr>").join("") || "Aucune";
+}
+async function approve(id, status) {
+  await api("/api/agents/approve", { method:"POST", body: JSON.stringify({id,status}) });
+  loadAgents();
+}
+async function loadAgentLogs() {
+  const d = await api("/api/agents/logs");
+  if (!d.ok) return;
+  $("#agentlogs").innerHTML = (d.logs||[]).slice(0,25).map(l =>
+    new Date(l.ts*1000).toLocaleTimeString() + " ["+l.agent+"] " + l.message).join("<br>");
 }
 
 async function loadAI() {
