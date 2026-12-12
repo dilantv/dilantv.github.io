@@ -2089,8 +2089,6 @@ http://192.168.1.2:8088/live/dilan/dilan/16593.ts
 http://192.168.1.2:8088/live/dilan/dilan/16594.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16595" group-title="France",Action
 http://192.168.1.2:8088/live/dilan/dilan/16595.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16596" group-title="France",ADN TV+
-http://192.168.1.2:8088/live/dilan/dilan/16596.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16597" group-title="France",Africa 24
 http://192.168.1.2:8088/live/dilan/dilan/16597.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16598" group-title="France",Africa 24 English
@@ -3577,8 +3575,6 @@ http://192.168.1.2:8088/live/dilan/dilan/17661.ts
 http://192.168.1.2:8088/live/dilan/dilan/17662.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14305" group-title="PUBLIC AR",2M Monde +1 (1080p)
 http://192.168.1.2:8088/live/dilan/dilan/14305.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17646" group-title="Lithuania",2TV
-http://192.168.1.2:8088/p/live/dilan/dilan/17646.ts
 #EXTINF:-1 tvg-logo="" group-title="Saudi Arabia",3.16 Channel
 http://192.168.1.2:8088/live/dilan/dilan/15505.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14306" group-title="PUBLIC AR",3.16 Channel (1080p)
@@ -3645,8 +3641,6 @@ http://192.168.1.2:8088/live/dilan/dilan/16831.ts
 http://192.168.1.2:8088/live/dilan/dilan/14705.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14706" group-title="PUBLIC NEWS",7 Info
 http://192.168.1.2:8088/live/dilan/dilan/14706.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16768" group-title="Hungary",7.TV
-http://192.168.1.2:8088/live/dilan/dilan/16768.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16832" group-title="India",7S Music
 http://192.168.1.2:8088/live/dilan/dilan/16832.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16507" group-title="Spain",7TV
@@ -6231,8 +6225,6 @@ http://192.168.1.2:8088/live/dilan/dilan/16911.ts
 http://192.168.1.2:8088/live/dilan/dilan/16162.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16058" group-title="Chile",Campo Abierto TV
 http://192.168.1.2:8088/live/dilan/dilan/16058.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16737" group-title="Honduras",Campus TV
-http://192.168.1.2:8088/live/dilan/dilan/16737.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16059" group-title="Chile",CampusTV
 http://192.168.1.2:8088/live/dilan/dilan/16059.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16368" group-title="Dominican Republic",Camu TV
@@ -6599,8 +6591,6 @@ http://192.168.1.2:8088/live/dilan/dilan/15162.ts
 http://192.168.1.2:8088/live/dilan/dilan/15163.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17585" group-title="South Korea",CJ OnStyle
 http://192.168.1.2:8088/live/dilan/dilan/17585.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17586" group-title="South Korea",CJ OnStyle+
-http://192.168.1.2:8088/live/dilan/dilan/17586.ts
 #EXTINF:-1 tvg-logo="" group-title="Spain",Clan Internacional
 http://192.168.1.2:8088/live/dilan/dilan/15247.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17439" group-title="Italy",Class CNBC
@@ -7531,8 +7521,6 @@ http://192.168.1.2:8088/live/dilan/dilan/15354.ts
 http://192.168.1.2:8088/live/dilan/dilan/15355.ts
 #EXTINF:-1 tvg-logo="" group-title="South Korea",EBS Plus 2
 http://192.168.1.2:8088/live/dilan/dilan/15356.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/15813" group-title="Belgium",EbS+
-http://192.168.1.2:8088/live/dilan/dilan/15813.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16460" group-title="Algeria",Echorouk News
 http://192.168.1.2:8088/live/dilan/dilan/16460.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16461" group-title="Algeria",Echorouk TV
@@ -7969,14 +7957,10 @@ http://192.168.1.2:8088/live/dilan/dilan/15234.ts
 http://192.168.1.2:8088/live/dilan/dilan/14885.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14886" group-title="PUBLIC NEWS",ETV News (1080p)
 http://192.168.1.2:8088/live/dilan/dilan/14886.ts
-#EXTINF:-1 tvg-logo="" group-title="Estonia",ETV+
-http://192.168.1.2:8088/live/dilan/dilan/15235.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17452" group-title="Italy",Euro TV
 http://192.168.1.2:8088/live/dilan/dilan/17452.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14887" group-title="PUBLIC NEWS",Euro TV (Greece) (480p)
 http://192.168.1.2:8088/live/dilan/dilan/14887.ts
-#EXTINF:-1 tvg-logo="" group-title="Poland",Euronews
-http://192.168.1.2:8088/live/dilan/dilan/15424.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14889" group-title="PUBLIC NEWS",Euronews English (720p)
 http://192.168.1.2:8088/live/dilan/dilan/14889.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14890" group-title="PUBLIC NEWS",Euronews English HD
@@ -8619,8 +8603,6 @@ http://192.168.1.2:8088/live/dilan/dilan/17590.ts
 http://192.168.1.2:8088/live/dilan/dilan/17591.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16998" group-title="India",GS TV
 http://192.168.1.2:8088/live/dilan/dilan/16998.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/17564" group-title="Japan",GSTV
-http://192.168.1.2:8088/p/live/dilan/dilan/17564.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/14909" group-title="PUBLIC NEWS",GTC News (1080p)
 http://192.168.1.2:8088/live/dilan/dilan/14909.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/16999" group-title="India",GTC Punjabi
@@ -9599,3 +9581,21 @@ http://192.168.1.2:8088/p/live/dilan/dilan/3746.ts
 http://192.168.1.2:8088/p/live/dilan/dilan/3832.ts
 #EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Animation2
 http://192.168.1.2:8088/p/live/dilan/dilan/3745.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3759" group-title="KURDISTAN",KU:Krd.Cinema.Animation3
+http://192.168.1.2:8088/p/live/dilan/dilan/3759.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3758" group-title="KURDISTAN",KU:Krd.Cinema.Animation4
+http://192.168.1.2:8088/p/live/dilan/dilan/3758.ts
+#EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Animation5
+http://192.168.1.2:8088/p/live/dilan/dilan/3820.ts
+#EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Animation6
+http://192.168.1.2:8088/p/live/dilan/dilan/3818.ts
+#EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Animation7
+http://192.168.1.2:8088/p/live/dilan/dilan/3817.ts
+#EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/3816" group-title="KURDISTAN",KU:Krd.Cinema.Animation8
+http://192.168.1.2:8088/p/live/dilan/dilan/3816.ts
+#EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Animation9
+http://192.168.1.2:8088/p/live/dilan/dilan/3833.ts
+#EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Comedy1
+http://192.168.1.2:8088/p/live/dilan/dilan/3831.ts
+#EXTINF:-1 tvg-logo="" group-title="KURDISTAN",KU:Krd.Cinema.Comedy2
+http://192.168.1.2:8088/p/live/dilan/dilan/3829.ts
