@@ -67,7 +67,7 @@ function toggleTheme() { document.body.classList.toggle("light"); }
 
 function tab(name) {
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
-  ["dash","users","devices","channels","playlists","sources","maint","logs","version"].forEach((t) =>
+  ["dash","users","devices","channels","playlists","sources","maint","logs","ai","version"].forEach((t) =>
     $("#tab-" + t).classList.toggle("hidden", t !== name));
   if (name === "dash") loadDash();
   if (name === "users") loadUsers();
@@ -77,6 +77,7 @@ function tab(name) {
   if (name === "sources") loadSources();
   if (name === "maint") loadMaint();
   if (name === "logs") loadLogs();
+  if (name === "ai") loadAI();
   if (name === "version") loadVersion();
 }
 
@@ -161,6 +162,45 @@ async function loadLogs() {
     d.logs.map((l) => "<tr><td>" + l.id + "</td><td>" + esc(l.kind) + "</td><td>" + esc(l.status) + "</td><td>" +
       ts(l.started) + "</td><td>" + ts(l.finished) + "</td><td class='small'>" + esc(l.note || "") + "</td></tr>").join("") + "</table>";
 }
+
+async function loadAI() {
+  const d = await api("/api/ai/config");
+  if (!d.ok) { $("#ai-status").textContent = d.error || "erreur"; return; }
+  $("#ai-enabled").checked = !!d.enabled;
+  $("#ai-base").value = d.base || "";
+  $("#ai-status").textContent = "Clé configurée: " + (d.has_key ? "oui" : "non") +
+    " • dernier test: " + (d.last_test ? new Date(d.last_test*1000).toLocaleString():"—") +
+    " • statut: " + (d.last_status || "—");
+  if (d.model) {
+    const opt = document.createElement("option"); opt.value = d.model; opt.textContent = d.model; opt.selected = true;
+    $("#ai-model").appendChild(opt);
+  }
+  loadModels(true);
+}
+async function loadModels(keep) {
+  const d = await api("/api/ai/models");
+  if (!d.ok) { $("#ai-status").textContent = "Modèles: " + (d.error || "échec"); return; }
+  const sel = $("#ai-model"); const cur = sel.value;
+  sel.innerHTML = "";
+  (d.models || []).forEach((m) => { const o = document.createElement("option"); o.value = m.id; o.textContent = m.id; sel.appendChild(o); });
+  if (keep && cur) sel.value = cur;
+  $("#ai-status").textContent = (d.models||[]).length + " modèles disponibles.";
+}
+async function saveAI() {
+  const body = { enabled: $("#ai-enabled").checked, base: $("#ai-base").value.trim(), model: $("#ai-model").value };
+  const k = $("#ai-key").value.trim(); if (k) body.key = k;
+  const d = await api("/api/ai/config", { method: "POST", body: JSON.stringify(body) });
+  $("#ai-key").value = "";
+  $("#ai-status").textContent = d.ok ? ("Enregistré • clé: " + (d.has_key ? "oui" : "non")) : (d.error || "erreur");
+}
+async function testAI() {
+  $("#ai-status").textContent = "Test en cours…";
+  const d = await api("/api/ai/test", { method: "POST", body: JSON.stringify({ model: $("#ai-model").value }) });
+  $("#ai-status").textContent = d.ok
+    ? ("✅ Connexion OK (" + d.latencyMs + " ms) : " + (d.reply || ""))
+    : ("❌ Échec HTTP " + d.status + " (" + d.latencyMs + " ms) : " + (d.error || ""));
+}
+
 async function loadVersion() {
   const d = await api("/api/app/version");
   const v = d.version || {};

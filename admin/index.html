@@ -40,6 +40,7 @@
     <button data-tab="sources">IPTV Sources</button>
     <button data-tab="maint">Maintenance</button>
     <button data-tab="logs">Logs</button>
+    <button data-tab="ai">AI (TokenHarbor)</button>
     <button data-tab="version">App / Version</button>
   </nav>
 
@@ -76,6 +77,21 @@
       <div id="maint" class="table" style="margin-top:12px"></div></div></section>
 
     <section id="tab-logs" class="hidden"><div class="card"><h3>Logs maintenance</h3><div id="logs" class="table"></div></div></section>
+
+    <section id="tab-ai" class="hidden">
+      <div class="card"><h3>TokenHarbor — Fournisseur IA</h3>
+        <div class="row"><label><input type="checkbox" id="ai-enabled" style="width:auto"> Activé</label></div>
+        <label>API Base URL</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1">
+        <label>Clé API (jamais renvoyée au navigateur)</label><input id="ai-key" type="password" placeholder="thk_live_...">
+        <label>Modèle par défaut</label><select id="ai-model"></select>
+        <div class="row" style="margin-top:10px">
+          <button class="act" onclick="saveAI()">Enregistrer</button>
+          <button class="ghost" onclick="loadModels()">Charger les modèles</button>
+          <button class="ghost" onclick="testAI()">Tester la connexion</button>
+        </div>
+        <p id="ai-status" class="small muted"></p>
+      </div>
+    </section>
 
     <section id="tab-version" class="hidden"><div class="card"><h3>Application / Version</h3>
       <div id="version" class="table"></div>
