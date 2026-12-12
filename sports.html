@@ -56,7 +56,7 @@
 (function(){
   var base="",user="dilan",pass="dilan",sport="soccer",league="all",seq=0;
   var $=function(id){return document.getElementById(id)};
-  var SPORTS=[["soccer","Football international"],["dz","🇩🇿 Foot DZ"]];
+  var SPORTS=[["soccer","Football international"],["dz","Foot DZ"]];
   var LEAGUES=[["all","Tous"],["uefa.champions","Champions"],["esp.1","Liga"],
                ["eng.1","Premier"],["ita.1","Serie A"],["ger.1","Bundes"],
                ["fra.1","Ligue 1"],["mar.1","Maroc"],["sau.1","Arabie"],["dz.1","Ligue 1 DZ"]];
@@ -137,7 +137,8 @@
         setStatus((d.season||"")+" • "+rows.length+" équipes");
         var h="<table><tr><th>#</th><th>Équipe</th><th>Pts</th><th>J</th><th>Diff</th></tr>";
         rows.forEach(function(r){
-          h+="<tr><td>"+r.rank+"</td><td>"+(r.team||"")+"</td><td><b>"+r.pts+"</b></td><td>"+r.played+"</td><td>"+(r.diff||"")+"</td></tr>";
+          var img=r.logo?'<img src="'+r.logo+'" style="width:20px;height:20px;vertical-align:middle;margin-right:6px;border-radius:4px" alt="">':'';
+          h+="<tr><td>"+r.rank+"</td><td>"+img+(r.team||"")+"</td><td><b>"+r.pts+"</b></td><td>"+r.played+"</td><td>"+(r.diff||"")+"</td></tr>";
         });
         $("table").innerHTML=h+"</table>";
       }).catch(function(e){ $("table").innerHTML='<div class="empty">Erreur : '+e.message+'</div>'; });
