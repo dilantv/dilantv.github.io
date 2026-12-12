@@ -56,19 +56,24 @@
 (function(){
   var base="",user="dilan",pass="dilan",sport="soccer",league="all",seq=0;
   var $=function(id){return document.getElementById(id)};
-  var SPORTS=[["soccer","Football"],["basketball","Basket"],["hockey","Hockey"],
-              ["football","Foot US"],["tennis","Tennis"],["mma","UFC"],["dz","🇩🇿 DZ"]];
+  var SPORTS=[["soccer","Football international"],["dz","🇩🇿 Foot DZ"]];
   var LEAGUES=[["all","Tous"],["uefa.champions","Champions"],["esp.1","Liga"],
                ["eng.1","Premier"],["ita.1","Serie A"],["ger.1","Bundes"],
                ["fra.1","Ligue 1"],["mar.1","Maroc"],["sau.1","Arabie"],["dz.1","Ligue 1 DZ"]];
   function enc(s){return encodeURIComponent(s==null?"":s)}
   function setStatus(t){$("status").textContent=t||""}
 
-  fetch("panel.json?x="+Date.now()).then(function(r){return r.json()}).then(function(p){
-    base=(p.url||"").replace(/\/$/,"");
-    renderSports();
-    load();
-  }).catch(function(e){setStatus("Serveur indisponible : "+e.message);});
+  var CLOUD="https://dilantv-api.dilantv.workers.dev";
+  function probe(b){
+    return fetch(b+"/player_api.php?username="+enc(user)+"&password="+enc(pass)+"&x="+Date.now(),{cache:"no-store"})
+      .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+      .then(function(j){ if(!j.user_info||j.user_info.auth!=1) throw new Error("auth"); base=b; renderSports(); load(); });
+  }
+  probe(CLOUD).catch(function(){
+    fetch("panel.json?x="+Date.now()).then(function(r){return r.json()}).then(function(p){
+      var b=(p.url||"").replace(/\/$/,""); if(!b) throw new Error("URL absente"); return probe(b);
+    }).catch(function(e){setStatus("Serveur indisponible : "+e.message);});
+  });
 
   function chip(txt,on,fn){
     var b=document.createElement("button"); b.className="chip"+(on?" on":""); b.textContent=txt;
@@ -91,13 +96,12 @@
       box.appendChild(chip(l[1],l[0]===league,function(){ league=l[0]; renderLeagues(); load(); }));
     });
   }
-  var LEAGUE_MAP={basketball:"nba",hockey:"nhl",football:"nfl",tennis:"atp",mma:"ufc"};
 
   function load(){
     var my=++seq; $("table").style.display="none"; $("list").style.display="flex";
     $("list").innerHTML='<div class="spin"></div>';
     if(sport==="dz"){ return loadDz(); }
-    var lg = league==="all" ? (LEAGUE_MAP[sport]||"all") : (league==="live"?"all":league);
+    var lg = league==="all" ? "eng.1" : (league==="live"?"all":league);
     setStatus("Chargement des matchs…");
     fetch(base+"/sports/scoreboard.json?username="+enc(user)+"&password="+enc(pass)
       +"&sport="+enc(sport)+"&league="+enc(lg),{cache:"no-store"})
