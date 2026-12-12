@@ -268,12 +268,19 @@
   function modeAction(a){ return mode==="live"?a+"live":mode==="movie"?a+"vod":a+"series"; }
 
   // ---------------------------------------------------------------- init
+  var CLOUD="https://dilantv-api.dilantv.workers.dev";
   function init(){
-    fetch("panel.json?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(p){
-      base=(p.url||"").replace(/\/$/,"");
-      if(!base) throw new Error("URL absente");
-      showHome();
-    }).catch(function(e){ setSub("Serveur indisponible : "+e.message); });
+    function probe(b){
+      return fetch(b+"/player_api.php?username="+enc(user)+"&password="+enc(pass)+"&x="+Date.now(),{cache:"no-store"})
+        .then(function(r){ if(!r.ok) throw new Error("HTTP "+r.status); return r.json(); })
+        .then(function(j){ if(!j.user_info||j.user_info.auth!=1) throw new Error("auth"); base=b; showHome(); });
+    }
+    // API Cloud permanente en priorité, puis repli sur l'ancien panel.json
+    probe(CLOUD).catch(function(){
+      fetch("panel.json?x="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(p){
+        var b=(p.url||"").replace(/\/$/,""); if(!b) throw new Error("URL absente"); return probe(b);
+      }).catch(function(e){ setSub("Serveur indisponible : "+e.message); });
+    });
   }
 
   function showHome(){
