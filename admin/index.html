@@ -42,6 +42,7 @@
     <button data-tab="logs">Logs</button>
     <button data-tab="ai">AI (TokenHarbor)</button>
     <button data-tab="agents">AI Center</button>
+    <button data-tab="activation">Activation</button>
     <button data-tab="version">App / Version</button>
   </nav>
 
@@ -106,8 +107,33 @@
       </div>
     </section>
 
-    <section id="tab-version" class="hidden"><div class="card"><h3>Application / Version</h3>
-      <div id="version" class="table"></div>
+    <section id="tab-activation" class="hidden">
+      <div class="card">
+        <h3>Activation &amp; abonnement</h3>
+        <label style="display:flex;gap:8px;align-items:center">
+          <input type="checkbox" id="req-act" style="width:auto" onchange="toggleRequireActivation(this.checked)">
+          Exiger un code d'activation pour utiliser l'app
+        </label>
+        <p class="small muted" id="act-status"></p>
+        <h4 style="margin:14px 0 6px">Créer un code</h4>
+        <div class="row">
+          <select id="act-plan" onchange="actPlan()">
+            <option value="30">1 mois (30 j)</option>
+            <option value="90">3 mois (90 j)</option>
+            <option value="365">1 an (365 j)</option>
+            <option value="0">Illimité</option>
+            <option value="custom">Personnalisé…</option>
+          </select>
+          <input id="act-days" type="number" placeholder="jours" style="width:110px">
+          <input id="act-code" placeholder="code (vide = généré)">
+          <input id="act-note" placeholder="note / client">
+          <button class="act" onclick="addActivation()">Créer</button>
+        </div>
+        <div id="activations" class="table" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="tab-version" class="hidden"><div class="card"><h3>Application / Version</h3>      <div id="version" class="table"></div>
       <p class="small muted">La dernière version est publiée via le pipeline (APK sur GitHub Pages).</p></div></section>
   </div>
 </main>

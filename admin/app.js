@@ -67,7 +67,7 @@ function toggleTheme() { document.body.classList.toggle("light"); }
 
 function tab(name) {
   document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
-  ["dash","users","devices","channels","playlists","sources","maint","logs","ai","agents","version"].forEach((t) =>
+  ["dash","users","devices","channels","playlists","sources","maint","logs","ai","agents","activation","version"].forEach((t) =>
     $("#tab-" + t).classList.toggle("hidden", t !== name));
   if (name === "dash") loadDash();
   if (name === "users") loadUsers();
@@ -79,6 +79,7 @@ function tab(name) {
   if (name === "logs") loadLogs();
   if (name === "ai") loadAI();
   if (name === "agents") { loadAgents(); }
+  if (name === "activation") loadActivation();
   if (name === "version") loadVersion();
 }
 
@@ -251,8 +252,48 @@ async function testAI() {
     : ("❌ Échec HTTP " + d.status + " (" + d.latencyMs + " ms) : " + (d.error || ""));
 }
 
-async function loadVersion() {
-  const d = await api("/api/app/version");
+async function loadActivation() {
+  const s = await api("/api/app/settings");
+  if (s.ok) {
+    $("#req-act").checked = !!s.require_activation;
+    $("#act-status").textContent = "Activation requise : " + (s.require_activation ? "OUI" : "NON") +
+      " • codes actifs : " + (s.active_codes || 0);
+  } else {
+    $("#act-status").textContent = s.error || "erreur";
+  }
+  const d = await api("/api/activations");
+  if (!d.ok) { $("#activations").textContent = d.error || "erreur"; return; }
+  $("#activations").innerHTML = "<table><tr><th>Code</th><th>Plan</th><th>Expire</th><th>Statut</th><th>Note</th><th>Actions</th></tr>" +
+    (d.codes || []).map((c) => "<tr><td><b>" + esc(c.code) + "</b></td><td>" + esc(c.plan) + "</td><td>" +
+      (c.expires_at ? ts(c.expires_at) : "illimité") + "</td><td><span class='tag'>" + esc(c.status) +
+      "</span></td><td class='small'>" + esc(c.note) + "</td><td>" +
+      "<button class='ghost' onclick=\"renewActivation('" + c.code + "',30)\">+30j</button> " +
+      "<button class='ghost' onclick=\"renewActivation('" + c.code + "',365)\">+1an</button> " +
+      "<button class='ghost' onclick=\"delActivation('" + c.code + "')\">✕</button></td></tr>").join("") + "</table>";
+}
+async function toggleRequireActivation(on) {
+  const d = await api("/api/app/settings", { method: "PUT", body: JSON.stringify({ require_activation: on }) });
+  $("#act-status").textContent = d.ok ? ("Activation requise : " + (d.require_activation ? "OUI" : "NON")) : (d.error || "erreur");
+}
+function actPlan() { const v = $("#act-plan").value; if (v !== "custom") $("#act-days").value = v; }
+async function addActivation() {
+  const days = parseInt($("#act-days").value || "0", 10) || 0;
+  const body = { days, code: $("#act-code").value.trim(), note: $("#act-note").value.trim() };
+  const d = await api("/api/activations", { method: "POST", body: JSON.stringify(body) });
+  if (!d.ok) return alert(d.error || "erreur");
+  alert("Code créé : " + d.code + (d.expires_at ? (" • expire " + ts(d.expires_at)) : " • illimité"));
+  $("#act-code").value = ""; $("#act-note").value = ""; loadActivation();
+}
+async function renewActivation(code, days) {
+  const d = await api("/api/activations/renew", { method: "POST", body: JSON.stringify({ code, days }) });
+  if (!d.ok) return alert(d.error || "erreur");
+  loadActivation();
+}
+async function delActivation(code) {
+  if (confirm("Supprimer " + code + " ?")) { await api("/api/activations?code=" + encodeURIComponent(code), { method: "DELETE" }); loadActivation(); }
+}
+
+async function loadVersion() {  const d = await api("/api/app/version");
   const v = d.version || {};
   $("#version").innerHTML = "<table><tr><th>Code</th><th>Nom</th><th>URL APK</th><th>Publié</th></tr>" +
     "<tr><td>" + (v.code || 0) + "</td><td>" + esc(v.name || "—") + "</td><td class='small'>" + esc(v.url || "—") +
