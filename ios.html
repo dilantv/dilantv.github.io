@@ -116,6 +116,16 @@
   .installlogo{width:88px;height:88px;object-fit:contain;display:block;margin:4px auto 12px}
   #installModal .sheet{text-align:center}
   #installModal .hint{text-align:left}
+
+  body.t1{--bg:#0b1c3a;--line:rgba(140,180,255,.28);--txt:#eaf2ff;--muted:#9db4d8;--a1:#1b5fcc;--a2:#3e8bff;--a3:#d4af37}
+  body.t2{--bg:#06281e;--line:rgba(31,191,122,.32);--txt:#f4fbf6;--muted:#a7c9b9;--a1:#1fbf7a;--a2:#d4af37;--a3:#f3e9c9}
+  body.t3{--bg:#f7f3e6;--panel:rgba(0,0,0,.05);--line:rgba(30,122,78,.30);--txt:#1e2a22;--muted:#5c6b5f;--a1:#1e7a4e;--a2:#8a6d1f;--a3:#b08a2e}
+  body.t4{--bg:#0a1530;--line:rgba(43,108,255,.32);--txt:#f3f6ff;--muted:#9aa6cc;--a1:#2b6cff;--a2:#d4af37;--a3:#f0e6c8}
+  .prayer{display:flex;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin:8px 0}
+  .prayer span{flex:1;min-width:64px;font-size:11px;color:var(--muted);text-align:center}
+  .prayer span b{display:block;color:var(--txt);font-size:12px;margin-bottom:2px}
+  .ticker{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));background:rgba(0,0,0,.55);color:var(--txt);font-size:12px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:40}
+  main{padding-bottom:54px}
 </style>
 </head>
 <body>
@@ -125,6 +135,7 @@
   <img src="logo.png" class="logoimg" alt="Dilan TV">
   <div class="brand"><b>Dilan TV</b><span id="sub">DIRECT · FILMS · SÉRIES · SPORTS</span></div>
   <button class="iconbtn" id="searchBtn" aria-label="Rechercher">🔎</button>
+  <button class="iconbtn" id="themeBtn2" onclick="__islCycle()" aria-label="Thème">☾</button>
   <button class="iconbtn" id="installBtn" aria-label="Installer">⤓</button>
 </header>
 
@@ -132,6 +143,7 @@
   <!-- ACCUEIL -->
   <section id="homeScreen">
     <p class="hello">Que veux-tu regarder ?</p>
+    <div id="prayer" class="prayer"></div>
     <button class="searchbar" id="homeSearch">
       <span>🔎</span><span>Rechercher une chaîne, un film, une série…</span>
     </button>
@@ -549,6 +561,25 @@
   if("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(function(){});
 
   init();
+})();
+</script>
+<div id="adhkar" class="ticker">…</div>
+<script>
+(function(){
+  var T=['','t1','t2','t3','t4'];
+  var idx=parseInt(localStorage.getItem('isl_theme')||'0',10); if(isNaN(idx)||idx<0||idx>4) idx=0;
+  function apply(){ var c=document.body.className.replace(/\bt[1-4]\b/g,'').trim(); document.body.className=c; if(T[idx]) document.body.className=(c?c+' ':'')+T[idx]; }
+  window.__islCycle=function(){ idx=(idx+1)%5; localStorage.setItem('isl_theme',String(idx)); apply(); };
+  apply();
+  var ADH=[["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Gloire à Allah et louange à Lui"],["اللَّهُ أَكْبَرُ","Allah est le plus grand"],["الْحَمْدُ لِلَّهِ","Louange à Allah"],["لَا إِلَهَ إِلَّا اللَّهُ","Il n'y a de divinité qu'Allah"],["أَسْتَغْفِرُ اللَّهَ","Je demande pardon à Allah"]];
+  var ai=0; function tick(){ var el=document.getElementById('adhkar'); if(el){ var a=ADH[ai%ADH.length]; el.textContent=a[0]+"  ·  "+a[1]; ai++; } }
+  setInterval(tick,6000); tick();
+  function renderPrayer(j){ try{ var t=j.data.timings; var n=["Fajr","Dhuhr","Asr","Maghrib","Isha"]; var h=""; for(var i=0;i<5;i++){ h+="<span><b>"+n[i]+"</b>"+String(t[n[i]]).replace(/\s.*$/,'')+"</span>"; } document.getElementById('prayer').innerHTML=h; }catch(e){} }
+  function loadPrayer(){ var el=document.getElementById('prayer'); if(!el) return; var c=localStorage.getItem('prayer_json'); var w=parseInt(localStorage.getItem('prayer_t')||'0',10);
+    if(c){ try{renderPrayer(JSON.parse(c));}catch(e){} }
+    if(!c || Date.now()-w>3600000){ fetch('https://api.aladhan.com/v1/timingsByCity?method=3&city=Alger&country=Algeria').then(function(r){return r.json();}).then(function(j){ localStorage.setItem('prayer_json',JSON.stringify(j)); localStorage.setItem('prayer_t',String(Date.now())); renderPrayer(j); }).catch(function(){}); }
+  }
+  setTimeout(loadPrayer,400);
 })();
 </script>
 </body>
