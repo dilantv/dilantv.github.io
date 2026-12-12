@@ -8242,9 +8242,9 @@ http://192.168.1.2:8088/p/live/dilan/dilan/701.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/767" group-title="MUSIC TV",FR:Generation.TV
 http://192.168.1.2:8088/p/live/dilan/dilan/767.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/283" group-title="NO Category",FR:Golf.Channel.HD
-http://192.168.1.2:8088/p/live/dilan/dilan/283.ts
+http://192.168.1.2:8088/live/dilan/dilan/283.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/282" group-title="NO Category",FR:Golf.channel.SD
-http://192.168.1.2:8088/p/live/dilan/dilan/282.ts
+http://192.168.1.2:8088/live/dilan/dilan/282.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/709" group-title="NO Category",FR:GONG.MAX1.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/709.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/736" group-title="NO Category",FR:Gulli.4k
@@ -8404,7 +8404,7 @@ http://192.168.1.2:8088/p/live/dilan/dilan/740.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/782" group-title="MUSIC TV",FR:Trace.Africa.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/782.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/788" group-title="MUSIC TV",FR:Trace.Brasil.HD
-http://192.168.1.2:8088/p/live/dilan/dilan/788.ts
+http://192.168.1.2:8088/live/dilan/dilan/788.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/783" group-title="MUSIC TV",FR:Trace.Caribbean.HD
 http://192.168.1.2:8088/p/live/dilan/dilan/783.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.2:8088/logo/l/786" group-title="MUSIC TV",FR:Trace.Gospel.HD
