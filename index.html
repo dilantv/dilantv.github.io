@@ -151,7 +151,7 @@
       ouverture en <b>plein écran</b>, même look que l'app Android — direct, films,
       séries, sports et recherche, sans compte.</p>
     <p style="display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn" href="ios.html?install=1">📲 Installer l'app iPhone / iPad</a>
+      <button class="btn" type="button" id="installIOS" style="border:0;cursor:pointer">📲 INSTALLER SUR iOS</button>
       <a class="btn ghost" href="ios.html">Ouvrir sans installer</a>
       <a class="btn ghost" href="sports.html">⚽ Sports</a>
     </p>
@@ -202,6 +202,127 @@
   <p class="foot">Dilan TV — contenu réservé à la famille. Ne pas partager ce lien publiquement.</p>
 </div>
 
+<style>
+  .sheet{position:fixed;inset:0;background:rgba(8,12,30,.6);backdrop-filter:blur(4px);
+         display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
+  .sheet.open{display:flex}
+  .sheet-box{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;
+             max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 22px;
+             box-shadow:0 24px 60px rgba(5,10,40,.4)}
+  .sheet-tabs{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
+  .sheet-tabs button{background:var(--bg);border:1px solid var(--line);color:var(--txt);
+             border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
+  .sheet-tabs button.on{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
+  .sheet-tabs .sheet-x{margin-left:auto;border-radius:50%;width:34px;height:34px;padding:0;font-size:15px}
+  .sheet h3{margin:6px 0 10px;font-size:20px}
+  .sheet p.small{color:var(--muted);font-size:13px}
+  .step{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);
+        border-radius:14px;padding:12px;margin:8px 0}
+  .step .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;
+        background:linear-gradient(90deg,var(--a1),var(--a2))}
+  .step .ic{font-size:22px}
+  .cta2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+  .cta2 a,.cta2 button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
+        color:#fff;padding:13px 20px;border-radius:12px;border:0;cursor:pointer;font-size:16px;
+        background:linear-gradient(90deg,var(--a1),var(--a2))}
+  .cta2 .ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:600}
+  [dir=rtl].sheet-box{text-align:right}
+</style>
+
+<div id="iosSheet" class="sheet" aria-hidden="true">
+  <div class="sheet-box" id="sheetBox" role="dialog" aria-modal="true">
+    <div class="sheet-tabs">
+      <button type="button" data-lang="fr" class="on">Français</button>
+      <button type="button" data-lang="ar">العربية</button>
+      <button type="button" data-lang="en">English</button>
+      <button type="button" class="sheet-x" id="sheetClose" aria-label="Fermer">✕</button>
+    </div>
+    <div id="sheetBody"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var APP="ios.html";
+  function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
+      (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }
+  function isSafari(){ return isIOS() && /Safari/.test(navigator.userAgent) &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS|mercury|GSA/.test(navigator.userAgent); }
+  function isStandalone(){ return (window.navigator.standalone===true) ||
+      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); }
+  var L={
+    fr:{title:"Installer Dilan TV", intro:"Ajoute Dilan TV à ton écran d'accueil iPhone / iPad.",
+        steps:[["Appuie sur l'icône <b>Partager</b> en bas de Safari (carré avec une flèche ↑).","⬆︎"],
+               ["Fais défiler et choisis <b>« Sur l'écran d'accueil »</b>.","➕"],
+               ["Garde le nom <b>Dilan TV</b> et l'icône, puis appuie sur <b>Ajouter</b>.","🏷"],
+               ["Reviens à l'écran d'accueil et ouvre <b>Dilan TV</b>.","📺"]],
+        open:"OUVRIR DILAN TV", copy:"Copier le lien", copied:"Lien copié ✓",
+        safari:"Ouvre ce site dans <b>Safari</b> pour installer l'application (Apple n'autorise l'ajout à l'écran d'accueil que depuis Safari).",
+        done:"DILAN TV EST DÉJÀ INSTALLÉE"},
+    ar:{title:"تثبيت Dilan TV", intro:"أضف Dilan TV إلى الشاشة الرئيسية للآيفون / الآيباد.",
+        steps:[["اضغط على أيقونة <b>المشاركة</b> أسفل سفاري (مربع مع سهم ↑).","⬆︎"],
+               ["مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.","➕"],
+               ["اترك الاسم <b>Dilan TV</b> والأيقونة ثم اضغط <b>إضافة</b>.","🏷"],
+               ["ارجع إلى الشاشة الرئيسية وافتح <b>Dilan TV</b>.","📺"]],
+        open:"افتح Dilan TV", copy:"نسخ الرابط", copied:"تم نسخ الرابط ✓",
+        safari:"افتح هذا الموقع في <b>سفاري</b> لتثبيت التطبيق (آبل تسمح بالإضافة إلى الشاشة الرئيسية من سفاري فقط).",
+        done:"DILAN TV مثبّت بالفعل"},
+    en:{title:"Install Dilan TV", intro:"Add Dilan TV to your iPhone / iPad home screen.",
+        steps:[["Tap the <b>Share</b> icon at the bottom of Safari (square with an ↑ arrow).","⬆︎"],
+               ["Scroll and choose <b>“Add to Home Screen”</b>.","➕"],
+               ["Keep the name <b>Dilan TV</b> and the icon, then tap <b>Add</b>.","🏷"],
+               ["Go back to the home screen and open <b>Dilan TV</b>.","📺"]],
+        open:"OPEN DILAN TV", copy:"Copy link", copied:"Link copied ✓",
+        safari:"Open this site in <b>Safari</b> to install the app (Apple only allows Add to Home Screen from Safari).",
+        done:"DILAN TV IS ALREADY INSTALLED"}
+  };
+  var lang="fr";
+  var sheet=document.getElementById("iosSheet"), body=document.getElementById("sheetBody"),
+      box=document.getElementById("sheetBox");
+  function render(){
+    var t=L[lang], installed=isStandalone()||(localStorage.getItem("dilan_installed")==="1");
+    box.setAttribute("dir", lang==="ar"?"rtl":"ltr");
+    var html="";
+    if(installed){
+      html += "<h3>"+t.done+"</h3><div class='cta2'><a href='"+APP+"'>"+t.open+"</a></div>";
+    } else {
+      html += "<h3>"+t.title+"</h3><p class='small'>"+t.intro+"</p>";
+      if(isIOS() && !isSafari()){
+        html += "<div class='step'><div class='n'>!</div><div>"+t.safari+"</div></div>";
+      } else {
+        for(var i=0;i<t.steps.length;i++){
+          html += "<div class='step'><div class='n'>"+(i+1)+"</div><div>"+t.steps[i][0]+"</div>"+
+                  "<div class='ic'>"+t.steps[i][1]+"</div></div>";
+        }
+      }
+      html += "<div class='cta2'>"+
+              "<a href='"+APP+"'>"+t.open+"</a>"+
+              "<button class='ghost' type='button' id='sheetshare'>"+t.copy+"</button></div>";
+    }
+    body.innerHTML=html;
+    var b=document.getElementById("sheetshare");
+    if(b) b.addEventListener("click",function(){
+      var url=location.origin+"/"+APP;
+      if(navigator.clipboard) navigator.clipboard.writeText(url);
+      b.textContent=L[lang].copied; setTimeout(function(){ b.textContent=L[lang].copy; },2000);
+    });
+  }
+  function open(){ sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); render(); }
+  function close(){ sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true"); }
+  var ib=document.getElementById("installIOS"); if(ib) ib.addEventListener("click",open);
+  document.getElementById("sheetClose").addEventListener("click",close);
+  sheet.addEventListener("click",function(e){ if(e.target===sheet) close(); });
+  var tabs=document.querySelectorAll(".sheet-tabs button[data-lang]");
+  for(var i=0;i<tabs.length;i++) tabs[i].addEventListener("click",function(){
+    lang=this.getAttribute("data-lang");
+    for(var j=0;j<tabs.length;j++) tabs[j].classList.remove("on");
+    this.classList.add("on"); render();
+  });
+  if(window.matchMedia("(display-mode: standalone)").matches) try{ localStorage.setItem("dilan_installed","1"); }catch(e){}
+  if(location.search.indexOf("install=1")>=0) open();
+})();
+</script>
+
 <script>
   var here = location.origin + "/";
   fetch("codes.json").then(function (r) { return r.json(); }).then(function (d) {
@@ -236,7 +357,7 @@
   });
 </script>
 <footer style="margin-top:28px;padding-top:16px;border-top:1px solid #243356;color:#94a3c4;font-size:13px;text-align:center">
-  <p>Dilan TV — v1.109 · <a href="ios.html" style="color:#20e3ff">Ouvrir l'application web (iOS)</a> ·
+  <p>Dilan TV — v1.115 · <a href="ios.html" style="color:#20e3ff">Ouvrir l'application web (iOS)</a> ·
   <a href="admin/" style="color:#20e3ff">Admin</a> ·
   <a href="privacy.html" style="color:#20e3ff">Confidentialité</a> ·
   <a href="terms.html" style="color:#20e3ff">Conditions</a></p>

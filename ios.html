@@ -126,6 +126,16 @@
   .prayer span b{display:block;color:var(--txt);font-size:12px;margin-bottom:2px}
   .ticker{position:fixed;left:0;right:0;bottom:0;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0));background:rgba(0,0,0,.55);color:#ffffff;font-weight:700;font-size:12px;text-align:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:40}
   main{padding-bottom:54px}
+  #rotate{position:fixed;inset:0;z-index:300;background:#0b1226;color:#eaf2ff;display:none;
+    flex-direction:column;align-items:center;justify-content:center;gap:20px;text-align:center;padding:24px}
+  #rotate.on{display:flex}
+  #rotate .ph{width:84px;height:150px;border:4px solid var(--a1);border-radius:16px;position:relative;
+    animation:rotd 1.9s ease-in-out infinite;transform-origin:50% 50%}
+  #rotate .ph::after{content:"";position:absolute;left:50%;bottom:9px;width:28px;height:4px;border-radius:2px;
+    background:var(--a1);transform:translateX(-50%)}
+  #rotate .t1{font-size:18px;font-weight:700}
+  #rotate .t2{font-size:14px;color:#9aa6cc}
+  @keyframes rotd{0%,28%{transform:rotate(0)}70%,100%{transform:rotate(90deg)}}
 </style>
 </head>
 <body>
@@ -537,10 +547,19 @@
       $("instmsg").textContent="Dilan TV est déjà installée. Ouvre-la depuis l'écran d'accueil.";
       steps.textContent=""; now.style.display="none";
     } else if(ios){
-      $("instmsg").textContent="Sur iPhone / iPad, l'installation se fait en 2 étapes avec Safari :";
-      steps.innerHTML="1. Appuie sur <b>Partager</b> (carré avec une flèche).<br>"+
-        "2. Choisis <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.<br><br>"+
-        "L'icône Dilan TV apparaîtra et l'app s'ouvrira en plein écran.";
+      var safari=/Safari/.test(navigator.userAgent) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA/.test(navigator.userAgent);
+      if(!safari){
+        $("instmsg").textContent="Ouvre ce site dans Safari pour installer l'application.";
+        steps.innerHTML="Apple n'autorise l'ajout à l'écran d'accueil que depuis <b>Safari</b>.<br>"+
+          "افتح هذا الرابط في <b>سفاري</b> للتثبيت.<br>Open this page in <b>Safari</b> to install.";
+      } else {
+        $("instmsg").textContent="Sur iPhone / iPad (Safari) :";
+        steps.innerHTML="1. Appuie sur <b>Partager</b> (carré avec une flèche ↑).<br>"+
+          "2. Choisis <b>« Sur l'écran d'accueil »</b>, puis <b>Ajouter</b>.<br><br>"+
+          "عربي : اضغط <b>مشاركة</b> ثم <b>إضافة إلى الشاشة الرئيسية</b>.<br>"+
+          "EN : Tap <b>Share</b> → <b>Add to Home Screen</b> → <b>Add</b>.<br><br>"+
+          "L'icône Dilan TV apparaîtra et l'app s'ouvrira en plein écran.";
+      }
       now.style.display="none";
     } else {
       $("instmsg").textContent="Installe Dilan TV comme une application :";
@@ -599,6 +618,24 @@
     if(!c || Date.now()-w>3600000){ fetch('https://api.aladhan.com/v1/timingsByCity?method=3&city=Alger&country=Algeria').then(function(r){return r.json();}).then(function(j){ localStorage.setItem('prayer_json',JSON.stringify(j)); localStorage.setItem('prayer_t',String(Date.now())); renderPrayer(j); }).catch(function(){}); }
   }
   setTimeout(loadPrayer,400);
+})();
+</script>
+<div id="rotate">
+  <div class="ph"></div>
+  <div class="t1">Veuillez tourner votre appareil en mode paysage</div>
+  <div class="t2">يرجى تدوير الجهاز إلى الوضع الأفقي<br>Please rotate your device to landscape</div>
+</div>
+<script>
+(function(){
+  function upd(){
+    var portrait = window.innerHeight > window.innerWidth;
+    var phone = Math.min(window.innerWidth, window.innerHeight) < 620;
+    var el = document.getElementById('rotate');
+    if (portrait && phone) el.classList.add('on'); else el.classList.remove('on');
+  }
+  window.addEventListener('resize', upd);
+  window.addEventListener('orientationchange', function(){ setTimeout(upd, 350); });
+  upd();
 })();
 </script>
 </body>
