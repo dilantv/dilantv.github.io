@@ -578,13 +578,15 @@
     var t=j.data.timings; var n=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
     var hj=""; try{ var hh=j.data.date.hijri; hj=hh.day+" "+(hh.month&&hh.month.en?hh.month.en:"")+" "+hh.year+" H"; }catch(e){}
     var box="flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px";
+    var boxSm="flex:0 0 auto;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px 12px;text-align:center";
     var rows="";
     for(var i=0;i<5;i++){ var tm=String(t[n[i]]).replace(/\s.*$/,'');
-      rows+="<div style='display:flex;justify-content:space-between;padding:3px 0;font-size:13px'><span>"+n[i]+"</span><b style='color:var(--a1)'>"+tm+"</b></div>"; }
+      var sep=i>0?"border-top:1px solid var(--line);":"";
+      rows+="<div style='display:flex;justify-content:space-between;padding:6px 2px;font-size:13px;"+sep+"'><span>"+n[i]+"</span><b style='color:var(--a1)'>"+tm+"</b></div>"; }
     document.getElementById('prayer').innerHTML =
-      "<div style='"+box+"'><div style='text-align:center;font-size:19px;color:var(--a2)'>السَّلَامُ عَلَيْكُمْ</div>"+
-      "<div style='text-align:center;font-size:11px;color:var(--muted);margin-top:6px'>Bienvenue sur Dilan TV"+(hj?" · "+hj:"")+"</div></div>"+
-      "<div style='"+box+"'><div style='text-align:center;font-size:10px;color:var(--a1);letter-spacing:.1em;margin-bottom:4px'>HORAIRES DE PRIÈRE</div>"+rows+"</div>";
+      "<div style='"+boxSm+"'><div style='font-size:15px;color:var(--a2)'>السَّلَامُ عَلَيْكُمْ</div>"+
+      "<div style='font-size:10px;color:var(--muted);margin-top:4px'>Dilan TV"+(hj?" · "+hj:"")+"</div></div>"+
+      "<div style='"+box+"'><div style='text-align:center;font-size:10px;color:var(--a1);letter-spacing:.1em;margin-bottom:2px'>HORAIRES DE PRIÈRE</div>"+rows+"</div>";
   }catch(e){} }
   function loadPrayer(){ var el=document.getElementById('prayer'); if(!el) return; var c=localStorage.getItem('prayer_json'); var w=parseInt(localStorage.getItem('prayer_t')||'0',10);
     if(c){ try{renderPrayer(JSON.parse(c));}catch(e){} }
