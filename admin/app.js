@@ -305,6 +305,7 @@ async function addPlaylist() {
 /* ---------- sources ---------- */
 async function loadSources() {
   loadAgg();
+  loadRec();
   const el = $("#sources"); el.innerHTML = skel();
   const d = await api("/api/iptv/sources");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
@@ -375,30 +376,52 @@ async function catalogLoad(page) {
 let CHM = null;
 async function openChannelMgr(id) { openModal("Gérer la chaîne", `<div id="chm">${skel(3)}</div>`, () => closeModal(), "Fermer"); chmLoad(id); }
 async function chmLoad(id) {
-  const d = await api("/api/aggregator/channel?id=" + id);
+  const d = await api("/api/aggregator/card?id=" + id);
   const el = $("#chm"); if (!el) return;
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
-  const byUrl = {}; (d.sources || []).forEach(s => byUrl[s.url] = s.server_id);
-  const backups = (d.backups || []).map(b => byUrl[b.url]).filter(x => x != null);
-  CHM = { id, data: d, backups };
+  CHM = { id, data: d, backups: (d.backups || []).map(b => b.server_id).filter(x => x) };
   renderCHM();
 }
 function renderCHM() {
-  const d = CHM.data, id = CHM.id, prim = d.channel.url;
-  let h = `<div class="row" style="justify-content:space-between"><strong>${esc(d.channel.name)}</strong><span class="small muted">ID ${id}</span></div>` +
-    `<p class="small muted" style="margin:8px 0 10px">PRIMARY : serveur <b>${d.primary_server ? esc(d.primary_server.name) : "—"}</b></p>` +
-    `<table><thead><tr><th>Serveur</th><th>Rôle</th><th>Santé</th><th>URL (masquée)</th><th></th></tr></thead><tbody>` +
-    (d.sources || []).map(s => `<tr><td>${esc(s.name)}</td><td>${roleBadge(s.role)}</td><td>${statusBadge(s.health)}</td><td class="tr small">${esc((s.url || "").slice(0, 40))}</td><td class="r nowrap">${s.url === prim ? badge("primary", "ok") : `<button class="btn sm" onclick="chmSetPrimary(${s.server_id})">Définir primary</button>`}</td></tr>`).join("") +
-    `</tbody></table>`;
-  h += `<h3 style="margin-top:16px">Secours (ordre de priorité)</h3>`;
-  if (CHM.backups.length) {
-    h += `<table><thead><tr><th>Prio</th><th>Serveur</th><th></th></tr></thead><tbody>` +
-      CHM.backups.map((sid, i) => { const s = (d.sources || []).find(x => x.server_id === sid) || {}; return `<tr><td>${i + 1}</td><td>${esc(s.name || ("#" + sid))}</td><td class="r nowrap"><button class="btn sm" ${i === 0 ? "disabled" : ""} onclick="chmMove(${i},-1)">↑</button> <button class="btn sm" ${i === CHM.backups.length - 1 ? "disabled" : ""} onclick="chmMove(${i},1)">↓</button> <button class="btn sm danger" onclick="chmRemove(${i})">✕</button></td></tr>`; }).join("") + `</tbody></table>`;
-  } else h += empty("Aucun secours défini");
-  const avail = (d.sources || []).filter(s => s.url !== prim && CHM.backups.indexOf(s.server_id) < 0);
+  const d = CHM.data, id = CHM.id, ch = d.channel, ps = d.primary_server;
+  let h = `<div class="row" style="justify-content:space-between"><strong>${esc(ch.name)}</strong><span class="small muted">ID ${id}</span></div>
+    <div class="grid cols-2" style="margin-top:10px">
+      <div><h3>Master</h3>
+        <div class="kv"><span>Primary</span><b>${ps ? esc(ps.name) : "—"}${ps && ps.role ? " (" + esc(ps.role) + ")" : ""}</b></div>
+        <div class="kv"><span>Statut primary</span><b>${statusBadge(ch.primary_status)}</b></div>
+        <div class="kv"><span>EPG / tvg-id</span><b>${esc(ch.tvg_id || "—")}</b></div>
+        <div class="kv"><span>Catégorie</span><b>${esc(ch.category || "—")}</b></div></div>
+      <div><h3>Secours</h3>
+        <div class="kv"><span>Nombre</span><b>${d.backup_count || 0}</b></div>
+        ${(d.backups || []).slice(0, 6).map(b => `<div class="kv"><span>${esc(b.server || "?")}</span><b>${statusBadge(b.health || b.status)}</b></div>`).join("")}</div>
+    </div>
+    <div class="row" style="gap:8px;margin-top:12px;flex-wrap:wrap">
+      <button class="btn sm" onclick="chmFind()">Trouver des correspondances</button>
+      <button class="btn sm" onclick="chmAddVerified()">Ajouter les secours vérifiés</button>
+    </div>`;
+  h += `<h3 style="margin-top:16px">Sources (tous les serveurs)</h3><table><thead><tr><th>Serveur</th><th>Rôle</th><th>Santé</th><th>URL (masquée)</th><th></th></tr></thead><tbody>` +
+    (d.sources || []).map(s => `<tr><td>${esc(s.name)}</td><td>${roleBadge(s.role)}</td><td>${statusBadge(s.health)}</td><td class="tr small">${esc((s.url || "").slice(0, 40))}</td><td class="r nowrap">${s.is_primary ? badge("primary", "ok") : `<button class="btn sm" onclick="chmSetPrimary(${s.server_id})">Définir primary</button>`}</td></tr>`).join("") + `</tbody></table>`;
+  h += `<h3 style="margin-top:16px">Ordre des secours</h3>`;
+  if (CHM.backups.length) h += `<table><tbody>` + CHM.backups.map((sid, i) => { const s = (d.sources || []).find(x => x.server_id === sid) || {}; return `<tr><td>${i + 1}</td><td>${esc(s.name || ("#" + sid))}</td><td class="r nowrap"><button class="btn sm" ${i === 0 ? "disabled" : ""} onclick="chmMove(${i},-1)">↑</button> <button class="btn sm" ${i === CHM.backups.length - 1 ? "disabled" : ""} onclick="chmMove(${i},1)">↓</button> <button class="btn sm danger" onclick="chmRemove(${i})">✕</button></td></tr>`; }).join("") + `</tbody></table>`;
+  else h += empty("Aucun secours défini");
+  const avail = (d.sources || []).filter(s => !s.is_primary && CHM.backups.indexOf(s.server_id) < 0);
   if (avail.length) h += `<div class="row" style="margin-top:10px;gap:8px"><select id="chm-add">${avail.map(s => `<option value="${s.server_id}">${esc(s.name)}</option>`).join("")}</select><button class="btn primary" onclick="chmAdd()">Ajouter en secours</button></div>`;
+  h += `<div id="chm-find" style="margin-top:12px"></div>`;
   $("#chm").innerHTML = h;
 }
+async function chmFind() {
+  const el = $("#chm-find"); if (!el) return;
+  el.innerHTML = skel(2);
+  const d = await api("/api/aggregator/find?id=" + CHM.id);
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const rows = d.matches || [];
+  el.innerHTML = `<h3>Correspondances trouvées (${rows.length})</h3>` + (rows.length
+    ? `<table><thead><tr><th>Serveur</th><th>Importé</th><th>Nettoyé</th><th>Confiance</th><th></th></tr></thead><tbody>` +
+      rows.slice(0, 30).map(m => `<tr><td>#${m.server_id}</td><td class="small">${esc(m.name)}</td><td>${esc(m.cleaned)}</td><td>${Math.round(m.confidence * 100)}%</td><td class="r"><button class="btn sm" onclick="chmLink(${m.server_id},'${esc(String(m.stream_id))}')">Lier</button></td></tr>`).join("") + `</tbody></table>`
+    : empty("Aucune correspondance"));
+}
+async function chmLink(sid, streamId) { const d = await api("/api/aggregator/link", { method: "POST", body: JSON.stringify({ channel_id: CHM.id, server_id: sid, stream_id: streamId }) }); toast(d.ok ? "Lié comme secours" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); if (d.ok) chmLoad(CHM.id); }
+async function chmAddVerified() { const d = await api("/api/aggregator/backups", { method: "POST", body: JSON.stringify({ channel_id: CHM.id }) }); toast(d.ok ? ("+" + d.added + " secours vérifiés") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); if (d.ok) chmLoad(CHM.id); }
 async function chmApply(backups) { const d = await api("/api/aggregator/channel", { method: "POST", body: JSON.stringify({ channel_id: CHM.id, backup_server_ids: backups }) }); if (!d.ok) return toast(d.error || "Erreur", "bad"); await chmLoad(CHM.id); toast("Secours mis à jour", "ok"); }
 async function chmSetPrimary(sid) { const d = await api("/api/aggregator/channel", { method: "POST", body: JSON.stringify({ channel_id: CHM.id, primary_server_id: sid }) }); toast(d.ok ? "Primary mis à jour" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); if (d.ok) await chmLoad(CHM.id); }
 function chmAdd() { const v = parseInt($("#chm-add").value, 10); chmApply(CHM.backups.concat([v])); }
@@ -440,6 +463,61 @@ async function loadDups() {
     ((d.sample || []).length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Sources</th></tr></thead><tbody>` + d.sample.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${badge(r.srcs, "ok")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun doublon"));
   openModal("Doublons / recouvrements", body, () => closeModal(), "Fermer");
 }
+
+/* ---------- reconciliation (matching / review / corrections / rollback) ---------- */
+async function loadRec() {
+  const el = $("#rec-sum"); if (!el) return;
+  const d = await api("/api/aggregator/reconcile/history");
+  if (!d.ok) { el.textContent = d.error || ""; return; }
+  el.textContent = d.pending_reviews + " doublon(s) à revoir · " + d.pending_corrections + " correction(s) de nom en attente";
+}
+async function runReconcileAll() {
+  const d0 = await api("/api/aggregator/state"); if (!d0.ok) return toast("Erreur", "bad");
+  toast("Réconciliation en cours…");
+  for (const s of (d0.servers || []).filter(x => x.enabled)) {
+    let guard = 0, last = null;
+    do {
+      const r = await api("/api/aggregator/reconcile", { method: "POST", body: JSON.stringify({ server_id: s.id, limit: 300, reset: guard === 0 }) });
+      if (!r.ok) { toast(`#${s.id} : ${r.error || "échec"}`, "bad"); break; }
+      last = r; guard++;
+    } while (!last.done && guard < 400);
+    if (last) toast(`#${s.id} ${s.name} : ${last.matched} liés · ${last.created} créés · ${last.backups} secours · ${last.reviews} à revoir`, "ok");
+  }
+  loadAgg(); loadRec();
+}
+function openReviews() { openModal("Doublons possibles — revue manuelle", `<div id="rv">${skel(4)}</div>`, () => closeModal(), "Fermer"); rvLoad(); }
+async function rvLoad() {
+  const d = await api("/api/aggregator/review"); const el = $("#rv"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const rows = d.reviews || [];
+  el.innerHTML = rows.length ? `<div class="small muted">Confirmer = ajouter comme secours au master. Différent = garder séparé (jamais fusionné automatiquement).</div>
+    <table><thead><tr><th>Importé</th><th>Conf.</th><th>Master candidat</th><th></th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td class="small">${esc(r.imported_name)}</td><td>${Math.round((r.confidence || 0) * 100)}%</td><td>${esc(r.candidate_name)}</td><td class="r nowrap"><button class="btn sm primary" onclick="rvAct(${r.id},'merge')">Fusionner</button> <button class="btn sm" onclick="rvAct(${r.id},'different')">Différent</button></td></tr>`).join("") + `</tbody></table>`
+    : empty("Aucune revue en attente");
+}
+async function rvAct(id, action) { const d = await api("/api/aggregator/review", { method: "POST", body: JSON.stringify({ id, action }) }); toast(d.ok ? "Traité" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); rvLoad(); loadRec(); }
+function openCorrections() { openModal("Corrections de noms (master)", `<div class="row" style="justify-content:space-between;align-items:center"><span class="small muted">Propositions pour les chaînes existantes — validation manuelle.</span><button class="btn sm" onclick="corrScan()">Scanner (400)</button></div><div id="cor" style="margin-top:10px">${skel(4)}</div>`, () => closeModal(), "Fermer"); corrLoad(); }
+async function corrLoad() {
+  const d = await api("/api/aggregator/corrections"); const el = $("#cor"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const rows = d.corrections || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>Actuel</th><th>Proposé</th><th></th></tr></thead><tbody>` +
+    rows.map(c => `<tr><td class="small">${esc(c.current_name)}</td><td><strong>${esc(c.proposed_name)}</strong></td><td class="r nowrap"><button class="btn sm primary" onclick="corrAct(${c.id},1)">Appliquer</button> <button class="btn sm" onclick="corrAct(${c.id},0)">Rejeter</button></td></tr>`).join("") + `</tbody></table>`
+    : empty("Aucune proposition (lancez « Scanner »)");
+}
+async function corrScan() { const d = await api("/api/aggregator/corrections", { method: "POST", body: JSON.stringify({ scan: true, limit: 400 }) }); toast(d.ok ? ("+" + d.proposed + " proposition(s)" + (d.done ? "" : " · relancez pour continuer")) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); corrLoad(); loadRec(); }
+async function corrAct(id, apply) { const d = await api("/api/aggregator/corrections", { method: "POST", body: JSON.stringify({ id, apply: !!apply }) }); toast(d.ok ? (apply ? "Nom corrigé" : "Rejeté") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); corrLoad(); loadRec(); }
+function openRollback() { openModal("Rollback — annuler une réconciliation", `<div id="rb">${skel(4)}</div>`, () => closeModal(), "Fermer"); rbLoad(); }
+async function rbLoad() {
+  const d = await api("/api/aggregator/reconcile/history"); const el = $("#rb"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const runs = (d.runs || []).filter(r => r.status !== "rolled_back");
+  el.innerHTML = runs.length ? `<div class="small muted">Annule les secours et chaînes créés par un run. Les masters ne sont jamais supprimés s'ils préexistaient.</div>
+    <table><thead><tr><th>Run</th><th>Serveur</th><th>Créés</th><th>Secours</th><th>Statut</th><th></th></tr></thead><tbody>` +
+    runs.map(r => `<tr><td>${r.id}</td><td>${esc(r.name || ("#" + r.server_id))}</td><td>${r.created || 0}</td><td>${r.backups || 0}</td><td>${statusBadge(r.status)}</td><td class="r"><button class="btn sm danger" onclick="rbAct(${r.id})">Rollback</button></td></tr>`).join("") + `</tbody></table>`
+    : empty("Aucun run annulable");
+}
+async function rbAct(id) { const d = await api("/api/aggregator/rollback", { method: "POST", body: JSON.stringify({ run_id: id }) }); toast(d.ok ? ("Rollback : -" + d.removed_backups + " secours, -" + d.removed_links + " liens, -" + d.removed_channels + " chaînes") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); rbLoad(); loadRec(); }
 
 /* ---------- servers ---------- */
 const ROLE_LABELS = { primary: "Primary", reserve: "Reserve", backup1: "Backup 1", backup2: "Backup 2", backup3: "Backup 3", backup4: "Backup 4", backup5: "Backup 5", disabled: "Disabled" };
