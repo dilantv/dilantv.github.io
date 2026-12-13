@@ -393,6 +393,13 @@ async function validateBackupsUI() {
   do { const d = await api("/api/aggregator/validate-backups", { method: "POST", body: JSON.stringify({ limit: 30 }) }); if (!d.ok) { toast(d.error || "échec", "bad"); break; } total += d.tested; guard++; if (d.tested === 0) break; } while (guard < 40);
   toast("Validation terminée · " + total + " URL testées", "ok"); loadAgg();
 }
+async function repointNow() {
+  if (!confirm("Repointer les chaînes vers la meilleure source disponible ? (ID et catégories conservés)")) return;
+  toast("Repoint des chaînes…");
+  const d = await api("/api/aggregator/repoint", { method: "POST", body: "{}" });
+  toast(d.ok ? ("Repoint : " + (d.repoint || 0) + " chaîne(s)" + (d.dead != null ? (" · " + d.dead + " sans source") : "")) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadAgg();
+}
 async function optimizeSpeedUI() {
   if (!confirm("Tester la vitesse des flux (primaire + secours) et prioriser les plus rapides ? Cela peut prendre du temps.")) return;
   toast("Optimisation vitesse…");
