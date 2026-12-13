@@ -355,10 +355,10 @@ async function aggStopServer(id) {
   toast(d.ok ? ("Serveur #" + id + " arrêté") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
   loadAgg();
 }
-async function loadAggDash() {
+async function loadAggDash(refresh) {
   const el = $("#dash-agg-stats"); if (!el) return;
   el.innerHTML = skel(4);
-  const d = await api("/api/aggregator/dashboard");
+  const d = await api("/api/aggregator/dashboard" + (refresh ? "?refresh=1" : ""));
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   el.innerHTML = kpi("Master chaînes", d.master.channels) + kpi("Catégories", d.master.categories) + kpi("Serveurs", d.servers, "", true) +
     kpi("Avec secours", d.with_backups) + kpi("Sans secours", d.without_backups) + kpi("URLs secours", d.backup_urls) +
