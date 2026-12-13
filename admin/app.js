@@ -290,6 +290,7 @@ async function addPlaylist() {
 
 /* ---------- sources ---------- */
 async function loadSources() {
+  loadAgg();
   const el = $("#sources"); el.innerHTML = skel();
   const d = await api("/api/iptv/sources");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
@@ -304,6 +305,60 @@ async function addSource() {
 }
 async function toggleSource(id, on) { const d = await api("/api/iptv/sources", { method: "PUT", body: JSON.stringify({ id, enabled: on }) }); toast(d.ok ? "Source " + (on ? "activée" : "désactivée") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); }
 function delSource(id) { confirmBox("Supprimer la source ?", async () => { const d = await api("/api/iptv/sources?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimée" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadSources(); }); }
+
+/* ---------- aggregator (unified catalog) ---------- */
+async function loadAgg() {
+  const k = $("#agg-kpis"), t = $("#agg-servers");
+  if (!k || !t) return;
+  k.innerHTML = skel(4); t.innerHTML = skel(3);
+  const d = await api("/api/aggregator/state");
+  if (!d.ok) { k.innerHTML = empty(d.error); t.innerHTML = ""; return; }
+  const T = d.totals || {};
+  k.innerHTML = kpi("Chaînes (toutes)", T.channels) + kpi("Unifiées", T.unified, null, true) + kpi("Liens serveurs", T.links) + kpi("Secours", T.backups);
+  t.innerHTML = `<table><thead><tr><th>ID</th><th>Serveur</th><th>Rôle</th><th>État</th><th>Synchro</th><th></th></tr></thead><tbody>` +
+    (d.servers || []).map(s => {
+      const sy = s.sync || {}, tot = sy.total || 0, cur = sy.cursor || 0, pct = tot ? Math.round(cur / tot * 100) : 0;
+      const prog = tot ? `<div class="small">${cur}/${tot} <span class="muted">(${pct}%)</span> ${sy.status === "done" ? badge("à jour", "ok") : badge(sy.status || "…")}</div>` : `<span class="muted small">jamais synchronisé</span>`;
+      return `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td>${statusBadge(s.status)}</td><td>${prog}${sy.channels ? ` <span class="small muted">+${sy.channels} chaînes</span>` : ""}</td>
+      <td class="r nowrap"><button class="btn sm primary" onclick="aggSyncOne(${s.id},this)" ${s.enabled ? "" : "disabled"}>Sync</button></td></tr>`;
+    }).join("") + `</tbody></table>`;
+}
+async function aggSyncOne(id, btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  const d = await api("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id }) });
+  toast(d.ok ? `Serveur ${id} : +${d.created || 0} chaînes, ${d.linked || 0} liens${d.partial ? " (partiel)" : ""}` : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  loadAgg();
+}
+async function aggSyncAll() {
+  const d = await api("/api/aggregator/state"); if (!d.ok) return toast(d.error || "Erreur", "bad");
+  const list = (d.servers || []).filter(s => s.enabled);
+  toast("Synchronisation de " + list.length + " serveur(s)…");
+  for (const s of list) {
+    const r = await api("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id }) });
+    toast(`#${s.id} ${s.name} : ${r.ok ? ("+" + (r.created || 0) + " chaînes") : (r.error || "échec")}`, r.ok ? "ok" : "bad");
+  }
+  loadAgg();
+}
+async function openUnified() {
+  openModal("Chaînes unifiées", `<div class="row" style="gap:8px"><input id="uni-q" placeholder="Rechercher…" oninput="uniFetch()" style="flex:1"><label class="check"><input type="checkbox" id="uni-multi" onchange="uniFetch()"> multi-sources</label></div><div id="uni-results" style="margin-top:10px">${skel(3)}</div>`, () => closeModal(), "Fermer");
+  uniFetch();
+}
+async function uniFetch() {
+  const q = $("#uni-q") ? $("#uni-q").value : "", multi = ($("#uni-multi") && $("#uni-multi").checked) ? "1" : "";
+  const d = await api("/api/aggregator/channels?" + new URLSearchParams({ q, multi, limit: 50 }));
+  const el = $("#uni-results"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.rows || []).length
+    ? `<div class="small muted">${d.total} résultat(s)</div><table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Sources</th><th>Secours</th></tr></thead><tbody>` +
+      d.rows.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${r.srcs > 1 ? badge(r.srcs + " src", "ok") : r.srcs}</td><td>${r.bks}</td></tr>`).join("") + `</tbody></table>`
+    : empty("Aucune chaîne");
+}
+async function loadDups() {
+  const d = await api("/api/aggregator/duplicates"); if (!d.ok) return toast(d.error || "Erreur", "bad");
+  const body = `<p class="small muted">${d.multiSource} chaîne(s) multi-sources · ${d.groups} groupe(s) de variantes</p>` +
+    ((d.sample || []).length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Sources</th></tr></thead><tbody>` + d.sample.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${badge(r.srcs, "ok")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun doublon"));
+  openModal("Doublons / recouvrements", body, () => closeModal(), "Fermer");
+}
 
 /* ---------- servers ---------- */
 async function loadServers() {

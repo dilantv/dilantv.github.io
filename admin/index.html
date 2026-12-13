@@ -158,7 +158,22 @@
 
       <!-- SOURCES -->
       <section id="tab-sources" class="tab hidden">
-        <div class="page-head"><div><h1>Sources IPTV</h1><p>Registre des sources M3U / Xtream.</p></div></div>
+        <div class="page-head"><div><h1>Sources IPTV</h1><p>Registre des sources M3U / Xtream et catalogue unifié.</p></div>
+          <button class="btn" onclick="loadAgg()">↻ Actualiser</button></div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">Catalogue unifié (6 serveurs)</h3>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn" onclick="openUnified()">Chaînes unifiées</button>
+              <button class="btn" onclick="loadDups()">Doublons</button>
+              <button class="btn primary" onclick="aggSyncAll()">⇄ Synchroniser tous les serveurs</button>
+            </div>
+          </div>
+          <div class="kpis" id="agg-kpis" style="margin-top:12px"></div>
+          <div class="table-wrap" id="agg-servers" style="margin-top:8px"></div>
+        </div>
+
         <div class="card"><h3>Ajouter une source</h3>
           <div class="row"><input id="s-name" placeholder="nom"><input id="s-url" placeholder="https://…/playlist.m3u">
             <button class="btn primary" onclick="addSource()">Ajouter</button></div></div>
