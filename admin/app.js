@@ -44,8 +44,8 @@ function confirmBox(msg, onYes, danger = true) {
 async function raw(path, opts = {}) {
   opts.headers = Object.assign({ "content-type": "application/json" }, opts.headers || {});
   if (ACCESS) opts.headers.authorization = "Bearer " + ACCESS;
-  let r; try { r = await fetch(API + path, opts); } catch (e) { return { status: 0, body: { ok: false, error: "réseau: " + e.message } }; }
-  let j = {}; try { j = await r.json(); } catch {}
+  let r; try { r = await fetch(API + path, opts); } catch (e) { return { status: 0, body: { ok: false, error: "Service injoignable (réseau/CORS). Le backend est peut-être indisponible — quota D1 ou maintenance. Réessayez plus tard." } }; }
+  let j = {}; try { j = await r.json(); } catch { j = { ok: false, error: (r.status === 503 ? "Service indisponible (quota D1). Réessayez après minuit UTC ou passez D1 en plan payant." : ("HTTP " + r.status)) }; }
   return { status: r.status, body: j };
 }
 async function refresh() {
