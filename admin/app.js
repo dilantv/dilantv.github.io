@@ -317,8 +317,10 @@ async function loadAgg() {
   k.innerHTML = kpi("Chaînes (toutes)", T.channels) + kpi("Unifiées", T.unified, null, true) + kpi("Liens serveurs", T.links) + kpi("Secours", T.backups);
   t.innerHTML = `<table><thead><tr><th>ID</th><th>Serveur</th><th>Rôle</th><th>État</th><th>Synchro</th><th></th></tr></thead><tbody>` +
     (d.servers || []).map(s => {
-      const sy = s.sync || {}, tot = sy.total || 0, cur = sy.cursor || 0, pct = tot ? Math.round(cur / tot * 100) : 0;
-      const prog = tot ? `<div class="small">${cur}/${tot} <span class="muted">(${pct}%)</span> ${sy.status === "done" ? badge("à jour", "ok") : badge(sy.status || "…")}</div>` : `<span class="muted small">jamais synchronisé</span>`;
+      const sy = s.sync || {}, tot = sy.total || 0, done = sy.status === "done";
+      const cur = done ? tot : Math.min(sy.cursor || 0, tot);
+      const pct = done ? 100 : (tot ? Math.min(99, Math.round(cur / tot * 100)) : 0);
+      const prog = tot ? `<div class="small">${cur}/${tot} <span class="muted">(${pct}%)</span> ${done ? badge("à jour", "ok") : badge(sy.status || "…")}</div>` : `<span class="muted small">jamais synchronisé</span>`;
       return `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td>${statusBadge(s.status)}</td><td>${prog}${sy.channels ? ` <span class="small muted">+${sy.channels} chaînes</span>` : ""}</td>
       <td class="r nowrap"><button class="btn sm primary" onclick="aggSyncOne(${s.id},this)" ${s.enabled ? "" : "disabled"}>Sync</button></td></tr>`;
     }).join("") + `</tbody></table>`;
