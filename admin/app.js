@@ -393,6 +393,18 @@ async function validateBackupsUI() {
   do { const d = await api("/api/aggregator/validate-backups", { method: "POST", body: JSON.stringify({ limit: 30 }) }); if (!d.ok) { toast(d.error || "échec", "bad"); break; } total += d.tested; guard++; if (d.tested === 0) break; } while (guard < 40);
   toast("Validation terminée · " + total + " URL testées", "ok"); loadAgg();
 }
+async function optimizeSpeedUI() {
+  if (!confirm("Tester la vitesse des flux (primaire + secours) et prioriser les plus rapides ? Cela peut prendre du temps.")) return;
+  toast("Optimisation vitesse…");
+  let tested = 0, guard = 0, last = null;
+  do {
+    const d = await api("/api/aggregator/optimize-streams", { method: "POST", body: JSON.stringify({ limit: 60, reset: guard === 0 }) });
+    if (!d.ok) { toast(d.error || "échec", "bad"); break; }
+    last = d; tested += d.tested || 0; guard++;
+    if (guard % 5 === 0) toast("Vitesse : " + tested + " flux testés…");
+  } while (!last.done && guard < 900);
+  toast("Vitesse : " + tested + " flux testés" + (last && last.done ? " (terminé)" : " — relancez pour continuer"), "ok"); loadAgg();
+}
 async function generateMaster() { const d = await api("/api/aggregator/master-meta", { method: "POST", body: "{}" }); toast(d.ok ? ("Master : " + d.categories + " catégories · " + d.ordered + " ordre") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadAgg(); }
 async function exportPlaylist() {
   try {
