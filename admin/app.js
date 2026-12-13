@@ -328,17 +328,82 @@ async function loadAgg() {
   const d = await api("/api/aggregator/state");
   if (!d.ok) { k.innerHTML = empty(d.error); t.innerHTML = ""; return; }
   const T = d.totals || {};
-  k.innerHTML = kpi("Chaînes (toutes)", T.channels) + kpi("Unifiées", T.unified, null, true) + kpi("Liens serveurs", T.links) + kpi("Secours", T.backups);
-  t.innerHTML = `<table><thead><tr><th>ID</th><th>Serveur</th><th>Rôle</th><th>État</th><th>Synchro</th><th></th></tr></thead><tbody>` +
+  k.innerHTML = kpi("Chaînes (toutes)", T.channels) + kpi("Unifiées", T.unified, null, true) + kpi("Liens serveurs", T.links) + kpi("Secours", T.backups) + kpi("Primary", d.primary_server ? d.primary_server.name : "—");
+  const runs = d.runs || [];
+  t.innerHTML = `<table><thead><tr><th>ID</th><th>Serveur</th><th>Hôte</th><th>Rôle</th><th>État</th><th>Synchro</th><th></th></tr></thead><tbody>` +
     (d.servers || []).map(s => {
       const sy = s.sync || {}, tot = sy.total || 0, done = sy.status === "done";
       const cur = done ? tot : Math.min(sy.cursor || 0, tot);
       const pct = done ? 100 : (tot ? Math.min(99, Math.round(cur / tot * 100)) : 0);
       const prog = tot ? `<div class="small">${cur}/${tot} <span class="muted">(${pct}%)</span> ${done ? badge("à jour", "ok") : badge(sy.status || "…")}</div>` : `<span class="muted small">jamais synchronisé</span>`;
-      return `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td>${statusBadge(s.status)}</td><td>${prog}${sy.channels ? ` <span class="small muted">+${sy.channels} chaînes</span>` : ""}</td>
-      <td class="r nowrap"><button class="btn sm primary" onclick="aggSyncOne(${s.id},this)" ${s.enabled ? "" : "disabled"}>Sync</button></td></tr>`;
-    }).join("") + `</tbody></table>`;
+      return `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td class="small">${esc(s.host || "")}</td><td>${roleBadge(s.role)}</td><td>${statusBadge(s.status)}</td><td>${prog}</td>
+      <td class="r nowrap"><button class="btn sm" onclick="openServerCatalog(${s.id})">Catalogue</button> <button class="btn sm primary" onclick="aggSyncOne(${s.id},this)" ${s.enabled ? "" : "disabled"}>Sync</button> <button class="btn sm" onclick="aggStopServer(${s.id})" ${sy.status === "merging" ? "" : "disabled"}>Stop</button></td></tr>`;
+    }).join("") + `</tbody></table>` +
+    `<div style="margin-top:16px"><h3>Historique de synchronisation</h3>` +
+    (runs.length ? `<table><thead><tr><th>#</th><th>Serveur</th><th>Statut</th><th>Vues</th><th>Créées</th><th>Liens</th><th>Fin</th></tr></thead><tbody>` +
+      runs.map(r => `<tr><td>${r.id}</td><td>${esc(r.name || ("#" + r.server_id))}</td><td>${statusBadge(r.status)}</td><td>${r.seen}</td><td>${r.created}</td><td>${r.linked}</td><td class="small muted">${r.finished ? fmt(r.finished) : "—"}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun historique")) + `</div>`;
 }
+async function aggRepin() {
+  const d = await api("/api/aggregator/repin", { method: "POST", body: "{}" });
+  toast(d.ok ? `Primary épinglé sur ${d.primary_server.name} · ${d.updated} chaîne(s)` : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadAgg();
+}
+async function aggStopServer(id) {
+  const d = await api("/api/aggregator/stop", { method: "POST", body: JSON.stringify({ server_id: id }) });
+  toast(d.ok ? ("Serveur #" + id + " arrêté") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadAgg();
+}
+async function openServerCatalog(id) {
+  state.catSrv = { id, page: 1 };
+  openModal("Catalogue du serveur #" + id,
+    `<div class="row" style="gap:8px"><input id="cat-q" placeholder="Rechercher…" oninput="catalogLoad(1)" style="flex:1"><input id="cat-cat" placeholder="catégorie" oninput="catalogLoad(1)" style="max-width:150px"></div><div id="cat-res" style="margin-top:10px">${skel(4)}</div>`,
+    () => closeModal(), "Fermer");
+  catalogLoad(1);
+}
+async function catalogLoad(page) {
+  const id = state.catSrv.id; state.catSrv.page = page || 1;
+  const q = $("#cat-q") ? $("#cat-q").value.trim() : "", cat = $("#cat-cat") ? $("#cat-cat").value.trim() : "";
+  const d = await api("/api/aggregator/catalog?" + new URLSearchParams({ server_id: id, q, category: cat, page: state.catSrv.page, limit: 40 }));
+  const el = $("#cat-res"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const pages = Math.max(1, Math.ceil(d.total / 40));
+  el.innerHTML = `<div class="small muted">${esc(d.server.name)} · ${d.total} chaîne(s) · ${(d.categories || []).length} catégories · ${d.state ? ("état " + (d.state.status || "—")) : ""}</div>
+    <table><thead><tr><th>#</th><th>Nom</th><th>Catégorie</th><th>Qualité</th><th>EPG</th><th>Lié</th><th></th></tr></thead><tbody>` +
+    (d.rows || []).map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${esc(r.quality || "—")}</td><td class="small">${esc(r.tvg_id || "—")}</td><td>${r.matched ? badge(r.sources + " src", "ok") : badge("non")}</td><td class="r">${r.channel_id ? `<button class="btn sm" onclick="openChannelMgr(${r.channel_id})">Gérer</button>` : ""}</td></tr>`).join("") +
+    `</tbody></table><div class="pager"><span>page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="catalogLoad(${d.page - 1})">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="catalogLoad(${d.page + 1})">›</button></div>`;
+}
+let CHM = null;
+async function openChannelMgr(id) { openModal("Gérer la chaîne", `<div id="chm">${skel(3)}</div>`, () => closeModal(), "Fermer"); chmLoad(id); }
+async function chmLoad(id) {
+  const d = await api("/api/aggregator/channel?id=" + id);
+  const el = $("#chm"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const byUrl = {}; (d.sources || []).forEach(s => byUrl[s.url] = s.server_id);
+  const backups = (d.backups || []).map(b => byUrl[b.url]).filter(x => x != null);
+  CHM = { id, data: d, backups };
+  renderCHM();
+}
+function renderCHM() {
+  const d = CHM.data, id = CHM.id, prim = d.channel.url;
+  let h = `<div class="row" style="justify-content:space-between"><strong>${esc(d.channel.name)}</strong><span class="small muted">ID ${id}</span></div>` +
+    `<p class="small muted" style="margin:8px 0 10px">PRIMARY : serveur <b>${d.primary_server ? esc(d.primary_server.name) : "—"}</b></p>` +
+    `<table><thead><tr><th>Serveur</th><th>Rôle</th><th>Santé</th><th>URL (masquée)</th><th></th></tr></thead><tbody>` +
+    (d.sources || []).map(s => `<tr><td>${esc(s.name)}</td><td>${roleBadge(s.role)}</td><td>${statusBadge(s.health)}</td><td class="tr small">${esc((s.url || "").slice(0, 40))}</td><td class="r nowrap">${s.url === prim ? badge("primary", "ok") : `<button class="btn sm" onclick="chmSetPrimary(${s.server_id})">Définir primary</button>`}</td></tr>`).join("") +
+    `</tbody></table>`;
+  h += `<h3 style="margin-top:16px">Secours (ordre de priorité)</h3>`;
+  if (CHM.backups.length) {
+    h += `<table><thead><tr><th>Prio</th><th>Serveur</th><th></th></tr></thead><tbody>` +
+      CHM.backups.map((sid, i) => { const s = (d.sources || []).find(x => x.server_id === sid) || {}; return `<tr><td>${i + 1}</td><td>${esc(s.name || ("#" + sid))}</td><td class="r nowrap"><button class="btn sm" ${i === 0 ? "disabled" : ""} onclick="chmMove(${i},-1)">↑</button> <button class="btn sm" ${i === CHM.backups.length - 1 ? "disabled" : ""} onclick="chmMove(${i},1)">↓</button> <button class="btn sm danger" onclick="chmRemove(${i})">✕</button></td></tr>`; }).join("") + `</tbody></table>`;
+  } else h += empty("Aucun secours défini");
+  const avail = (d.sources || []).filter(s => s.url !== prim && CHM.backups.indexOf(s.server_id) < 0);
+  if (avail.length) h += `<div class="row" style="margin-top:10px;gap:8px"><select id="chm-add">${avail.map(s => `<option value="${s.server_id}">${esc(s.name)}</option>`).join("")}</select><button class="btn primary" onclick="chmAdd()">Ajouter en secours</button></div>`;
+  $("#chm").innerHTML = h;
+}
+async function chmApply(backups) { const d = await api("/api/aggregator/channel", { method: "POST", body: JSON.stringify({ channel_id: CHM.id, backup_server_ids: backups }) }); if (!d.ok) return toast(d.error || "Erreur", "bad"); await chmLoad(CHM.id); toast("Secours mis à jour", "ok"); }
+async function chmSetPrimary(sid) { const d = await api("/api/aggregator/channel", { method: "POST", body: JSON.stringify({ channel_id: CHM.id, primary_server_id: sid }) }); toast(d.ok ? "Primary mis à jour" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); if (d.ok) await chmLoad(CHM.id); }
+function chmAdd() { const v = parseInt($("#chm-add").value, 10); chmApply(CHM.backups.concat([v])); }
+function chmRemove(i) { const b = CHM.backups.slice(); b.splice(i, 1); chmApply(b); }
+function chmMove(i, d) { const b = CHM.backups.slice(); const j = i + d; if (j < 0 || j >= b.length) return; const t = b[i]; b[i] = b[j]; b[j] = t; chmApply(b); }
 async function aggSyncOne(id, btn) {
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
   const d = await api("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id }) });
@@ -365,8 +430,8 @@ async function uniFetch() {
   const el = $("#uni-results"); if (!el) return;
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   el.innerHTML = (d.rows || []).length
-    ? `<div class="small muted">${d.total} résultat(s)</div><table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Sources</th><th>Secours</th></tr></thead><tbody>` +
-      d.rows.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${r.srcs > 1 ? badge(r.srcs + " src", "ok") : r.srcs}</td><td>${r.bks}</td></tr>`).join("") + `</tbody></table>`
+    ? `<div class="small muted">${d.total} résultat(s)</div><table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Sources</th><th>Secours</th><th></th></tr></thead><tbody>` +
+      d.rows.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${r.srcs > 1 ? badge(r.srcs + " src", "ok") : r.srcs}</td><td>${r.bks}</td><td class="r"><button class="btn sm" onclick="openChannelMgr(${r.id})">Gérer</button></td></tr>`).join("") + `</tbody></table>`
     : empty("Aucune chaîne");
 }
 async function loadDups() {
