@@ -183,10 +183,15 @@
 
       <!-- SERVERS -->
       <section id="tab-servers" class="tab hidden">
-        <div class="page-head"><div><h1>Serveurs</h1><p>Connexions IPTV, état et tests.</p></div>
-          <button class="btn primary" onclick="openServerModal()">+ Serveur</button></div>
+        <div class="page-head"><div><h1>Serveurs</h1><p>Connexions IPTV, diagnostics réseau, rôles et Smart Mode.</p></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap">
+            <button class="btn" onclick="serversSmartSet('manual')">Mode manuel</button>
+            <button class="btn" onclick="serversSmartSet('smart')">Optimiser (Smart)</button>
+            <button class="btn primary" onclick="openServerModal()">+ Serveur</button>
+          </div></div>
         <div class="card"><div class="kpis" id="servers-sum"></div></div>
         <div class="card"><div class="table-wrap" id="servers"></div></div>
+        <div class="card"><h3>Rôles &amp; Smart Mode</h3><div class="table-wrap" id="servers-rank"></div></div>
       </section>
 
       <!-- MONITORING -->

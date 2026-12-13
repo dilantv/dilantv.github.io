@@ -377,24 +377,37 @@ async function loadDups() {
 }
 
 /* ---------- servers ---------- */
+const ROLE_LABELS = { primary: "Primary", reserve: "Reserve", backup1: "Backup 1", backup2: "Backup 2", backup3: "Backup 3", backup4: "Backup 4", backup5: "Backup 5", disabled: "Disabled" };
+function roleBadge(r) { const k = r === "primary" ? "ok" : (String(r).startsWith("backup") ? "info" : (r === "disabled" ? "bad" : "")); return badge(ROLE_LABELS[r] || r, k); }
+function hostOf(u) { try { const p = new URL(u); return p.hostname + (p.port ? ":" + p.port : ""); } catch { return (u || "").slice(0, 32); } }
+function spark(vals) { if (!vals || !vals.length) return empty("Pas encore d'historique"); const max = Math.max.apply(null, vals.concat([1])); return '<div class="spark">' + vals.map(v => `<span style="height:${Math.max(3, Math.round((v || 0) / max * 100))}%" title="${v || 0} ms"></span>`).join("") + '</div>'; }
 async function loadServers() {
-  const el = $("#servers"), sum = $("#servers-sum");
-  el.innerHTML = skel(); sum.innerHTML = "";
-  const d = await api("/api/servers");
+  const el = $("#servers"), sum = $("#servers-sum"), rank = $("#servers-rank");
+  el.innerHTML = skel(); sum.innerHTML = ""; if (rank) rank.innerHTML = skel(3);
+  const [d, r] = await Promise.all([api("/api/servers"), api("/api/servers/roles")]);
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const sv = d.servers || [];
   state.sv = {}; sv.forEach(s => state.sv[s.id] = s);
+  const scores = {}; (r.ok ? (r.servers || []) : []).forEach(x => scores[x.id] = x);
   const working = sv.filter(s => (s.last_status || "").toUpperCase() === "WORKING").length;
   const off = sv.filter(s => (s.last_status || "").toUpperCase() === "OFFLINE").length;
-  sum.innerHTML = kpi("Serveurs", sv.length, "", true) + kpi("En ligne", working, "") + kpi("Hors ligne", off, "");
-  el.innerHTML = sv.length ? `<table><thead><tr><th>Nom</th><th>Rôle</th><th>URL</th><th>Statut</th><th>Latence</th><th>Dernier test</th><th></th></tr></thead><tbody>` +
-    sv.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td class="tr" title="${esc(s.url)}">${esc((s.url || "").slice(0, 48))}</td><td>${statusBadge(s.last_status)}</td><td>${s.latency_ms || 0} ms</td><td class="small muted">${ago(s.last_check)}</td><td class="r nowrap"><button class="btn sm" onclick="testServer(${s.id}, this)">Tester</button> <button class="btn sm" onclick="editServerById(${s.id})">Éditer</button> <button class="btn sm danger" onclick="delServer(${s.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun serveur");
+  const authf = sv.filter(s => (s.last_status || "").toUpperCase() === "AUTH_FAIL").length;
+  sum.innerHTML = kpi("Serveurs", sv.length, "", true) + kpi("En ligne", working, "") + kpi("Hors ligne", off, "") + kpi("Auth refusée", authf, "");
+  el.innerHTML = sv.length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Rôle</th><th>Hôte</th><th>Statut</th><th>Score</th><th>Latence</th><th>Test</th><th></th></tr></thead><tbody>` +
+    sv.map(s => { const sc = scores[s.id] || {}; return `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${roleBadge(s.role)}${sc.locked ? ' <span title="position verrouillée">🔒</span>' : ""}</td><td class="small">${esc(hostOf(s.url))}</td><td>${statusBadge(s.last_status)}</td><td>${sc.score != null ? "<b>" + sc.score + "</b>" : "—"}</td><td>${s.latency_ms || 0} ms</td><td class="small muted">${ago(s.last_check)}</td><td class="r nowrap"><button class="btn sm" onclick="openServerDetails(${s.id})">Détails</button> <button class="btn sm" onclick="diagServer(${s.id}, this)">Diag</button> <button class="btn sm" onclick="editServerById(${s.id})">Éditer</button> <button class="btn sm" onclick="serverLock(${s.id}, ${sc.locked ? 0 : 1})" title="verrouiller la position">${sc.locked ? "🔓" : "🔒"}</button> <button class="btn sm danger" onclick="delServer(${s.id})">✕</button></td></tr>`; }).join("") + `</tbody></table>` : empty("Aucun serveur");
+  if (rank) {
+    const rk = (r.ok ? (r.ranking || []) : []);
+    rank.innerHTML = (r.mode === "smart" ? badge("Smart Mode actif", "ok") : badge("Mode manuel")) +
+      `<div class="small muted" style="margin:8px 0">Classement des serveurs secondaires par performance mesurée (latence API, fiabilité, santé des flux). Le PRIMARY n'est jamais modifié.</div>` +
+      (rk.length ? `<table><thead><tr><th>Rang</th><th>Serveur</th><th>Score</th><th>Fiabilité</th><th>API moy.</th><th>Rôle</th><th></th></tr></thead><tbody>` +
+        rk.map(s => `<tr><td>#${s.rank}</td><td>${esc(s.name)}</td><td><b>${s.score}</b></td><td>${s.reliability}%</td><td>${s.avg_api_ms} ms</td><td>${roleBadge(s.role)}</td><td class="r">${s.locked ? badge("verrouillé") : `<button class="btn sm" onclick="serverLock(${s.id},1)">Verrouiller</button>`}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun serveur secondaire"));
+  }
 }
 function serverForm(s = {}) {
-  const roles = ["primary", "backup1", "backup2", "reserve"];
+  const roles = ["primary", "reserve", "backup1", "backup2", "backup3", "backup4", "backup5", "disabled"];
   return `<label class="f">Nom</label><input id="srv-name" value="${esc(s.name || "")}">
     <label class="f">URL (player_api / m3u)</label><input id="srv-url" value="${esc(s.url || "")}" placeholder="http://host:8080/player_api.php?username=…">
-    <label class="f">Rôle</label><select id="srv-role">${roles.map(r => `<option ${s.role === r ? "selected" : ""}>${r}</option>`).join("")}</select>
+    <label class="f">Rôle</label><select id="srv-role">${roles.map(r => `<option value="${r}" ${(s.role || "reserve") === r ? "selected" : ""}>${ROLE_LABELS[r]}</option>`).join("")}</select>
     <label class="check" style="margin-top:12px"><input type="checkbox" id="srv-enabled" ${s.enabled === 0 ? "" : "checked"}> Activé</label>`;
 }
 function openServerModal() { openModal("Nouveau serveur", serverForm(), async () => {
@@ -404,13 +417,77 @@ function openServerModal() { openModal("Nouveau serveur", serverForm(), async ()
   if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Serveur ajouté", "ok"); closeModal(); loadServers();
 }, "Créer"); }
 function editServer(s) { openModal("Éditer le serveur", serverForm(s), async () => {
-  const body = { id: s.id, name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role: $("#srv-role").value, enabled: $("#srv-enabled").checked };
-  const d = await api("/api/servers", { method: "PUT", body: JSON.stringify(body) });
-  if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Enregistré", "ok"); closeModal(); loadServers();
+  const role = $("#srv-role").value;
+  const body = { id: s.id, name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role, enabled: role === "disabled" ? false : $("#srv-enabled").checked };
+  const save = async () => {
+    const d = await api("/api/servers", { method: "PUT", body: JSON.stringify(body) });
+    if (!d.ok) return toast(d.error || "Erreur", "bad");
+    toast(d.demoted && d.demoted.length ? ("Enregistré · ancien primary rétrogradé (#" + d.demoted.join(",#") + ")") : "Enregistré", "ok");
+    closeModal(); loadServers();
+  };
+  if (role === "primary" && s.role !== "primary") confirmBox("Définir « " + s.name + " » comme serveur PRIMARY ?\nLe primary actuel sera rétrogradé en Reserve.", save, false);
+  else await save();
 }, "Enregistrer"); }
 function editServerById(id) { const s = state.sv && state.sv[id]; if (s) editServer(s); }
 function delServer(id) { confirmBox("Supprimer ce serveur ?", async () => { const d = await api("/api/servers?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadServers(); }); }
 async function testServer(id, btn) { if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; } const d = await api("/api/servers/test", { method: "POST", body: JSON.stringify({ id }) }); toast(d.ok ? ("Test: " + d.status + " · " + d.ms + " ms") : (d.error || "Échec"), d.ok ? (d.status === "WORKING" ? "ok" : "bad") : "bad"); loadServers(); }
+
+/* ---------- server diagnostics + details (Phase 3) ---------- */
+async function diagServer(id, btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  const d = await api("/api/servers/diag", { method: "POST", body: JSON.stringify({ id }) });
+  toast(d.ok ? ("#" + id + " : " + d.status + " · DNS " + d.dns.ms + "ms · API " + d.api.ms + "ms · " + d.total_ms + "ms") : (d.error || "Échec"), d.ok ? (d.status === "WORKING" ? "ok" : "bad") : "bad");
+  loadServers();
+  if (!$("#modal").classList.contains("hidden")) serverDetails(id);
+}
+function openServerDetails(id) { openModal("Détails serveur", "<div id='srv-det'>" + skel(4) + "</div>", () => closeModal(), "Fermer"); serverDetails(id); }
+async function serverDetails(id) {
+  const d = await api("/api/servers/diag?id=" + id);
+  const el = $("#srv-det"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const m = d.latest || {}, ag = d.aggregates || {}, cat = d.catalog || {}, st = d.streams || {};
+  el.innerHTML =
+    `<div class="row" style="justify-content:space-between;gap:8px;align-items:center"><strong>${esc(d.server.name)}</strong>
+      <button class="btn sm primary" onclick="diagServer(${id}, this)">Lancer un diagnostic</button></div>
+     <div class="grid cols-2" style="margin-top:12px">
+       <div><h3>Général</h3>
+         <div class="kv"><span>Rôle</span><b>${esc(ROLE_LABELS[d.server.role] || d.server.role)}</b></div>
+         <div class="kv"><span>Actif</span><b>${d.server.enabled ? "oui" : "non"}</b></div>
+         <div class="kv"><span>URL</span><b class="small">${esc(d.server.url)}</b></div></div>
+       <div><h3>Réseau (dernière mesure)</h3>
+         <div class="kv"><span>DNS</span><b>${m.dns_ms || 0} ms</b></div>
+         <div class="kv"><span>IP</span><b>${esc(m.ip || "—")}</b></div>
+         <div class="kv"><span>HTTP</span><b>${m.http_ms || 0} ms (${m.http_status || 0})</b></div>
+         <div class="kv"><span>API</span><b>${m.api_ms || 0} ms</b></div>
+         <div class="kv"><span>Total</span><b>${m.total_ms || 0} ms</b></div>
+         <div class="kv"><span>Min / Moy / Max</span><b>${ag.min_ms || 0} / ${Math.round(ag.avg_ms || 0)} / ${ag.max_ms || 0} ms</b></div>
+         <div class="kv"><span>Auth</span><b>${m.auth === 1 ? "OK" : (m.auth === 0 ? "refusée" : "—")}</b></div>
+         <div class="kv"><span>Fiabilité</span><b>${d.reliability || 0}%</b></div></div>
+     </div>
+     <div class="grid cols-2" style="margin-top:12px">
+       <div><h3>Catalogue IPTV</h3>
+         <div class="kv"><span>Chaînes</span><b>${cat.total || 0}</b></div>
+         <div class="kv"><span>Catégories</span><b>${cat.categories || 0}</b></div>
+         <div class="kv"><span>Dernière synchro</span><b>${cat.last_sync ? fmt(cat.last_sync) : "—"}</b></div></div>
+       <div><h3>Streams</h3>
+         <div class="kv"><span>OK</span><b>${st.ok || 0}</b></div>
+         <div class="kv"><span>En échec</span><b>${st.fail || 0}</b></div>
+         <div class="kv"><span>Liens</span><b>${st.n || 0}</b></div></div>
+     </div>
+     <div style="margin-top:12px"><h3>Historique API (ms)</h3>${spark((d.history || []).map(h => h.api_ms))}</div>`;
+}
+
+/* ---------- roles + Smart Mode (Phase 4) ---------- */
+async function serversSmartSet(mode) {
+  const d = await api("/api/servers/optimize", { method: "POST", body: JSON.stringify({ mode }) });
+  toast(d.ok ? (d.message || ("Mode " + mode + (d.changed ? " · " + d.changed + " rôle(s) ajusté(s)" : ""))) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadServers();
+}
+async function serverLock(id, locked) {
+  const d = await api("/api/servers/lock", { method: "POST", body: JSON.stringify({ id, locked: !!locked }) });
+  toast(d.ok ? (locked ? "Position verrouillée" : "Position déverrouillée") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadServers();
+}
 
 /* ---------- monitoring ---------- */
 async function loadMonitoring() {
