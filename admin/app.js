@@ -6,7 +6,7 @@ let ME = null;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const state = { ch: { q: "", cat: "", page: 1, rows: [] }, mv: { q: "", cat: "", page: 1 }, sr: { q: "", cat: "", page: 1 } };
+const state = { ch: { q: "", cat: "", page: 1, rows: [] }, mv: { q: "", cat: "", page: 1 }, sr: { q: "", cat: "", page: 1 }, cat: { dup: [], aliases: [] } };
 const PER = 25;
 
 /* ---------- utils ---------- */
@@ -196,6 +196,38 @@ function editChannel(c) {
 }
 function editChannelById(id) { const c = state.ch.byId && state.ch.byId[id]; if (c) editChannel(c); }
 function delChannel(id) { confirmBox("Supprimer cette chaîne ?", async () => { const d = await api("/api/channels?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimée" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); chFetch(); }); }
+
+/* ---------- catégories / doublons ---------- */
+async function openCategories() {
+  openModal("Catégories & doublons", "<div id='catpane'>" + skel(3) + "</div>", () => closeModal(), "Fermer");
+  const d = await api("/api/categories");
+  const pane = $("#catpane");
+  if (!pane) return;
+  if (!d.ok) { pane.innerHTML = empty(d.error || "erreur"); return; }
+  const dup = d.duplicates || [];
+  state.cat.dup = dup;
+  const head = `<p class="small muted">${d.total} chaînes · ${(d.categories || []).length} catégories · <strong>${dup.length}</strong> groupe(s) de doublons (même nom, casse/accents différents).</p>`;
+  const body = dup.length ? dup.map((g, i) => {
+    const canon = g.items[0], alts = g.items.slice(1);
+    return `<div class="alert" style="margin:8px 0"><div style="flex:1">
+        <div class="t">Garder : ${esc(canon.category)} <span class="badge ok">${canon.n}</span></div>
+        <div class="small muted">Fusionner → ${alts.map(x => esc(x.category) + " (" + x.n + ")").join(", ")}</div>
+      </div><button class="btn sm" onclick="mergeDupGroup(${i})">Fusionner</button></div>`;
+  }).join("") : empty("Aucun doublon détecté 🎉");
+  const allBtn = dup.length ? `<div style="margin-top:12px"><button class="btn primary" onclick="mergeAllDups()">Fusionner tous les doublons</button></div>` : "";
+  pane.innerHTML = head + body + allBtn;
+}
+async function mergeDupGroup(i) {
+  const g = (state.cat.dup || [])[i]; if (!g) return;
+  const canon = g.items[0].category;
+  await doMerge(g.items.slice(1).map(x => ({ from: x.category, to: canon })), false);
+}
+async function mergeAllDups() { await doMerge([], true); }
+async function doMerge(mappings, applyDetected) {
+  const d = await api("/api/categories/merge", { method: "POST", body: JSON.stringify({ scope: "channels", mappings, applyDetected: !!applyDetected }) });
+  toast(d.ok ? ("Fusion OK · " + d.moved + " chaîne(s) déplacée(s)") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) { chCatsLoaded = false; openCategories(); }
+}
 
 /* ---------- movies ---------- */
 function mvSearch() { state.mv.q = $("#mv-q").value.trim(); state.mv.cat = $("#mv-cat").value.trim(); state.mv.page = 1; mvFetch(); }

@@ -111,7 +111,10 @@
       <!-- CHANNELS -->
       <section id="tab-channels" class="tab hidden">
         <div class="page-head"><div><h1>Chaînes</h1><p>Live — ajout, édition, activation.</p></div>
-          <button class="btn primary" onclick="openChannelModal()">+ Nouvelle chaîne</button></div>
+          <div class="row" style="gap:8px">
+            <button class="btn" onclick="openCategories()">🏷️ Catégories / doublons</button>
+            <button class="btn primary" onclick="openChannelModal()">+ Nouvelle chaîne</button>
+          </div></div>
         <div class="card">
           <div class="toolbar"><input id="ch-q" placeholder="Rechercher par nom…" oninput="chSearch()">
             <select id="ch-cat" onchange="chSearch()"><option value="">Toutes catégories</option></select></div>
@@ -219,6 +222,15 @@
         <div class="page-head"><div><h1>AI Center</h1><p>Agents autonomes et approbations.</p></div>
           <button class="btn" onclick="loadAgents()">↻ Actualiser</button></div>
         <div class="card"><div class="table-wrap" id="agents"></div><p class="small muted" id="agentsum"></p></div>
+        <div class="card">
+          <h3>Modes des agents — que choisir ?</h3>
+          <div class="small" style="display:grid;gap:10px">
+            <div><span class="badge">monitor</span> <strong>Surveillance seule.</strong> L'agent observe, analyse et journalise. Il ne change <em>pas</em> la configuration (pas de bascule automatique). À choisir pour un premier test ou pour un agent qui ne fait que remonter des infos.</div>
+            <div><span class="badge warn">assisted</span> <strong>Assisté (recommandé).</strong> L'agent peut proposer des actions (ex. basculer une chaîne vers un flux de secours) mais elles restent en attente dans « Approbations en attente » jusqu'à votre validation. Rien n'est appliqué sans vous.</div>
+            <div><span class="badge bad">autonomous</span> <strong>Autonome.</strong> L'agent applique ses corrections tout seul, sans confirmation (ex. bascule de secours immédiate). À réserver aux agents de confiance.</div>
+            <p class="muted" style="margin:0">Note : aujourd'hui, ce réglage change réellement le comportement de l'agent <code>channel_intel</code> (bascule auto vs approbation). Les autres agents fonctionnent pareil quel que soit le mode.</p>
+          </div>
+        </div>
         <div class="grid cols-2">
           <div class="card"><h3>Approbations en attente</h3><div id="approvals"></div></div>
           <div class="card"><h3>Journal des agents</h3><div id="agentlogs" class="small"></div></div>
