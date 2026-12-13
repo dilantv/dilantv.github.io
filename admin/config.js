@@ -1,2 +1,2 @@
-// API Cloud permanente (GitHub Pages = origine differente)
-window.DILANTV_API = "https://dilantv-api.dilantv.workers.dev";
+// API directe (cPanel natif, sans Cloudflare)
+window.DILANTV_API = "https://ai.smtn.dz";
