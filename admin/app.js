@@ -544,14 +544,31 @@ async function rvLoad() {
     : empty("Aucune revue en attente");
 }
 async function rvAct(id, action) { const d = await api("/api/aggregator/review", { method: "POST", body: JSON.stringify({ id, action }) }); toast(d.ok ? "Traité" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); rvLoad(); loadRec(); }
-function openCorrections() { openModal("Corrections de noms (master)", `<div class="row" style="justify-content:space-between;align-items:center"><span class="small muted">Propositions pour les chaînes existantes — validation manuelle.</span><button class="btn sm" onclick="corrScan()">Scanner (400)</button></div><div id="cor" style="margin-top:10px">${skel(4)}</div>`, () => closeModal(), "Fermer"); corrLoad(); }
+function openCorrections() { openModal("Corrections de noms (master)", `<div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="small muted">Propositions pour les chaînes existantes — validation manuelle.</span><div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn sm" onclick="corrScan()">Scanner (400)</button><button class="btn sm" onclick="corrToggleAll()">Tout sélectionner</button><button class="btn sm primary" onclick="corrApplySelection(1)">Appliquer la sélection</button><button class="btn sm" onclick="corrApplySelection(0)">Rejeter la sélection</button><button class="btn sm" onclick="corrApplyAll(1)">Tout appliquer</button></div></div><div id="cor" style="margin-top:10px">${skel(4)}</div>`, () => closeModal(), "Fermer"); corrLoad(); }
 async function corrLoad() {
   const d = await api("/api/aggregator/corrections"); const el = $("#cor"); if (!el) return;
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.corrections || [];
-  el.innerHTML = rows.length ? `<table><thead><tr><th>Actuel</th><th>Proposé</th><th></th></tr></thead><tbody>` +
-    rows.map(c => `<tr><td class="small">${esc(c.current_name)}</td><td><strong>${esc(c.proposed_name)}</strong></td><td class="r nowrap"><button class="btn sm primary" onclick="corrAct(${c.id},1)">Appliquer</button> <button class="btn sm" onclick="corrAct(${c.id},0)">Rejeter</button></td></tr>`).join("") + `</tbody></table>`
+  el.innerHTML = rows.length ? `<div class="small muted">Cochez des lignes puis « Appliquer la sélection », ou « Tout appliquer » pour traiter toutes les propositions en attente.</div>
+    <table><thead><tr><th style="width:34px"><input type="checkbox" id="cor-head" onclick="corrToggleAll(this.checked)"></th><th>Actuel</th><th>Proposé</th><th></th></tr></thead><tbody>` +
+    rows.map(c => `<tr><td><input type="checkbox" class="cor-chk" value="${c.id}"></td><td class="small">${esc(c.current_name)}</td><td><strong>${esc(c.proposed_name)}</strong></td><td class="r nowrap"><button class="btn sm primary" onclick="corrAct(${c.id},1)">Appliquer</button> <button class="btn sm" onclick="corrAct(${c.id},0)">Rejeter</button></td></tr>`).join("") + `</tbody></table>`
     : empty("Aucune proposition (lancez « Scanner »)");
+}
+function corrToggleAll(checked) { const on = (checked === undefined) ? true : !!checked; document.querySelectorAll('.cor-chk').forEach(x => x.checked = on); const h = $("#cor-head"); if (h) h.checked = on; }
+async function corrApplySelection(apply) {
+  const ids = Array.from(document.querySelectorAll('.cor-chk:checked')).map(x => parseInt(x.value, 10)).filter(Boolean);
+  if (!ids.length) return toast("Aucune sélection : cochez des lignes ou « Tout sélectionner »", "bad");
+  toast((apply ? "Application" : "Rejet") + " de " + ids.length + " proposition(s)…");
+  const d = await api("/api/aggregator/corrections", { method: "POST", body: JSON.stringify({ ids, apply: !!apply }) });
+  toast(d.ok ? ((apply ? (d.applied || 0) + " nom(s) corrigé(s)" : (d.rejected || 0) + " rejeté(s)")) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  corrLoad(); loadRec();
+}
+async function corrApplyAll(apply) {
+  if (!confirm(apply ? "Appliquer TOUTES les corrections de noms en attente ?" : "Rejeter toutes les corrections en attente ?")) return;
+  toast("Traitement de toutes les propositions…");
+  const d = await api("/api/aggregator/corrections", { method: "POST", body: JSON.stringify({ all: true, apply: !!apply }) });
+  toast(d.ok ? ((apply ? (d.applied || 0) + " nom(s) corrigé(s)" : (d.rejected || 0) + " rejeté(s)")) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  corrLoad(); loadRec();
 }
 async function corrScan() { const d = await api("/api/aggregator/corrections", { method: "POST", body: JSON.stringify({ scan: true, limit: 400 }) }); toast(d.ok ? ("+" + d.proposed + " proposition(s)" + (d.done ? "" : " · relancez pour continuer")) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); corrLoad(); loadRec(); }
 async function corrAct(id, apply) { const d = await api("/api/aggregator/corrections", { method: "POST", body: JSON.stringify({ id, apply: !!apply }) }); toast(d.ok ? (apply ? "Nom corrigé" : "Rejeté") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); corrLoad(); loadRec(); }
