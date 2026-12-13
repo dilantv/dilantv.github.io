@@ -1,31 +1,40 @@
-// Dilan TV — Cloud Admin (frontend réel connecté à l'API Worker)
+/* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 let ACCESS = localStorage.getItem("dt_access") || "";
 let REFRESH = localStorage.getItem("dt_refresh") || "";
+let ME = null;
 
-const $ = (s) => document.querySelector(s);
-document.addEventListener("DOMContentLoaded", () => {
-  $("#apibase").textContent = API;
-  document.querySelectorAll("nav button").forEach((b) => b.onclick = () => tab(b.dataset.tab));
-  if (ACCESS) boot(); else showLogin();
-});
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+const state = { ch: { q: "", cat: "", page: 1, rows: [] }, mv: { q: "", cat: "", page: 1 }, sr: { q: "", cat: "", page: 1 } };
+const PER = 25;
 
-function showLogin() { $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); }
-function showApp() { $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden"); }
+/* ---------- utils ---------- */
+function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function fmt(t) { if (!t) return "—"; const d = new Date(t * 1000); return isNaN(d) ? "—" : d.toLocaleString(); }
+function ago(t) { if (!t) return "—"; const s = Math.floor(Date.now() / 1000) - t; if (s < 60) return "à l'instant"; const m = Math.floor(s / 60); if (m < 60) return m + " min"; const h = Math.floor(m / 60); if (h < 24) return h + " h"; return Math.floor(h / 24) + " j"; }
+function badge(txt, kind = "") { return `<span class="badge ${kind}">${esc(txt)}</span>`; }
+function statusBadge(s) { const v = String(s || "UNKNOWN").toUpperCase(); const k = v === "WORKING" || v === "OK" || v === "ACTIVE" || v === "ACTIF" ? "ok" : (v === "OFFLINE" || v === "DEAD" || v === "ERROR" || v === "EXPIRE" ? "bad" : (v === "SLOW" || v === "PENDING" || v === "BIENTOT" ? "warn" : "")); return badge(v, k); }
+function empty(msg) { return `<div class="empty"><div class="big">∅</div>${esc(msg || "Aucune donnée")}</div>`; }
+function skel(n = 5) { let h = ""; for (let i = 0; i < n; i++) h += `<div style="padding:10px 12px"><div class="skel" style="width:${60 + (i * 7) % 35}%"></div></div>`; return h; }
+function toast(msg, kind = "") { const t = document.createElement("div"); t.className = "toast " + kind; t.textContent = msg; $("#toasts").appendChild(t); setTimeout(() => { t.style.opacity = "0"; t.style.transition = ".3s"; setTimeout(() => t.remove(), 320); }, 3800); }
 
-async function boot() {
-  try {
-    const me = await api("/api/auth/me");
-    if (!me.ok) return logout();
-    $("#who").textContent = (me.user.email || "") + " (" + (me.user.role || "") + ")";
-    showApp(); tab("dash");
-  } catch { logout(); }
+let modalOk = null;
+function openModal(title, html, onOk, okLabel = "Valider") {
+  $("#modal-title").textContent = title; $("#modal-content").innerHTML = html;
+  $("#modal-ok").textContent = okLabel; modalOk = onOk; $("#modal").classList.remove("hidden");
+}
+function closeModal() { $("#modal").classList.add("hidden"); modalOk = null; }
+function confirmBox(msg, onYes, danger = true) {
+  openModal("Confirmation", `<p>${esc(msg)}</p>`, async () => { await onYes(); }, danger ? "Confirmer" : "OK");
+  if (danger) $("#modal-ok").classList.add("danger"); else $("#modal-ok").classList.remove("danger");
 }
 
+/* ---------- API ---------- */
 async function raw(path, opts = {}) {
   opts.headers = Object.assign({ "content-type": "application/json" }, opts.headers || {});
   if (ACCESS) opts.headers.authorization = "Bearer " + ACCESS;
-  const r = await fetch(API + path, opts);
+  let r; try { r = await fetch(API + path, opts); } catch (e) { return { status: 0, body: { ok: false, error: "réseau: " + e.message } }; }
   let j = {}; try { j = await r.json(); } catch {}
   return { status: r.status, body: j };
 }
@@ -35,8 +44,7 @@ async function refresh() {
   const j = await r.json().catch(() => ({}));
   if (!r.ok || !j.access_token) return false;
   ACCESS = j.access_token; REFRESH = j.refresh_token;
-  localStorage.setItem("dt_access", ACCESS); localStorage.setItem("dt_refresh", REFRESH);
-  return true;
+  localStorage.setItem("dt_access", ACCESS); localStorage.setItem("dt_refresh", REFRESH); return true;
 }
 async function api(path, opts = {}) {
   let r = await raw(path, opts);
@@ -44,13 +52,23 @@ async function api(path, opts = {}) {
   return r.body;
 }
 
+/* ---------- auth ---------- */
+function showLogin() { $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
+function showApp() { $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden"); }
+async function boot() {
+  try {
+    const me = await api("/api/auth/me");
+    if (!me.ok) return logout();
+    ME = me.user; $("#who").textContent = (me.user.email || "") + " · " + (me.user.role || "");
+    showApp(); nav(location.hash.replace("#", "") || "dash");
+  } catch { logout(); }
+}
 async function login() {
   const email = $("#email").value.trim(), password = $("#password").value;
   const r = await raw("/api/auth/login", { method: "POST", body: JSON.stringify({ email, password }) });
   if (!r.body.ok) { $("#logmsg").textContent = r.body.error || ("HTTP " + r.status); return; }
   ACCESS = r.body.access_token; REFRESH = r.body.refresh_token;
-  localStorage.setItem("dt_access", ACCESS); localStorage.setItem("dt_refresh", REFRESH);
-  boot();
+  localStorage.setItem("dt_access", ACCESS); localStorage.setItem("dt_refresh", REFRESH); boot();
 }
 async function registerFirst() {
   const email = $("#email").value.trim(), password = $("#password").value;
@@ -60,245 +78,375 @@ async function registerFirst() {
 }
 async function logout() {
   try { await raw("/api/auth/logout", { method: "POST" }); } catch {}
-  ACCESS = ""; REFRESH = ""; localStorage.removeItem("dt_access"); localStorage.removeItem("dt_refresh");
-  showLogin();
-}
-function toggleTheme() { document.body.classList.toggle("light"); }
-
-function tab(name) {
-  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("on", b.dataset.tab === name));
-  ["dash","users","devices","channels","playlists","sources","maint","logs","ai","agents","activation","version"].forEach((t) =>
-    $("#tab-" + t).classList.toggle("hidden", t !== name));
-  if (name === "dash") loadDash();
-  if (name === "users") loadUsers();
-  if (name === "devices") loadDevices();
-  if (name === "channels") loadChannels();
-  if (name === "playlists") loadPlaylists();
-  if (name === "sources") loadSources();
-  if (name === "maint") loadMaint();
-  if (name === "logs") loadLogs();
-  if (name === "ai") loadAI();
-  if (name === "agents") { loadAgents(); }
-  if (name === "activation") loadActivation();
-  if (name === "version") loadVersion();
+  ACCESS = ""; REFRESH = ""; ME = null; localStorage.removeItem("dt_access"); localStorage.removeItem("dt_refresh"); showLogin();
 }
 
-function stat(k, v) { return "<div><b>" + k + "</b><span>" + (v == null ? "—" : v) + "</span></div>"; }
+/* ---------- theme + nav ---------- */
+function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem("dt_theme", t); }
+function toggleTheme() { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); }
+function nav(name) {
+  if (!ME && name !== "dash") { showLogin(); return; }
+  $$(".navlink").forEach(a => a.classList.toggle("on", a.dataset.tab === name));
+  $$(".tab").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + name));
+  if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  closeSidebar();
+  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion }[name];
+  if (fn) fn();
+}
+function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
+function closeSidebar() { $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); }
+
+/* ---------- dashboard ---------- */
+function kpi(label, val, sub, accent) { return `<div class="kpi ${accent ? "accent" : ""}"><div class="k"><span>${esc(label)}</span></div><div class="v">${esc(val == null ? "—" : val)}</div><div class="s">${esc(sub || "")}</div></div>`; }
 async function loadDash() {
-  const d = await api("/api/admin");
-  if (!d.ok) { $("#dashstats").textContent = d.error || "erreur"; return; }
-  const s = d.stats;
-  $("#dashstats").innerHTML = stat("Utilisateurs", s.users) + stat("Appareils", s.devices) +
-    stat("Chaînes", s.channels) + stat("Sources IPTV", s.sources) + stat("Tests flux", s.tests);
+  const box = $("#dash-kpis"); box.innerHTML = `<div class="kpi"><div class="skel" style="width:60%"></div></div>`.repeat(4);
+  const [s, n, srv] = await Promise.all([api("/api/stats"), api("/api/notifications"), api("/api/servers")]);
+  if (!s.ok) { box.innerHTML = empty(s.error || "Erreur"); return; }
+  const st = s.stats;
+  box.innerHTML =
+    kpi("Utilisateurs", st.users, st.devices + " appareils", true) +
+    kpi("Chaînes", st.channels, st.channels_active + " actives") +
+    kpi("Films", st.movies, "") + kpi("Séries", st.series, st.episodes + " épisodes") +
+    kpi("Serveurs", (st.servers_working || 0) + "/" + st.servers, (st.servers_offline || 0) + " hors ligne") +
+    kpi("Sources IPTV", st.sources, st.sources_enabled + " actives") +
+    kpi("Abonnements actifs", st.activations_active, st.activations_expiring + " bientôt expirés") +
+    kpi("Tests 24h", st.tests_24h, st.tests + " au total");
+  const alerts = (n.alerts || []);
+  $("#dash-alerts").innerHTML = alerts.length ? alerts.map(a => `<div class="alert ${a.level}"><span>${a.level === "bad" ? "⛔" : "⚠️"}</span><div><div class="t">${esc(a.title)}</div><div class="small muted">${esc(a.detail)}</div></div></div>`).join("") : `<div class="alert"><span>✅</span><div><div class="t">Aucune alerte</div><div class="small muted">Tout est nominal.</div></div></div>`;
+  const sv = (srv.servers || []);
+  $("#dash-health").innerHTML = sv.length ? sv.map(x => `<div class="list-row"><span>${statusBadge(x.last_status)}</span><strong>${esc(x.name)}</strong><span class="muted small">${esc(x.role)}</span><span style="margin-left:auto" class="small muted">${x.latency_ms || 0} ms</span></div>`).join("") : empty("Aucun serveur");
 }
+
+/* ---------- users ---------- */
 async function loadUsers() {
+  const el = $("#users"); el.innerHTML = skel();
   const d = await api("/api/users");
-  if (!d.ok) { $("#users").textContent = d.error; return; }
-  $("#users").innerHTML = "<table><tr><th>ID</th><th>Email</th><th>Rôle</th><th></th></tr>" +
-    d.users.map((u) => "<tr><td>" + u.id + "</td><td>" + esc(u.email) + "</td><td>" + esc(u.role) +
-      "</td><td><button class='ghost' onclick=\"delUser(" + u.id + ")\">✕</button></td></tr>").join("") + "</table>";
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  if (!d.users.length) { el.innerHTML = empty("Aucun utilisateur"); return; }
+  el.innerHTML = `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Rôle</th><th>Créé</th><th></th></tr></thead><tbody>` +
+    d.users.map(u => `<tr><td>${u.id}</td><td>${esc(u.email)}</td><td>${esc(u.name)}</td><td>${badge(u.role, u.role === "admin" || u.role === "owner" ? "info" : "")}</td><td class="small muted">${fmt(u.created_at)}</td><td class="r"><button class="btn sm danger" onclick="delUser(${u.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>`;
 }
 async function addUser() {
   const email = $("#u-email").value.trim(), password = $("#u-pass").value, role = $("#u-role").value;
   const d = await api("/api/users", { method: "POST", body: JSON.stringify({ email, password, role }) });
-  if (!d.ok) return alert(d.error); loadUsers();
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  $("#u-email").value = ""; $("#u-pass").value = ""; toast("Utilisateur créé", "ok"); loadUsers();
 }
-async function delUser(id) { if (confirm("Supprimer ?")) { await api("/api/users/" + id, { method: "DELETE" }); loadUsers(); } }
+function delUser(id) { confirmBox("Supprimer cet utilisateur ?", async () => { const d = await api("/api/users/" + id, { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadUsers(); }); }
 
+/* ---------- devices ---------- */
 async function loadDevices() {
+  const el = $("#devices"); el.innerHTML = skel();
   const d = await api("/api/devices");
-  if (!d.ok) { $("#devices").textContent = d.error; return; }
-  $("#devices").innerHTML = "<table><tr><th>ID</th><th>User</th><th>Nom</th><th>Plateforme</th><th>Version</th><th>Vu</th></tr>" +
-    d.devices.map((x) => "<tr><td>" + x.id + "</td><td>" + x.user_id + "</td><td>" + esc(x.name) + "</td><td>" +
-      esc(x.platform) + "</td><td>" + esc(x.app_version) + "</td><td>" + ts(x.last_seen) + "</td></tr>").join("") + "</table>";
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  if (!d.devices.length) { el.innerHTML = empty("Aucun appareil"); return; }
+  el.innerHTML = `<table><thead><tr><th>ID</th><th>Utilisateur</th><th>Nom</th><th>Plateforme</th><th>Version</th><th>Dernière activité</th></tr></thead><tbody>` +
+    d.devices.map(x => `<tr><td>${x.id}</td><td>${esc(x.user_id)}</td><td>${esc(x.name)}</td><td>${esc(x.platform)}</td><td>${esc(x.app_version)}</td><td class="small muted">${fmt(x.last_seen)} <span class="muted">(${ago(x.last_seen)})</span></td></tr>`).join("") + `</tbody></table>`;
 }
+
+/* ---------- channels ---------- */
+let chCatsLoaded = false;
 async function loadChannels() {
-  const d = await api("/api/channels");
-  if (!d.ok) { $("#channels").textContent = d.error; return; }
-  $("#channels").innerHTML = "<table><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>URL</th></tr>" +
-    d.channels.slice(0, 300).map((c) => "<tr><td>" + c.id + "</td><td>" + esc(c.name) + "</td><td>" + esc(c.category) +
-      "</td><td class='small'>" + esc((c.url || "").slice(0, 60)) + "</td></tr>").join("") + "</table>";
+  if (!chCatsLoaded) { const c = await api("/api/channels"); if (c.ok) { const cats = [...new Set((c.channels || []).map(x => x.category).filter(Boolean))].sort(); $("#ch-cat").innerHTML = `<option value="">Toutes catégories</option>` + cats.map(x => `<option>${esc(x)}</option>`).join(""); chCatsLoaded = true; } }
+  chFetch();
 }
-async function addChannel() {
-  const name = $("#c-name").value.trim(), url = $("#c-url").value.trim(), category = $("#c-cat").value.trim();
-  const body = JSON.stringify({ name, url, category });
-  // pas d'endpoint POST channels public -> admin via iptv source import ; on prévient
-  alert("Les chaînes s'importent via une source M3U (onglet IPTV Sources).");
+function chSearch() { state.ch.q = $("#ch-q").value.trim(); state.ch.cat = $("#ch-cat").value; state.ch.page = 1; chFetch(); }
+async function chFetch() {
+  const el = $("#channels"); el.innerHTML = skel();
+  const p = new URLSearchParams({ q: state.ch.q, category: state.ch.cat });
+  const d = await api("/api/channels?" + p);
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  state.ch.rows = d.channels || [];
+  renderChannels();
 }
+function renderChannels() {
+  const rows = state.ch.rows, total = rows.length, pages = Math.max(1, Math.ceil(total / PER));
+  state.ch.page = Math.min(state.ch.page, pages);
+  const slice = rows.slice((state.ch.page - 1) * PER, state.ch.page * PER);
+  const el = $("#channels");
+  el.innerHTML = slice.length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Statut</th><th>Flux</th><th></th></tr></thead><tbody>` +
+    slice.map(c => `<tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${c.active ? badge("active", "ok") : badge("inactive", "bad")}</td><td class="tr" title="${esc(c.url)}">${esc((c.url || "").slice(0, 60))}</td><td class="r nowrap"><button class="btn sm" onclick='editChannel(${JSON.stringify(c).replace(/'/g, "&#39;")})'>Éditer</button> <button class="btn sm danger" onclick="delChannel(${c.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune chaîne");
+  $("#ch-pager").innerHTML = `<span>${total} chaîne(s) · page ${state.ch.page}/${pages}</span><button class="btn sm" ${state.ch.page <= 1 ? "disabled" : ""} onclick="chPage(-1)">‹</button><button class="btn sm" ${state.ch.page >= pages ? "disabled" : ""} onclick="chPage(1)">›</button>`;
+}
+function chPage(d) { state.ch.page += d; renderChannels(); }
+function channelForm(c = {}) {
+  return `<label class="f">Nom</label><input id="m-name" value="${esc(c.name || "")}">
+    <label class="f">URL du flux</label><input id="m-url" value="${esc(c.url || "")}" placeholder="https://…/index.m3u8">
+    <div class="row" style="gap:10px"><div style="flex:1"><label class="f">Catégorie</label><input id="m-cat" value="${esc(c.category || "")}"></div>
+    <div style="flex:1"><label class="f">Logo (URL)</label><input id="m-logo" value="${esc(c.logo || "")}"></div></div>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="m-active" ${c.active === 0 ? "" : "checked"}> Chaîne active</label>`;
+}
+function openChannelModal() {
+  openModal("Nouvelle chaîne", channelForm(), async () => {
+    const body = { name: $("#m-name").value.trim(), url: $("#m-url").value.trim(), category: $("#m-cat").value.trim(), logo: $("#m-logo").value.trim(), active: $("#m-active").checked };
+    if (!body.name) return toast("Nom requis", "bad");
+    const d = await api("/api/channels", { method: "POST", body: JSON.stringify(body) });
+    if (!d.ok) return toast(d.error || "Erreur", "bad");
+    toast("Chaîne créée", "ok"); closeModal(); chCatsLoaded = false; chFetch();
+  }, "Créer");
+}
+function editChannel(c) {
+  openModal("Éditer la chaîne", channelForm(c), async () => {
+    const body = { id: c.id, name: $("#m-name").value.trim(), url: $("#m-url").value.trim(), category: $("#m-cat").value.trim(), logo: $("#m-logo").value.trim(), active: $("#m-active").checked };
+    const d = await api("/api/channels", { method: "PUT", body: JSON.stringify(body) });
+    if (!d.ok) return toast(d.error || "Erreur", "bad");
+    toast("Enregistré", "ok"); closeModal(); chFetch();
+  }, "Enregistrer");
+}
+function delChannel(id) { confirmBox("Supprimer cette chaîne ?", async () => { const d = await api("/api/channels?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimée" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); chFetch(); }); }
+
+/* ---------- movies ---------- */
+function mvSearch() { state.mv.q = $("#mv-q").value.trim(); state.mv.cat = $("#mv-cat").value.trim(); state.mv.page = 1; mvFetch(); }
+async function loadMovies() { mvFetch(); }
+async function mvFetch() {
+  const el = $("#movies"); el.innerHTML = skel();
+  const p = new URLSearchParams({ q: state.mv.q, category: state.mv.cat, page: state.mv.page, limit: PER });
+  const d = await api("/api/movies?" + p);
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const rows = d.rows || [], pages = Math.max(1, Math.ceil((d.total || 0) / PER));
+  el.innerHTML = rows.length ? `<table><thead><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Flux</th></tr></thead><tbody>` +
+    rows.map(m => `<tr><td>${m.id}</td><td><strong>${esc(m.name)}</strong></td><td>${esc(m.category)}</td><td class="tr" title="${esc(m.url)}">${esc((m.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun film");
+  $("#mv-pager").innerHTML = `<span>${d.total || 0} film(s) · page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="mvPage(-1)">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="mvPage(1)">›</button>`;
+}
+function mvPage(d) { state.mv.page += d; mvFetch(); }
+
+/* ---------- series ---------- */
+function srSearch() { state.sr.q = $("#sr-q").value.trim(); state.sr.cat = $("#sr-cat").value.trim(); state.sr.page = 1; srFetch(); }
+async function loadSeries() { srFetch(); }
+async function srFetch() {
+  const el = $("#series"); el.innerHTML = skel();
+  const p = new URLSearchParams({ q: state.sr.q, category: state.sr.cat, page: state.sr.page, limit: PER });
+  const d = await api("/api/series?" + p);
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const rows = d.rows || [], pages = Math.max(1, Math.ceil((d.total || 0) / PER));
+  el.innerHTML = rows.length ? `<table><thead><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Épisodes</th><th></th></tr></thead><tbody>` +
+    rows.map(s => `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.category)}</td><td>${badge(s.episodes || 0, "info")}</td><td class="r"><button class="btn sm" onclick="loadEpisodes(${s.id}, '${esc(s.name).replace(/'/g, "\\'")}')">Épisodes</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune série");
+  $("#sr-pager").innerHTML = `<span>${d.total || 0} série(s) · page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="srPage(-1)">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="srPage(1)">›</button>`;
+}
+function srPage(d) { state.sr.page += d; srFetch(); }
+async function loadEpisodes(sid, name) {
+  $("#sr-detail-card").classList.remove("hidden");
+  $("#sr-detail-title").textContent = "Épisodes — " + name;
+  $("#sr-detail-hint").textContent = "Chargement…"; $("#sr-episodes").innerHTML = skel(3);
+  const d = await api("/api/episodes?series_id=" + sid);
+  if (!d.ok) { $("#sr-episodes").innerHTML = empty(d.error); return; }
+  const rows = d.rows || [];
+  $("#sr-detail-hint").textContent = rows.length + " épisode(s)";
+  $("#sr-episodes").innerHTML = rows.length ? `<table><thead><tr><th>Saison</th><th>N°</th><th>Titre</th><th>Flux</th></tr></thead><tbody>` +
+    rows.map(e => `<tr><td>${e.season}</td><td>${e.num}</td><td>${esc(e.title)}</td><td class="tr" title="${esc(e.url)}">${esc((e.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun épisode");
+  $("#sr-detail-card").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+/* ---------- playlists ---------- */
 async function loadPlaylists() {
+  const el = $("#playlists"); el.innerHTML = skel();
   const d = await api("/api/playlists");
-  if (!d.ok) { $("#playlists").textContent = d.error; return; }
-  $("#playlists").innerHTML = "<table><tr><th>ID</th><th>Nom</th><th>URL</th><th>Créé</th></tr>" +
-    d.playlists.map((p) => "<tr><td>" + p.id + "</td><td>" + esc(p.name) + "</td><td class='small'>" + esc(p.url) +
-      "</td><td>" + ts(p.created_at) + "</td></tr>").join("") + "</table>";
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.playlists || []).length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>URL</th><th>Créé</th></tr></thead><tbody>` +
+    d.playlists.map(p => `<tr><td>${p.id}</td><td>${esc(p.name)}</td><td class="tr" title="${esc(p.url)}">${esc(p.url)}</td><td class="small muted">${fmt(p.created_at)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune playlist");
 }
+async function addPlaylist() {
+  const name = $("#p-name").value.trim(), url = $("#p-url").value.trim();
+  const d = await api("/api/playlists", { method: "POST", body: JSON.stringify({ name, url }) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  $("#p-name").value = ""; $("#p-url").value = ""; toast("Playlist ajoutée", "ok"); loadPlaylists();
+}
+
+/* ---------- sources ---------- */
 async function loadSources() {
+  const el = $("#sources"); el.innerHTML = skel();
   const d = await api("/api/iptv/sources");
-  if (!d.ok) { $("#sources").textContent = d.error; return; }
-  $("#sources").innerHTML = "<table><tr><th>Nom</th><th>Type</th><th>URL</th><th>État</th><th></th></tr>" +
-    d.sources.map((s) => "<tr><td>" + esc(s.name) + "</td><td>" + esc(s.kind) + "</td><td class='small'>" +
-      esc((s.url || "").slice(0, 50)) + "</td><td><span class='tag'>" + esc(s.status) + "</span></td><td>" +
-      "<button class='ghost' onclick=\"delSource(" + s.id + ")\">✕</button></td></tr>").join("") + "</table>";
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.sources || []).length ? `<table><thead><tr><th>Nom</th><th>Type</th><th>URL</th><th>Activée</th><th>Statut</th><th></th></tr></thead><tbody>` +
+    d.sources.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${badge(s.kind || "m3u")}</td><td class="tr" title="${esc(s.url)}">${esc((s.url || "").slice(0, 55))}</td><td><label class="check"><input type="checkbox" ${s.enabled ? "checked" : ""} onchange="toggleSource(${s.id}, this.checked)"></label></td><td>${statusBadge(s.status)}</td><td class="r"><button class="btn sm danger" onclick="delSource(${s.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune source");
 }
 async function addSource() {
   const name = $("#s-name").value.trim(), url = $("#s-url").value.trim();
   const d = await api("/api/iptv/sources", { method: "POST", body: JSON.stringify({ name, url, kind: "m3u" }) });
-  if (!d.ok) return alert(d.error); loadSources();
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  $("#s-name").value = ""; $("#s-url").value = ""; toast("Source ajoutée", "ok"); loadSources();
 }
-async function delSource(id) { if (confirm("Supprimer la source ?")) { await api("/api/iptv/sources?id=" + id, { method: "DELETE" }); loadSources(); } }
+async function toggleSource(id, on) { const d = await api("/api/iptv/sources", { method: "PUT", body: JSON.stringify({ id, enabled: on }) }); toast(d.ok ? "Source " + (on ? "activée" : "désactivée") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); }
+function delSource(id) { confirmBox("Supprimer la source ?", async () => { const d = await api("/api/iptv/sources?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimée" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadSources(); }); }
+
+/* ---------- servers ---------- */
+async function loadServers() {
+  const el = $("#servers"), sum = $("#servers-sum");
+  el.innerHTML = skel(); sum.innerHTML = "";
+  const d = await api("/api/servers");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const sv = d.servers || [];
+  const working = sv.filter(s => (s.last_status || "").toUpperCase() === "WORKING").length;
+  const off = sv.filter(s => (s.last_status || "").toUpperCase() === "OFFLINE").length;
+  sum.innerHTML = kpi("Serveurs", sv.length, "", true) + kpi("En ligne", working, "") + kpi("Hors ligne", off, "");
+  el.innerHTML = sv.length ? `<table><thead><tr><th>Nom</th><th>Rôle</th><th>URL</th><th>Statut</th><th>Latence</th><th>Dernier test</th><th></th></tr></thead><tbody>` +
+    sv.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td class="tr" title="${esc(s.url)}">${esc((s.url || "").slice(0, 48))}</td><td>${statusBadge(s.last_status)}</td><td>${s.latency_ms || 0} ms</td><td class="small muted">${ago(s.last_check)}</td><td class="r nowrap"><button class="btn sm" onclick="testServer(${s.id}, this)">Tester</button> <button class="btn sm" onclick='editServer(${JSON.stringify(s).replace(/'/g, "&#39;")})'>Éditer</button> <button class="btn sm danger" onclick="delServer(${s.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun serveur");
+}
+function serverForm(s = {}) {
+  const roles = ["primary", "backup1", "backup2", "reserve"];
+  return `<label class="f">Nom</label><input id="srv-name" value="${esc(s.name || "")}">
+    <label class="f">URL (player_api / m3u)</label><input id="srv-url" value="${esc(s.url || "")}" placeholder="http://host:8080/player_api.php?username=…">
+    <label class="f">Rôle</label><select id="srv-role">${roles.map(r => `<option ${s.role === r ? "selected" : ""}>${r}</option>`).join("")}</select>
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="srv-enabled" ${s.enabled === 0 ? "" : "checked"}> Activé</label>`;
+}
+function openServerModal() { openModal("Nouveau serveur", serverForm(), async () => {
+  const body = { name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role: $("#srv-role").value, enabled: $("#srv-enabled").checked };
+  if (!body.url) return toast("URL requise", "bad");
+  const d = await api("/api/servers", { method: "POST", body: JSON.stringify(body) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Serveur ajouté", "ok"); closeModal(); loadServers();
+}, "Créer"); }
+function editServer(s) { openModal("Éditer le serveur", serverForm(s), async () => {
+  const body = { id: s.id, name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role: $("#srv-role").value, enabled: $("#srv-enabled").checked };
+  const d = await api("/api/servers", { method: "PUT", body: JSON.stringify(body) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Enregistré", "ok"); closeModal(); loadServers();
+}, "Enregistrer"); }
+function delServer(id) { confirmBox("Supprimer ce serveur ?", async () => { const d = await api("/api/servers?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadServers(); }); }
+async function testServer(id, btn) { if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; } const d = await api("/api/servers/test", { method: "POST", body: JSON.stringify({ id }) }); toast(d.ok ? ("Test: " + d.status + " · " + d.ms + " ms") : (d.error || "Échec"), d.ok ? (d.status === "WORKING" ? "ok" : "bad") : "bad"); loadServers(); }
+
+/* ---------- monitoring ---------- */
+async function loadMonitoring() {
+  const k = $("#mon-kpis"); k.innerHTML = "";
+  const d = await api("/api/monitoring");
+  if (!d.ok) { $("#mon-tests").innerHTML = empty(d.error); return; }
+  const total = (d.tests || []).length;
+  const okN = (d.byStatus || []).filter(x => /working|ok/i.test(x.status)).reduce((a, x) => a + x.n, 0);
+  k.innerHTML = kpi("Tests récents", total, "") + kpi("OK", okN, "") + kpi("Débit moyen (24h)", Math.round(d.avg.kbps || 0) + " kb/s", "") + kpi("Latence moyenne", Math.round(d.avg.ms || 0) + " ms", "");
+  $("#mon-tests").innerHTML = (d.tests || []).length ? `<table><thead><tr><th>Statut</th><th>Débit</th><th>Latence</th><th>URL</th><th>Quand</th></tr></thead><tbody>` +
+    d.tests.map(t => `<tr><td>${statusBadge(t.status)}</td><td>${t.kbps || 0} kb/s</td><td>${t.total_ms || 0} ms</td><td class="tr" title="${esc(t.url)}">${esc((t.url || "").slice(0, 55))}</td><td class="small muted">${ago(t.ts)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun test enregistré");
+  $("#mon-servers").innerHTML = (d.servers || []).length ? d.servers.map(s => `<div class="list-row"><span>${statusBadge(s.last_status)}</span><strong>${esc(s.name)}</strong><span class="small muted" style="margin-left:auto">${s.latency_ms || 0} ms · ${s.fails || 0} échecs</span></div>`).join("") : empty("Aucun serveur");
+  $("#mon-maint").innerHTML = (d.maintenance || []).length ? `<table><thead><tr><th>Type</th><th>Statut</th><th>Traité</th><th>Fin</th></tr></thead><tbody>` +
+    d.maintenance.map(m => `<tr><td>${esc(m.kind)}</td><td>${statusBadge(m.status)}</td><td>${m.processed || 0}</td><td class="small muted">${fmt(m.finished)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune maintenance");
+}
+
+/* ---------- maintenance ---------- */
 async function loadMaint() {
+  const el = $("#maint"); el.innerHTML = skel();
   const d = await api("/api/iptv/maintenance");
-  if (!d.ok) { $("#maint").textContent = d.error; return; }
-  $("#maint").innerHTML = "<table><tr><th>ID</th><th>Type</th><th>Statut</th><th>Traité</th><th>Fin</th></tr>" +
-    d.logs.map((l) => "<tr><td>" + l.id + "</td><td>" + esc(l.kind) + "</td><td><span class='tag'>" + esc(l.status) +
-      "</span></td><td>" + (l.processed || 0) + "</td><td>" + ts(l.finished) + "</td></tr>").join("") + "</table>";
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.logs || []).length ? `<table><thead><tr><th>ID</th><th>Type</th><th>Statut</th><th>Traité</th><th>Début</th><th>Fin</th></tr></thead><tbody>` +
+    d.logs.map(l => `<tr><td>${l.id}</td><td>${esc(l.kind)}</td><td>${statusBadge(l.status)}</td><td>${l.processed || 0}</td><td class="small muted">${fmt(l.started)}</td><td class="small muted">${fmt(l.finished)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun cycle");
 }
-async function runMaintenance() {
-  const d = await api("/api/iptv/maintenance", { method: "POST", body: "{}" });
-  alert(d.ok ? "Maintenance programmée (cron)." : d.error); loadMaint();
-}
+async function runMaintenance() { const d = await api("/api/iptv/maintenance", { method: "POST", body: "{}" }); toast(d.ok ? "Cycle programmé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadMaint(); }
+
+/* ---------- logs ---------- */
 async function loadLogs() {
-  const d = await api("/api/iptv/maintenance");
-  if (!d.ok) { $("#logs").textContent = d.error; return; }
-  $("#logs").innerHTML = "<table><tr><th>ID</th><th>Type</th><th>Statut</th><th>Début</th><th>Fin</th><th>Note</th></tr>" +
-    d.logs.map((l) => "<tr><td>" + l.id + "</td><td>" + esc(l.kind) + "</td><td>" + esc(l.status) + "</td><td>" +
-      ts(l.started) + "</td><td>" + ts(l.finished) + "</td><td class='small'>" + esc(l.note || "") + "</td></tr>").join("") + "</table>";
+  const el = $("#logs"); el.innerHTML = skel();
+  const [m, a] = await Promise.all([api("/api/iptv/maintenance"), api("/api/admin/logs")]);
+  el.innerHTML = (m.ok && (m.logs || []).length) ? `<table><thead><tr><th>ID</th><th>Type</th><th>Statut</th><th>Début</th><th>Fin</th><th>Note</th></tr></thead><tbody>` +
+    m.logs.map(l => `<tr><td>${l.id}</td><td>${esc(l.kind)}</td><td>${statusBadge(l.status)}</td><td class="small muted">${fmt(l.started)}</td><td class="small muted">${fmt(l.finished)}</td><td class="small">${esc(l.note || "")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun journal de maintenance");
+  const au = $("#audit");
+  au.innerHTML = (a.ok && (a.logs || []).length) ? `<table><thead><tr><th>Quand</th><th>Admin</th><th>Action</th><th>Détail</th></tr></thead><tbody>` +
+    a.logs.map(l => `<tr><td class="small muted">${fmt(l.ts)}</td><td>${esc(l.email || l.user_id)}</td><td>${badge(l.action)}</td><td class="small">${esc(l.detail)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune action enregistrée");
 }
 
-
-async function loadAgents() {
-  const d = await api("/api/agents");
-  if (!d.ok) { $("#agents").textContent = d.error || "erreur"; return; }
-  const runs = {}; (d.runs||[]).forEach(r => runs[r.agent] = r);
-  $("#agents").innerHTML = "<table><tr><th>Agent</th><th>Mode</th><th>Dernier</th><th>Runs</th><th>Actions</th></tr>" +
-    (d.agents||[]).map(a => {
-      const r = runs[a.id] || {};
-      return "<tr><td>" + a.id + "</td><td>" +
-        "<select onchange=\"agentCfg('"+a.id+"','mode',this.value)\">" +
-        ["monitor","assisted","autonomous"].map(m=>"<option value='"+m+"'"+(a.mode===m?" selected":"")+">"+m+"</option>").join("") +
-        "</select></td><td>" + (a.last_run? new Date(a.last_run*1000).toLocaleString():"—") + "</td>" +
-        "<td>" + (r.ok||0) + " ok / " + (r.err||0) + " err</td><td>" +
-        "<button class='act' onclick=\"runAgent('"+a.id+"')\">▶ Exécuter</button> " +
-        "<button class='ghost' onclick=\"agentCfg('"+a.id+"','enabled',"+(a.enabled?0:1)+")\">"+(a.enabled?"Désactiver":"Activer")+"</button></td></tr>";
-    }).join("") + "</table>";
-  $("#agentsum").textContent = "Approbations en attente : " + (d.pending||0);
-  loadApprovals(); loadAgentLogs();
-}
-async function runAgent(id) {
-  $("#agentsum").textContent = "Exécution de " + id + "…";
-  const d = await api("/api/agents/run", { method:"POST", body: JSON.stringify({agent:id}) });
-  $("#agentsum").textContent = d.ok ? (id + " → " + d.status + " : " + (d.summary||"")) : ("Erreur: " + (d.error||""));
-  loadAgents();
-}
-async function agentCfg(id, field, val) {
-  const body = { agent:id }; body[field] = val;
-  await api("/api/agents/config", { method:"POST", body: JSON.stringify(body) });
-  loadAgents();
-}
-async function loadApprovals() {
-  const d = await api("/api/agents/approvals");
-  if (!d.ok) return;
-  $("#approvals").innerHTML = (d.approvals||[]).filter(a=>a.status==="pending").map(a =>
-    "<div class='small'><b>"+a.agent+"</b> "+(a.kind||"")+"<br>"+ (a.payload||"").slice(0,120) +
-    "<br><button class='act' onclick=\"approve("+a.id+",'approved')\">Approuver</button> " +
-    "<button class='ghost' onclick=\"approve("+a.id+",'rejected')\">Rejeter</button></div><hr>").join("") || "Aucune";
-}
-async function approve(id, status) {
-  await api("/api/agents/approve", { method:"POST", body: JSON.stringify({id,status}) });
-  loadAgents();
-}
-async function loadAgentLogs() {
-  const d = await api("/api/agents/logs");
-  if (!d.ok) return;
-  $("#agentlogs").innerHTML = (d.logs||[]).slice(0,25).map(l =>
-    new Date(l.ts*1000).toLocaleTimeString() + " ["+l.agent+"] " + l.message).join("<br>");
-}
-
+/* ---------- AI ---------- */
 async function loadAI() {
   const d = await api("/api/ai/config");
   if (!d.ok) { $("#ai-status").textContent = d.error || "erreur"; return; }
-  $("#ai-enabled").checked = !!d.enabled;
-  $("#ai-base").value = d.base || "";
-  $("#ai-status").textContent = "Clé configurée: " + (d.has_key ? "oui" : "non") +
-    " • dernier test: " + (d.last_test ? new Date(d.last_test*1000).toLocaleString():"—") +
-    " • statut: " + (d.last_status || "—");
-  if (d.model) {
-    const opt = document.createElement("option"); opt.value = d.model; opt.textContent = d.model; opt.selected = true;
-    $("#ai-model").appendChild(opt);
-  }
+  $("#ai-enabled").checked = !!d.enabled; $("#ai-base").value = d.base || "";
+  $("#ai-status").textContent = "Clé configurée : " + (d.has_key ? "oui" : "non") + " · dernier test : " + (d.last_test ? fmt(d.last_test) : "—") + " · statut : " + (d.last_status || "—");
+  if (d.model) { const o = document.createElement("option"); o.value = d.model; o.textContent = d.model; o.selected = true; $("#ai-model").appendChild(o); }
   loadModels(true);
 }
 async function loadModels(keep) {
   const d = await api("/api/ai/models");
-  if (!d.ok) { $("#ai-status").textContent = "Modèles: " + (d.error || "échec"); return; }
-  const sel = $("#ai-model"); const cur = sel.value;
-  sel.innerHTML = "";
-  (d.models || []).forEach((m) => { const o = document.createElement("option"); o.value = m.id; o.textContent = m.id; sel.appendChild(o); });
+  if (!d.ok) { $("#ai-status").textContent = "Modèles : " + (d.error || "échec"); return; }
+  const sel = $("#ai-model"), cur = sel.value; sel.innerHTML = "";
+  (d.models || []).forEach(m => { const o = document.createElement("option"); o.value = m.id; o.textContent = m.id; sel.appendChild(o); });
   if (keep && cur) sel.value = cur;
-  $("#ai-status").textContent = (d.models||[]).length + " modèles disponibles.";
 }
 async function saveAI() {
   const body = { enabled: $("#ai-enabled").checked, base: $("#ai-base").value.trim(), model: $("#ai-model").value };
   const k = $("#ai-key").value.trim(); if (k) body.key = k;
   const d = await api("/api/ai/config", { method: "POST", body: JSON.stringify(body) });
   $("#ai-key").value = "";
-  $("#ai-status").textContent = d.ok ? ("Enregistré • clé: " + (d.has_key ? "oui" : "non")) : (d.error || "erreur");
+  toast(d.ok ? "Configuration enregistrée" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  $("#ai-status").textContent = d.ok ? ("Enregistré · clé : " + (d.has_key ? "oui" : "non")) : (d.error || "erreur");
 }
 async function testAI() {
   $("#ai-status").textContent = "Test en cours…";
   const d = await api("/api/ai/test", { method: "POST", body: JSON.stringify({ model: $("#ai-model").value }) });
-  $("#ai-status").textContent = d.ok
-    ? ("✅ Connexion OK (" + d.latencyMs + " ms) : " + (d.reply || ""))
-    : ("❌ Échec HTTP " + d.status + " (" + d.latencyMs + " ms) : " + (d.error || ""));
+  $("#ai-status").textContent = d.ok ? ("✅ OK (" + d.latencyMs + " ms) : " + (d.reply || "")) : ("❌ Échec " + d.status + " : " + (d.error || ""));
+  toast(d.ok ? "Connexion IA OK" : "Échec de connexion IA", d.ok ? "ok" : "bad");
 }
 
+/* ---------- agents ---------- */
+async function loadAgents() {
+  const el = $("#agents"); el.innerHTML = skel();
+  const d = await api("/api/agents");
+  if (!d.ok) { el.innerHTML = empty(d.error || "erreur"); return; }
+  const runs = {}; (d.runs || []).forEach(r => runs[r.agent] = r);
+  el.innerHTML = `<table><thead><tr><th>Agent</th><th>Mode</th><th>Dernier run</th><th>Résultats</th><th></th></tr></thead><tbody>` +
+    (d.agents || []).map(a => { const r = runs[a.id] || {}; return `<tr><td><strong>${esc(a.name || a.id)}</strong></td><td><select onchange="agentCfg('${a.id}','mode',this.value)">${["monitor", "assisted", "autonomous"].map(m => `<option ${a.mode === m ? "selected" : ""}>${m}</option>`).join("")}</select></td><td class="small muted">${a.last_run ? fmt(a.last_run) : "—"}</td><td class="small">${r.ok || 0} ok / ${r.err || 0} err</td><td class="r nowrap"><button class="btn sm primary" onclick="runAgent('${a.id}')">▶</button> <button class="btn sm" onclick="agentCfg('${a.id}','enabled',${a.enabled ? 0 : 1})">${a.enabled ? "Désactiver" : "Activer"}</button></td></tr>`; }).join("") + `</tbody></table>`;
+  $("#agentsum").textContent = "Approbations en attente : " + (d.pending || 0);
+  loadApprovals(); loadAgentLogs();
+}
+async function runAgent(id) { $("#agentsum").textContent = "Exécution de " + id + "…"; const d = await api("/api/agents/run", { method: "POST", body: JSON.stringify({ agent: id }) }); toast(d.ok ? (id + " → " + d.status) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadAgents(); }
+async function agentCfg(id, field, val) { const b = { agent: id }; b[field] = val; await api("/api/agents/config", { method: "POST", body: JSON.stringify(b) }); loadAgents(); }
+async function loadApprovals() {
+  const d = await api("/api/agents/approvals"); if (!d.ok) return;
+  const pend = (d.approvals || []).filter(a => a.status === "pending");
+  $("#approvals").innerHTML = pend.length ? pend.map(a => `<div class="alert"><div><div class="t">${esc(a.agent)} · ${esc(a.kind)}</div><div class="small muted">${esc((a.payload || "").slice(0, 140))}</div><div class="row" style="margin-top:8px"><button class="btn sm primary" onclick="approve(${a.id},'approved')">Approuver</button><button class="btn sm danger" onclick="approve(${a.id},'rejected')">Rejeter</button></div></div></div>`).join("") : empty("Aucune approbation");
+}
+async function approve(id, status) { await api("/api/agents/approve", { method: "POST", body: JSON.stringify({ id, status }) }); toast("Approbation " + status, "ok"); loadAgents(); }
+async function loadAgentLogs() { const d = await api("/api/agents/logs"); if (!d.ok) return; $("#agentlogs").innerHTML = (d.logs || []).slice(0, 30).map(l => `<div style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted small">${new Date(l.ts * 1000).toLocaleTimeString()}</span> <strong>${esc(l.agent)}</strong> — ${esc(l.message)}</div>`).join("") || empty("Aucun log"); }
+
+/* ---------- activation ---------- */
 async function loadActivation() {
   const s = await api("/api/app/settings");
-  if (s.ok) {
-    $("#req-act").checked = !!s.require_activation;
-    $("#act-status").textContent = "Activation requise : " + (s.require_activation ? "OUI" : "NON") +
-      " • codes actifs : " + (s.active_codes || 0);
-  } else {
-    $("#act-status").textContent = s.error || "erreur";
-  }
+  if (s.ok) { $("#req-act").checked = !!s.require_activation; $("#act-status").textContent = "Activation requise : " + (s.require_activation ? "OUI" : "NON") + " · codes actifs : " + (s.active_codes || 0); }
+  else $("#act-status").textContent = s.error || "erreur";
+  const el = $("#activations"); el.innerHTML = skel();
   const d = await api("/api/activations");
-  if (!d.ok) { $("#activations").textContent = d.error || "erreur"; return; }
-  $("#activations").innerHTML = "<table><tr><th>Code</th><th>Plan</th><th>Expire</th><th>Statut</th><th>Note</th><th>Actions</th></tr>" +
-    (d.codes || []).map((c) => "<tr><td><b>" + esc(c.code) + "</b></td><td>" + esc(c.plan) + "</td><td>" +
-      (c.expires_at ? ts(c.expires_at) : "illimité") + "</td><td><span class='tag'>" + esc(c.status) +
-      "</span></td><td class='small'>" + esc(c.note) + "</td><td>" +
-      "<button class='ghost' onclick=\"renewActivation('" + c.code + "',30)\">+30j</button> " +
-      "<button class='ghost' onclick=\"renewActivation('" + c.code + "',365)\">+1an</button> " +
-      "<button class='ghost' onclick=\"delActivation('" + c.code + "')\">✕</button></td></tr>").join("") + "</table>";
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.codes || []).length ? `<table><thead><tr><th>Code</th><th>Plan</th><th>Expire</th><th>Statut</th><th>Note</th><th></th></tr></thead><tbody>` +
+    d.codes.map(c => `<tr><td><code>${esc(c.code)}</code></td><td>${esc(c.plan)}</td><td>${c.expires_at ? fmt(c.expires_at) : "illimité"}</td><td>${statusBadge(c.status)}</td><td class="small">${esc(c.note)}</td><td class="r nowrap"><button class="btn sm" onclick="renewActivation('${esc(c.code)}',30)">+30j</button> <button class="btn sm" onclick="renewActivation('${esc(c.code)}',365)">+1an</button> <button class="btn sm danger" onclick="delActivation('${esc(c.code)}')">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun code");
 }
-async function toggleRequireActivation(on) {
-  const d = await api("/api/app/settings", { method: "PUT", body: JSON.stringify({ require_activation: on }) });
-  $("#act-status").textContent = d.ok ? ("Activation requise : " + (d.require_activation ? "OUI" : "NON")) : (d.error || "erreur");
-}
+async function toggleRequireActivation(on) { const d = await api("/api/app/settings", { method: "PUT", body: JSON.stringify({ require_activation: on }) }); toast(d.ok ? ("Activation requise : " + (d.require_activation ? "OUI" : "NON")) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); }
 function actPlan() { const v = $("#act-plan").value; if (v !== "custom") $("#act-days").value = v; }
 async function addActivation() {
   const days = parseInt($("#act-days").value || "0", 10) || 0;
   const body = { days, code: $("#act-code").value.trim(), note: $("#act-note").value.trim() };
   const d = await api("/api/activations", { method: "POST", body: JSON.stringify(body) });
-  if (!d.ok) return alert(d.error || "erreur");
-  alert("Code créé : " + d.code + (d.expires_at ? (" • expire " + ts(d.expires_at)) : " • illimité"));
-  $("#act-code").value = ""; $("#act-note").value = ""; loadActivation();
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  toast("Code créé : " + d.code, "ok"); $("#act-code").value = ""; $("#act-note").value = ""; loadActivation();
 }
-async function renewActivation(code, days) {
-  const d = await api("/api/activations/renew", { method: "POST", body: JSON.stringify({ code, days }) });
-  if (!d.ok) return alert(d.error || "erreur");
-  loadActivation();
+async function renewActivation(code, days) { const d = await api("/api/activations/renew", { method: "POST", body: JSON.stringify({ code, days }) }); toast(d.ok ? "Prolongé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadActivation(); }
+function delActivation(code) { confirmBox("Supprimer " + code + " ?", async () => { const d = await api("/api/activations?code=" + encodeURIComponent(code), { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadActivation(); }); }
+
+/* ---------- security ---------- */
+async function loadSecurity() {
+  $("#sec-overview").innerHTML = ME ? `<div class="list-row"><span>Email</span><strong>${esc(ME.email)}</strong></div><div class="list-row"><span>Rôle</span>${badge(ME.role, "info")}</div><div class="list-row"><span>ID</span><code>${esc(ME.id)}</code></div>` : empty("—");
+  const a = await api("/api/admin/logs"); const el = $("#sec-audit");
+  el.innerHTML = (a.ok && (a.logs || []).length) ? `<table><thead><tr><th>Quand</th><th>Action</th><th>Détail</th></tr></thead><tbody>` +
+    a.logs.slice(0, 60).map(l => `<tr><td class="small muted">${fmt(l.ts)}</td><td>${badge(l.action)}</td><td class="small">${esc(l.detail)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune action");
 }
-async function delActivation(code) {
-  if (confirm("Supprimer " + code + " ?")) { await api("/api/activations?code=" + encodeURIComponent(code), { method: "DELETE" }); loadActivation(); }
+async function exportBackup() {
+  const [s, sv, src, act, ver] = await Promise.all([api("/api/stats"), api("/api/servers"), api("/api/iptv/sources"), api("/api/activations"), api("/api/app/version")]);
+  const data = { exported_at: new Date().toISOString(), stats: s.stats || {}, servers: (sv.servers || []).map(x => ({ name: x.name, url: x.url, role: x.role, enabled: x.enabled })), sources: (src.sources || []).map(x => ({ name: x.name, kind: x.kind, url: x.url, enabled: x.enabled })), activations: (act.codes || []).map(x => ({ code: x.code, plan: x.plan, expires_at: x.expires_at, note: x.note })), version: ver.version || null };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dilantv-backup-" + Date.now() + ".json"; a.click(); URL.revokeObjectURL(a.href);
+  toast("Sauvegarde exportée", "ok");
 }
 
-async function loadVersion() {  const d = await api("/api/app/version");
-  const v = d.version || {};
-  $("#version").innerHTML = "<table><tr><th>Code</th><th>Nom</th><th>URL APK</th><th>Publié</th></tr>" +
-    "<tr><td>" + (v.code || 0) + "</td><td>" + esc(v.name || "—") + "</td><td class='small'>" + esc(v.url || "—") +
-    "</td><td>" + ts(v.created_at) + "</td></tr></table>";
+/* ---------- version ---------- */
+async function loadVersion() {
+  const el = $("#version"); el.innerHTML = skel(2);
+  const d = await api("/api/app/version"); const v = d.version || {};
+  el.innerHTML = `<table><thead><tr><th>Code</th><th>Nom</th><th>URL APK</th><th>Notes</th><th>Publié</th></tr></thead><tbody><tr><td>${v.code || 0}</td><td><strong>${esc(v.name || "—")}</strong></td><td class="tr" title="${esc(v.url || "")}">${esc(v.url || "—")}</td><td class="small">${esc(v.notes || "")}</td><td class="small muted">${fmt(v.created_at)}</td></tr></tbody></table>`;
 }
 
-function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
-function ts(t) { if (!t) return "—"; try { return new Date(t * 1000).toLocaleString(); } catch { return t; } }
+/* ---------- init ---------- */
+document.addEventListener("DOMContentLoaded", () => {
+  setTheme(localStorage.getItem("dt_theme") || "light");
+  $("#apibase").textContent = API;
+  $$(".navlink").forEach(a => a.onclick = () => nav(a.dataset.tab));
+  $("#theme").onclick = toggleTheme;
+  $("#logout").onclick = logout;
+  $("#burger").onclick = openSidebar;
+  $("#scrim").onclick = closeSidebar;
+  $("#modal-ok").onclick = async () => { if (modalOk) await modalOk(); };
+  $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
+  if (ACCESS) boot(); else showLogin();
+});
+window.addEventListener("hashchange", () => { if (ME) nav(location.hash.replace("#", "") || "dash"); });

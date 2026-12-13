@@ -1,142 +1,285 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dilan TV — Admin (Cloud)</title>
+<meta name="color-scheme" content="light dark">
+<title>DilanTV — Administration</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <div class="brand"><span class="logo">✦</span> Dilan TV <small>Cloud Admin</small></div>
-  <div class="right">
-    <span id="who" class="muted"></span>
-    <button id="theme" class="ghost" onclick="toggleTheme()">☀️</button>
-    <button id="logout" class="ghost hidden" onclick="logout()">Déconnexion</button>
-  </div>
+<header class="topbar">
+  <button class="iconbtn hamburger" id="burger" aria-label="Menu">☰</button>
+  <div class="brand"><span class="mark">✦</span> DilanTV <span class="tag">Admin</span></div>
+  <div class="spacer"></div>
+  <span id="who"></span>
+  <button class="iconbtn" id="theme" title="Thème clair / sombre">◐</button>
+  <button class="iconbtn hidden" id="logout" title="Déconnexion">⎋</button>
 </header>
 
-<section id="login" class="center">
-  <div class="card narrow">
-    <h2>Connexion administrateur</h2>
-    <p class="muted small">API : <code id="apibase"></code></p>
-    <label>Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
-    <label>Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
-    <div class="row" style="margin-top:12px">
-      <button class="act" onclick="login()">Se connecter</button>
-      <button class="ghost" onclick="registerFirst()">Créer le 1er admin</button>
+<div class="scrim" id="scrim"></div>
+
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <div class="side-group">Vue d'ensemble</div>
+    <a class="navlink" data-tab="dash"><span class="i">📊</span> Tableau de bord</a>
+
+    <div class="side-group">Contenu</div>
+    <a class="navlink" data-tab="channels"><span class="i">📺</span> Chaînes</a>
+    <a class="navlink" data-tab="movies"><span class="i">🎬</span> Films</a>
+    <a class="navlink" data-tab="series"><span class="i">📼</span> Séries</a>
+    <a class="navlink" data-tab="playlists"><span class="i">📃</span> Playlists</a>
+
+    <div class="side-group">Sources & serveurs</div>
+    <a class="navlink" data-tab="sources"><span class="i">🔗</span> Sources IPTV</a>
+    <a class="navlink" data-tab="servers"><span class="i">🛰️</span> Serveurs</a>
+
+    <div class="side-group">Exploitation</div>
+    <a class="navlink" data-tab="monitoring"><span class="i">❤️</span> Monitoring</a>
+    <a class="navlink" data-tab="maintenance"><span class="i">🛠️</span> Maintenance</a>
+
+    <div class="side-group">Communauté</div>
+    <a class="navlink" data-tab="users"><span class="i">👤</span> Utilisateurs</a>
+    <a class="navlink" data-tab="devices"><span class="i">📱</span> Appareils</a>
+    <a class="navlink" data-tab="activation"><span class="i">🔑</span> Activation</a>
+
+    <div class="side-group">Intelligence</div>
+    <a class="navlink" data-tab="ai"><span class="i">🤖</span> IA (TokenHarbor)</a>
+    <a class="navlink" data-tab="agents"><span class="i">🧠</span> AI Center</a>
+
+    <div class="side-group">Système</div>
+    <a class="navlink" data-tab="logs"><span class="i">📝</span> Journaux</a>
+    <a class="navlink" data-tab="security"><span class="i">🔒</span> Sécurité</a>
+    <a class="navlink" data-tab="version"><span class="i">🚀</span> App / Version</a>
+
+    <div class="side-foot">API<br><code id="apibase"></code></div>
+  </aside>
+
+  <main class="main">
+    <!-- ============ LOGIN ============ -->
+    <section id="login" class="login-wrap">
+      <div class="login-card">
+        <div class="brand"><span class="mark">✦</span> DilanTV <span class="tag">Admin</span></div>
+        <h2>Connexion administrateur</h2>
+        <p class="muted small" style="margin:0 0 10px">Gestion IPTV · contenu · serveurs · abonnements</p>
+        <label class="f">Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
+        <label class="f">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+        <div class="row" style="margin-top:16px">
+          <button class="btn primary" style="flex:1;justify-content:center" onclick="login()">Se connecter</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button class="btn ghost" style="flex:1;justify-content:center" onclick="registerFirst()">Créer le 1er admin</button>
+        </div>
+        <p id="logmsg" class="small" style="color:var(--bad);margin-top:12px"></p>
+      </div>
+    </section>
+
+    <!-- ============ APP ============ -->
+    <div id="app" class="hidden">
+      <!-- DASHBOARD -->
+      <section id="tab-dash" class="tab hidden">
+        <div class="page-head"><div><h1>Tableau de bord</h1><p>Métriques réelles issues de la base D1.</p></div>
+          <button class="btn" onclick="loadDash()">↻ Actualiser</button></div>
+        <div class="kpis" id="dash-kpis"></div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card"><h3>Alertes</h3><p class="hint">Dérivées de l'état réel du système.</p><div id="dash-alerts"></div></div>
+          <div class="card"><h3>Santé des serveurs</h3><p class="hint">Dernier état connu.</p><div id="dash-health"></div></div>
+        </div>
+      </section>
+
+      <!-- USERS -->
+      <section id="tab-users" class="tab hidden">
+        <div class="page-head"><div><h1>Utilisateurs</h1><p>Comptes et rôles.</p></div></div>
+        <div class="card"><h3>Créer un utilisateur</h3>
+          <div class="row"><input id="u-email" placeholder="email"><input id="u-pass" type="password" placeholder="mot de passe">
+            <select id="u-role"><option value="user">user</option><option value="admin">admin</option></select>
+            <button class="btn primary" onclick="addUser()">Créer</button></div>
+        </div>
+        <div class="card"><div class="table-wrap" id="users"></div></div>
+      </section>
+
+      <!-- DEVICES -->
+      <section id="tab-devices" class="tab hidden">
+        <div class="page-head"><div><h1>Appareils</h1><p>Appareils vus par l'application.</p></div>
+          <button class="btn" onclick="loadDevices()">↻</button></div>
+        <div class="card"><div class="table-wrap" id="devices"></div></div>
+      </section>
+
+      <!-- CHANNELS -->
+      <section id="tab-channels" class="tab hidden">
+        <div class="page-head"><div><h1>Chaînes</h1><p>Live — ajout, édition, activation.</p></div>
+          <button class="btn primary" onclick="openChannelModal()">+ Nouvelle chaîne</button></div>
+        <div class="card">
+          <div class="toolbar"><input id="ch-q" placeholder="Rechercher par nom…" oninput="chSearch()">
+            <select id="ch-cat" onchange="chSearch()"><option value="">Toutes catégories</option></select></div>
+          <div class="table-wrap" id="channels"></div>
+          <div class="pager" id="ch-pager"></div>
+        </div>
+      </section>
+
+      <!-- MOVIES -->
+      <section id="tab-movies" class="tab hidden">
+        <div class="page-head"><div><h1>Films</h1><p>Vidéo à la demande.</p></div></div>
+        <div class="card">
+          <div class="toolbar"><input id="mv-q" placeholder="Rechercher un film…" oninput="mvSearch()">
+            <input id="mv-cat" placeholder="Catégorie" oninput="mvSearch()"></div>
+          <div class="table-wrap" id="movies"></div>
+          <div class="pager" id="mv-pager"></div>
+        </div>
+      </section>
+
+      <!-- SERIES -->
+      <section id="tab-series" class="tab hidden">
+        <div class="page-head"><div><h1>Séries</h1><p>Séries et épisodes.</p></div></div>
+        <div class="card">
+          <div class="toolbar"><input id="sr-q" placeholder="Rechercher une série…" oninput="srSearch()">
+            <input id="sr-cat" placeholder="Catégorie" oninput="srSearch()"></div>
+          <div class="table-wrap" id="series"></div>
+          <div class="pager" id="sr-pager"></div>
+        </div>
+        <div class="card hidden" id="sr-detail-card"><h3 id="sr-detail-title">Épisodes</h3>
+          <p class="hint" id="sr-detail-hint"></p><div class="table-wrap" id="sr-episodes"></div></div>
+      </section>
+
+      <!-- PLAYLISTS -->
+      <section id="tab-playlists" class="tab hidden">
+        <div class="page-head"><div><h1>Playlists</h1><p>Playlists M3U par utilisateur.</p></div></div>
+        <div class="card"><h3>Nouvelle playlist</h3>
+          <div class="row"><input id="p-name" placeholder="nom"><input id="p-url" placeholder="https://…/playlist.m3u">
+            <button class="btn primary" onclick="addPlaylist()">Ajouter</button></div></div>
+        <div class="card"><div class="table-wrap" id="playlists"></div></div>
+      </section>
+
+      <!-- SOURCES -->
+      <section id="tab-sources" class="tab hidden">
+        <div class="page-head"><div><h1>Sources IPTV</h1><p>Registre des sources M3U / Xtream.</p></div></div>
+        <div class="card"><h3>Ajouter une source</h3>
+          <div class="row"><input id="s-name" placeholder="nom"><input id="s-url" placeholder="https://…/playlist.m3u">
+            <button class="btn primary" onclick="addSource()">Ajouter</button></div></div>
+        <div class="card"><div class="table-wrap" id="sources"></div></div>
+      </section>
+
+      <!-- SERVERS -->
+      <section id="tab-servers" class="tab hidden">
+        <div class="page-head"><div><h1>Serveurs</h1><p>Connexions IPTV, état et tests.</p></div>
+          <button class="btn primary" onclick="openServerModal()">+ Serveur</button></div>
+        <div class="card"><div class="kpis" id="servers-sum"></div></div>
+        <div class="card"><div class="table-wrap" id="servers"></div></div>
+      </section>
+
+      <!-- MONITORING -->
+      <section id="tab-monitoring" class="tab hidden">
+        <div class="page-head"><div><h1>Monitoring</h1><p>Tests de flux, serveurs, maintenance.</p></div>
+          <button class="btn" onclick="loadMonitoring()">↻</button></div>
+        <div class="kpis" id="mon-kpis"></div>
+        <div class="card" style="margin-top:16px"><h3>Derniers tests de flux</h3><div class="table-wrap" id="mon-tests"></div></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>État des serveurs</h3><div class="table-wrap" id="mon-servers"></div></div>
+          <div class="card"><h3>Maintenance récente</h3><div class="table-wrap" id="mon-maint"></div></div>
+        </div>
+      </section>
+
+      <!-- MAINTENANCE -->
+      <section id="tab-maintenance" class="tab hidden">
+        <div class="page-head"><div><h1>Maintenance</h1><p>Cycles exécutés par les agents / le cron.</p></div>
+          <button class="btn primary" onclick="runMaintenance()">▶ Lancer un cycle</button></div>
+        <div class="card"><div class="table-wrap" id="maint"></div></div>
+      </section>
+
+      <!-- LOGS -->
+      <section id="tab-logs" class="tab hidden">
+        <div class="page-head"><div><h1>Journaux</h1><p>Maintenance et actions administrateur.</p></div>
+          <button class="btn" onclick="loadLogs()">↻</button></div>
+        <div class="card"><h3>Maintenance</h3><div class="table-wrap" id="logs"></div></div>
+        <div class="card"><h3>Audit administrateur</h3><div class="table-wrap" id="audit"></div></div>
+      </section>
+
+      <!-- AI -->
+      <section id="tab-ai" class="tab hidden">
+        <div class="page-head"><div><h1>IA — TokenHarbor</h1><p>Clé stockée chiffrée côté serveur.</p></div></div>
+        <div class="card">
+          <label class="check"><input type="checkbox" id="ai-enabled"> Activer le fournisseur IA</label>
+          <label class="f">API Base URL</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1">
+          <label class="f">Clé API (jamais renvoyée au navigateur)</label><input id="ai-key" type="password" placeholder="thk_live_…">
+          <label class="f">Modèle par défaut</label><select id="ai-model"></select>
+          <div class="row" style="margin-top:14px">
+            <button class="btn primary" onclick="saveAI()">Enregistrer</button>
+            <button class="btn" onclick="loadModels()">Charger les modèles</button>
+            <button class="btn" onclick="testAI()">Tester</button>
+          </div>
+          <p id="ai-status" class="small muted" style="margin-top:12px"></p>
+        </div>
+      </section>
+
+      <!-- AGENTS -->
+      <section id="tab-agents" class="tab hidden">
+        <div class="page-head"><div><h1>AI Center</h1><p>Agents autonomes et approbations.</p></div>
+          <button class="btn" onclick="loadAgents()">↻ Actualiser</button></div>
+        <div class="card"><div class="table-wrap" id="agents"></div><p class="small muted" id="agentsum"></p></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Approbations en attente</h3><div id="approvals"></div></div>
+          <div class="card"><h3>Journal des agents</h3><div id="agentlogs" class="small"></div></div>
+        </div>
+      </section>
+
+      <!-- ACTIVATION -->
+      <section id="tab-activation" class="tab hidden">
+        <div class="page-head"><div><h1>Activation & abonnement</h1><p>Codes d'activation de l'application.</p></div></div>
+        <div class="card">
+          <label class="check"><input type="checkbox" id="req-act" onchange="toggleRequireActivation(this.checked)"> Exiger un code d'activation pour utiliser l'app</label>
+          <p class="small muted" id="act-status" style="margin-top:8px"></p>
+          <div class="sep"></div>
+          <h3 style="margin-bottom:10px">Créer un code</h3>
+          <div class="row">
+            <select id="act-plan" onchange="actPlan()">
+              <option value="30">1 mois (30 j)</option><option value="90">3 mois (90 j)</option>
+              <option value="365">1 an (365 j)</option><option value="0">Illimité</option>
+              <option value="custom">Personnalisé…</option></select>
+            <input id="act-days" type="number" placeholder="jours" style="max-width:120px">
+            <input id="act-code" placeholder="code (vide = généré)">
+            <input id="act-note" placeholder="note / client">
+            <button class="btn primary" onclick="addActivation()">Créer</button>
+          </div>
+        </div>
+        <div class="card"><div class="table-wrap" id="activations"></div></div>
+      </section>
+
+      <!-- SECURITY -->
+      <section id="tab-security" class="tab hidden">
+        <div class="page-head"><div><h1>Sécurité</h1><p>Rôles, audit, sauvegarde.</p></div></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Compte connecté</h3><div id="sec-overview"></div></div>
+          <div class="card"><h3>Sauvegarde</h3><p class="hint">Export JSON des tables de configuration (sans secrets).</p>
+            <button class="btn" onclick="exportBackup()">⬇ Télécharger la sauvegarde</button></div>
+        </div>
+        <div class="card"><h3>Dernières actions administrateur</h3><div class="table-wrap" id="sec-audit"></div></div>
+      </section>
+
+      <!-- VERSION -->
+      <section id="tab-version" class="tab hidden">
+        <div class="page-head"><div><h1>App / Version</h1><p>Dernière version publiée aux clients.</p></div></div>
+        <div class="card"><div class="table-wrap" id="version"></div>
+          <p class="small muted" style="margin-top:10px">L'APK est publié via le pipeline GitHub Pages.</p></div>
+      </section>
     </div>
-    <p id="logmsg" class="small"></p>
+  </main>
+</div>
+
+<div class="toasts" id="toasts"></div>
+
+<div class="modal hidden" id="modal">
+  <div class="body">
+    <h3 id="modal-title">Titre</h3>
+    <div id="modal-content"></div>
+    <div class="actions">
+      <button class="btn ghost" onclick="closeModal()">Annuler</button>
+      <button class="btn primary" id="modal-ok">Valider</button>
+    </div>
   </div>
-</section>
-
-<main id="app" class="hidden">
-  <nav>
-    <button data-tab="dash" class="on">Tableau de bord</button>
-    <button data-tab="users">Utilisateurs</button>
-    <button data-tab="devices">Appareils</button>
-    <button data-tab="channels">Chaînes</button>
-    <button data-tab="playlists">Playlists</button>
-    <button data-tab="sources">IPTV Sources</button>
-    <button data-tab="maint">Maintenance</button>
-    <button data-tab="logs">Logs</button>
-    <button data-tab="ai">AI (TokenHarbor)</button>
-    <button data-tab="agents">AI Center</button>
-    <button data-tab="activation">Activation</button>
-    <button data-tab="version">App / Version</button>
-  </nav>
-
-  <div class="content">
-    <section id="tab-dash"><div class="card"><h3>Vue d'ensemble</h3><div class="stats" id="dashstats">—</div>
-      <p class="small muted">Données réelles de la production (D1).</p></div></section>
-
-    <section id="tab-users" class="hidden">
-      <div class="card"><h3>Utilisateurs</h3>
-        <div class="row"><input id="u-email" placeholder="email"><input id="u-pass" placeholder="mot de passe">
-          <select id="u-role"><option value="user">user</option><option value="admin">admin</option></select>
-          <button class="act" onclick="addUser()">Créer</button></div>
-        <div id="users" class="table"></div></div>
-    </section>
-
-    <section id="tab-devices" class="hidden"><div class="card"><h3>Appareils</h3><div id="devices" class="table"></div></div></section>
-
-    <section id="tab-channels" class="hidden"><div class="card"><h3>Chaînes</h3>
-      <div class="row"><input id="c-name" placeholder="nom"><input id="c-url" placeholder="https://.../index.m3u8">
-        <input id="c-cat" placeholder="catégorie"><button class="act" onclick="addChannel()">Ajouter</button></div>
-      <div id="channels" class="table"></div></div></section>
-
-    <section id="tab-playlists" class="hidden"><div class="card"><h3>Playlists</h3><div id="playlists" class="table"></div></div></section>
-
-    <section id="tab-sources" class="hidden">
-      <div class="card"><h3>IPTV Sources (registry)</h3>
-        <div class="row"><input id="s-name" placeholder="nom"><input id="s-url" placeholder="https://.../playlist.m3u">
-          <button class="act" onclick="addSource()">Ajouter</button></div>
-        <div id="sources" class="table"></div></div>
-    </section>
-
-    <section id="tab-maint" class="hidden"><div class="card"><h3>Maintenance</h3>
-      <button class="act" onclick="runMaintenance()">▶ Lancer un cycle</button>
-      <div id="maint" class="table" style="margin-top:12px"></div></div></section>
-
-    <section id="tab-logs" class="hidden"><div class="card"><h3>Logs maintenance</h3><div id="logs" class="table"></div></div></section>
-
-    <section id="tab-ai" class="hidden">
-      <div class="card"><h3>TokenHarbor — Fournisseur IA</h3>
-        <div class="row"><label><input type="checkbox" id="ai-enabled" style="width:auto"> Activé</label></div>
-        <label>API Base URL</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1">
-        <label>Clé API (jamais renvoyée au navigateur)</label><input id="ai-key" type="password" placeholder="thk_live_...">
-        <label>Modèle par défaut</label><select id="ai-model"></select>
-        <div class="row" style="margin-top:10px">
-          <button class="act" onclick="saveAI()">Enregistrer</button>
-          <button class="ghost" onclick="loadModels()">Charger les modèles</button>
-          <button class="ghost" onclick="testAI()">Tester la connexion</button>
-        </div>
-        <p id="ai-status" class="small muted"></p>
-      </div>
-    </section>
-
-    <section id="tab-agents" class="hidden">
-      <div class="card"><h3>AI Center — Agents autonomes</h3>
-        <div id="agents" class="table"></div>
-        <p class="small muted" id="agentsum"></p>
-        <button class="ghost" onclick="loadAgents()">Actualiser</button>
-      </div>
-      <div class="grid">
-        <div class="card"><h3>Approbations en attente</h3><div id="approvals" class="table"></div></div>
-        <div class="card"><h3>Logs agents</h3><div id="agentlogs" class="log"></div></div>
-      </div>
-    </section>
-
-    <section id="tab-activation" class="hidden">
-      <div class="card">
-        <h3>Activation &amp; abonnement</h3>
-        <label style="display:flex;gap:8px;align-items:center">
-          <input type="checkbox" id="req-act" style="width:auto" onchange="toggleRequireActivation(this.checked)">
-          Exiger un code d'activation pour utiliser l'app
-        </label>
-        <p class="small muted" id="act-status"></p>
-        <h4 style="margin:14px 0 6px">Créer un code</h4>
-        <div class="row">
-          <select id="act-plan" onchange="actPlan()">
-            <option value="30">1 mois (30 j)</option>
-            <option value="90">3 mois (90 j)</option>
-            <option value="365">1 an (365 j)</option>
-            <option value="0">Illimité</option>
-            <option value="custom">Personnalisé…</option>
-          </select>
-          <input id="act-days" type="number" placeholder="jours" style="width:110px">
-          <input id="act-code" placeholder="code (vide = généré)">
-          <input id="act-note" placeholder="note / client">
-          <button class="act" onclick="addActivation()">Créer</button>
-        </div>
-        <div id="activations" class="table" style="margin-top:12px"></div>
-      </div>
-    </section>
-
-    <section id="tab-version" class="hidden"><div class="card"><h3>Application / Version</h3>      <div id="version" class="table"></div>
-      <p class="small muted">La dernière version est publiée via le pipeline (APK sur GitHub Pages).</p></div></section>
-  </div>
-</main>
+</div>
 
 <script src="config.js"></script>
 <script src="app.js"></script>
