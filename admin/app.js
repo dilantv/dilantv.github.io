@@ -22,7 +22,7 @@ function toast(msg, kind = "") { const t = document.createElement("div"); t.clas
 let modalOk = null;
 function openModal(title, html, onOk, okLabel = "Valider") {
   $("#modal-title").textContent = title; $("#modal-content").innerHTML = html;
-  $("#modal-ok").textContent = okLabel; modalOk = onOk; $("#modal").classList.remove("hidden");
+  $("#modal-ok").textContent = okLabel; $("#modal-ok").classList.remove("danger"); modalOk = onOk; $("#modal").classList.remove("hidden");
 }
 function closeModal() { $("#modal").classList.add("hidden"); modalOk = null; }
 function confirmBox(msg, onYes, danger = true) {
