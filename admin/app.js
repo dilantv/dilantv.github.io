@@ -163,9 +163,10 @@ function renderChannels() {
   const rows = state.ch.rows, total = rows.length, pages = Math.max(1, Math.ceil(total / PER));
   state.ch.page = Math.min(state.ch.page, pages);
   const slice = rows.slice((state.ch.page - 1) * PER, state.ch.page * PER);
+  state.ch.byId = {}; rows.forEach(c => state.ch.byId[c.id] = c);
   const el = $("#channels");
   el.innerHTML = slice.length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Statut</th><th>Flux</th><th></th></tr></thead><tbody>` +
-    slice.map(c => `<tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${c.active ? badge("active", "ok") : badge("inactive", "bad")}</td><td class="tr" title="${esc(c.url)}">${esc((c.url || "").slice(0, 60))}</td><td class="r nowrap"><button class="btn sm" onclick='editChannel(${JSON.stringify(c).replace(/'/g, "&#39;")})'>Éditer</button> <button class="btn sm danger" onclick="delChannel(${c.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune chaîne");
+    slice.map(c => `<tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${c.active ? badge("active", "ok") : badge("inactive", "bad")}</td><td class="tr" title="${esc(c.url)}">${esc((c.url || "").slice(0, 60))}</td><td class="r nowrap"><button class="btn sm" onclick="editChannelById(${c.id})">Éditer</button> <button class="btn sm danger" onclick="delChannel(${c.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune chaîne");
   $("#ch-pager").innerHTML = `<span>${total} chaîne(s) · page ${state.ch.page}/${pages}</span><button class="btn sm" ${state.ch.page <= 1 ? "disabled" : ""} onclick="chPage(-1)">‹</button><button class="btn sm" ${state.ch.page >= pages ? "disabled" : ""} onclick="chPage(1)">›</button>`;
 }
 function chPage(d) { state.ch.page += d; renderChannels(); }
@@ -193,6 +194,7 @@ function editChannel(c) {
     toast("Enregistré", "ok"); closeModal(); chFetch();
   }, "Enregistrer");
 }
+function editChannelById(id) { const c = state.ch.byId && state.ch.byId[id]; if (c) editChannel(c); }
 function delChannel(id) { confirmBox("Supprimer cette chaîne ?", async () => { const d = await api("/api/channels?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimée" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); chFetch(); }); }
 
 /* ---------- movies ---------- */
@@ -219,8 +221,9 @@ async function srFetch() {
   const d = await api("/api/series?" + p);
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.rows || [], pages = Math.max(1, Math.ceil((d.total || 0) / PER));
+  state.sr.byId = {}; rows.forEach(s => state.sr.byId[s.id] = s);
   el.innerHTML = rows.length ? `<table><thead><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Épisodes</th><th></th></tr></thead><tbody>` +
-    rows.map(s => `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.category)}</td><td>${badge(s.episodes || 0, "info")}</td><td class="r"><button class="btn sm" onclick="loadEpisodes(${s.id}, '${esc(s.name).replace(/'/g, "\\'")}')">Épisodes</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune série");
+    rows.map(s => `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.category)}</td><td>${badge(s.episodes || 0, "info")}</td><td class="r"><button class="btn sm" onclick="loadEpisodesById(${s.id})">Épisodes</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune série");
   $("#sr-pager").innerHTML = `<span>${d.total || 0} série(s) · page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="srPage(-1)">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="srPage(1)">›</button>`;
 }
 function srPage(d) { state.sr.page += d; srFetch(); }
@@ -236,6 +239,7 @@ async function loadEpisodes(sid, name) {
     rows.map(e => `<tr><td>${e.season}</td><td>${e.num}</td><td>${esc(e.title)}</td><td class="tr" title="${esc(e.url)}">${esc((e.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun épisode");
   $("#sr-detail-card").scrollIntoView({ behavior: "smooth", block: "start" });
 }
+function loadEpisodesById(id) { const s = state.sr.byId && state.sr.byId[id]; loadEpisodes(id, s ? s.name : ("#" + id)); }
 
 /* ---------- playlists ---------- */
 async function loadPlaylists() {
@@ -276,11 +280,12 @@ async function loadServers() {
   const d = await api("/api/servers");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const sv = d.servers || [];
+  state.sv = {}; sv.forEach(s => state.sv[s.id] = s);
   const working = sv.filter(s => (s.last_status || "").toUpperCase() === "WORKING").length;
   const off = sv.filter(s => (s.last_status || "").toUpperCase() === "OFFLINE").length;
   sum.innerHTML = kpi("Serveurs", sv.length, "", true) + kpi("En ligne", working, "") + kpi("Hors ligne", off, "");
   el.innerHTML = sv.length ? `<table><thead><tr><th>Nom</th><th>Rôle</th><th>URL</th><th>Statut</th><th>Latence</th><th>Dernier test</th><th></th></tr></thead><tbody>` +
-    sv.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td class="tr" title="${esc(s.url)}">${esc((s.url || "").slice(0, 48))}</td><td>${statusBadge(s.last_status)}</td><td>${s.latency_ms || 0} ms</td><td class="small muted">${ago(s.last_check)}</td><td class="r nowrap"><button class="btn sm" onclick="testServer(${s.id}, this)">Tester</button> <button class="btn sm" onclick='editServer(${JSON.stringify(s).replace(/'/g, "&#39;")})'>Éditer</button> <button class="btn sm danger" onclick="delServer(${s.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun serveur");
+    sv.map(s => `<tr><td><strong>${esc(s.name)}</strong></td><td>${badge(s.role)}</td><td class="tr" title="${esc(s.url)}">${esc((s.url || "").slice(0, 48))}</td><td>${statusBadge(s.last_status)}</td><td>${s.latency_ms || 0} ms</td><td class="small muted">${ago(s.last_check)}</td><td class="r nowrap"><button class="btn sm" onclick="testServer(${s.id}, this)">Tester</button> <button class="btn sm" onclick="editServerById(${s.id})">Éditer</button> <button class="btn sm danger" onclick="delServer(${s.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun serveur");
 }
 function serverForm(s = {}) {
   const roles = ["primary", "backup1", "backup2", "reserve"];
@@ -300,6 +305,7 @@ function editServer(s) { openModal("Éditer le serveur", serverForm(s), async ()
   const d = await api("/api/servers", { method: "PUT", body: JSON.stringify(body) });
   if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Enregistré", "ok"); closeModal(); loadServers();
 }, "Enregistrer"); }
+function editServerById(id) { const s = state.sv && state.sv[id]; if (s) editServer(s); }
 function delServer(id) { confirmBox("Supprimer ce serveur ?", async () => { const d = await api("/api/servers?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadServers(); }); }
 async function testServer(id, btn) { if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; } const d = await api("/api/servers/test", { method: "POST", body: JSON.stringify({ id }) }); toast(d.ok ? ("Test: " + d.status + " · " + d.ms + " ms") : (d.error || "Échec"), d.ok ? (d.status === "WORKING" ? "ok" : "bad") : "bad"); loadServers(); }
 
