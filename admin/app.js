@@ -1,5 +1,15 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
+const BASE = "/admin/";
+const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version"];
+function tabFromLocation() {
+  const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
+  if (!rest || rest === "index") {
+    const h = (location.hash || "").replace(/^#/, "");
+    return TABS.includes(h) ? h : "dash";
+  }
+  return TABS.includes(rest) ? rest : "dash";
+}
 let ACCESS = localStorage.getItem("dt_access") || "";
 let REFRESH = localStorage.getItem("dt_refresh") || "";
 let ME = null;
@@ -60,7 +70,7 @@ async function boot() {
     const me = await api("/api/auth/me");
     if (!me.ok) return logout();
     ME = me.user; $("#who").textContent = (me.user.email || "") + " · " + (me.user.role || "");
-    showApp(); nav(location.hash.replace("#", "") || "dash");
+    showApp(); nav(tabFromLocation(), false);
   } catch { logout(); }
 }
 async function login() {
@@ -84,11 +94,15 @@ async function logout() {
 /* ---------- theme + nav ---------- */
 function setTheme(t) { document.documentElement.dataset.theme = t; localStorage.setItem("dt_theme", t); }
 function toggleTheme() { setTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"); }
-function nav(name) {
+function nav(name, push = true) {
+  if (!TABS.includes(name)) name = "dash";
   if (!ME && name !== "dash") { showLogin(); return; }
   $$(".navlink").forEach(a => a.classList.toggle("on", a.dataset.tab === name));
   $$(".tab").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + name));
-  if (location.hash !== "#" + name) history.replaceState(null, "", "#" + name);
+  const want = BASE + (name === "dash" ? "" : name);
+  if (location.pathname !== want) {
+    try { (push ? history.pushState : history.replaceState).call(history, { tab: name }, "", want); } catch (e) {}
+  }
   closeSidebar();
   const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion }[name];
   if (fn) fn();
@@ -544,4 +558,5 @@ document.addEventListener("DOMContentLoaded", () => {
   $("#modal").addEventListener("click", e => { if (e.target.id === "modal") closeModal(); });
   if (ACCESS) boot(); else showLogin();
 });
-window.addEventListener("hashchange", () => { if (ME) nav(location.hash.replace("#", "") || "dash"); });
+window.addEventListener("popstate", () => { if (ME) nav(tabFromLocation(), false); });
+window.addEventListener("hashchange", () => { if (ME) nav((location.hash || "").replace("#", "") || "dash", false); });
