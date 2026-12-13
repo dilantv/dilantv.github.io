@@ -172,6 +172,15 @@
               <button class="btn primary" onclick="aggSyncAll()">⇄ Synchroniser tous les serveurs</button>
             </div>
           </div>
+          <div class="kpis" id="dash-agg-stats" style="margin-top:12px"></div>
+          <div class="row" style="gap:8px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn" onclick="analyzeNewServer()">Analyser un nouveau serveur</button>
+            <button class="btn" onclick="findMissingUI()">Trouver secours manquants</button>
+            <button class="btn" onclick="validateBackupsUI()">Valider les secours</button>
+            <button class="btn" onclick="generateMaster()">Générer playlist master</button>
+            <button class="btn" onclick="exportPlaylist()">Exporter playlist</button>
+            <button class="btn" onclick="restoreLast()">Restaurer</button>
+          </div>
           <div class="kpis" id="agg-kpis" style="margin-top:12px"></div>
           <div class="table-wrap" id="agg-servers" style="margin-top:8px"></div>
         </div>

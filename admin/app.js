@@ -325,6 +325,7 @@ function delSource(id) { confirmBox("Supprimer la source ?", async () => { const
 async function loadAgg() {
   const k = $("#agg-kpis"), t = $("#agg-servers");
   if (!k || !t) return;
+  loadAggDash();
   k.innerHTML = skel(4); t.innerHTML = skel(3);
   const d = await api("/api/aggregator/state");
   if (!d.ok) { k.innerHTML = empty(d.error); t.innerHTML = ""; return; }
@@ -354,6 +355,53 @@ async function aggStopServer(id) {
   toast(d.ok ? ("Serveur #" + id + " arrêté") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
   loadAgg();
 }
+async function loadAggDash() {
+  const el = $("#dash-agg-stats"); if (!el) return;
+  el.innerHTML = skel(4);
+  const d = await api("/api/aggregator/dashboard");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = kpi("Master chaînes", d.master.channels) + kpi("Catégories", d.master.categories) + kpi("Serveurs", d.servers, "", true) +
+    kpi("Avec secours", d.with_backups) + kpi("Sans secours", d.without_backups) + kpi("URLs secours", d.backup_urls) +
+    kpi("Injoignables", d.unhealthy) + kpi("Non appariés", d.unmatched) + kpi("Dernière synchro", d.last_sync ? ago(d.last_sync) : "—");
+}
+async function analyzeNewServer() { openModal("Analyser un serveur (onboarding)", `<div id="an-srv">${skel(3)}</div>`, () => closeModal(), "Fermer"); anSrvLoad(); }
+async function anSrvLoad() {
+  const d = await api("/api/aggregator/state"); const el = $("#an-srv"); if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const servers = d.servers || [];
+  el.innerHTML = `<p class="small muted">L'analyse n'ajoute que des secours aux chaînes master. Les chaînes inconnues vont dans « Non appariés » — <b>aucune création automatique</b>.</p>
+    <table><thead><tr><th>Serveur</th><th>Rôle</th><th>Sync</th><th></th></tr></thead><tbody>` +
+    servers.map(s => `<tr><td>${esc(s.name)}</td><td>${roleBadge(s.role)}</td><td>${s.sync ? badge(s.sync.status || "?") : badge("jamais")}</td><td class="r"><button class="btn sm primary" onclick="anRun(${s.id},this)" ${s.enabled ? "" : "disabled"}>Analyser</button></td></tr>`).join("") + `</tbody></table>`;
+}
+async function anRun(id, btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  let done = false, guard = 0, last = null;
+  do { const r = await api("/api/aggregator/analyze", { method: "POST", body: JSON.stringify({ server_id: id }) }); if (!r.ok) { toast(r.error || "échec", "bad"); break; } last = r; done = r.done; guard++; } while (!done && guard < 12);
+  toast(`#${id} ${last ? (last.matched + " liés · " + last.backups + " secours · " + last.unmatched_total + " non appariés") : "?"}`, last && last.ok ? "ok" : "bad");
+  loadAgg(); loadRec();
+}
+async function findMissingUI() {
+  const d = await api("/api/aggregator/find-missing", { method: "POST", body: "{}" });
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  openModal("Chaînes master sans secours", `<p class="small muted">${d.count} chaîne(s) master sans aucun secours localisé.</p>` +
+    ((d.sample || []).length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th></th></tr></thead><tbody>` +
+      d.sample.map(c => `<tr><td>${c.id}</td><td>${esc(c.name)}</td><td>${esc(c.category)}</td><td class="r"><button class="btn sm" onclick="openChannelMgr(${c.id})">Gérer</button></td></tr>`).join("") + `</tbody></table>` : empty("Toutes les chaînes ont un secours")), () => closeModal(), "Fermer");
+}
+async function validateBackupsUI() {
+  toast("Validation des secours…");
+  let total = 0, guard = 0;
+  do { const d = await api("/api/aggregator/validate-backups", { method: "POST", body: JSON.stringify({ limit: 30 }) }); if (!d.ok) { toast(d.error || "échec", "bad"); break; } total += d.tested; guard++; if (d.tested === 0) break; } while (guard < 40);
+  toast("Validation terminée · " + total + " URL testées", "ok"); loadAgg();
+}
+async function generateMaster() { const d = await api("/api/aggregator/master-meta", { method: "POST", body: "{}" }); toast(d.ok ? ("Master : " + d.categories + " catégories · " + d.ordered + " ordre") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadAgg(); }
+async function exportPlaylist() {
+  try {
+    const r = await fetch(API + "/api/aggregator/playlist.m3u", { headers: { authorization: "Bearer " + ACCESS } });
+    if (!r.ok) { toast("Erreur export", "bad"); return; }
+    const blob = await r.blob(); const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dilantv-master.m3u"; a.click(); toast("Playlist exportée", "ok");
+  } catch (e) { toast("Erreur : " + e.message, "bad"); }
+}
+function restoreLast() { confirmBox("Restaurer la dernière réconciliation (annule les secours/chaînes ajoutés par le dernier run) ?", async () => { const d = await api("/api/aggregator/restore", { method: "POST", body: "{}" }); toast(d.ok ? ("Restauré : -" + (d.removed_backups || 0) + " secours, -" + (d.removed_channels || 0) + " chaînes") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadAgg(); loadRec(); }); }
 async function openServerCatalog(id) {
   state.catSrv = { id, page: 1 };
   openModal("Catalogue du serveur #" + id,
