@@ -33,6 +33,10 @@
   .msg .who{font-size:11px;color:var(--acc);font-weight:700}
   .msg.react{background:transparent;border:0;font-size:22px}
   .hide{display:none}
+  .player{position:relative;aspect-ratio:16/9;background:#000;border-radius:12px;overflow:hidden}
+  .player video{width:100%;height:100%;background:#000;display:block}
+  .vmsg{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:14px;
+    color:var(--mut);font-size:12px;background:rgba(0,0,0,.55)}
   .errc{color:var(--bad);font-size:12px;min-height:16px;margin-top:8px}
   .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
   .kv:last-child{border:0} .kv span:first-child{color:var(--mut)}
@@ -60,6 +64,20 @@
       <button class="btn primary" id="joinBtn" style="flex:1">Rejoindre la salle</button>
     </div>
     <div class="errc" id="err"></div>
+  </div>
+
+  <div class="card hide" id="videoCard">
+    <div class="player">
+      <video id="v" playsinline controls></video>
+      <div class="vmsg" id="vmsg">Chargement du flux…</div>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-top:8px">
+      <span class="pill" id="vstate">—</span>
+      <span class="row" style="gap:6px">
+        <a class="btn sm" id="openApp" href="#" style="display:none;text-decoration:none">▶ Ouvrir dans DilanTV</a>
+        <button class="btn sm" id="vreload">↻ Recharger</button>
+      </span>
+    </div>
   </div>
 
   <div class="card hide" id="roomCard">
@@ -99,6 +117,7 @@
   </p>
 </div>
 
+<script src="mpegts.min.js"></script>
 <script>
 (function () {
   var API = 'https://ai.smtn.dz';
@@ -110,6 +129,7 @@
   var code = localStorage.getItem('dt_code') || '';
   var name = localStorage.getItem('dt_name') || '';
   var memberId = 0, sinceSeq = 0, sinceMsg = 0, lastState = null, timer = null;
+  var tsPlayer = null, currentMedia = '', currentUrl = '', liveMode = true, vid = null;
 
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
@@ -156,7 +176,17 @@
         if (j.waiting) { $('err').textContent = "En attente de l'accord de l'hôte…"; }
         memberId = j.member_id; sinceSeq = 0; sinceMsg = 0;
         $('joinCard').classList.add('hide'); $('roomCard').classList.remove('hide'); $('chatCard').classList.remove('hide');
+        $('videoCard').classList.remove('hide');
         $('rCode').textContent = '#' + room;
+        var base = 'dilantv://watch?room=' + encodeURIComponent(room) + (token ? '&t=' + encodeURIComponent(token) : '');
+        var a = $('openApp');
+        if (/Android/i.test(navigator.userAgent)) {
+          a.style.display = 'inline-flex';
+          a.href = base;
+          a.onclick = function (ev) {
+            try { location.href = 'intent://watch?room=' + encodeURIComponent(room) + (token ? '&t=' + encodeURIComponent(token) : '') + '#Intent;scheme=dilantv;package=dz.dilantv;end'; ev.preventDefault(); } catch (e) {}
+          };
+        }
         apply(j);
         startPolling();
       });
@@ -184,6 +214,55 @@
       }).catch(function () { $('rSync').textContent = 'hors ligne'; });
   }
 
+  function showVmsg(t) { var m = $('vmsg'); if (!m) return; m.style.display = t ? 'grid' : 'none'; if (t) m.textContent = t; }
+  function destroyPlayer() {
+    if (tsPlayer) { try { tsPlayer.destroy(); } catch (e) {} tsPlayer = null; }
+    if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch (e) {} }
+    currentUrl = '';
+  }
+  function startPlayer() {
+    var j = lastState; if (!j || !j.room) return;
+    var kind = j.room.media_kind || '', ref = j.room.media_ref || '', title = j.room.media_title || '';
+    currentMedia = kind + '|' + ref;
+    if (vid == null) vid = $('v');
+    if (ref === '') { showVmsg("L'hôte n'a pas encore choisi de chaîne."); $('vstate').textContent = 'en attente'; return; }
+    showVmsg('Connexion au flux…');
+    $('vstate').textContent = 'connexion…';
+    api('/api/watch/play?room=' + encodeURIComponent(room)).then(function (r) {
+      if (!r.ok) {
+        if (r.code === 'PRO_REQUIRED') showVmsg('Watch Together est inclus dans le Pack Pro. Activez le Pack Pro pour ce code.');
+        else showVmsg(r.error || 'Flux indisponible.');
+        $('vstate').textContent = 'indisponible';
+        return;
+      }
+      liveMode = !!r.live;
+      currentUrl = r.url;
+      showVmsg('Chargement…');
+      if (/\.m3u8(\?|$)/i.test(r.url)) {
+        vid.src = r.url;
+        vid.play().catch(function () { showVmsg('Appuyez sur ▶ pour démarrer.'); });
+        showVmsg('');
+        $('vstate').textContent = liveMode ? 'direct (HLS)' : 'lecture';
+        return;
+      }
+      if (!window.mpegts || !mpegts.isSupported()) {
+        showVmsg("Ce navigateur ne décode pas le MPEG-TS. Ouvrez la salle dans l'application DilanTV.");
+        $('vstate').textContent = 'non supporté ici';
+        return;
+      }
+      destroyPlayer();
+      tsPlayer = mpegts.createPlayer({ type: 'mse', isLive: liveMode, url: r.url },
+        { enableWorker: true, liveBufferLatencyChasing: liveMode, lazyLoad: false });
+      tsPlayer.attachMediaElement(vid);
+      tsPlayer.on(mpegts.Events.ERROR, function (t, d) { showVmsg('Flux indisponible (' + d + ') — Recharger.'); $('vstate').textContent = 'erreur'; });
+      tsPlayer.load();
+      tsPlayer.play().then(function () {
+        showVmsg('');
+        $('vstate').textContent = liveMode ? 'direct' : 'lecture';
+      }).catch(function () { showVmsg('Appuyez sur ▶ pour démarrer.'); });
+    }).catch(function () { showVmsg('Serveur injoignable.'); });
+  }
+
   function apply(j, rtt) {
     lastState = j;
     $('rName').textContent = j.room.name;
@@ -208,6 +287,17 @@
       $('rPos').textContent = fmt(expected);
       $('rDrift').textContent = 'attendu ' + fmt(expected);
     }
+    // Changement de chaine/film par l'hote -> on recharge le lecteur.
+    var mk = (j.room.media_kind || '') + '|' + (j.room.media_ref || '');
+    if (mk !== currentMedia) { startPlayer(); }
+    // VOD : correction de derive (le direct n'a pas de position).
+    if (!liveMode && vid && j.room.playback_state === 'playing' && vid.readyState >= 2) {
+      var exp = (j.room.position_ms || 0) + Math.max(0, (j.server_time || 0) - (j.room.updated_at || 0)) * 1000;
+      if (Math.abs(vid.currentTime * 1000 - exp) > 3000) vid.currentTime = exp / 1000;
+      if (vid.paused) vid.play().catch(function () {});
+    }
+    if (!liveMode && j.room.playback_state === 'paused' && vid && !vid.paused) vid.pause();
+
     if (j.messages && j.messages.length) {
       var chat = $('chat');
       j.messages.forEach(function (m) {
@@ -231,6 +321,7 @@
       else { $('chatErr').textContent = ''; poll(); }
     });
   }
+  $('vreload').addEventListener('click', function () { destroyPlayer(); startPlayer(); });
   $('sendBtn').addEventListener('click', function () { var v = $('msg').value.trim(); if (v) { send(v); $('msg').value = ''; } });
   $('msg').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('sendBtn').click(); });
   Array.prototype.forEach.call(document.querySelectorAll('[data-react]'), function (b) {
