@@ -995,12 +995,35 @@ async function loadVersion() {
 }
 
 /* ---------- Sports ---------- */
+function toggleSm() { const i = $("#sp-sm"); i.type = i.type === "password" ? "text" : "password"; }
+async function testSportsApis() {
+  const el = $("#sp-apitest"); el.innerHTML = '<span class="spinner"></span> Test des API…';
+  const d = await api("/api/sports/api-test");
+  if (!d.ok) { el.innerHTML = `<span class="badge bad">${esc(d.error || "Échec")}</span>`; return; }
+  const r = d.results || {};
+  const row = (label, x) => `<tr><td>${esc(label)}</td><td>${x && x.ok ? badge("OK", "ok") : badge(x && x.configured === false ? "NON CONFIG" : "ÉCHEC", x && x.configured === false ? "warn" : "bad")}</td><td class="small">${esc((x && x.detail) || "")}</td><td class="small muted">${esc((x && (x.host || x.url || x.key)) || "")}</td></tr>`;
+  el.innerHTML = `<table><thead><tr><th>Source</th><th>État</th><th>Détail</th><th>Hôte / clé</th></tr></thead><tbody>
+    ${row("ESPN", r.espn)}
+    ${row("Wikipédia", r.wikipedia)}
+    ${row("TheSportsDB", r.thesportsdb)}
+    ${row("Sportmonks", r.sportmonks)}
+    ${row("Connexion app → panneau", r.app_path)}
+  </tbody></table>
+  <p class="small muted" style="margin-top:8px">${r.ok ? badge("global OK", "ok") : badge("à vérifier", "warn")} · la ligne « Connexion app → panneau » correspond exactement à l'appel de l'app Android (<code>${esc((r.app_path && r.app_path.url) || "")}</code>).</p>`;
+  toast(r.ok ? "API OK" : "Certaines API échouent", r.ok ? "ok" : "bad");
+}
+
 async function loadSports() {
   const d = await api("/api/sports/config");
   if (!d.ok) { toast(d.error || "Erreur", "bad"); return; }
   $("#sp-enabled").checked = !!d.enabled;
   $("#sp-mvp-ttl").value = d.mvp_ttl || 600;
   $("#sp-live").value = d.live_refresh || 45;
+  $("#sp-espn").value = d.espn_base || "https://site.api.espn.com";
+  $("#sp-wiki").value = d.wiki_base || "https://fr.wikipedia.org";
+  $("#sp-tsdb").value = d.tsdb_key || "123";
+  const sm = $("#sp-smstate");
+  if (sm) sm.textContent = d.has_sportmonks ? "✓ jeton Sportmonks configuré" : "aucun jeton Sportmonks";
   if ($("#sp-backend")) $("#sp-backend").textContent = (d.backend || "https://ai.smtn.dz/sports");
   const chosen = String(d.leagues || "").split(",").map(x => x.trim()).filter(Boolean);
   $("#sp-leagues").innerHTML = (d.catalog || []).map(c =>
@@ -1011,7 +1034,9 @@ async function loadSports() {
 }
 async function saveSports() {
   const leagues = $$("#sp-leagues input:checked").map(i => i.value);
-  const body = { enabled: $("#sp-enabled").checked, leagues, mvp_ttl: +$("#sp-mvp-ttl").value, live_refresh: +$("#sp-live").value };
+  const body = { enabled: $("#sp-enabled").checked, leagues, mvp_ttl: +$("#sp-mvp-ttl").value, live_refresh: +$("#sp-live").value,
+    espn_base: $("#sp-espn").value.trim(), wiki_base: $("#sp-wiki").value.trim(), tsdb_key: $("#sp-tsdb").value.trim() };
+  const smk = $("#sp-sm").value.trim(); if (smk) body.sportmonks_key = smk;
   const d = await api("/api/sports/config", { method: "POST", body: JSON.stringify(body) });
   toast(d.ok ? "Configuration sport enregistrée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
 }

@@ -308,8 +308,29 @@
         </div>
 
         <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">Sources & clés API</h3>
+            <button class="btn primary" onclick="testSportsApis()">🔌 Tester les API</button>
+          </div>
+          <div class="grid cols-2" style="margin-top:10px">
+            <div><label class="f">ESPN — base API</label><input id="sp-espn" placeholder="https://site.api.espn.com"></div>
+            <div><label class="f">Wikipédia — base API</label><input id="sp-wiki" placeholder="https://fr.wikipedia.org"></div>
+            <div><label class="f">TheSportsDB — clé</label><input id="sp-tsdb" placeholder="123"></div>
+            <div><label class="f">Sportmonks — jeton (optionnel)</label>
+              <div class="row"><input id="sp-sm" type="password" placeholder="jeton Sportmonks" style="flex:1" autocomplete="off" spellcheck="false"><button class="btn" type="button" onclick="toggleSm()" title="Afficher / masquer">👁</button></div>
+            </div>
+          </div>
+          <div class="row" style="margin-top:12px;align-items:center">
+            <button class="btn primary" onclick="saveSports()">Enregistrer les sources</button>
+            <span class="small muted" id="sp-smstate"></span>
+          </div>
+          <p class="small muted" style="margin-top:8px">ESPN et Wikipédia sont publics (aucune clé). TheSportsDB accepte la clé gratuite <code>123</code>. Le jeton Sportmonks est stocké chiffré et n'est jamais renvoyé au navigateur.</p>
+        </div>
+
+        <div class="card">
           <h3>Résultat du test</h3>
-          <div id="sp-test" class="small muted">Clique « Tester l'API sportive ».</div>
+          <div id="sp-test" class="small muted">Clique « Tester l'API sportive » (endpoints du panneau).</div>
+          <div id="sp-apitest" class="small muted" style="margin-top:10px">Clique « Tester les API » (ESPN, Wikipédia, TheSportsDB, Sportmonks + connexion app).</div>
         </div>
 
         <div class="card">
