@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DilanTV — Watch Together</title>
+<meta name="theme-color" content="#0b0f14">
+<style>
+  :root{--bg:#0b0f14;--card:#141a23;--line:#25303d;--tx:#eef3fa;--mut:#93a3b8;--acc:#20e3ff;--acc2:#8b5cf6;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(800px 420px at 10% -10%,rgba(32,227,255,.12),transparent 60%),var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,Roboto,sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+  .wrap{max-width:560px;margin:0 auto;padding:16px}
+  h1{font-size:20px;margin:6px 0 2px}
+  .sub{color:var(--mut);font-size:12px;margin-bottom:14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+  label{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:10px 0 5px}
+  input{width:100%;min-height:46px;background:#0e141c;border:1px solid var(--line);border-radius:10px;color:var(--tx);padding:10px 12px;font-size:16px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:#1b2531;color:var(--tx);font-weight:600;font-size:14px;cursor:pointer}
+  .btn.primary{background:linear-gradient(135deg,var(--acc),var(--acc2));border:0;color:#06121a}
+  .btn:disabled{opacity:.5}
+  .btn.sm{min-height:36px;padding:6px 12px;font-size:12px}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:700;border:1px solid var(--line);color:var(--mut)}
+  .pill.ok{color:var(--ok);border-color:rgba(34,197,94,.4)} .pill.warn{color:var(--warn);border-color:rgba(245,158,11,.4)}
+  .mono{font-family:ui-monospace,Menlo,monospace;font-size:12px}
+  #members{display:flex;flex-wrap:wrap;gap:8px}
+  .m{display:flex;align-items:center;gap:7px;background:#0e141c;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12px}
+  .m i{width:8px;height:8px;border-radius:50%;background:var(--ok)} .m i.off{background:#5b6b7f}
+  .m b{font-weight:600}
+  #chat{max-height:44vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+  .msg{background:#0e141c;border:1px solid var(--line);border-radius:10px;padding:7px 10px;font-size:13px;overflow-wrap:anywhere}
+  .msg.sys{background:transparent;border:0;color:var(--mut);font-size:11px;text-align:center;padding:2px}
+  .msg .who{font-size:11px;color:var(--acc);font-weight:700}
+  .msg.react{background:transparent;border:0;font-size:22px}
+  .hide{display:none}
+  .errc{color:var(--bad);font-size:12px;min-height:16px;margin-top:8px}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-bottom:1px solid var(--line);font-size:13px}
+  .kv:last-child{border:0} .kv span:first-child{color:var(--mut)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Watch Together</h1>
+  <div class="sub">DilanTV — regardez ensemble, synchronisé par l'hôte.</div>
+
+  <div class="card" id="joinCard">
+    <div id="roomInfo" class="hide">
+      <div class="kv"><span>Salle</span><b id="riName">—</b></div>
+      <div class="kv"><span>Hôte</span><span id="riHost">—</span></div>
+      <div class="kv"><span>Contenu</span><span id="riMedia">—</span></div>
+      <div class="kv"><span>Participants</span><span id="riMembers">—</span></div>
+    </div>
+    <label for="name">Votre nom</label>
+    <input id="name" placeholder="Salon, TV du salon…" autocomplete="nickname">
+    <label for="code">Code d'activation DilanTV</label>
+    <input id="code" placeholder="le code de votre abonnement" inputmode="numeric" autocomplete="off">
+    <label for="pw" id="pwLabel" class="hide">Mot de passe de la salle</label>
+    <input id="pw" type="password" class="hide" placeholder="mot de passe" autocomplete="off">
+    <div class="row" style="margin-top:14px">
+      <button class="btn primary" id="joinBtn" style="flex:1">Rejoindre la salle</button>
+    </div>
+    <div class="errc" id="err"></div>
+  </div>
+
+  <div class="card hide" id="roomCard">
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <div><b id="rName">—</b><div class="sub" style="margin:0" id="rMedia">—</div></div>
+      <span class="pill" id="rStatus">—</span>
+    </div>
+    <div class="row" style="justify-content:space-between;margin-bottom:10px">
+      <span class="pill mono" id="rCode">—</span>
+      <span class="pill" id="rSync">sync —</span>
+    </div>
+    <div id="members" style="margin-bottom:12px"></div>
+    <div class="kv"><span>Lecture</span><span id="rPlay">—</span></div>
+    <div class="kv"><span>Position</span><span class="mono" id="rPos">—</span></div>
+    <div class="kv"><span>Décalage estimé</span><span class="mono" id="rDrift">—</span></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn sm" data-react="🔥">🔥</button>
+      <button class="btn sm" data-react="😂">😂</button>
+      <button class="btn sm" data-react="😮">😮</button>
+      <button class="btn sm" data-react="👏">👏</button>
+      <button class="btn sm" data-react="⚽">⚽</button>
+    </div>
+  </div>
+
+  <div class="card hide" id="chatCard">
+    <div id="chat"></div>
+    <div class="row" style="margin-top:10px">
+      <input id="msg" placeholder="Message…" style="flex:1" maxlength="400">
+      <button class="btn primary" id="sendBtn">Envoyer</button>
+    </div>
+    <div class="errc" id="chatErr"></div>
+  </div>
+
+  <p class="sub" style="text-align:center">
+    L'hôte choisit la chaîne, le film ou l'épisode. Les autres suivent automatiquement.<br>
+    Aucune URL de flux ni identifiant fournisseur n'est partagé dans la salle.
+  </p>
+</div>
+
+<script>
+(function () {
+  var API = 'https://ai.smtn.dz';
+  var qs = new URLSearchParams(location.search);
+  var room = (qs.get('room') || '').toUpperCase();
+  var token = qs.get('t') || '';
+  var device = localStorage.getItem('wt_device') || '';
+  if (!device) { device = 'web-' + Math.random().toString(36).slice(2, 10); localStorage.setItem('wt_device', device); }
+  var code = localStorage.getItem('dt_code') || '';
+  var name = localStorage.getItem('dt_name') || '';
+  var memberId = 0, sinceSeq = 0, sinceMsg = 0, lastState = null, timer = null;
+
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function hdr(extra) {
+    var h = { 'content-type': 'application/json', 'x-dilan-device': device };
+    if (code) h['x-dilan-code'] = code;
+    return Object.assign(h, extra || {});
+  }
+  function api(path, method, body) {
+    return fetch(API + path, { method: method || 'GET', headers: hdr(), body: body ? JSON.stringify(body) : undefined, cache: 'no-store' })
+      .then(function (r) { return r.json().then(function (j) { j.__status = r.status; return j; }); });
+  }
+
+  $('name').value = name;
+  $('code').value = code;
+  $('code').addEventListener('change', function () { code = $('code').value.trim(); localStorage.setItem('dt_code', code); });
+
+  // Aperçu de la salle avant de rejoindre
+  var look = token ? '/api/watch/invite?token=' + encodeURIComponent(token) : (room ? '/api/watch/invite?room=' + encodeURIComponent(room) : '');
+  if (look) {
+    fetch(API + look, { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (j) {
+      if (!j || !j.ok) { $('err').textContent = 'Invitation invalide ou expirée.'; return; }
+      room = j.room.code;
+      $('roomInfo').classList.remove('hide');
+      $('riName').textContent = j.room.name;
+      $('riHost').textContent = j.room.host_name || '—';
+      $('riMedia').textContent = (j.room.media_title || j.room.media_kind || 'à définir') ;
+      $('riMembers').textContent = j.members + '/' + j.room.capacity;
+      if (j.room.locked) { $('pw').classList.remove('hide'); $('pwLabel').classList.remove('hide'); }
+      if (j.room.approval) $('err').textContent = "Cette salle valide les arrivées : l'hôte doit vous accepter.";
+    }).catch(function () { $('err').textContent = 'Serveur injoignable.'; });
+  }
+
+  $('joinBtn').addEventListener('click', function () {
+    code = $('code').value.trim(); name = $('name').value.trim();
+    if (!code) { $('err').textContent = 'Entrez votre code d\'activation DilanTV.'; return; }
+    if (!name) { $('err').textContent = 'Entrez un nom.'; return; }
+    localStorage.setItem('dt_code', code); localStorage.setItem('dt_name', name);
+    $('joinBtn').disabled = true;
+    api('/api/watch/rooms/join', 'POST', { token: token || undefined, room: room, password: $('pw').value, display_name: name })
+      .then(function (j) {
+        $('joinBtn').disabled = false;
+        if (!j.ok) { $('err').textContent = j.code === 'BAD_PASSWORD' ? 'Mot de passe incorrect.' : (j.code === 'FULL' ? 'Salle pleine.' : (j.error || 'Impossible de rejoindre.')); return; }
+        if (j.waiting) { $('err').textContent = "En attente de l'accord de l'hôte…"; }
+        memberId = j.member_id; sinceSeq = 0; sinceMsg = 0;
+        $('joinCard').classList.add('hide'); $('roomCard').classList.remove('hide'); $('chatCard').classList.remove('hide');
+        $('rCode').textContent = '#' + room;
+        apply(j);
+        startPolling();
+      });
+  });
+
+  function startPolling() {
+    if (timer) clearInterval(timer);
+    timer = setInterval(poll, 2000);
+    poll();
+  }
+  function poll() {
+    var t0 = Date.now();
+    api('/api/watch/rooms/state?room=' + encodeURIComponent(room) + '&since_seq=' + sinceSeq + '&since_msg=' + sinceMsg + '&latency=0')
+      .then(function (j) {
+        if (!j.ok && (j.code === 'KICKED' || j.code === 'NOT_MEMBER')) {
+          clearInterval(timer);
+          $('chatErr').textContent = "Vous n'avez plus accès à cette salle.";
+          $('roomCard').classList.add('hide'); $('chatCard').classList.add('hide');
+          return;
+        }
+        if (!j.ok) return;
+        if (j.waiting) { $('rStatus').textContent = 'en attente'; $('rStatus').className = 'pill warn'; return; }
+        sinceSeq = j.room.seq; if (j.messages.length) sinceMsg = j.messages[j.messages.length - 1].id;
+        apply(j, Date.now() - t0);
+      }).catch(function () { $('rSync').textContent = 'hors ligne'; });
+  }
+
+  function apply(j, rtt) {
+    lastState = j;
+    $('rName').textContent = j.room.name;
+    $('rMedia').textContent = j.room.media_title || j.room.media_kind || 'contenu à définir';
+    $('rStatus').textContent = j.room.playback_state === 'playing' ? 'en lecture' : 'en pause';
+    $('rStatus').className = 'pill ' + (j.room.playback_state === 'playing' ? 'ok' : 'warn');
+    $('rSync').textContent = 'sync #' + j.room.seq + (rtt ? ' · ' + rtt + 'ms' : '');
+    $('members').innerHTML = (j.members || []).map(function (m) {
+      return '<span class="m"><i class="' + (m.online ? '' : 'off') + '"></i><b>' + esc(m.name) + '</b>' +
+        (m.role === 'host' ? ' <span class="pill">hôte</span>' : m.role === 'moderator' ? ' <span class="pill">mod</span>' : '') +
+        (m.reaction ? ' ' + esc(m.reaction) : '') + '</span>';
+    }).join('');
+    $('rPlay').textContent = j.room.playback_state === 'playing' ? 'lecture' : 'pause';
+    // Correction de dérive : position attendue = position hôte + temps écoulé.
+    if (j.room.media_kind === 'live') {
+      $('rPos').textContent = 'direct';
+      var lag = j.room.live_started_at ? Math.max(0, j.server_time - j.room.live_started_at) : 0;
+      $('rDrift').textContent = lag ? 'depuis ' + Math.round(lag / 60) + ' min' : '—';
+    } else {
+      var elapsed = j.room.playback_state === 'playing' ? Math.max(0, j.server_time - j.room.updated_at) : 0;
+      var expected = Math.max(0, j.room.position_ms + elapsed * 1000);
+      $('rPos').textContent = fmt(expected);
+      $('rDrift').textContent = 'attendu ' + fmt(expected);
+    }
+    if (j.messages && j.messages.length) {
+      var chat = $('chat');
+      j.messages.forEach(function (m) {
+        var d = document.createElement('div');
+        d.className = 'msg' + (m.kind === 'system' ? ' sys' : m.kind === 'reaction' ? ' react' : '');
+        d.innerHTML = m.kind === 'chat' ? '<div class="who">' + esc(m.name) + '</div>' + esc(m.body) : esc(m.body);
+        chat.appendChild(d);
+      });
+      chat.scrollTop = chat.scrollHeight;
+    }
+  }
+  function fmt(ms) {
+    var s = Math.max(0, Math.round(ms / 1000)), m = Math.floor(s / 60), r = s % 60;
+    return (m > 0 ? m + ':' + (r < 10 ? '0' : '') + r : r + 's');
+  }
+
+  function send(txt, kind) {
+    if (!txt) return;
+    api('/api/watch/rooms/chat', 'POST', { room: room, body: txt, kind: kind || 'chat' }).then(function (j) {
+      if (!j.ok) { $('chatErr').textContent = j.code === 'MUTED' ? 'Le chat est coupé par l\'hôte.' : (j.code === 'RATE' ? 'Trop de messages, attendez.' : (j.error || '')); }
+      else { $('chatErr').textContent = ''; poll(); }
+    });
+  }
+  $('sendBtn').addEventListener('click', function () { var v = $('msg').value.trim(); if (v) { send(v); $('msg').value = ''; } });
+  $('msg').addEventListener('keydown', function (e) { if (e.key === 'Enter') $('sendBtn').click(); });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-react]'), function (b) {
+    b.addEventListener('click', function () { send(b.getAttribute('data-react'), 'reaction'); });
+  });
+})();
+</script>
+</body>
+</html>
