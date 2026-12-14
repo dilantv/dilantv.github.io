@@ -494,20 +494,58 @@ async function chmSetPrimary(sid) { const d = await api("/api/aggregator/channel
 function chmAdd() { const v = parseInt($("#chm-add").value, 10); chmApply(CHM.backups.concat([v])); }
 function chmRemove(i) { const b = CHM.backups.slice(); b.splice(i, 1); chmApply(b); }
 function chmMove(i, d) { const b = CHM.backups.slice(); const j = i + d; if (j < 0 || j >= b.length) return; const t = b[i]; b[i] = b[j]; b[j] = t; chmApply(b); }
+function aggStatus(html, cls) {
+  const el = $("#agg-status");
+  if (el) el.innerHTML = html == null ? "" : `<span class="${cls || ""}">${html}</span>`;
+}
+async function apiTimeout(path, opts, ms) {
+  if (typeof AbortController === "undefined") return api(path, opts);
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms || 60000);
+  try {
+    const r = await api(path, Object.assign({}, opts, { signal: ctrl.signal }));
+    return r;
+  } catch (e) {
+    return { ok: false, error: "délai dépassé (" + Math.round((ms || 60000) / 1000) + "s)" };
+  } finally { clearTimeout(t); }
+}
 async function aggSyncOne(id, btn) {
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
-  const d = await api("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id }) });
-  toast(d.ok ? `Serveur ${id} : +${d.created || 0} chaînes, ${d.linked || 0} liens${d.partial ? " (partiel)" : ""}` : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  aggStatus(`Synchronisation du serveur #${id}…`);
+  let d = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id, max_ms: 15000 }) }, 45000);
+  if (d && d.busy) { await new Promise(r => setTimeout(r, 5000)); d = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id, max_ms: 15000 }) }, 45000); }
+  const msg = d.ok ? `#${id} : ${d.fetched === false ? "fusion" : "lecture"} · +${d.created || 0} chaînes, ${d.linked || 0} liens${d.partial ? " (partiel, reclique pour continuer)" : " · à jour"}` : `#${id} : ${d.error || "échec"}`;
+  toast(msg, d.ok ? "ok" : "bad");
+  aggStatus(msg, d.ok ? "" : "bad");
+  if (btn) btn.disabled = false;
   loadAgg();
 }
 async function aggSyncAll() {
-  const d = await api("/api/aggregator/state"); if (!d.ok) return toast(d.error || "Erreur", "bad");
-  const list = (d.servers || []).filter(s => s.enabled);
-  toast("Synchronisation de " + list.length + " serveur(s)…");
+  return aggSyncList(false);
+}
+async function aggSyncHealthy() {
+  return aggSyncList(true);
+}
+async function aggSyncList(healthyOnly) {
+  const d = await api("/api/aggregator/state"); if (!d.ok) { toast(d.error || "Erreur", "bad"); aggStatus("Erreur: " + (d.error || "state indisponible"), "bad"); return; }
+  let list = (d.servers || []).filter(s => s.enabled);
+  if (healthyOnly) list = list.filter(s => (s.status || "").toUpperCase() === "WORKING");
+  if (!list.length) { toast("Aucun serveur à synchroniser", "bad"); aggStatus("Aucun serveur sélectionné."); return; }
+  const lines = [];
+  aggStatus(`Synchronisation de ${list.length} serveur(s)…`);
   for (const s of list) {
-    const r = await api("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id }) });
-    toast(`#${s.id} ${s.name} : ${r.ok ? ("+" + (r.created || 0) + " chaînes") : (r.error || "échec")}`, r.ok ? "ok" : "bad");
+    aggStatus(`Synchronisation de ${lines.length + 1}/${list.length} · #${s.id} ${esc(s.name)}…`);
+    toast(`#${s.id} ${s.name}…`);
+    let r = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id, max_ms: 12000 }) }, 40000);
+    if (r && r.busy) { await new Promise(res => setTimeout(res, 5000)); r = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id, max_ms: 12000 }) }, 40000); }
+    const line = r.ok
+      ? `#${s.id} ${s.name} : +${r.created || 0} chaînes, ${r.linked || 0} liens${r.partial ? " (partiel)" : " · à jour"}`
+      : `#${s.id} ${s.name} : ${r.error || "échec"}`;
+    lines.push(`<div class="${r.ok ? "" : "bad"}">${line}</div>`);
+    aggStatus(lines.join(""));
+    toast(line, r.ok ? "ok" : "bad");
   }
+  aggStatus(lines.join("") + `<div class="muted">Terminé. Reclique pour poursuivre les serveurs « partiels ».</div>`);
   loadAgg();
 }
 async function openUnified() {

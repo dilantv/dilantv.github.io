@@ -170,6 +170,7 @@
               <button class="btn" onclick="loadDups()">Doublons</button>
               <button class="btn" onclick="aggRepin()">Épingler primary</button>
               <button class="btn primary" onclick="aggSyncAll()">⇄ Synchroniser tous les serveurs</button>
+              <button class="btn" onclick="aggSyncHealthy()" title="Ignore les serveurs hors ligne ou sans identifiants">⇄ Serveurs sains seulement</button>
             </div>
           </div>
           <div class="kpis" id="dash-agg-stats" style="margin-top:12px"></div>
@@ -184,6 +185,7 @@
             <button class="btn" onclick="restoreLast()">Restaurer</button>
           </div>
           <div class="kpis" id="agg-kpis" style="margin-top:12px"></div>
+          <div id="agg-status" class="hint" style="margin-top:8px"></div>
           <div class="table-wrap" id="agg-servers" style="margin-top:8px"></div>
         </div>
 
