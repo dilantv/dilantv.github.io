@@ -635,7 +635,16 @@ function serverForm(s = {}) {
   return `<label class="f">Nom</label><input id="srv-name" value="${esc(s.name || "")}">
     <label class="f">URL (player_api / m3u)</label><input id="srv-url" value="${esc(s.url || "")}" placeholder="http://host:8080/player_api.php?username=…">
     <label class="f">Rôle</label><select id="srv-role">${roles.map(r => `<option value="${r}" ${(s.role || "reserve") === r ? "selected" : ""}>${ROLE_LABELS[r]}</option>`).join("")}</select>
-    <label class="check" style="margin-top:12px"><input type="checkbox" id="srv-enabled" ${s.enabled === 0 ? "" : "checked"}> Activé</label>`;
+    <label class="check" style="margin-top:12px"><input type="checkbox" id="srv-enabled" ${s.enabled === 0 ? "" : "checked"}> Activé</label>
+    ${s.id ? `<button type="button" class="btn sm" style="margin-top:12px" onclick="reauthServer(${s.id})">Re-auth (tester l'URL)</button>` : ""}`;
+}
+async function reauthServer(id) {
+  const url = ($("#srv-url") && $("#srv-url").value || "").trim();
+  if (!url) return toast("URL requise", "bad");
+  toast("Test des identifiants…");
+  const d = await api("/api/servers/re-auth", { method: "POST", body: JSON.stringify({ id, url }) });
+  toast(d.ok ? "Identifiants valides — URL enregistrée" : (d.error || "Identifiants refusés"), d.ok ? "ok" : "bad");
+  if (d.ok) { closeModal(); loadServers(); }
 }
 function openServerModal() { openModal("Nouveau serveur", serverForm(), async () => {
   const body = { name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role: $("#srv-role").value, enabled: $("#srv-enabled").checked };
