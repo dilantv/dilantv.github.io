@@ -683,6 +683,14 @@ function delServer(id) { confirmBox("Supprimer ce serveur ?", async () => { cons
 async function testServer(id, btn) { if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; } const d = await api("/api/servers/test", { method: "POST", body: JSON.stringify({ id }) }); toast(d.ok ? ("Test: " + d.status + " · " + d.ms + " ms") : (d.error || "Échec"), d.ok ? (d.status === "WORKING" ? "ok" : "bad") : "bad"); loadServers(); }
 
 /* ---------- server diagnostics + details (Phase 3) ---------- */
+async function repointBadChannels(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  const d = await api("/api/aggregator/repoint-bad", { method: "POST", body: JSON.stringify({ dry: false }) });
+  if (btn) { btn.disabled = false; btn.textContent = "Re-pointer 401"; }
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  toast("Re-pointées : " + (d.affected || 0) + " · sans alternative : " + (d.no_alt || 0), (d.affected ? "ok" : "bad"));
+  loadServers();
+}
 async function repairServerUrls(btn) {
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
   const d = await api("/api/servers/repair-urls", { method: "POST", body: "{}" });
