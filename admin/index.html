@@ -56,6 +56,7 @@
     <a class="navlink" data-tab="logs"><span class="i">📝</span> Journaux</a>
     <a class="navlink" data-tab="security"><span class="i">🔒</span> Sécurité</a>
     <a class="navlink" data-tab="version"><span class="i">🚀</span> App / Version</a>
+    <a class="navlink" data-tab="profile"><span class="i">👤</span> Mon profil</a>
 
     <div class="side-foot">API<br><code id="apibase"></code></div>
   </aside>
@@ -71,9 +72,6 @@
         <label class="f">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
         <div class="row" style="margin-top:16px">
           <button class="btn primary" style="flex:1;justify-content:center" onclick="login()">Se connecter</button>
-        </div>
-        <div class="row" style="margin-top:8px">
-          <button class="btn ghost" style="flex:1;justify-content:center" onclick="registerFirst()">Créer le 1er admin</button>
         </div>
         <p id="logmsg" class="small" style="color:var(--bad);margin-top:12px"></p>
       </div>
@@ -251,6 +249,37 @@
       </section>
 
       <!-- AI -->
+      <!-- PROFILE -->
+      <section id="tab-profile" class="tab hidden">
+        <div class="page-head"><div><h1>Mon profil</h1><p>Compte connecté et paramètres personnels.</p></div>
+          <button class="btn" onclick="loadProfile()">↻ Actualiser</button></div>
+        <div class="grid cols-2">
+          <div class="card">
+            <h3>Identité</h3>
+            <div id="pf-info"></div>
+            <label class="f" style="margin-top:10px">Nom affiché</label>
+            <div class="row"><input id="pf-name" placeholder="Nom"><button class="btn primary" onclick="saveProfileName()">Enregistrer</button></div>
+          </div>
+          <div class="card">
+            <h3>Mot de passe</h3>
+            <label class="f">Mot de passe actuel</label><input id="pf-cur" type="password" autocomplete="current-password">
+            <label class="f" style="margin-top:8px">Nouveau mot de passe (6 min)</label><input id="pf-new" type="password" autocomplete="new-password">
+            <label class="f" style="margin-top:8px">Confirmer</label><input id="pf-conf" type="password" autocomplete="new-password">
+            <div class="row" style="margin-top:12px"><button class="btn primary" onclick="saveProfilePassword()">Changer le mot de passe</button></div>
+            <p class="small" id="pf-msg" style="margin-top:8px"></p>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Session & sécurité</h3>
+          <div id="pf-session" class="small"></div>
+          <div class="row" style="margin-top:12px">
+            <button class="btn" onclick="loadProfile()">Rafraîchir</button>
+            <button class="btn danger" onclick="logout()">Se déconnecter</button>
+          </div>
+          <p class="small muted" style="margin-top:8px">Le mot de passe est stocké haché (PBKDF2-SHA256, 100 000 itérations). Aucun mot de passe en clair n'est conservé.</p>
+        </div>
+      </section>
+
       <!-- SPORTS -->
       <section id="tab-sports" class="tab hidden">
         <div class="page-head"><div><h1>Sports — IA Football</h1><p>Gestion du module sportif (backend ai.smtn.dz/sports, sources ESPN réelles).</p></div>
@@ -296,8 +325,9 @@
         <div class="page-head"><div><h1>IA — TokenHarbor</h1><p>Clé stockée chiffrée côté serveur.</p></div></div>
         <div class="card">
           <label class="check"><input type="checkbox" id="ai-enabled"> Activer le fournisseur IA</label>
-          <label class="f">API Base URL (doit finir par /v1)</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1">
-          <label class="f">Clé API (jamais renvoyée au navigateur)</label><input id="ai-key" type="password" placeholder="thk_live_…">
+          <label class="f">API Base URL — doit finir par /v1 (ex. https://tokenharbor.ai/v1)</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1" spellcheck="false">
+          <label class="f">Clé API (jamais renvoyée au navigateur)</label>
+          <div class="row"><input id="ai-key" type="password" placeholder="thk_live_…" style="flex:1" autocomplete="off" spellcheck="false"><button class="btn" type="button" onclick="toggleKey()" id="ai-eye" title="Afficher / masquer">👁</button></div>
           <label class="f">Modèle par défaut</label><select id="ai-model"></select>
           <div class="row" style="margin-top:14px">
             <button class="btn primary" onclick="saveAI()">Enregistrer</button>

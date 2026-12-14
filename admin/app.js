@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version"];
+const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -104,7 +104,7 @@ function nav(name, push = true) {
     try { (push ? history.pushState : history.replaceState).call(history, { tab: name }, "", want); } catch (e) {}
   }
   closeSidebar();
-  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion }[name];
+  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
@@ -860,23 +860,72 @@ async function loadModels(keep, want) {
   if (target) sel.value = target;
   if (!sel.value && sel.options.length) sel.value = sel.options[0].value;
 }
+function toggleKey() {
+  const i = $("#ai-key"); i.type = i.type === "password" ? "text" : "password";
+}
 async function saveAI() {
   let model = $("#ai-model").value;
   if (!model || model === "undefined") model = "deepseek-v4.1-flash:free";
-  const body = { enabled: $("#ai-enabled").checked, base: $("#ai-base").value.trim(), model };
+  const base = normalizeBase($("#ai-base").value.trim());
+  $("#ai-base").value = base;
+  const body = { enabled: $("#ai-enabled").checked, base, model };
   const k = $("#ai-key").value.trim(); if (k) body.key = k;
   const d = await api("/api/ai/config", { method: "POST", body: JSON.stringify(body) });
-  $("#ai-key").value = "";
-  toast(d.ok ? "Configuration enregistrée" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
-  $("#ai-status").textContent = d.ok ? ("Enregistré · clé : " + (d.has_key ? "oui" : "non")) : (d.error || "erreur");
+  if (d.ok) {
+    $("#ai-key").value = "";                    // on ne vide la clé qu'en cas de succès
+    toast(k ? "Clé + configuration enregistrées" : "Configuration enregistrée", "ok");
+    loadAI();                                   // recharge le statut (base normalisée, clé présente)
+  } else {
+    toast(d.error || "Erreur", "bad");
+    $("#ai-status").textContent = "Erreur d'enregistrement : " + (d.error || "inconnue") + " (la clé saisie est conservée)";
+  }
+}
+function normalizeBase(b) {
+  b = String(b || "").trim().replace(/\/chat\/completions\/?$/i, "").replace(/\/+$/, "");
+  if (!/\/v\d+$/i.test(b)) b += "/v1";
+  return b;
 }
 async function testAI() {
   $("#ai-status").textContent = "Test en cours…";
   const d = await api("/api/ai/test", { method: "POST", body: JSON.stringify({ model: $("#ai-model").value }) });
-  $("#ai-status").textContent = d.ok
-    ? ("✅ OK · " + (d.url || "") + " · " + (d.reply || ""))
-    : ("❌ Échec " + d.status + (d.url ? (" · " + d.url) : "") + " : " + (d.error || ""));
+  if (d.ok) {
+    $("#ai-status").innerHTML = "✅ OK · base <code>" + esc(normalizeBase($("#ai-base").value)) + "</code> · endpoint <code>" + esc(d.url || "/chat/completions") + "</code>" + (d.reply ? (" · réponse : " + esc(d.reply)) : "");
+  } else {
+    $("#ai-status").innerHTML = "❌ Échec " + esc(d.status || "") + (d.url ? (" · endpoint testé <code>" + esc(d.url) + "</code>") : "") + " : " + esc(d.error || "");
+  }
   toast(d.ok ? "Connexion IA OK" : "Échec de connexion IA", d.ok ? "ok" : "bad");
+}
+
+/* ---------- profil ---------- */
+async function loadProfile() {
+  const me = await api("/api/auth/me");
+  if (!me.ok || !me.user) { toast(me.error || "Non connecté", "bad"); return; }
+  const u = me.user;
+  $("#pf-info").innerHTML = `<div class="kv"><span>Email</span><b>${esc(u.email || "—")}</b></div>
+    <div class="kv"><span>Rôle</span><b>${esc(u.role || "—")}</b></div>
+    <div class="kv"><span>Nom</span><b>${esc(u.name || "—")}</b></div>
+    <div class="kv"><span>Créé le</span><b>${fmt(u.created_at)}</b></div>`;
+  $("#pf-name").value = u.name || "";
+  $("#pf-session").innerHTML =
+    `<div class="kv"><span>Session</span><b>${ACCESS ? "active" : "—"}</b></div>
+     <div class="kv"><span>API</span><b>${esc(API)}</b></div>
+     <div class="kv"><span>Jeton</span><b>${ACCESS ? "présent (local)" : "—"}</b></div>`;
+}
+async function saveProfileName() {
+  const d = await api("/api/profile", { method: "POST", body: JSON.stringify({ name: $("#pf-name").value.trim() }) });
+  toast(d.ok ? "Nom enregistré" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok && ME) { ME.name = d.name; }
+  loadProfile();
+}
+async function saveProfilePassword() {
+  const cur = $("#pf-cur").value, nw = $("#pf-new").value, cf = $("#pf-conf").value;
+  const msg = $("#pf-msg");
+  if (!cur || !nw) { msg.style.color = "var(--bad)"; msg.textContent = "Renseigne les deux champs."; return; }
+  if (nw !== cf) { msg.style.color = "var(--bad)"; msg.textContent = "Les deux nouveaux mots de passe ne correspondent pas."; return; }
+  const d = await api("/api/profile/password", { method: "POST", body: JSON.stringify({ current: cur, password: nw }) });
+  msg.style.color = d.ok ? "var(--ok,#27D47B)" : "var(--bad)";
+  msg.textContent = d.ok ? "Mot de passe changé ✅" : (d.error || "Échec");
+  if (d.ok) { $("#pf-cur").value = ""; $("#pf-new").value = ""; $("#pf-conf").value = ""; }
 }
 
 /* ---------- agents ---------- */
