@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version"];
+const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -104,7 +104,7 @@ function nav(name, push = true) {
     try { (push ? history.pushState : history.replaceState).call(history, { tab: name }, "", want); } catch (e) {}
   }
   closeSidebar();
-  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion }[name];
+  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
@@ -943,6 +943,71 @@ async function loadVersion() {
   const el = $("#version"); el.innerHTML = skel(2);
   const d = await api("/api/app/version"); const v = d.version || {};
   el.innerHTML = `<table><thead><tr><th>Code</th><th>Nom</th><th>URL APK</th><th>Notes</th><th>Publié</th></tr></thead><tbody><tr><td>${v.code || 0}</td><td><strong>${esc(v.name || "—")}</strong></td><td class="tr" title="${esc(v.url || "")}">${esc(v.url || "—")}</td><td class="small">${esc(v.notes || "")}</td><td class="small muted">${fmt(v.created_at)}</td></tr></tbody></table>`;
+}
+
+/* ---------- Sports ---------- */
+async function loadSports() {
+  const d = await api("/api/sports/config");
+  if (!d.ok) { toast(d.error || "Erreur", "bad"); return; }
+  $("#sp-enabled").checked = !!d.enabled;
+  $("#sp-mvp-ttl").value = d.mvp_ttl || 600;
+  $("#sp-live").value = d.live_refresh || 45;
+  if ($("#sp-backend")) $("#sp-backend").textContent = (d.backend || "https://ai.smtn.dz/sports");
+  const chosen = String(d.leagues || "").split(",").map(x => x.trim()).filter(Boolean);
+  $("#sp-leagues").innerHTML = (d.catalog || []).map(c =>
+    `<label class="check" style="border:1px solid var(--border,#ddd);border-radius:8px;padding:6px 10px"><input type="checkbox" value="${esc(c.id)}" ${chosen.includes(c.id) ? "checked" : ""}> ${esc(c.name)} <span class="small muted">${esc(c.zone || "")}</span></label>`).join("");
+  const st = $("#sp-status");
+  if (st) st.textContent = d.last_test ? ("Dernier test : " + fmt(d.last_test) + " · " + (d.last_status || "?")) : "";
+  loadSportsCrashes();
+}
+async function saveSports() {
+  const leagues = $$("#sp-leagues input:checked").map(i => i.value);
+  const body = { enabled: $("#sp-enabled").checked, leagues, mvp_ttl: +$("#sp-mvp-ttl").value, live_refresh: +$("#sp-live").value };
+  const d = await api("/api/sports/config", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Configuration sport enregistrée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+}
+async function testSports() {
+  const el = $("#sp-test"); el.innerHTML = '<span class="spinner"></span> Test en cours…';
+  const d = await api("/api/sports/test");
+  if (!d.ok) { el.innerHTML = `<span class="badge bad">${esc(d.error || "Échec")}</span>`; return; }
+  const r = d.results || {};
+  const row = (label, x, extra) => `<tr><td>${esc(label)}</td><td>${x && x.ok ? badge("OK", "ok") : badge("ÉCHEC", "bad")}</td><td class="small">${esc(extra || "")}</td></tr>`;
+  el.innerHTML = `<table><thead><tr><th>Endpoint</th><th>État</th><th>Détail</th></tr></thead><tbody>
+    ${row("Calendrier (fixtures)", r.fixtures, (r.fixtures && r.fixtures.count || 0) + " matchs aujourd'hui")}
+    ${row("Classement (Premier League)", r.standings, (r.standings && r.standings.rows || 0) + " lignes")}
+    ${row("Classement (Coupe du Monde)", r.standings_world, (r.standings_world && r.standings_world.groups || 0) + " groupes")}
+    ${row("MVP du jour", r.mvp, (r.mvp && r.mvp.name || "") + (r.mvp && r.mvp.featured ? (" · photo " + r.mvp.featured) : ""))}
+    ${row("Actualités", r.news, (r.news && r.news.count || 0) + " titres")}
+    ${row("Ligue 1 Algérie", r.algeria, (r.algeria && r.algeria.rows || 0) + " équipes")}
+  </tbody></table>
+  <p class="small muted" style="margin-top:8px">Durée : ${r.ms || 0} ms · ${r.ok ? badge("global OK", "ok") : badge("partiel", "warn")}</p>`;
+  toast(r.ok ? "API sportive OK" : "API sportive partielle", r.ok ? "ok" : "bad");
+  loadSports();
+}
+async function clearSportsCache() {
+  const d = await api("/api/sports/clear-cache", { method: "POST" });
+  toast(d.ok ? ("Cache MVP vidé (" + (d.cleared || 0) + " fichiers)") : (d.error || "Échec"), d.ok ? "ok" : "bad");
+}
+async function loadSportsCrashes() {
+  const el = $("#sp-crashes"); if (!el) return;
+  el.innerHTML = skel(2);
+  const d = await api("/api/sports/crashes");
+  const rows = d.crashes || [];
+  el.innerHTML = rows.length
+    ? `<table><thead><tr><th>#</th><th>Date</th><th>Version</th><th>Source</th><th>Où</th><th></th></tr></thead><tbody>` +
+      rows.map(c => `<tr><td>${c.id}</td><td class="small">${fmt(c.ts)}</td><td>${esc(c.app_version || "—")}</td><td class="small">${esc(c.source || "—")}</td><td class="small">${esc(c.where_txt || "—")}</td><td><button class="btn" onclick="showCrash(${c.id})">Trace</button></td></tr>`).join("") + `</tbody></table>`
+    : empty("Aucun rapport de crash.");
+  window.__sportsCrashes = rows;
+}
+function showCrash(id) {
+  const c = (window.__sportsCrashes || []).find(x => x.id === id);
+  if (!c) return;
+  openModal(`Crash #${id} · ${c.where_txt || ""}`, `<pre class="small" style="white-space:pre-wrap;max-height:60vh;overflow:auto">${esc(c.trace || "")}</pre>`, null, "Fermer");
+}
+async function clearSportsCrashes() {
+  const d = await api("/api/sports/clear-crashes", { method: "POST" });
+  toast(d.ok ? "Rapports vidés" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  loadSportsCrashes();
 }
 
 /* ---------- init ---------- */

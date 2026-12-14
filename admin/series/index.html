@@ -37,6 +37,7 @@
     <div class="side-group">Sources & serveurs</div>
     <a class="navlink" data-tab="sources"><span class="i">🔗</span> Sources IPTV</a>
     <a class="navlink" data-tab="servers"><span class="i">🛰️</span> Serveurs</a>
+    <a class="navlink" data-tab="sports"><span class="i">⚽</span> Sports</a>
 
     <div class="side-group">Exploitation</div>
     <a class="navlink" data-tab="monitoring"><span class="i">❤️</span> Monitoring</a>
@@ -250,6 +251,47 @@
       </section>
 
       <!-- AI -->
+      <!-- SPORTS -->
+      <section id="tab-sports" class="tab hidden">
+        <div class="page-head"><div><h1>Sports — IA Football</h1><p>Gestion du module sportif (backend ai.smtn.dz/sports, sources ESPN réelles).</p></div>
+          <button class="btn" onclick="loadSports()">↻ Actualiser</button></div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">Configuration</h3>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn primary" onclick="testSports()">▶ Tester l'API sportive</button>
+              <button class="btn" onclick="clearSportsCache()">Vider le cache MVP</button>
+            </div>
+          </div>
+          <label class="check" style="margin-top:10px"><input type="checkbox" id="sp-enabled"> Activer le module sportif</label>
+          <div class="grid cols-2" style="margin-top:10px">
+            <div><label class="f">Cache MVP (secondes)</label><input id="sp-mvp-ttl" type="number" min="60" max="86400" value="600"></div>
+            <div><label class="f">Rafraîchissement live (secondes)</label><input id="sp-live" type="number" min="15" max="300" value="45"></div>
+          </div>
+          <label class="f" style="margin-top:12px">Compétitions chargées dans le calendrier</label>
+          <div id="sp-leagues" class="row" style="flex-wrap:wrap;gap:8px"></div>
+          <div class="row" style="margin-top:14px;align-items:center">
+            <button class="btn primary" onclick="saveSports()">Enregistrer</button>
+            <span class="small muted" id="sp-status" style="margin-left:10px"></span>
+          </div>
+          <p class="small muted" style="margin-top:10px">Backend : <code id="sp-backend">https://ai.smtn.dz/sports</code> — endpoints <code>fixtures</code>, <code>standings</code>, <code>mvp</code>, <code>match</code>, <code>news</code>, <code>dz</code>. Données ESPN publiques, aucune clé API embarquée.</p>
+        </div>
+
+        <div class="card">
+          <h3>Résultat du test</h3>
+          <div id="sp-test" class="small muted">Clique « Tester l'API sportive ».</div>
+        </div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">Rapports de crash (app sport)</h3>
+            <button class="btn" onclick="clearSportsCrashes()">Vider</button>
+          </div>
+          <div class="table-wrap" id="sp-crashes"></div>
+        </div>
+      </section>
+
       <section id="tab-ai" class="tab hidden">
         <div class="page-head"><div><h1>IA — TokenHarbor</h1><p>Clé stockée chiffrée côté serveur.</p></div></div>
         <div class="card">
