@@ -500,8 +500,22 @@
             <input id="act-days" type="number" placeholder="jours" style="max-width:120px">
             <input id="act-code" placeholder="code (vide = généré)">
             <input id="act-note" placeholder="note / client">
+            <select id="act-tier" title="Pack inclus dans ce code">
+              <option value="standard">Standard</option>
+              <option value="pro">Pack Pro</option>
+            </select>
             <button class="btn primary" onclick="addActivation()">Créer</button>
           </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Pack Pro — modules inclus</h3>
+          <p class="hint">Ces modules sont réservés aux codes d'activation au pack <b>Pro</b>. Le serveur refuse l'accès aux codes Standard (402 PRO_REQUIRED), même si l'application les affiche.</p>
+          <div class="row" style="gap:10px;flex-wrap:wrap">
+            <span class="badge ok">Watch Together</span>
+            <span class="badge ok">Live Creator (sortie TikTok)</span>
+            <span class="badge">Chat vocal de salle (prévu)</span>
+          </div>
+          <p class="small muted" style="margin-top:8px">Un code Standard garde : chaînes, films, séries, replay, sport. Le pack se change à tout moment sans recréer le code.</p>
         </div>
         <div class="card"><div class="table-wrap" id="activations"></div></div>
       </section>

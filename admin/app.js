@@ -983,19 +983,27 @@ async function loadActivation() {
   const el = $("#activations"); el.innerHTML = skel();
   const d = await api("/api/activations");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
-  el.innerHTML = (d.codes || []).length ? `<table><thead><tr><th>Code</th><th>Plan</th><th>Expire</th><th>Statut</th><th>Note</th><th></th></tr></thead><tbody>` +
-    d.codes.map(c => `<tr><td><code>${esc(c.code)}</code></td><td>${esc(c.plan)}</td><td>${c.expires_at ? fmt(c.expires_at) : "illimité"}</td><td>${statusBadge(c.status)}</td><td class="small">${esc(c.note)}</td><td class="r nowrap"><button class="btn sm" onclick="renewActivation('${esc(c.code)}',30)">+30j</button> <button class="btn sm" onclick="renewActivation('${esc(c.code)}',365)">+1an</button> <button class="btn sm danger" onclick="delActivation('${esc(c.code)}')">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun code");
+  el.innerHTML = (d.codes || []).length ? `<table><thead><tr><th>Code</th><th>Plan</th><th>Pack</th><th>Expire</th><th>Statut</th><th>Note</th><th></th></tr></thead><tbody>` +
+    d.codes.map(c => `<tr><td><code>${esc(c.code)}</code></td><td>${esc(c.plan)}</td>
+      <td>${c.tier === "pro" ? '<span class="badge ok">PRO</span>' : '<span class="badge">standard</span>'}</td>
+      <td>${c.expires_at ? fmt(c.expires_at) : "illimité"}</td><td>${statusBadge(c.status)}</td><td class="small">${esc(c.note)}</td>
+      <td class="r nowrap">
+        <button class="btn sm" onclick="setActivationTier('${esc(c.code)}','${c.tier === "pro" ? "standard" : "pro"}')">${c.tier === "pro" ? "Retirer Pro" : "Passer Pro"}</button>
+        <button class="btn sm" onclick="renewActivation('${esc(c.code)}',30)">+30j</button>
+        <button class="btn sm" onclick="renewActivation('${esc(c.code)}',365)">+1an</button>
+        <button class="btn sm danger" onclick="delActivation('${esc(c.code)}')">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun code");
 }
 async function toggleRequireActivation(on) { const d = await api("/api/app/settings", { method: "PUT", body: JSON.stringify({ require_activation: on }) }); toast(d.ok ? ("Activation requise : " + (d.require_activation ? "OUI" : "NON")) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); }
 function actPlan() { const v = $("#act-plan").value; if (v !== "custom") $("#act-days").value = v; }
 async function addActivation() {
   const days = parseInt($("#act-days").value || "0", 10) || 0;
-  const body = { days, code: $("#act-code").value.trim(), note: $("#act-note").value.trim() };
+  const body = { days, code: $("#act-code").value.trim(), note: $("#act-note").value.trim(), tier: ($("#act-tier") ? $("#act-tier").value : "standard") };
   const d = await api("/api/activations", { method: "POST", body: JSON.stringify(body) });
   if (!d.ok) return toast(d.error || "Erreur", "bad");
   toast("Code créé : " + d.code, "ok"); $("#act-code").value = ""; $("#act-note").value = ""; loadActivation();
 }
 async function renewActivation(code, days) { const d = await api("/api/activations/renew", { method: "POST", body: JSON.stringify({ code, days }) }); toast(d.ok ? "Prolongé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadActivation(); }
+async function setActivationTier(code, tier) { const d = await api("/api/activations/tier", { method: "POST", body: JSON.stringify({ code, tier }) }); toast(d.ok ? ("Pack : " + d.tier) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadActivation(); }
 function delActivation(code) { confirmBox("Supprimer " + code + " ?", async () => { const d = await api("/api/activations?code=" + encodeURIComponent(code), { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadActivation(); }); }
 
 /* ---------- security ---------- */
