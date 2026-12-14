@@ -20,6 +20,30 @@ const state = { ch: { q: "", cat: "", page: 1, rows: [] }, mv: { q: "", cat: "",
 const PER = 25;
 
 /* ---------- utils ---------- */
+function poster(u) { return u ? `<img src="${esc(u)}" loading="lazy" style="width:34px;height:48px;object-fit:cover;border-radius:4px;background:#0002" onerror="this.style.visibility='hidden'">` : `<span class="muted small">—</span>`; }
+async function loadVodStats() {
+  const d = await api("/api/vod/stats");
+  if (!d.ok) return;
+  const mv = $("#mv-stats"), sr = $("#sr-sync");
+  if (mv) mv.textContent = `${d.movies} film(s) · origine ${d.origin || "—"}`;
+  if (sr && !sr.dataset.busy) sr.textContent = `${d.series} série(s) · ${d.episodes} épisode(s) · ${d.series_with_eps}/${d.series} séries avec épisodes`;
+}
+async function syncEpisodes() {
+  const el = $("#sr-sync"); el.dataset.busy = "1";
+  let total = 0, eps = 0;
+  for (let i = 0; i < 10; i++) {
+    el.textContent = `Synchronisation… lot ${i + 1}/10`;
+    const d = await api("/api/vod/sync-episodes", { method: "POST", body: JSON.stringify({ batch: 6 }) });
+    if (!d.ok) { el.textContent = "Erreur : " + (d.error || ""); delete el.dataset.busy; return; }
+    total += d.synced_series || 0; eps += d.episodes || 0;
+    el.textContent = `${d.remaining} série(s) restante(s) · +${eps} épisodes`;
+    if ((d.remaining || 0) <= 0 || (d.synced_series || 0) === 0) break;
+  }
+  delete el.dataset.busy;
+  toast(`Synchronisé : ${total} série(s), ${eps} épisode(s)`, "ok");
+  srFetch();
+}
+
 function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
 function fmt(t) { if (!t) return "—"; const d = new Date(t * 1000); return isNaN(d) ? "—" : d.toLocaleString(); }
 function ago(t) { if (!t) return "—"; const s = Math.floor(Date.now() / 1000) - t; if (s < 60) return "à l'instant"; const m = Math.floor(s / 60); if (m < 60) return m + " min"; const h = Math.floor(m / 60); if (h < 24) return h + " h"; return Math.floor(h / 24) + " j"; }
@@ -252,8 +276,9 @@ async function mvFetch() {
   const d = await api("/api/movies?" + p);
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.rows || [], pages = Math.max(1, Math.ceil((d.total || 0) / PER));
-  el.innerHTML = rows.length ? `<table><thead><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Flux</th></tr></thead><tbody>` +
-    rows.map(m => `<tr><td>${m.id}</td><td><strong>${esc(m.name)}</strong></td><td>${esc(m.category)}</td><td class="tr" title="${esc(m.url)}">${esc((m.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun film");
+  el.innerHTML = rows.length ? `<table><thead><tr><th></th><th>ID</th><th>Titre</th><th>Catégorie</th><th>Flux</th></tr></thead><tbody>` +
+    rows.map(m => `<tr><td>${poster(m.logo)}</td><td>${m.id}</td><td><strong>${esc(m.name)}</strong></td><td>${esc(m.category)}</td><td class="tr" title="${esc(m.url)}">${esc((m.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun film");
+  loadVodStats();
   $("#mv-pager").innerHTML = `<span>${d.total || 0} film(s) · page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="mvPage(-1)">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="mvPage(1)">›</button>`;
 }
 function mvPage(d) { state.mv.page += d; mvFetch(); }
@@ -268,8 +293,9 @@ async function srFetch() {
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.rows || [], pages = Math.max(1, Math.ceil((d.total || 0) / PER));
   state.sr.byId = {}; rows.forEach(s => state.sr.byId[s.id] = s);
-  el.innerHTML = rows.length ? `<table><thead><tr><th>ID</th><th>Titre</th><th>Catégorie</th><th>Épisodes</th><th></th></tr></thead><tbody>` +
-    rows.map(s => `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.category)}</td><td>${badge(s.episodes || 0, "info")}</td><td class="r"><button class="btn sm" onclick="loadEpisodesById(${s.id})">Épisodes</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune série");
+  el.innerHTML = rows.length ? `<table><thead><tr><th></th><th>ID</th><th>Titre</th><th>Catégorie</th><th>Épisodes</th><th></th></tr></thead><tbody>` +
+    rows.map(s => `<tr><td>${poster(s.cover)}</td><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${esc(s.category)}</td><td>${badge(s.episodes || 0, "info")}</td><td class="r"><button class="btn sm" onclick="loadEpisodesById(${s.id})">Épisodes</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune série");
+  loadVodStats();
   $("#sr-pager").innerHTML = `<span>${d.total || 0} série(s) · page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="srPage(-1)">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="srPage(1)">›</button>`;
 }
 function srPage(d) { state.sr.page += d; srFetch(); }

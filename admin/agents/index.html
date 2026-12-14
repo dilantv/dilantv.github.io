@@ -129,6 +129,7 @@
         <div class="card">
           <div class="toolbar"><input id="mv-q" placeholder="Rechercher un film…" oninput="mvSearch()">
             <input id="mv-cat" placeholder="Catégorie" oninput="mvSearch()"></div>
+          <p class="small muted" id="mv-stats" style="margin:6px 0"></p>
           <div class="table-wrap" id="movies"></div>
           <div class="pager" id="mv-pager"></div>
         </div>
@@ -136,10 +137,12 @@
 
       <!-- SERIES -->
       <section id="tab-series" class="tab hidden">
-        <div class="page-head"><div><h1>Séries</h1><p>Séries et épisodes.</p></div></div>
+        <div class="page-head"><div><h1>Séries</h1><p>Séries et épisodes.</p></div>
+          <button class="btn primary" onclick="syncEpisodes()">⇄ Synchroniser les épisodes</button></div>
         <div class="card">
           <div class="toolbar"><input id="sr-q" placeholder="Rechercher une série…" oninput="srSearch()">
             <input id="sr-cat" placeholder="Catégorie" oninput="srSearch()"></div>
+          <p class="small muted" id="sr-sync" style="margin:6px 0"></p>
           <div class="table-wrap" id="series"></div>
           <div class="pager" id="sr-pager"></div>
         </div>
