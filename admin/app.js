@@ -632,17 +632,23 @@ async function loadServers() {
 }
 function serverForm(s = {}) {
   const roles = ["primary", "reserve", "backup1", "backup2", "backup3", "backup4", "backup5", "disabled"];
+  const host = s.url ? hostOf(s.url) : "";
   return `<label class="f">Nom</label><input id="srv-name" value="${esc(s.name || "")}">
-    <label class="f">URL (player_api / m3u)</label><input id="srv-url" value="${esc(s.url || "")}" placeholder="http://host:8080/player_api.php?username=…">
+    ${s.id ? `<div class="small muted" style="margin:6px 0">Hôte actuel : <b>${esc(host)}</b> · identifiants masqués (sécurité). Renseigne les nouveaux identifiants ci-dessous.</div>` : ""}
+    <label class="f">Nouvelle URL complète (facultatif)</label><input id="srv-url" value="" placeholder="http://host:8080/player_api.php?username=…&password=…">
+    <label class="f">Nouvel utilisateur (facultatif)</label><input id="srv-user" value="" placeholder="username">
+    <label class="f">Nouveau mot de passe (facultatif)</label><input id="srv-pass" type="password" value="" placeholder="password">
     <label class="f">Rôle</label><select id="srv-role">${roles.map(r => `<option value="${r}" ${(s.role || "reserve") === r ? "selected" : ""}>${ROLE_LABELS[r]}</option>`).join("")}</select>
     <label class="check" style="margin-top:12px"><input type="checkbox" id="srv-enabled" ${s.enabled === 0 ? "" : "checked"}> Activé</label>
-    ${s.id ? `<button type="button" class="btn sm" style="margin-top:12px" onclick="reauthServer(${s.id})">Re-auth (tester l'URL)</button>` : ""}`;
+    ${s.id ? `<button type="button" class="btn sm" style="margin-top:12px" onclick="reauthServer(${s.id})">Re-auth (tester)</button>` : ""}`;
 }
 async function reauthServer(id) {
   const url = ($("#srv-url") && $("#srv-url").value || "").trim();
-  if (!url) return toast("URL requise", "bad");
+  const usr = ($("#srv-user") && $("#srv-user").value || "").trim();
+  const pwd = ($("#srv-pass") && $("#srv-pass").value) || "";
+  if (!url && !usr && !pwd) return toast("Renseigne une URL ou un utilisateur/mot de passe", "bad");
   toast("Test des identifiants…");
-  const d = await api("/api/servers/re-auth", { method: "POST", body: JSON.stringify({ id, url }) });
+  const d = await api("/api/servers/re-auth", { method: "POST", body: JSON.stringify({ id, url, username: usr, password: pwd }) });
   toast(d.ok ? "Identifiants valides — URL enregistrée" : (d.error || "Identifiants refusés"), d.ok ? "ok" : "bad");
   if (d.ok) { closeModal(); loadServers(); }
 }
@@ -654,7 +660,15 @@ function openServerModal() { openModal("Nouveau serveur", serverForm(), async ()
 }, "Créer"); }
 function editServer(s) { openModal("Éditer le serveur", serverForm(s), async () => {
   const role = $("#srv-role").value;
-  const body = { id: s.id, name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role, enabled: role === "disabled" ? false : $("#srv-enabled").checked };
+  const url = ($("#srv-url").value || "").trim();
+  const usr = ($("#srv-user").value || "").trim();
+  const pwd = $("#srv-pass").value || "";
+  const body = { id: s.id, name: $("#srv-name").value.trim(), role, enabled: role === "disabled" ? false : $("#srv-enabled").checked };
+  if (url || usr || pwd) {
+    const r = await api("/api/servers/re-auth", { method: "POST", body: JSON.stringify({ id: s.id, url, username: usr, password: pwd }) });
+    if (!r.ok) return toast(r.error || "Identifiants refusés — rien n'a été modifié", "bad");
+    toast("Identifiants valides — enregistrement…", "ok");
+  }
   const save = async () => {
     const d = await api("/api/servers", { method: "PUT", body: JSON.stringify(body) });
     if (!d.ok) return toast(d.error || "Erreur", "bad");
