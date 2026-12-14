@@ -758,13 +758,21 @@ async function serverLock(id, locked) {
 }
 
 /* ---------- monitoring ---------- */
+async function runMonitoringTest(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Test…'; }
+  const d = await api("/api/aggregator/optimize-streams", { method: "POST", body: JSON.stringify({ limit: 40 }) });
+  if (btn) { btn.disabled = false; btn.textContent = "▶ Tester maintenant"; }
+  toast(d.ok ? ((d.tested || 0) + " flux testés") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadMonitoring();
+}
 async function loadMonitoring() {
   const k = $("#mon-kpis"); k.innerHTML = "";
   const d = await api("/api/monitoring");
   if (!d.ok) { $("#mon-tests").innerHTML = empty(d.error); return; }
   const total = (d.tests || []).length;
   const okN = (d.byStatus || []).filter(x => /working|ok/i.test(x.status)).reduce((a, x) => a + x.n, 0);
-  k.innerHTML = kpi("Tests récents", total, "") + kpi("OK", okN, "") + kpi("Débit moyen (24h)", Math.round(d.avg.kbps || 0) + " kb/s", "") + kpi("Latence moyenne", Math.round(d.avg.ms || 0) + " ms", "");
+  const srcLabel = d.source === "stream_speed" ? "Moteur de vitesse" : "Tests manuels";
+  k.innerHTML = kpi("Tests récents", total, srcLabel) + kpi("OK", okN, "") + kpi("Débit moyen (24h)", Math.round(d.avg.kbps || 0) + " kb/s", "") + kpi("Latence moyenne", Math.round(d.avg.ms || 0) + " ms", "");
   $("#mon-tests").innerHTML = (d.tests || []).length ? `<table><thead><tr><th>Statut</th><th>Débit</th><th>Latence</th><th>URL</th><th>Quand</th></tr></thead><tbody>` +
     d.tests.map(t => `<tr><td>${statusBadge(t.status)}</td><td>${t.kbps || 0} kb/s</td><td>${t.total_ms || 0} ms</td><td class="tr" title="${esc(t.url)}">${esc((t.url || "").slice(0, 55))}</td><td class="small muted">${ago(t.ts)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun test enregistré");
   $("#mon-servers").innerHTML = (d.servers || []).length ? d.servers.map(s => `<div class="list-row"><span>${statusBadge(s.last_status)}</span><strong>${esc(s.name)}</strong><span class="small muted" style="margin-left:auto">${s.latency_ms || 0} ms · ${s.fails || 0} échecs</span></div>`).join("") : empty("Aucun serveur");

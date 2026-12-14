@@ -222,7 +222,8 @@
       <!-- MONITORING -->
       <section id="tab-monitoring" class="tab hidden">
         <div class="page-head"><div><h1>Monitoring</h1><p>Tests de flux, serveurs, maintenance.</p></div>
-          <button class="btn" onclick="loadMonitoring()">↻</button></div>
+          <div class="nowrap"><button class="btn primary" onclick="runMonitoringTest(this)">▶ Tester maintenant</button>
+          <button class="btn" onclick="loadMonitoring()">↻</button></div></div>
         <div class="kpis" id="mon-kpis"></div>
         <div class="card" style="margin-top:16px"><h3>Derniers tests de flux</h3><div class="table-wrap" id="mon-tests"></div></div>
         <div class="grid cols-2">
