@@ -845,18 +845,25 @@ async function loadAI() {
   if (!d.ok) { $("#ai-status").textContent = d.error || "erreur"; return; }
   $("#ai-enabled").checked = !!d.enabled; $("#ai-base").value = d.base || "";
   $("#ai-status").textContent = "Clé configurée : " + (d.has_key ? "oui" : "non") + " · dernier test : " + (d.last_test ? fmt(d.last_test) : "—") + " · statut : " + (d.last_status || "—");
-  if (d.model) { const o = document.createElement("option"); o.value = d.model; o.textContent = d.model; o.selected = true; $("#ai-model").appendChild(o); }
-  loadModels(true);
+  loadModels(true, d.model);
 }
-async function loadModels(keep) {
+async function loadModels(keep, want) {
   const d = await api("/api/ai/models");
   if (!d.ok) { $("#ai-status").textContent = "Modèles : " + (d.error || "échec"); return; }
   const sel = $("#ai-model"), cur = sel.value; sel.innerHTML = "";
-  (d.models || []).forEach(m => { const o = document.createElement("option"); o.value = m.id; o.textContent = m.id; sel.appendChild(o); });
-  if (keep && cur) sel.value = cur;
+  (d.models || []).forEach(m => {
+    const id = (typeof m === "string") ? m : (m.id || m.name || "");
+    if (!id) return;
+    const o = document.createElement("option"); o.value = id; o.textContent = id; sel.appendChild(o);
+  });
+  const target = want || (keep ? cur : "");
+  if (target) sel.value = target;
+  if (!sel.value && sel.options.length) sel.value = sel.options[0].value;
 }
 async function saveAI() {
-  const body = { enabled: $("#ai-enabled").checked, base: $("#ai-base").value.trim(), model: $("#ai-model").value };
+  let model = $("#ai-model").value;
+  if (!model || model === "undefined") model = "deepseek-v4.1-flash:free";
+  const body = { enabled: $("#ai-enabled").checked, base: $("#ai-base").value.trim(), model };
   const k = $("#ai-key").value.trim(); if (k) body.key = k;
   const d = await api("/api/ai/config", { method: "POST", body: JSON.stringify(body) });
   $("#ai-key").value = "";
@@ -866,7 +873,9 @@ async function saveAI() {
 async function testAI() {
   $("#ai-status").textContent = "Test en cours…";
   const d = await api("/api/ai/test", { method: "POST", body: JSON.stringify({ model: $("#ai-model").value }) });
-  $("#ai-status").textContent = d.ok ? ("✅ OK (" + d.latencyMs + " ms) : " + (d.reply || "")) : ("❌ Échec " + d.status + " : " + (d.error || ""));
+  $("#ai-status").textContent = d.ok
+    ? ("✅ OK · " + (d.url || "") + " · " + (d.reply || ""))
+    : ("❌ Échec " + d.status + (d.url ? (" · " + d.url) : "") + " : " + (d.error || ""));
   toast(d.ok ? "Connexion IA OK" : "Échec de connexion IA", d.ok ? "ok" : "bad");
 }
 
