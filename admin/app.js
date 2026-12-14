@@ -683,6 +683,16 @@ function delServer(id) { confirmBox("Supprimer ce serveur ?", async () => { cons
 async function testServer(id, btn) { if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; } const d = await api("/api/servers/test", { method: "POST", body: JSON.stringify({ id }) }); toast(d.ok ? ("Test: " + d.status + " · " + d.ms + " ms") : (d.error || "Échec"), d.ok ? (d.status === "WORKING" ? "ok" : "bad") : "bad"); loadServers(); }
 
 /* ---------- server diagnostics + details (Phase 3) ---------- */
+async function repairServerUrls(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  const d = await api("/api/servers/repair-urls", { method: "POST", body: "{}" });
+  if (btn) { btn.disabled = false; btn.textContent = "Réparer les URL"; }
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  const fx = (d.fixed || []).length, ls = (d.lost || []).length;
+  toast(fx ? ("URL restaurées : " + fx + (ls ? " · " + ls + " irrécupérable(s)" : "")) : (ls ? (ls + " serveur(s) sans identifiants récupérables") : "Aucune URL corrompue"), fx ? "ok" : (ls ? "bad" : "ok"));
+  if (ls) console.warn("Serveurs sans identifiants", d.lost);
+  loadServers();
+}
 async function diagServer(id, btn) {
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
   const d = await api("/api/servers/diag", { method: "POST", body: JSON.stringify({ id }) });
