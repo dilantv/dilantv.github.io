@@ -529,7 +529,7 @@ async function aggSyncHealthy() {
 async function aggSyncList(healthyOnly) {
   const d = await api("/api/aggregator/state"); if (!d.ok) { toast(d.error || "Erreur", "bad"); aggStatus("Erreur: " + (d.error || "state indisponible"), "bad"); return; }
   let list = (d.servers || []).filter(s => s.enabled);
-  if (healthyOnly) list = list.filter(s => (s.status || "").toUpperCase() === "WORKING");
+  if (healthyOnly) list = list.filter(s => (s.status || "").toUpperCase() === "WORKING" && s.sync && s.sync.status === "done");
   if (!list.length) { toast("Aucun serveur à synchroniser", "bad"); aggStatus("Aucun serveur sélectionné."); return; }
   const lines = [];
   aggStatus(`Synchronisation de ${list.length} serveur(s)…`);
