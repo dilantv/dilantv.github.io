@@ -27,6 +27,7 @@
   <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.8h2"/></symbol>
   <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2.5 2.5M14.5 8.5L17 11"/></symbol>
   <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8a5 5 0 0 0 0 8M15.5 8a5 5 0 0 1 0 8"/><path d="M5.5 5a9 9 0 0 0 0 14M18.5 5a9 9 0 0 1 0 14"/></symbol>
   <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9L18 21l-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
   <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
   <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.4c0 4.4-3.1 8.2-7.5 9.6-4.4-1.4-7.5-5.2-7.5-9.6V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
@@ -59,6 +60,8 @@
     <a class="navlink" data-tab="sources"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Sources IPTV</a>
     <a class="navlink" data-tab="servers"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Serveurs</a>
     <a class="navlink" data-tab="sports"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg> Sports</a>
+
+    <a class="navlink" data-tab="live"><svg class="ic" aria-hidden="true"><use href="#i-live"/></svg> Live Creator</a>
 
     <div class="side-group">Exploitation</div>
     <a class="navlink" data-tab="monitoring"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg> Monitoring</a>
@@ -242,6 +245,84 @@
         <div class="card"><div class="kpis" id="servers-sum"></div></div>
         <div class="card"><div class="table-wrap" id="servers"></div></div>
         <div class="card"><h3>Rôles &amp; Smart Mode</h3><div class="table-wrap" id="servers-rank"></div></div>
+      </section>
+
+      <!-- LIVE CREATOR -->
+      <section id="tab-live" class="tab hidden">
+        <div class="page-head"><div><h1>Live Creator</h1><p>Studio de diffusion : droits, sources, sortie RTMP(S) TikTok LIVE, production OBS/FFmpeg.</p></div>
+          <button class="btn" onclick="loadLive()">↻ Actualiser</button></div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">Studio — aperçu local</h3>
+            <div class="row" style="gap:8px">
+              <button class="btn" onclick="lcPreviewStart()">▶ Activer caméra/micro</button>
+              <button class="btn" onclick="lcPreviewStop()">■ Arrêter l'aperçu</button>
+            </div>
+          </div>
+          <div class="row" style="gap:12px;margin-top:10px;align-items:flex-start;flex-wrap:wrap">
+            <div style="flex:1;min-width:260px">
+              <div style="position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9">
+                <video id="lc-video" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
+                <div id="lc-preview-off" class="small muted" style="position:absolute;inset:0;display:grid;place-items:center">Aperçu désactivé</div>
+              </div>
+              <div class="row" style="gap:8px;margin-top:8px">
+                <select id="lc-cam" onchange="lcPreviewRestart()" style="flex:1"></select>
+                <select id="lc-mic" onchange="lcPreviewRestart()" style="flex:1"></select>
+              </div>
+              <div class="row" style="margin-top:8px;align-items:center;gap:8px">
+                <span class="small muted">Micro</span>
+                <div style="flex:1;height:8px;background:#1b2531;border-radius:99px;overflow:hidden"><div id="lc-level" style="height:100%;width:0;background:linear-gradient(90deg,#20e3ff,#8b5cf6)"></div></div>
+                <span class="small muted" id="lc-dev">—</span>
+              </div>
+              <p class="small muted" style="margin-top:8px">L'aperçu reste local au navigateur. La diffusion RTMP réelle est produite par <b>OBS</b> ou <b>FFmpeg</b> : un navigateur ne produit pas de sortie RTMP fiable.</p>
+            </div>
+            <div style="flex:1;min-width:260px">
+              <label class="f">Source autorisée</label>
+              <select id="lc-source" onchange="lcSourceChanged()"></select>
+              <div id="lc-perm" class="small" style="margin-top:6px"></div>
+              <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+                <input id="lc-label" placeholder="Libellé (ex. Studio salon)" style="flex:1">
+                <select id="lc-kind">
+                  <option value="own_content">Mon contenu DilanTV</option>
+                  <option value="camera" selected>Caméra / micro</option>
+                  <option value="screen">Écran</option>
+                  <option value="licensed_channel">Chaîne sous licence</option>
+                  <option value="external_feed">Flux externe approuvé</option>
+                </select>
+                <button class="btn" onclick="lcAddSource()">+ Source</button>
+              </div>
+              <label class="f">Format</label>
+              <div class="row" style="gap:8px">
+                <select id="lc-layout" onchange="lcLayoutChanged()"><option value="9:16">Portrait 9:16 (TikTok)</option><option value="16:9">Paysage 16:9</option></select>
+                <select id="lc-res"><option>1080x1920</option><option>720x1280</option><option>1920x1080</option><option>1280x720</option></select>
+              </div>
+              <div class="row" style="gap:8px;margin-top:8px">
+                <input id="lc-br" type="number" min="500" max="20000" step="100" value="3500" placeholder="bitrate kbps">
+                <input id="lc-fps" type="number" min="10" max="60" value="30" placeholder="fps">
+              </div>
+              <label class="f">Serveur RTMP(S) fourni par TikTok</label>
+              <input id="lc-rtmp" placeholder="rtmps://… (TikTok LIVE Studio)">
+              <label class="f">Clé de flux (chiffrée au repos, jamais renvoyée)</label>
+              <input id="lc-key" type="password" placeholder="clé fournie par TikTok">
+              <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn" onclick="lcSaveSession()">Enregistrer la session</button>
+                <button class="btn" onclick="lcTest()">Tester la connexion</button>
+                <button class="btn primary" onclick="lcStart()">▶ Démarrer</button>
+                <button class="btn danger" onclick="lcStop()">■ Arrêter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card"><h3>État de la session</h3><div class="kpis" id="lc-state"></div>
+          <div class="table-wrap" id="lc-prod" style="margin-top:10px"></div></div>
+
+        <div class="card"><h3>Sources &amp; droits de rediffusion</h3>
+          <p class="hint">Une source tierce reste bloquée jusqu'à validation explicite de l'administrateur.</p>
+          <div class="table-wrap" id="lc-sources"></div></div>
+
+        <div class="card"><h3>TikTok LIVE — conditions réelles</h3><div id="lc-policy" class="small" style="display:grid;gap:8px"></div></div>
       </section>
 
       <!-- MONITORING -->

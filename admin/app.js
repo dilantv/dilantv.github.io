@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version", "profile"];
+const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -128,7 +128,7 @@ function nav(name, push = true) {
     try { (push ? history.pushState : history.replaceState).call(history, { tab: name }, "", want); } catch (e) {}
   }
   closeSidebar();
-  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
+  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
@@ -1125,3 +1125,253 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 window.addEventListener("popstate", () => { if (ME) nav(tabFromLocation(), false); });
 window.addEventListener("hashchange", () => { if (ME) nav((location.hash || "").replace("#", "") || "dash", false); });
+/* ==================== LIVE CREATOR ==================== */
+const LC = { sources: [], session: null, stream: null, ctx: null, analyser: null, raf: 0, devices: [] };
+let LC_POLICY = null;
+
+async function loadLive() {
+  const [pol, src, sess] = await Promise.all([
+    api("/api/broadcast/policy"), api("/api/broadcast/sources"), api("/api/broadcast/sessions")
+  ]);
+  LC.sources = (src && src.sources) || [];
+  const list = (sess && sess.sessions) || [];
+  LC.session = list[0] || null;
+
+  // politique TikTok
+  const p = LC_POLICY = (pol && pol.ok) ? pol : null;
+  const box = $("#lc-policy");
+  if (box) {
+    if (p) {
+      box.innerHTML =
+        `<div><span class="badge ok">rtmp fourni par tiktok</span> ${esc(p.tiktok.rtmp_provided_by_tiktok)}</div>` +
+        `<div><span class="badge warn">éligibilité</span> ${esc(p.tiktok.not_granted_to_everyone)}</div>` +
+        `<div><span class="badge bad">aucune fausse clé</span> ${esc(p.tiktok.no_fake_keys)}</div>` +
+        `<div><span class="badge">moteur</span> ${esc(p.engine)}</div>`;
+    } else box.innerHTML = empty("Politique indisponible.");
+  }
+
+  // sources -> select + table
+  const sel = $("#lc-source");
+  if (sel) {
+    const choose = LC.session && LC.session.source_id ? String(LC.session.source_id) : "";
+    sel.innerHTML = `<option value="">— aucune (caméra directe) —</option>` + LC.sources.map(s =>
+      `<option value="${s.id}" ${String(s.id) === choose ? "selected" : ""}>${esc(s.label || s.kind)} · ${esc(s.permission)}</option>`).join("");
+  }
+  const tb = $("#lc-sources");
+  if (tb) {
+    tb.innerHTML = LC.sources.length ? `<table><thead><tr><th>Source</th><th>Type</th><th>Droits</th><th></th></tr></thead><tbody>` +
+      LC.sources.map(s => `<tr>
+        <td>${esc(s.label || "—")}</td>
+        <td class="small mono">${esc(s.kind)}</td>
+        <td>${s.permission === "granted" ? badge("granted", "ok") : s.permission === "denied" ? badge("denied", "bad") : badge("en attente", "warn")}</td>
+        <td class="small">${s.permission === "granted" ? "" :
+          `<button class="btn sm" onclick="lcGrant(${s.id},true)">Valider les droits</button>
+           <button class="btn sm" onclick="lcGrant(${s.id},false)">Refuser</button>`}</td>
+      </tr>`).join("") + `</tbody></table>` : empty("Aucune source déclarée.");
+  }
+
+  // session -> form + state
+  if (LC.session) {
+    const s = LC.session;
+    setVal("#lc-rtmp", s.rtmp_url || "");
+    setVal("#lc-layout", s.layout || "9:16");
+    setVal("#lc-res", s.resolution || "1080x1920");
+    setVal("#lc-br", s.bitrate_kbps || 3500);
+    setVal("#lc-fps", s.fps || 30);
+    setVal("#lc-key", "");
+    lcLayoutChanged();
+  }
+  lcRenderState();
+  lcSourceChanged();
+  loadLivePreviewDevices();
+}
+
+function setVal(sel, v) { const el = $(sel); if (el) el.value = v; }
+function lcRenderState() {
+  const k = $("#lc-state"); if (!k) return;
+  const s = LC.session;
+  if (!s) { k.innerHTML = kpi("Session", "—", "enregistrez une session pour commencer") ; $("#lc-prod").innerHTML = ""; return; }
+  const kind = s.status === "live" ? "ok" : s.status === "ended" ? "" : s.status === "error" ? "bad" : "warn";
+  k.innerHTML =
+    kpi("Statut", s.status, s.health || "—", kind === "ok") +
+    kpi("Format", s.layout, (s.resolution || "") + " · " + (s.fps || 0) + " fps") +
+    kpi("Débit", (s.bitrate_kbps || 0) + " kbps", "audio " + (s.audio_kbps || 0) + " kbps") +
+    kpi("Clé de flux", s.key_set ? "enregistrée" : "absente", s.key_tag ? "empreinte " + s.key_tag : "chiffrée AES-256-GCM", !!s.key_set);
+  const prod = $("#lc-prod");
+  if (prod && s.id) lcProd(s.id);
+}
+
+function lcSourceChanged() {
+  const sel = $("#lc-source"), box = $("#lc-perm");
+  if (!sel || !box) return;
+  const s = LC.sources.find(x => String(x.id) === sel.value);
+  if (!s) { box.innerHTML = `<span class="badge">source locale</span> caméra / micro : autorisé par défaut`; return; }
+  box.innerHTML = s.permission === "granted"
+    ? `<span class="badge ok">droits validés</span> rediffusion autorisée`
+    : s.permission === "denied"
+      ? `<span class="badge bad">refusé</span> cette source ne peut pas être rediffusée`
+      : `<span class="badge warn">en attente</span> validation administrateur requise avant de démarrer`;
+}
+
+async function lcGrant(id, granted) {
+  const d = await api(`/api/broadcast/sources/${id}/permission`, { method: "POST", body: JSON.stringify({ granted: !!granted }) });
+  toast(d.ok ? (granted ? "Droits validés" : "Source refusée") : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  loadLive();
+}
+
+async function lcAddSource() {
+  const body = JSON.stringify({ kind: $("#lc-kind").value, label: $("#lc-label").value || "", ref: $("#lc-label").value || "" });
+  const d = await api("/api/broadcast/sources", { method: "POST", body });
+  toast(d.ok ? "Source ajoutée (" + d.permission + ")" : (d.error || "Échec"), d.ok ? (d.permission === "granted" ? "ok" : "warn") : "bad");
+  loadLive();
+}
+
+function lcLayoutChanged() {
+  const l = $("#lc-layout"), r = $("#lc-res");
+  if (!l || !r) return;
+  const portrait = l.value === "9:16";
+  if (portrait && !["1080x1920", "720x1280"].includes(r.value)) r.value = "1080x1920";
+  if (!portrait && !["1920x1080", "1280x720"].includes(r.value)) r.value = "1920x1080";
+}
+
+async function lcEnsureSession() {
+  if (LC.session && LC.session.id) return LC.session.id;
+  const src = $("#lc-source").value;
+  const body = {
+    title: "Live " + new Date().toLocaleString(),
+    layout: $("#lc-layout").value, resolution: $("#lc-res").value,
+    fps: +$("#lc-fps").value || 30, bitrate_kbps: +$("#lc-br").value || 3500,
+    rtmp_url: $("#lc-rtmp").value || ""
+  };
+  if (src) body.source_id = +src;
+  const d = await api("/api/broadcast/sessions", { method: "POST", body: JSON.stringify(body) });
+  if (!d.ok) { toast(d.error || "Création impossible", "bad"); return 0; }
+  LC.session = d.session;
+  return d.session.id;
+}
+
+async function lcSaveSession() {
+  const id = await lcEnsureSession();
+  if (!id) return;
+  const body = {
+    layout: $("#lc-layout").value, resolution: $("#lc-res").value,
+    fps: +$("#lc-fps").value || 30, bitrate_kbps: +$("#lc-br").value || 3500,
+    rtmp_url: $("#lc-rtmp").value || ""
+  };
+  const src = $("#lc-source").value;
+  if (src) body.source_id = +src;
+  if ($("#lc-key").value) body.stream_key = $("#lc-key").value;
+  const d = await api(`/api/broadcast/sessions/${id}`, { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Session enregistrée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  $("#lc-key").value = "";
+  loadLive();
+}
+
+async function lcTest() {
+  const id = await lcEnsureSession();
+  if (!id) return;
+  await lcSaveSession();
+  const d = await api(`/api/broadcast/sessions/${id}/test`, { method: "POST", body: "{}" });
+  const r = d.result || {};
+  toast(d.ok ? `Ingest joignable (${r.scheme || "rtmp"} ${r.host || ""}:${r.port || ""} · ${r.ms || 0} ms)` : (r.error || d.error || "Ingest injoignable"),
+    d.ok ? "ok" : "bad");
+  loadLive();
+}
+
+async function lcStart() {
+  const id = await lcEnsureSession();
+  if (!id) return;
+  await lcSaveSession();
+  const d = await api(`/api/broadcast/sessions/${id}/start`, { method: "POST", body: "{}" });
+  if (!d.ok) { toast(d.code === "PERMISSION_REQUIRED" ? "Droits de rediffusion non validés" : (d.error || "Démarrage refusé"), "bad"); return; }
+  toast("Session LIVE côté DilanTV — la sortie est produite par OBS/FFmpeg", "warn");
+  loadLive();
+}
+
+async function lcStop() {
+  if (!LC.session || !LC.session.id) { toast("Aucune session active", "warn"); return; }
+  const d = await api(`/api/broadcast/sessions/${LC.session.id}/stop`, { method: "POST", body: "{}" });
+  toast(d.ok ? "Diffusion arrêtée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  loadLive();
+}
+
+async function lcProd(id) {
+  const d = await api(`/api/broadcast/sessions/${id}/production`);
+  const box = $("#lc-prod"); if (!box) return;
+  if (!d.ok) { box.innerHTML = ""; return; }
+  const p = d.production || {};
+  const obs = p.obs || {};
+  box.innerHTML = `<table><thead><tr><th>Réglage OBS</th><th>Valeur</th></tr></thead><tbody>
+      <tr><td>Service</td><td class="mono">Custom</td></tr>
+      <tr><td>Serveur</td><td class="mono">${esc(obs.settings?.server || "—")}</td></tr>
+      <tr><td>Clé</td><td class="mono">${esc(obs.settings?.key || "********")}</td></tr>
+      <tr><td>Vidéo</td><td class="mono">${esc(obs.video?.output || "")} · ${esc(obs.video?.fps || "")} fps</td></tr>
+      <tr><td>Débit</td><td class="mono">${esc(obs.output?.bitrate_kbps || "")} kbps</td></tr>
+    </tbody></table>
+    <div class="row" style="margin-top:8px"><button class="btn sm" onclick="lcCopyFfmpeg()">Copier la commande FFmpeg</button></div>
+    <p class="small mono" id="lc-ffmpeg" style="margin-top:8px;word-break:break-all;color:var(--muted)">${esc(p.ffmpeg || "")}</p>`;
+  LC.ffmpeg = p.ffmpeg || "";
+}
+function lcCopyFfmpeg() {
+  if (!LC.ffmpeg) return;
+  navigator.clipboard?.writeText(LC.ffmpeg).then(() => toast("Commande copiée", "ok"), () => toast("Copie impossible", "bad"));
+}
+
+/* aperçu local (caméra/micro) */
+async function loadLivePreviewDevices() {
+  const cam = $("#lc-cam"), mic = $("#lc-mic");
+  if (!cam || !mic || !navigator.mediaDevices?.enumerateDevices) return;
+  try {
+    const devs = await navigator.mediaDevices.enumerateDevices();
+    LC.devices = devs;
+    const cams = devs.filter(d => d.kind === "videoinput");
+    const mics = devs.filter(d => d.kind === "audioinput");
+    cam.innerHTML = (cams.length ? cams : [{ deviceId: "", label: "Caméra par défaut" }])
+      .map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || "Caméra " + (i + 1))}</option>`).join("");
+    mic.innerHTML = (mics.length ? mics : [{ deviceId: "", label: "Micro par défaut" }])
+      .map((d, i) => `<option value="${esc(d.deviceId)}">${esc(d.label || "Micro " + (i + 1))}</option>`).join("");
+  } catch (e) { /* permission refusée : la liste reste vide */ }
+}
+
+async function lcPreviewStart() {
+  const video = $("#lc-video"); if (!video || !navigator.mediaDevices?.getUserMedia) { toast("Aperçu non disponible dans ce navigateur", "warn"); return; }
+  lcPreviewStop();
+  const camId = $("#lc-cam")?.value, micId = $("#lc-mic")?.value;
+  try {
+    const stream = await navigator.mediaDevices.getUserMedia({
+      video: camId ? { deviceId: { exact: camId } } : true,
+      audio: micId ? { deviceId: { exact: micId } } : true
+    });
+    LC.stream = stream;
+    video.srcObject = stream;
+    $("#lc-preview-off").style.display = "none";
+    const tr = stream.getVideoTracks()[0];
+    if (tr) { const st = tr.getSettings(); $("#lc-dev").textContent = (st.width || "?") + "×" + (st.height || "?") + " @" + (st.frameRate ? Math.round(st.frameRate) : "?"); }
+    LC.ctx = new (window.AudioContext || window.webkitAudioContext)();
+    const src = LC.ctx.createMediaStreamSource(stream);
+    LC.analyser = LC.ctx.createAnalyser(); LC.analyser.fftSize = 512;
+    src.connect(LC.analyser);
+    const buf = new Uint8Array(LC.analyser.frequencyBinCount);
+    const tick = () => {
+      if (!LC.analyser) return;
+      LC.analyser.getByteFrequencyData(buf);
+      let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i];
+      const lvl = Math.min(100, Math.round((sum / buf.length) * 2.2));
+      const el = $("#lc-level"); if (el) el.style.width = lvl + "%";
+      LC.raf = requestAnimationFrame(tick);
+    };
+    tick();
+    await loadLivePreviewDevices();
+  } catch (e) {
+    toast("Caméra/micro refusés : " + (e.name || e.message), "bad");
+  }
+}
+function lcPreviewRestart() { if (LC.stream) lcPreviewStart(); }
+function lcPreviewStop() {
+  if (LC.raf) { cancelAnimationFrame(LC.raf); LC.raf = 0; }
+  if (LC.stream) { LC.stream.getTracks().forEach(t => { try { t.stop(); } catch (e) {} }); LC.stream = null; }
+  if (LC.ctx) { try { LC.ctx.close(); } catch (e) {} LC.ctx = null; LC.analyser = null; }
+  const v = $("#lc-video"); if (v) v.srcObject = null;
+  const off = $("#lc-preview-off"); if (off) off.style.display = "grid";
+  const lv = $("#lc-level"); if (lv) lv.style.width = "0";
+}
