@@ -512,8 +512,8 @@ async function apiTimeout(path, opts, ms) {
 async function aggSyncOne(id, btn) {
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
   aggStatus(`Synchronisation du serveur #${id}…`);
-  let d = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id, max_ms: 15000 }) }, 45000);
-  if (d && d.busy) { await new Promise(r => setTimeout(r, 5000)); d = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id, max_ms: 15000 }) }, 45000); }
+  let d = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id, max_ms: 10000 }) }, 25000);
+  if (d && d.busy) { await new Promise(r => setTimeout(r, 5000)); d = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: id, max_ms: 10000 }) }, 25000); }
   const msg = d.ok ? `#${id} : ${d.fetched === false ? "fusion" : "lecture"} · +${d.created || 0} chaînes, ${d.linked || 0} liens${d.partial ? " (partiel, reclique pour continuer)" : " · à jour"}` : `#${id} : ${d.error || "échec"}`;
   toast(msg, d.ok ? "ok" : "bad");
   aggStatus(msg, d.ok ? "" : "bad");
@@ -536,8 +536,8 @@ async function aggSyncList(healthyOnly) {
   for (const s of list) {
     aggStatus(`Synchronisation de ${lines.length + 1}/${list.length} · #${s.id} ${esc(s.name)}…`);
     toast(`#${s.id} ${s.name}…`);
-    let r = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id, max_ms: 12000 }) }, 40000);
-    if (r && r.busy) { await new Promise(res => setTimeout(res, 5000)); r = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id, max_ms: 12000 }) }, 40000); }
+    let r = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id, max_ms: 10000 }) }, 25000);
+    if (r && r.busy) { await new Promise(res => setTimeout(res, 5000)); r = await apiTimeout("/api/aggregator/sync", { method: "POST", body: JSON.stringify({ server_id: s.id, max_ms: 10000 }) }, 25000); }
     const line = r.ok
       ? `#${s.id} ${s.name} : +${r.created || 0} chaînes, ${r.linked || 0} liens${r.partial ? " (partiel)" : " · à jour"}`
       : `#${s.id} ${s.name} : ${r.error || "échec"}`;
