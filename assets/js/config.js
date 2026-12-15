@@ -23,7 +23,7 @@ DILANTV.CANONICAL_BASE = "https://dilantv.github.io/";
 /* Enable the optional Leaflet map for resellers that have coordinates.
  * Leaflet is lazy-loaded from a CDN only when this is true AND coordinates
  * exist, so a normal page load pulls no external dependency. */
-DILANTV.MAP_ENABLED = false;
+DILANTV.MAP_ENABLED = true;
 
 /* Built-in download defaults. Merged over by data/downloads.json and the API. */
 DILANTV.DOWNLOADS = {
