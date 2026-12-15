@@ -469,6 +469,7 @@
           <label class="f">API Base URL — doit finir par /v1 (ex. https://tokenharbor.ai/v1)</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1" spellcheck="false">
           <label class="f">Clé API (jamais renvoyée au navigateur)</label>
           <div class="row"><input id="ai-key" type="password" placeholder="thk_live_…" style="flex:1" autocomplete="off" spellcheck="false"><button class="btn" type="button" onclick="toggleKey()" id="ai-eye" title="Afficher / masquer">👁</button></div>
+          <label class="f">Chemin de l'endpoint (défaut /chat/completions)</label><input id="ai-path" placeholder="/chat/completions" spellcheck="false">
           <label class="f">Modèle par défaut</label><select id="ai-model"></select>
           <div class="row" style="margin-top:14px">
             <button class="btn primary" onclick="saveAI()">Enregistrer</button>

@@ -893,7 +893,7 @@ async function loadLogs() {
 async function loadAI() {
   const d = await api("/api/ai/config");
   if (!d.ok) { $("#ai-status").textContent = d.error || "erreur"; return; }
-  $("#ai-enabled").checked = !!d.enabled; $("#ai-base").value = d.base || "";
+  $("#ai-enabled").checked = !!d.enabled; $("#ai-base").value = d.base || ""; if ($("#ai-path")) $("#ai-path").value = d.path || "/chat/completions";
   $("#ai-status").textContent = "Clé configurée : " + (d.has_key ? "oui" : "non") + " · dernier test : " + (d.last_test ? fmt(d.last_test) : "—") + " · statut : " + (d.last_status || "—");
   loadModels(true, d.model);
 }
@@ -918,7 +918,8 @@ async function saveAI() {
   if (!model || model === "undefined") model = "deepseek-v4.1-flash:free";
   const base = normalizeBase($("#ai-base").value.trim());
   $("#ai-base").value = base;
-  const body = { enabled: $("#ai-enabled").checked, base, model };
+  const path = ($("#ai-path") && $("#ai-path").value.trim()) || "/chat/completions";
+  const body = { enabled: $("#ai-enabled").checked, base, model, path };
   const k = $("#ai-key").value.trim(); if (k) body.key = k;
   const d = await api("/api/ai/config", { method: "POST", body: JSON.stringify(body) });
   if (d.ok) {
@@ -931,7 +932,7 @@ async function saveAI() {
   }
 }
 function normalizeBase(b) {
-  b = String(b || "").trim().replace(/\/chat\/completions\/?$/i, "").replace(/\/+$/, "");
+  b = String(b || "").trim().replace(/\/(chat\/completions|responses|completions)\/?$/i, "").replace(/\/+$/, "");
   if (!/\/v\d+$/i.test(b)) b += "/v1";
   return b;
 }
@@ -941,7 +942,8 @@ async function testAI() {
   if (d.ok) {
     $("#ai-status").innerHTML = "✅ OK · base <code>" + esc(normalizeBase($("#ai-base").value)) + "</code> · endpoint <code>" + esc(d.url || "/chat/completions") + "</code>" + (d.reply ? (" · réponse : " + esc(d.reply)) : "");
   } else {
-    $("#ai-status").innerHTML = "❌ Échec " + esc(d.status || "") + (d.url ? (" · endpoint testé <code>" + esc(d.url) + "</code>") : "") + " : " + esc(d.error || "");
+    const hint = d.http === 429 ? " 💡 La base est correcte ; c'est une limite temporaire du fournisseur." : (d.http === 404 ? " 💡 Vérifie la base (finir par /v1) et le chemin." : "");
+    $("#ai-status").innerHTML = "❌ Échec " + esc(d.status || "") + (d.url ? (" · testé : <code>" + esc(d.base || "") + "</code> + <code>" + esc(d.path || "") + "</code>") : "") + (d.attempts ? (" · essais : " + d.attempts) : "") + " : " + esc(d.error || "échec") + esc(hint);
   }
   toast(d.ok ? "Connexion IA OK" : "Échec de connexion IA", d.ok ? "ok" : "bad");
 }
