@@ -192,15 +192,15 @@ http://192.168.1.6:8088/p/live/dilan/dilan/6.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/5" group-title="BEIN SPORT",beIN:Sport2.SD
 http://192.168.1.6:8088/p/live/dilan/dilan/5.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/50" group-title="BEIN SPORT 4k",beIN:Sport3.4K
-http://192.168.1.6:8088/live/dilan/dilan/50.ts
+http://192.168.1.6:8088/p/live/dilan/dilan/50.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/68" group-title="BEIN SPORT 4k",beIN:Sport3.FHD
-http://192.168.1.6:8088/live/dilan/dilan/68.ts
+http://192.168.1.6:8088/p/live/dilan/dilan/68.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/51" group-title="BEIN SPORT 4k",beIN:Sport3.H265
-http://192.168.1.6:8088/live/dilan/dilan/51.ts
+http://192.168.1.6:8088/p/live/dilan/dilan/51.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/8" group-title="BEIN SPORT",beIN:Sport3.QSD
-http://192.168.1.6:8088/live/dilan/dilan/8.ts
+http://192.168.1.6:8088/p/live/dilan/dilan/8.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/7" group-title="BEIN SPORT",beIN:Sport3.SD
-http://192.168.1.6:8088/live/dilan/dilan/7.ts
+http://192.168.1.6:8088/p/live/dilan/dilan/7.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/52" group-title="BEIN SPORT 4k",beIN:Sport4.4K
 http://192.168.1.6:8088/p/live/dilan/dilan/52.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/69" group-title="BEIN SPORT 4k",beIN:Sport4.FHD
