@@ -73,11 +73,13 @@
   function buildControls() {
     var el = state.el;
     var sel = el.querySelector("[data-res-country]");
-    var cs = countries(state.all);
-    var opts = '<option value="">' + T("res.allCountries") + "</option>";
-    for (var i = 0; i < cs.length; i++) opts += '<option value="' + esc(cs[i]) + '">' + esc(cs[i]) + "</option>";
-    sel.innerHTML = opts;
-    sel.value = state.country;
+    if (sel) {
+      var cs = countries(state.all);
+      var opts = '<option value="">' + T("res.allCountries") + "</option>";
+      for (var i = 0; i < cs.length; i++) opts += '<option value="' + esc(cs[i]) + '">' + esc(cs[i]) + "</option>";
+      sel.innerHTML = opts;
+      sel.value = state.country;
+    }
     el.querySelector("[data-res-search]").value = state.query;
     el.querySelector("[data-res-available]").checked = state.availableOnly;
   }
@@ -122,7 +124,6 @@
   function filtered() {
     var q = state.query.trim().toLowerCase();
     return state.all.filter(function (r) {
-      if (state.country && r.country !== state.country) return false;
       if (state.availableOnly && !r.available) return false;
       if (!q) return true;
       var hay = [r.name, r.businessName, r.city, r.country, r.address].filter(Boolean).join(" ").toLowerCase();
