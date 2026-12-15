@@ -121,8 +121,34 @@
       ["1", "2", "3", "4"].map(function (i) { return "<li>" + T("portal.guide." + i) + "</li>"; }).join("") +
       "</ol></div>";
   }
+  function pfField(name, labelKey, value, type, hint) {
+    return '<div class="field"><label for="pf_' + name + '">' + T(labelKey) + "</label>" +
+      '<input id="pf_' + name + '" name="' + name + '" type="' + (type || "text") + '" value="' + esc(value || "") + '"' +
+      (type === "tel" ? ' inputmode="tel" autocomplete="tel"' : "") + ">" +
+      (hint ? '<span class="hint" style="font-size:12px">' + T(hint) + "</span>" : "") + "</div>";
+  }
+  function viewProfile(pf) {
+    return '<div class="card"><h3>' + T("portal.profile.title") + '</h3><p class="hint">' + T("portal.profile.sub") + "</p>" +
+      '<form id="profileForm" class="pform">' +
+        pfField("name", "portal.profile.name", pf.name) +
+        pfField("business", "portal.profile.business", pf.business) +
+        pfField("phone", "portal.profile.phone", pf.phone, "tel", "portal.profile.phoneHint") +
+        pfField("whatsapp", "portal.profile.whatsapp", pf.whatsapp, "tel") +
+        pfField("email", "portal.profile.email", pf.email, "email") +
+        pfField("country", "portal.profile.country", pf.country) +
+        pfField("city", "portal.profile.city", pf.city) +
+        pfField("address", "portal.profile.address", pf.address) +
+        pfField("openingHours", "portal.profile.hours", pf.openingHours) +
+        pfField("website", "portal.profile.website", pf.website, "url") +
+        '<div class="field pf-wide"><label for="pf_description">' + T("portal.profile.description") + "</label>" +
+          '<textarea id="pf_description" name="description" rows="3">' + esc(pf.description || "") + "</textarea></div>" +
+        '<p class="form-msg pf-wide" role="status" aria-live="polite"></p>' +
+        '<div class="pf-wide"><button class="btn" type="submit">' + T("portal.profile.save") + "</button></div>" +
+      "</form></div>";
+  }
   function renderView(pf) {
-    var map = { dashboard: viewDashboard, pricing: viewPricing, subscribers: viewSubscribers, credits: viewCredits, guide: viewGuide };
+    var map = { dashboard: viewDashboard, pricing: viewPricing, subscribers: viewSubscribers,
+                credits: viewCredits, guide: viewGuide, profile: viewProfile };
     return (map[state.view] || viewDashboard)(pf);
   }
 
@@ -143,8 +169,38 @@
     $("#chipMarket").textContent = (pr.label || pf.market) + " · " + (pr.currency || pf.currency);
     $("#chipTier").textContent = tierName(pf);
     $("#pView").innerHTML = renderView(pf);
+    wireView();
     setConn();
     $$("#pNav button").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-view") === state.view); });
+  }
+
+  function wireView() {
+    var f = $("#profileForm");
+    if (!f) return;
+    f.addEventListener("submit", function (e) { e.preventDefault(); saveProfile(f); });
+  }
+  async function saveProfile(form) {
+    var btn = form.querySelector('button[type="submit"]');
+    var msg = form.querySelector(".form-msg");
+    if (btn) btn.disabled = true;
+    if (msg) { msg.textContent = T("portal.loading"); msg.className = "form-msg pf-wide"; }
+    var body = {};
+    ["name", "business", "phone", "whatsapp", "email", "country", "city", "address",
+     "openingHours", "description", "website"].forEach(function (k) {
+      var el = form.querySelector('[name="' + k + '"]');
+      if (el) body[k] = el.value;
+    });
+    try {
+      var r = await api("/api/reseller/profile", { method: "POST", body: body });
+      var d = await r.json().catch(function () { return {}; });
+      if (!r.ok) throw d;
+      state.profile = d.profile; store(CACHE_KEY, JSON.stringify(d.profile));
+      render();
+      var m2 = document.querySelector("#profileForm .form-msg");
+      if (m2) { m2.textContent = T("portal.profile.saved"); m2.className = "form-msg pf-wide is-ok"; }
+    } catch (e) {
+      if (msg) { msg.textContent = T("portal.profile.error"); msg.className = "form-msg pf-wide is-bad"; }
+    } finally { if (btn) btn.disabled = false; }
   }
   function showLogin() { $("#loginView").hidden = false; $("#appView").hidden = true; }
   function showApp() { $("#loginView").hidden = true; $("#appView").hidden = false; }
