@@ -1,24 +1,4 @@
 {
-  "updatedAt": null,
-  "resellers": [],
-  "_template": {
-    "id": "reseller-001",
-    "name": "RESELLER NAME",
-    "businessName": "BUSINESS NAME",
-    "country": "Algeria",
-    "city": "CITY",
-    "address": "FULL ADDRESS",
-    "phone": "213XXXXXXXXX",
-    "whatsapp": "213XXXXXXXXX",
-    "logo": "",
-    "mapsUrl": "",
-    "latitude": null,
-    "longitude": null,
-    "openingHours": "",
-    "available": true,
-    "authorized": true,
-    "description": "",
-    "website": "",
-    "social": {}
-  }
+  "updatedAt": 1797372381,
+  "resellers": []
 }
