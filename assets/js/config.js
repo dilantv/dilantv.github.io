@@ -14,7 +14,7 @@ window.DILANTV = window.DILANTV || {};
 /* Where the admin backend lives. Leave "" when the page is served by the panel
  * itself (same-origin). On GitHub Pages set it to the panel URL, e.g.
  * "https://ai.smtn.dz". CORS is already open on /api/public/*. */
-DILANTV.API_BASE = "";
+DILANTV.API_BASE = "https://ai.smtn.dz";
 
 /* Canonical public address of this site (used for SEO <link rel=canonical>
  * and og:image absolute URLs). Change if the official domain changes. */
