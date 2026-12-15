@@ -10,12 +10,18 @@
 <link rel="icon" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <link rel="stylesheet" href="assets/css/store.css">
+<script>
+(function(){try{var t=localStorage.getItem("dilan_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+</script>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
     <a class="brand" href="index.html"><img src="app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
-    <a class="link" href="index.html">← Retour au site</a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="themeBtn" class="link" type="button" aria-label="Thème clair / sombre" title="Thème clair / sombre">🌓</button>
+      <a class="link" href="index.html">← Retour au site</a>
+    </div>
   </header>
 
   <main>
@@ -50,6 +56,12 @@
   function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
   function digits(s){ return String(s||"").replace(/[^\d]/g,""); }
   $("year").textContent = new Date().getFullYear();
+  var tb = document.getElementById("themeBtn");
+  if (tb) tb.addEventListener("click", function(){
+    var n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", n);
+    try { localStorage.setItem("dilan_theme", n); } catch(e) {}
+  });
 
   function fail(msg){
     $("badge").textContent = "Boutique indisponible";
