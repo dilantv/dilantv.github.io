@@ -846,7 +846,29 @@ async function loadMonitoring() {
 }
 
 /* ---------- maintenance ---------- */
+async function loadAudit() {
+  const sum = $("#audit-sum"), list = $("#audit-list");
+  if (sum) sum.innerHTML = skel(2);
+  const d = await api("/api/audit");
+  if (!d.ok) { if (sum) sum.innerHTML = empty(d.error); return; }
+  const s = d.summary || {};
+  if (sum) sum.innerHTML = kpi("Audités", s.audited) + kpi("Sans audio (vivants)", s.no_audio_alive, null, true) + kpi("Sans vidéo", s.no_video) + kpi("HEVC", s.hevc) + kpi("H264", s.h264);
+  if (list) list.innerHTML = (d.no_audio || []).length ? `<table><thead><tr><th>Chaîne</th><th>Hôte</th><th>Vidéo</th><th>URL</th></tr></thead><tbody>` +
+    d.no_audio.map(x => `<tr><td>${esc(x.name || ("#" + (x.channel_id || "?")))}</td><td class="small">${esc(x.host)}</td><td>${badge(x.video || "—")}</td><td class="small muted tr" title="${esc(x.url)}">${esc((x.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun flux sans audio détecté");
+}
+async function auditScan() {
+  toast("Scan qualité en cours…");
+  const d = await api("/api/audit/scan?limit=20");
+  toast(d.ok ? `Testés : ${d.tested} · sans audio : ${d.no_audio} · HEVC : ${d.hevc}` : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  loadAudit();
+}
+async function namesClean() {
+  const d = await api("/api/names/autoclean?limit=300");
+  toast(d.ok ? `Noms nettoyés : ${d.cleaned}` : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+}
+
 async function loadMaint() {
+  loadAudit();
   const el = $("#maint"); el.innerHTML = skel();
   const d = await api("/api/iptv/maintenance");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }

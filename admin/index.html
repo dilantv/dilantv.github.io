@@ -342,6 +342,16 @@
       <section id="tab-maintenance" class="tab hidden">
         <div class="page-head"><div><h1>Maintenance</h1><p>Cycles exécutés par les agents / le cron.</p></div>
           <button class="btn primary" onclick="runMaintenance()">▶ Lancer un cycle</button></div>
+        <div class="card">
+          <h3>Audit qualité des flux (audio / vidéo)</h3>
+          <p class="hint">Détecte les flux sans audio, sans vidéo ou en HEVC et force le gateway à basculer vers une source valide.</p>
+          <div class="row">
+            <button class="btn primary" onclick="auditScan()">Scanner un lot (20)</button>
+            <button class="btn" onclick="namesClean()">Nettoyer les noms automatiquement</button>
+          </div>
+          <div id="audit-sum" style="margin-top:12px"></div>
+          <div class="table-wrap" id="audit-list"></div>
+        </div>
         <div class="card"><div class="table-wrap" id="maint"></div></div>
       </section>
 
