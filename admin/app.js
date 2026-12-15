@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "ai", "agents", "logs", "security", "version", "profile"];
+const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -94,6 +94,7 @@ async function boot() {
     const me = await api("/api/auth/me");
     if (!me.ok) return logout();
     ME = me.user; $("#who").textContent = (me.user.email || "") + " · " + (me.user.role || "");
+    applyRole();
     showApp(); nav(tabFromLocation(), false);
   } catch { logout(); }
 }
@@ -128,7 +129,7 @@ function nav(name, push = true) {
     try { (push ? history.pushState : history.replaceState).call(history, { tab: name }, "", want); } catch (e) {}
   }
   closeSidebar();
-  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
+  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
@@ -999,6 +1000,118 @@ async function approve(id, status) { await api("/api/agents/approve", { method: 
 async function loadAgentLogs() { const d = await api("/api/agents/logs"); if (!d.ok) return; $("#agentlogs").innerHTML = (d.logs || []).slice(0, 30).map(l => `<div style="padding:4px 0;border-bottom:1px solid var(--line)"><span class="muted small">${new Date(l.ts * 1000).toLocaleTimeString()}</span> <strong>${esc(l.agent)}</strong> — ${esc(l.message)}</div>`).join("") || empty("Aucun log"); }
 
 /* ---------- activation ---------- */
+function applyRole() {
+  const role = (ME && ME.role) || "user";
+  const admin = role === "admin" || role === "owner";
+  const reseller = role === "reseller";
+  const show = (t, on) => { const a = document.querySelector('.navlink[data-tab="' + t + '"]'); if (a) a.classList.toggle("hidden", !on); };
+  show("finance", admin); show("resellers", admin); show("reseller", admin || reseller);
+  const groups = document.querySelectorAll(".side-group");
+  groups.forEach(g => { if (g.textContent.trim() === "Business") g.classList.toggle("hidden", !admin && !reseller); });
+  if (reseller) {
+    document.querySelectorAll(".navlink").forEach(a => { const t = a.dataset.tab; if (t !== "reseller" && t !== "profile") a.classList.add("hidden"); });
+    groups.forEach(g => { const n = g.textContent.trim(); if (n !== "" && n !== "Business" && n !== "Système") g.classList.add("hidden"); });
+  }
+}
+
+/* ---------- finance ---------- */
+const FIN_FIELDS = [["fin_currency","Devise"],["fin_vps_month","VPS / mois"],["fin_vps_count","Nombre de VPS"],["fin_domain_year","Domaine / an"],["fin_provider_month","Fournisseur IPTV / mois"],["fin_other_month","Autres coûts / mois"],["fin_slots","Capacité clients"],["fin_margin_pct","Marge visée %"],["fin_wholesale_pct","Remise reseller %"],["fin_pro_pct","Supplément Pro %"],["fin_domain","Domaine"]];
+async function loadFinance() {
+  const f = $("#fin-form"), t = $("#fin-table"), a = $("#fin-agent");
+  if (f) f.innerHTML = skel(4); if (a) a.innerHTML = skel(2);
+  const [c, p] = await Promise.all([api("/api/finance/config"), api("/api/finance/pricing")]);
+  if (!c.ok) { if (f) f.innerHTML = empty(c.error); return; }
+  const cfg = c.config || {};
+  if (f) f.innerHTML = FIN_FIELDS.map(([k, label]) => `<label class="f">${label}</label><input id="fin-${k}" value="${esc(cfg[k] ?? "")}">`).join("");
+  renderFinPricing(p || {});
+}
+function renderFinPricing(d) {
+  const t = $("#fin-table"), a = $("#fin-agent");
+  if (!d.rows) { if (t) t.innerHTML = empty(d.error || "Indisponible"); return; }
+  const cur = d.currency || "";
+  if (t) t.innerHTML = `<table><thead><tr><th>Durée</th><th>Prix public Standard</th><th>Prix public Pro</th><th>Prix de gros</th><th>Gros Pro</th><th>Marge reseller</th><th>Coût</th></tr></thead><tbody>` +
+    d.rows.map(r => `<tr><td><b>${esc(r.label)}</b></td><td>${r.standard} ${cur}</td><td>${r.pro} ${cur}</td><td>${r.wholesale} ${cur}</td><td>${r.wholesale_pro} ${cur}</td><td><b>${r.margin} / ${r.margin_pro} ${cur}</b></td><td class="muted">${r.cost} ${cur}</td></tr>`).join("") + `</tbody></table>`;
+  if (a) a.innerHTML = kpi("Coût infra / mois", (d.monthly_cost || 0) + " " + cur) + kpi("Coût / client / mois", (d.cost_per_slot_month || 0) + " " + cur) + kpi("Jour", (d.per_day || 0) + " " + cur, null, true) +
+    `<div class="list-row"><span>VPS conseillé</span><strong>${esc(d.vps ? d.vps.config : "—")}</strong></div>` +
+    `<div class="list-row"><span>Bande passante</span><strong>${esc(d.vps ? d.vps.bandwidth : "—")}</strong></div>` +
+    `<div class="list-row"><span>Codes/mois pour rentabiliser</span><strong>${d.break_even_codes_month || 0}</strong></div>` +
+    `<p class="hint" style="margin-top:8px">${esc(d.agent || "")}</p>`;
+}
+async function saveFinance() {
+  const body = {}; FIN_FIELDS.forEach(([k]) => { const el = $("#fin-" + k); if (el) body[k] = el.value; });
+  const d = await api("/api/finance/config", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Tarifs enregistrés" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadFinance();
+}
+
+/* ---------- resellers (admin) ---------- */
+async function loadResellers() {
+  const el = $("#rs-list"); if (!el) return; el.innerHTML = skel(3);
+  const d = await api("/api/resellers");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.resellers || []).length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Ventes</th><th>Créé</th></tr></thead><tbody>` +
+    d.resellers.map(r => `<tr><td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(r.name)}</td><td><b>${r.sales}</b></td><td class="muted small">${fmt(r.created_at)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
+}
+async function createReseller() {
+  const body = { email: $("#rs-email").value.trim(), password: $("#rs-pass").value, name: $("#rs-name").value.trim(), role: "reseller" };
+  if (!body.email || !body.password) return toast("Email et mot de passe requis", "bad");
+  const d = await api("/api/users", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Reseller créé (#" + d.id + ")" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) { $("#rs-email").value = ""; $("#rs-pass").value = ""; $("#rs-name").value = ""; loadResellers(); }
+}
+
+/* ---------- espace revendeur ---------- */
+let RSV_PRICE = null;
+async function loadResellerSpace() {
+  const d = await api("/api/reseller/pricing");
+  RSV_PRICE = d.ok ? d.pricing : null;
+  rsvQuote(); loadResellerClients();
+}
+function rsvDur() { const v = $("#rsv-dur").value; if (v !== "custom") $("#rsv-days").value = v; }
+function rsvQuote() {
+  const el = $("#rsv-quote"); if (!el || !RSV_PRICE) return;
+  const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
+  const tier = $("#rsv-tier").value;
+  const base = (RSV_PRICE.per_day || 0) * days;
+  const wsPct = (RSV_PRICE.inputs.wholesale_pct || 0) / 100;
+  // estimation linéaire (le serveur recalcule précisément à la génération)
+  const estStd = Math.round(base);
+  const estPro = Math.round(base * (1 + (RSV_PRICE.inputs.pro_pct || 0) / 100));
+  const pub = tier === "pro" ? estPro : estStd;
+  const ws = Math.round(pub * (1 - wsPct));
+  RSV_PRICE._days = days; RSV_PRICE._tier = tier;
+  el.innerHTML = `<div class="list-row"><span>Prix public conseillé</span><b>${pub} ${RSV_PRICE.currency}</b></div>
+    <div class="list-row"><span>Prix de gros (ton achat)</span><b>${ws} ${RSV_PRICE.currency}</b></div>
+    <div class="list-row"><span>Ta marge</span><b>${pub - ws} ${RSV_PRICE.currency}</b></div>`;
+}
+async function rsvCreate() {
+  const tier = $("#rsv-tier").value, kind = $("#rsv-kind").value;
+  const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
+  const d = await api("/api/reseller/create", { method: "POST", body: JSON.stringify({ kind, tier, days }) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  toast("Accès créé : " + d.code, "ok");
+  rsvCard(d); loadResellerClients();
+}
+function rsvCard(d) {
+  const el = $("#rsv-card"); if (!el) return;
+  const a = d.access || {}, pr = d.price || {};
+  const row = (label, val) => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px"><span style="opacity:.75;font-size:11px">${label}</span><span style="font-family:monospace">${esc(val)}</span><button class="btn sm" onclick="copyTxt('${esc(val).replace(/'/g, "\\'")}')">⧉</button></div>`;
+  el.innerHTML = `<div style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#eaf6ff;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · ${d.tier === "pro" ? "PACK PRO" : "STANDARD"}</b><span class="badge ok">${d.kind === "android" ? "ANDROID" : "XTREAM"}</span></div>
+      <div style="font-family:monospace;font-size:18px;margin-top:12px;letter-spacing:2px">${esc(d.code)}</div>
+      <div style="margin-top:10px;font-size:12px;opacity:.85">Durée : ${d.days} jours · ${pr.public || ""} ${pr.currency || ""} (gros ${pr.wholesale || ""})</div>
+      <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · Utilisateur ${esc(a.username || "")} · Mot de passe ${esc(a.password || "")}</div>
+    </div>
+    ${row("URL Xtream", a.url || "")}${row("Utilisateur", a.username || "")}${row("Mot de passe", a.password || "")}${row("Playlist M3U", a.m3u || "")}${row("Prix public", (pr.public || "") + " " + (pr.currency || ""))}${row("Prix de gros", (pr.wholesale || "") + " " + (pr.currency || ""))}`;
+}
+function copyTxt(t) { const done = () => toast("Copié", "ok"); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(() => {}); else toast(t); }
+async function loadResellerClients() {
+  const el = $("#rsv-clients"); if (!el) return; el.innerHTML = skel(3);
+  const d = await api("/api/reseller/clients");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  el.innerHTML = (d.clients || []).length ? `<table><thead><tr><th>Code</th><th>Pack</th><th>Jours</th><th>Expire</th><th>Statut</th><th>Note</th></tr></thead><tbody>` +
+    d.clients.map(c => `<tr><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${c.days}</td><td>${c.expires_at ? fmt(c.expires_at) : "—"}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun client");
+}
+
 async function loadActivation() {
   const s = await api("/api/app/settings");
   if (s.ok) { $("#req-act").checked = !!s.require_activation; $("#act-status").textContent = "Activation requise : " + (s.require_activation ? "OUI" : "NON") + " · codes actifs : " + (s.active_codes || 0); }

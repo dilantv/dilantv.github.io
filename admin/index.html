@@ -72,6 +72,11 @@
     <a class="navlink" data-tab="devices"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Appareils</a>
     <a class="navlink" data-tab="activation"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg> Activation</a>
 
+    <div class="side-group">Business</div>
+    <a class="navlink" data-tab="finance"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Finance & tarifs</a>
+    <a class="navlink" data-tab="resellers"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Resellers</a>
+    <a class="navlink" data-tab="reseller"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg> Espace revendeur</a>
+
     <div class="side-group">Intelligence</div>
     <a class="navlink" data-tab="ai"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg> IA (TokenHarbor)</a>
     <a class="navlink" data-tab="agents"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> AI Center</a>
@@ -543,6 +548,48 @@
           <div id="gw-state"></div>
         </div>
         <div class="card"><div class="table-wrap" id="activations"></div></div>
+      </section>
+
+      <!-- FINANCE -->
+      <section id="tab-finance" class="tab hidden">
+        <div class="page-head"><div><h1>Finance & tarifs</h1><p>Coûts (VPS, domaine, fournisseur) → prix public, prix de gros reseller et marge.</p></div>
+          <button class="btn" onclick="loadFinance()">↻ Recalculer</button></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Coûts & objectif</h3><div id="fin-form"></div>
+            <button class="btn primary" style="margin-top:12px" onclick="saveFinance()">Enregistrer & recalculer</button></div>
+          <div class="card"><h3>Agent finance</h3><div id="fin-agent"></div></div>
+        </div>
+        <div class="card"><h3>Grille de prix</h3><div class="table-wrap" id="fin-table"></div></div>
+      </section>
+
+      <!-- RESELLERS -->
+      <section id="tab-resellers" class="tab hidden">
+        <div class="page-head"><div><h1>Resellers</h1><p>Programme revendeur : achat au prix de gros, revente avec marge.</p></div></div>
+        <div class="card"><h3>Nouveau reseller</h3>
+          <div class="row"><input id="rs-email" placeholder="email"><input id="rs-pass" type="password" placeholder="mot de passe"><input id="rs-name" placeholder="nom / société"><button class="btn primary" onclick="createReseller()">Créer</button></div>
+          <p class="hint">Le reseller se connecte au panneau et ne voit que son espace + ses clients.</p></div>
+        <div class="card"><h3>Resellers</h3><div class="table-wrap" id="rs-list"></div></div>
+      </section>
+
+      <!-- ESPACE REVENDEUR -->
+      <section id="tab-reseller" class="tab hidden">
+        <div class="page-head"><div><h1>Espace revendeur</h1><p>Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
+          <button class="btn" onclick="loadResellerSpace()">↻</button></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Nouvel accès client</h3>
+            <div class="row">
+              <select id="rsv-kind"><option value="xtream">Xtream (receiver)</option><option value="android">Android (app)</option></select>
+              <select id="rsv-tier"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
+              <select id="rsv-dur" onchange="rsvDur()"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option><option value="custom">Jours…</option></select>
+              <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px">
+              <button class="btn" onclick="rsvQuote()">Calculer le prix</button>
+            </div>
+            <div id="rsv-quote" style="margin-top:12px"></div>
+            <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()">Générer l'accès + carte</button>
+          </div>
+          <div class="card"><h3>Carte client</h3><div id="rsv-card"></div></div>
+        </div>
+        <div class="card"><h3>Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
       </section>
 
       <!-- SECURITY -->
