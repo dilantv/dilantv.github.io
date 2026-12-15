@@ -93,7 +93,7 @@
     } catch (e) { return raw; }
   }
   function initPanelData() {
-    fetchJSON("codes.json").then(function (d) {
+    fetchJSON("codes.json?v=174").then(function (d) {
       var c = $("#tvCode"), a = $("#tvCodeApk");
       if (c) c.textContent = d.tv_code ? String(d.tv_code) : (d.short ? String(d.short).replace(/^https?:\/\//, "") : "—");
       if (a && d.short_apk) a.textContent = String(d.short_apk).replace(/^https?:\/\//, "");
