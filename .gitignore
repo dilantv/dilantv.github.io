@@ -3,3 +3,5 @@ user.txt
 device.json
 .git
 backups-*/
+*.bak-*
+data/pricing.json

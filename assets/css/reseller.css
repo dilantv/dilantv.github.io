@@ -1,0 +1,91 @@
+/* Dilan TV — reseller portal
+ * Loaded after landing.css (shares its variables, .glass and .btn).
+ * The sidebar is ALWAYS rendered and usable, connected or not.              */
+
+.portal-body{min-height:100vh}
+
+/* ---- login ---- */
+.login-wrap{min-height:100vh;display:grid;place-items:center;padding:24px}
+.login-card{width:min(420px,100%);padding:30px;display:flex;flex-direction:column;gap:16px}
+.login-card .brand-row{display:flex;align-items:center;gap:12px}
+.login-card .brand-row img{width:48px;height:48px;border-radius:14px;box-shadow:var(--shadow-sm)}
+.login-card h1{margin:0;font-size:22px}
+.login-card p.sub{margin:0;color:var(--muted);font-size:14px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:13px;font-weight:700;color:var(--muted)}
+.field input{padding:13px 15px;border-radius:12px;border:1px solid var(--line);
+  background:var(--card-solid);color:var(--txt);font-size:16px;font-family:inherit}
+.login-err{color:var(--bad);font-size:14px;margin:0;min-height:18px}
+
+/* ---- shell ---- */
+.portal{display:grid;grid-template-columns:266px minmax(0,1fr);min-height:100vh}
+.p-side{
+  position:sticky;top:0;align-self:start;height:100vh;border-radius:0;border-inline-end:1px solid var(--glass-brd);
+  display:flex;flex-direction:column;gap:8px;padding:18px 14px;background:var(--glass-bg);
+  backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);
+}
+.p-brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:17px;padding:6px 8px 14px}
+.p-brand img{width:38px;height:38px;border-radius:11px}
+.p-brand b{background:linear-gradient(90deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.p-nav{display:flex;flex-direction:column;gap:4px;flex:1}
+.p-nav button{display:flex;align-items:center;gap:11px;text-align:start;width:100%;border:0;cursor:pointer;
+  background:transparent;color:var(--txt);font:inherit;font-weight:600;font-size:15px;padding:12px 13px;border-radius:12px}
+.p-nav button:hover{background:color-mix(in srgb,var(--a2) 12%, transparent)}
+.p-nav button.is-active{background:linear-gradient(100deg,var(--a1),var(--a2));color:#fff}
+.p-side .p-foot{display:flex;flex-direction:column;gap:8px;padding-top:10px;border-top:1px solid var(--line)}
+
+.conn{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;padding:6px 11px;border-radius:999px;
+  background:color-mix(in srgb,var(--txt) 7%, transparent);color:var(--muted)}
+.conn i{width:9px;height:9px;border-radius:50%;background:var(--muted)}
+.conn.is-ok{color:var(--ok)} .conn.is-ok i{background:var(--ok);box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 22%, transparent)}
+.conn.is-off{color:var(--warn)} .conn.is-off i{background:var(--warn)}
+
+/* ---- main ---- */
+.p-main{padding:22px 24px 60px;min-width:0}
+.p-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.p-top .who{flex:1;min-width:180px}
+.p-top .who h2{margin:0;font-size:22px}
+.p-top .who p{margin:2px 0 0;color:var(--muted);font-size:14px}
+.chip{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;font-weight:700;padding:6px 12px;border-radius:999px;
+  background:color-mix(in srgb,var(--a1) 12%, transparent);color:var(--a1);border:1px solid color-mix(in srgb,var(--a1) 28%, transparent)}
+.chip.tier{background:linear-gradient(100deg,var(--a2),var(--a3));color:#fff;border-color:transparent}
+
+.offline-banner{display:flex;align-items:center;gap:10px;padding:11px 14px;border-radius:12px;margin-bottom:16px;font-size:14px;
+  background:color-mix(in srgb,var(--warn) 15%, transparent);color:var(--warn);border:1px solid color-mix(in srgb,var(--warn) 34%, transparent)}
+
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:20px}
+.stat-card{padding:20px;border-radius:var(--radius);background:var(--glass-bg);border:1px solid var(--glass-brd);box-shadow:var(--shadow-sm)}
+.stat-card .k{font-size:13px;color:var(--muted);font-weight:600}
+.stat-card .v{font-size:30px;font-weight:800;margin-top:6px;
+  background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.card{padding:20px;border-radius:var(--radius);background:var(--glass-bg);border:1px solid var(--glass-brd);box-shadow:var(--shadow-sm);margin-bottom:18px}
+.card h3{margin:0 0 4px;font-size:18px}
+.card p.hint{margin:0 0 14px;color:var(--muted);font-size:14px}
+
+table.pt{width:100%;border-collapse:collapse;font-size:15px}
+table.pt th,table.pt td{text-align:start;padding:11px 10px;border-bottom:1px solid var(--line)}
+table.pt th{font-size:12.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
+table.pt td.price,table.pt th.price{text-align:end;font-variant-numeric:tabular-nums;font-weight:700}
+table.pt tr:last-child td{border-bottom:0}
+.pct{font-weight:800;color:var(--ok)}
+
+.growth{display:flex;align-items:flex-end;gap:5px;height:120px;margin-top:8px}
+.growth i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--a2),var(--a1));min-height:4px}
+
+.guide ol{padding-inline-start:20px;color:var(--muted);margin:0}
+.guide li{margin:8px 0}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin-top:8px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend b{width:11px;height:11px;border-radius:3px;display:inline-block}
+
+@media(max-width:820px){
+  .portal{grid-template-columns:1fr}
+  .p-side{height:auto;flex-direction:column;gap:10px;border-inline-end:0;border-bottom:1px solid var(--glass-brd)}
+  .p-brand{padding-bottom:8px}
+  .p-nav{flex-direction:row;overflow-x:auto;flex:none;padding-bottom:4px}
+  .p-nav button{width:auto;white-space:nowrap}
+  .stats{grid-template-columns:1fr 1fr}
+  .p-main{padding:16px 14px 50px}
+}
+@media(max-width:480px){ .stats{grid-template-columns:1fr} }

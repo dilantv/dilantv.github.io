@@ -1,366 +1,313 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" dir="ltr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Dilan TV — Direct • Films • Séries</title>
-<meta name="description" content="Application IPTV de la famille : plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Télécharge l'APK, installé en 1 minute, aucun compte à créer.">
-<link rel="icon" href="app-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dilan TV — Direct • Films • Séries • Sports</title>
+<meta name="description" content="Dilan TV : plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Télécharge l'APK pour Android, Android TV, box et iPhone, ou trouve un revendeur agréé près de toi.">
+<meta name="keywords" content="Dilan TV, IPTV, APK Android, Android TV, films, séries, sport, revendeur agréé">
 <meta name="theme-color" content="#7c4dff">
+<meta name="color-scheme" content="dark light">
+<link rel="canonical" id="canonical" href="https://dilantv.github.io/">
+<link rel="icon" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="assets/css/landing.css">
+
+<!-- SEO / social -->
 <meta property="og:type" content="website">
 <meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="ar_AR">
+<meta property="og:locale:alternate" content="en_US">
 <meta property="og:site_name" content="Dilan TV">
-<meta property="og:title" content="Dilan TV — Direct • Films • Séries">
-<meta property="og:description" content="Plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Télécharge l'APK et installe l'application en 1 minute — aucun compte à créer.">
-<meta property="og:url" content="PANEL_URL_PLACEHOLDER/og.jpg">
-<meta property="og:image" content="PANEL_URL_PLACEHOLDER/og.jpg">
-<meta property="og:image:secure_url" content="PANEL_URL_PLACEHOLDER/og.jpg">
+<meta property="og:title" content="Dilan TV — Direct • Films • Séries • Sports">
+<meta property="og:description" content="Plus de 5 000 chaînes, 9 700 films et 2 800 séries. Télécharge l'APK ou trouve un revendeur agréé en 1 minute.">
+<meta property="og:url" content="https://dilantv.github.io/">
+<meta property="og:image" content="https://dilantv.github.io/og.jpg">
+<meta property="og:image:secure_url" content="https://dilantv.github.io/og.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Dilan TV — bébé mordant la TV">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Dilan TV — Direct • Films • Séries">
+<meta name="twitter:title" content="Dilan TV — Direct • Films • Séries • Sports">
 <meta name="twitter:description" content="Plus de 5 000 chaînes, 9 700 films et 2 800 séries. Télécharge l'APK — installation en 1 minute.">
-<meta name="twitter:image" content="og.jpg">
-<style>
-  :root{
-    --bg:#f4f6ff; --card:#ffffff; --line:#dde4f7; --txt:#11163a; --muted:#6b7396;
-    --a1:#0aa5e0; --a2:#7c4dff; --a3:#e91e8c;
-  }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0b1226; --card:#161f42; --line:#2b3766; --txt:#f3f6ff; --muted:#9aa6cc;
-           --a1:#20e3ff; --a2:#9b5cff; --a3:#ff4fa3; }
-  }
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);
-       font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;
-       padding:28px 16px 60px}
-  .wrap{max-width:900px;margin:0 auto}
-  .brand{display:flex;align-items:center;gap:16px;justify-content:center;flex-wrap:wrap}
-  .brand img{width:96px;height:96px;border-radius:22px;box-shadow:0 10px 30px rgba(10,20,60,.25)}
-  h1{margin:0;font-size:38px;letter-spacing:.5px;
-     background:linear-gradient(90deg,var(--a1),var(--a2) 55%,var(--a3));
-     -webkit-background-clip:text;background-clip:text;color:transparent}
-  .tag{color:var(--muted);margin:6px 0 0;font-size:15px}
-  .card{background:var(--card);border:1px solid var(--line);border-radius:20px;
-        padding:22px;margin-top:22px;box-shadow:0 6px 24px rgba(10,20,60,.06)}
-  .cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:center}
-  a.btn{display:inline-flex;align-items:center;gap:12px;text-decoration:none;font-weight:700;
-        font-size:18px;color:#fff;padding:16px 26px;border-radius:14px;
-        background:linear-gradient(90deg,var(--a1),var(--a2));box-shadow:0 10px 24px rgba(20,90,255,.28)}
-  a.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);box-shadow:none;font-weight:600}
-  .meta{color:var(--muted);font-size:13px;text-align:center;margin-top:10px}
-  h2{font-size:19px;margin:0 0 12px}
-  ol{margin:0;padding-left:22px}
-  ol li{margin:8px 0}
-  .pill{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:999px;
-        padding:3px 12px;font-size:12px;color:var(--muted)}
-  code{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:2px 8px;font-size:13px}
-  .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-  @media(max-width:760px){.row{grid-template-columns:1fr} h1{font-size:30px}}
-  .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
-  .kbd{border:1px solid var(--line);border-radius:6px;padding:1px 7px;font-size:12px;background:var(--bg)}
-</style>
+<meta name="twitter:image" content="https://dilantv.github.io/og.jpg">
+
+<!-- Set theme + language before paint to avoid any flash -->
+<script>
+(function(){try{
+  var t=localStorage.getItem("dilan_theme");
+  if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+  document.documentElement.setAttribute("data-theme",t);
+  var l=localStorage.getItem("dilan_lang");if(l){document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("dir",l==="ar"?"rtl":"ltr");}
+}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"Dilan TV",
+  "operatingSystem":"Android 5.0+",
+  "applicationCategory":"MultimediaApplication",
+  "softwareVersion":"1.174",
+  "fileSize":"6.6MB",
+  "downloadUrl":"https://dilantv.github.io/DilanTV.apk",
+  "url":"https://dilantv.github.io/",
+  "inLanguage":["fr","ar","en"]
+}
+</script>
 </head>
 <body>
-<div class="wrap">
+<a class="skip" href="#home" data-i18n="a11y.skip">Aller au contenu</a>
 
-  <div class="brand">
-    <img src="app-icon.png" alt="Dilan TV">
+<!-- ================= HEADER ================= -->
+<header class="site">
+  <div class="wrap nav">
+    <a class="logo" href="#home" aria-label="Dilan TV">
+      <img src="app-icon.png" alt="Dilan TV" width="40" height="40">
+      <b>Dilan TV</b>
+    </a>
+    <nav class="menu" id="navMenu" aria-label="Principal">
+      <a href="#home" data-i18n="nav.home">Accueil</a>
+      <a href="#features" data-goto-tab="movies" data-i18n="nav.movies">Films</a>
+      <a href="#features" data-goto-tab="series" data-i18n="nav.series">Séries</a>
+      <a href="#features" data-goto-tab="sports" data-i18n="nav.sports">Sports</a>
+      <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
+      <a href="#download" data-i18n="nav.download">Télécharger</a>
+      <a href="#resellers" data-i18n="nav.resellers">Revendeurs</a>
+      <a href="#contact" data-i18n="nav.contact">Contact</a>
+    </nav>
+    <div class="tools">
+      <div class="lang" role="group" data-i18n-attr="aria-label:a11y.lang">
+        <button type="button" data-set-lang="fr" aria-pressed="false">FR</button>
+        <button type="button" data-set-lang="ar" aria-pressed="false">ع</button>
+        <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="icon-btn" id="themeBtn" type="button" data-i18n-attr="aria-label:a11y.theme" title="Thème">🌓</button>
+      <a class="btn sm" href="#download" data-i18n="nav.downloadBtn">Télécharger</a>
+      <button class="icon-btn burger" id="navBurger" type="button" aria-expanded="false" aria-controls="navMenu" data-i18n-attr="aria-label:a11y.menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section id="home">
+  <div class="wrap hero">
     <div>
-      <h1>Dilan TV</h1>
-      <p class="tag">Direct • Films • Séries — l'appli de la famille</p>
-    </div>
-  </div>
-
-  <div class="card" id="sharebox">
-    <h2 style="margin-top:0">Partager l'application</h2>
-    <p class="small">Copie ce lien <b>complet</b> (le lien raccourci n'affiche pas toujours l'aperçu) :</p>
-    <p style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
-      <code id="shareurl" style="flex:1;min-width:240px;word-break:break-all"></code>
-      <button class="btn ghost" type="button" id="copyshare" style="padding:10px 16px;font-size:15px">Copier</button>
-    </p>
-    <p class="small">Aperçu : icône Dilan TV + titre + description. Si l'aperçu n'apparaît pas
-      (ancien cache), envoie le lien avec <code>?v=2</code> à la fin.</p>
-  </div>
-
-  <div class="card">
-    <div class="cta">
-      <a class="btn" href="DilanTV.apk">⬇︎ Télécharger l'application</a>
-      <a class="btn ghost" href="#" id="copy">Copier le lien</a>
-    </div>
-    <p class="meta" id="link"></p>
-    <p class="meta">Android 5.0 et plus — téléphone, tablette, box et TV Android.</p>
-    <p class="meta">Ouvre l'app et saisis ton <b>code d'activation</b> (fourni par l'administrateur).</p>
-    <p class="meta"><a href="admin/" style="color:var(--a1)">Espace administrateur</a></p>
-  </div>
-
-  <div class="card">
-    <h2>Installation sur téléphone</h2>
-    <ol>
-      <li>Appuie sur <b>Télécharger l'application</b> ci-dessus.</li>
-      <li>Ouvre le fichier <code>DilanTV.apk</code> téléchargé.</li>
-      <li>Si Android demande : autorise <b>« Installer depuis cette source »</b> (sources inconnues).</li>
-      <li>Si <b>Play Protect</b> affiche un avertissement : appuie sur <b>Détails</b> puis
-          <b>Installer quand même</b>. Tu n'as <b>pas</b> besoin de désactiver Play Protect.</li>
-      <li>Appuie sur <b>Installer</b>, puis <b>Ouvrir</b>.</li>
-      <li>C'est fini : l'appli trouve le serveur <b>toute seule</b>, il n'y a <b>aucun compte à saisir</b>.</li>
-    </ol>
-    <p class="small">Astuce : installe depuis <b>Chrome</b> ou l'appli <b>Fichiers</b> (téléchargements),
-      pas depuis une messagerie. Sur Xiaomi / OPPO / vivo : Menu → Sécurité → désactive
-      temporairement « Scanner les apps » si l'avertissement n'a pas de bouton <b>Installer quand même</b>.</p>
-  </div>
-
-  <div class="card" style="border:2px solid var(--a1)">
-    <h2>📺 Installation sur TV — le <b>code</b> à taper</h2>
-    <p>Installe l'appli <b>Downloader</b> (Play Store de la TV), ouvre-la, et tape ce code :</p>
-    <p style="text-align:center;margin:16px 0">
-      <span id="code" style="font-size:26px;font-weight:800;letter-spacing:1px;padding:12px 22px;
-        border-radius:14px;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2))">ulvis.net/dilantv</span>
-    </p>
-    <p style="text-align:center;color:var(--muted);font-size:14px">
-      APK direct (même chose, sans passer par cette page) : <b id="codeapk">ulvis.net/dilanapk</b></p>
-  </div>
-
-  <div class="card">
-    <h2>Installation sur TV Android / box</h2>
-    <div class="row">
-      <div>
-        <p><span class="pill">Méthode simple</span></p>
-        <ol>
-          <li>Installe l'appli <b>Downloader</b> depuis le Play Store de la TV.</li>
-          <li>Ouvre Downloader et tape le <b>code</b> ci-dessus (ou l'adresse de cette page).</li>
-          <li>Va sur <b>DilanTV.apk</b> puis autorise l'installation.</li>
-        </ol>
+      <span class="badge">🍿 <span data-i18n="hero.badge">Application IPTV familiale</span></span>
+      <h1 data-i18n="hero.title">Toute la TV, dans une seule application</h1>
+      <p class="lead" data-i18n="hero.subtitle">Plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Installe l'APK en une minute — aucun compte à créer.</p>
+      <div class="cta">
+        <a class="btn" href="#download">⬇︎ <span data-i18n="hero.ctaDownload">Télécharger l'application</span></a>
+        <a class="btn ghost" href="#resellers">📍 <span data-i18n="hero.ctaReseller">Trouver un revendeur</span></a>
       </div>
-      <div>
-        <p><span class="pill">Par clé USB</span></p>
-        <ol>
-          <li>Télécharge l'APK sur un téléphone/PC.</li>
-          <li>Copie-le sur une clé USB.</li>
-          <li>Branche la clé sur la TV et ouvre l'APK avec un explorateur de fichiers.</li>
-        </ol>
+      <div class="stats">
+        <div class="stat"><b>5 000+</b><span data-i18n="hero.statChannels">chaînes en direct</span></div>
+        <div class="stat"><b>9 700</b><span data-i18n="hero.statMovies">films</span></div>
+        <div class="stat"><b>2 800</b><span data-i18n="hero.statSeries">séries</span></div>
+        <div class="stat"><b>0</b><span data-i18n="hero.statNoAccount">sans compte</span></div>
       </div>
     </div>
-  </div>
-
-  <div class="card">
-    <h2>📱 iPhone / iPad — installer l'application (PWA)</h2>
-    <p>Installe <b>Dilan TV</b> sur l'écran d'accueil de l'iPhone/iPad : icône, nom,
-      ouverture en <b>plein écran</b>, même look que l'app Android — direct, films,
-      séries, sports et recherche, sans compte.</p>
-    <p style="display:flex;gap:10px;flex-wrap:wrap">
-      <button class="btn" type="button" id="installIOS" style="border:0;cursor:pointer">📲 INSTALLER SUR iOS</button>
-      <a class="btn ghost" href="ios.html">Ouvrir sans installer</a>
-      <a class="btn ghost" href="sports.html">⚽ Sports</a>
-    </p>
-    <ol>
-      <li>Ouvre le lien avec <b>Safari</b>.</li>
-      <li>Appuie sur <b>Partager</b> (carré avec une flèche) → <b>« Sur l'écran d'accueil »</b> → <b>Ajouter</b>.</li>
-      <li>L'icône <b>Dilan TV</b> apparaît ; l'app s'ouvre en plein écran comme une vraie application.</li>
-      <li>Direct : si une chaîne reste noire (format TS), appuie sur
-        <b>« Ouvrir dans VLC »</b> (VLC est gratuit sur l'App Store). Films et séries se lisent directement.</li>
-    </ol>
-    <p class="small">Pour toutes les chaînes en direct, installe
-      <a href="https://apps.apple.com/app/vlc-for-mobile/id650377962" target="_blank" rel="noopener">VLC for iOS</a>,
-      puis utilise le bouton « Ouvrir dans VLC ». Aucune application App Store de Dilan TV
-      n'est disponible (Apple n'autorise pas les applis IPTV hors store).</p>
-  </div>
-
-  <div class="card">
-    <h2>📡 Décodeur satellite (StarSat, Tiger, QMAX…)</h2>
-    <p>L'APK Android <b>ne s'installe pas</b> sur un décodeur satellite classique (StarSat SR-5020HD,
-      Tiger, QMAX…). À la place, charge la liste <b>M3U</b> Dilan TV — version allégée à
-      <b>4 800 chaînes</b> pour tenir dans la mémoire de ces décodeurs :</p>
-    <p><a class="btn ghost" href="DilanTV.m3u">⬇︎ Télécharger DilanTV.m3u</a></p>
-    <ol>
-      <li>Copie <code>DilanTV.m3u</code> sur une clé USB formatée en <b>FAT32</b>.</li>
-      <li>Branche la clé sur le décodeur.</li>
-      <li>Menu → <b>Réseau / IPTV / Net Link</b> → <b>Load M3U file</b>, choisis le fichier.</li>
-      <li>Si le décodeur accepte une <b>URL</b>, colle :
-        <code id="m3uurl" style="word-break:break-all"></code></li>
-    </ol>
-    <p class="meta">Mode <b>Xtream Codes</b> (si ton décodeur le propose) : serveur
-      <b id="xtserver"></b>, utilisateur <b>dilan</b>, mot de passe <b>dilan</b>.
-      Une seule lecture à la fois.</p>
-  </div>
-
-  <div class="card">
-    <h2>Utilisation</h2>
-    <ul>
-      <li>Écran d'accueil : <b>DIRECT</b>, <b>FILMS</b>, <b>SÉRIES</b> (et ⚙ pour le compte, 🌙/☀︎ pour le thème).</li>
-      <li>Dans une liste : <span class="kbd">OK</span> lit la chaîne dans le <b>petit lecteur</b> en haut,
-          <span class="kbd">OK</span> encore passe en <b>plein écran</b>.</li>
-      <li>Séries : choisis la saison (S1, S2…) puis l'épisode.</li>
-      <li>Retour : la <b>flèche</b> en haut à gauche.</li>
-    </ul>
-    <p class="meta">Le service autorise <b>une seule lecture à la fois</b> : si quelqu'un regarde,
-    les autres peuvent installer l'appli mais attendre pour lancer une chaîne.</p>
-  </div>
-
-  <p class="foot">Dilan TV — contenu réservé à la famille. Ne pas partager ce lien publiquement.</p>
-</div>
-
-<style>
-  .sheet{position:fixed;inset:0;background:rgba(8,12,30,.6);backdrop-filter:blur(4px);
-         display:none;align-items:center;justify-content:center;z-index:100;padding:16px}
-  .sheet.open{display:flex}
-  .sheet-box{background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;
-             max-width:520px;width:100%;max-height:92vh;overflow:auto;padding:18px 18px 22px;
-             box-shadow:0 24px 60px rgba(5,10,40,.4)}
-  .sheet-tabs{display:flex;gap:6px;align-items:center;margin-bottom:12px;flex-wrap:wrap}
-  .sheet-tabs button{background:var(--bg);border:1px solid var(--line);color:var(--txt);
-             border-radius:999px;padding:6px 14px;font-size:13px;cursor:pointer}
-  .sheet-tabs button.on{background:linear-gradient(90deg,var(--a1),var(--a2));color:#fff;border-color:transparent}
-  .sheet-tabs .sheet-x{margin-left:auto;border-radius:50%;width:34px;height:34px;padding:0;font-size:15px}
-  .sheet h3{margin:6px 0 10px;font-size:20px}
-  .sheet p.small{color:var(--muted);font-size:13px}
-  .step{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);
-        border-radius:14px;padding:12px;margin:8px 0}
-  .step .n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#fff;
-        background:linear-gradient(90deg,var(--a1),var(--a2))}
-  .step .ic{font-size:22px}
-  .cta2{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-  .cta2 a,.cta2 button{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;
-        color:#fff;padding:13px 20px;border-radius:12px;border:0;cursor:pointer;font-size:16px;
-        background:linear-gradient(90deg,var(--a1),var(--a2))}
-  .cta2 .ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:600}
-  [dir=rtl].sheet-box{text-align:right}
-</style>
-
-<div id="iosSheet" class="sheet" aria-hidden="true">
-  <div class="sheet-box" id="sheetBox" role="dialog" aria-modal="true">
-    <div class="sheet-tabs">
-      <button type="button" data-lang="fr" class="on">Français</button>
-      <button type="button" data-lang="ar">العربية</button>
-      <button type="button" data-lang="en">English</button>
-      <button type="button" class="sheet-x" id="sheetClose" aria-label="Fermer">✕</button>
+    <div class="art">
+      <img src="app-icon.png" alt="Dilan TV — mascotte" width="300" height="300" fetchpriority="high">
     </div>
-    <div id="sheetBody"></div>
   </div>
-</div>
+</section>
 
-<script>
-(function(){
-  var APP="ios.html";
-  function isIOS(){ return /iPad|iPhone|iPod/.test(navigator.userAgent) ||
-      (navigator.platform==="MacIntel" && navigator.maxTouchPoints>1); }
-  function isSafari(){ return isIOS() && /Safari/.test(navigator.userAgent) &&
-      !/CriOS|FxiOS|EdgiOS|OPiOS|mercury|GSA/.test(navigator.userAgent); }
-  function isStandalone(){ return (window.navigator.standalone===true) ||
-      (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches); }
-  var L={
-    fr:{title:"Installer Dilan TV", intro:"Ajoute Dilan TV à ton écran d'accueil iPhone / iPad.",
-        steps:[["Appuie sur l'icône <b>Partager</b> en bas de Safari (carré avec une flèche ↑).","⬆︎"],
-               ["Fais défiler et choisis <b>« Sur l'écran d'accueil »</b>.","➕"],
-               ["Garde le nom <b>Dilan TV</b> et l'icône, puis appuie sur <b>Ajouter</b>.","🏷"],
-               ["Reviens à l'écran d'accueil et ouvre <b>Dilan TV</b>.","📺"]],
-        open:"OUVRIR DILAN TV", copy:"Copier le lien", copied:"Lien copié ✓",
-        safari:"Ouvre ce site dans <b>Safari</b> pour installer l'application (Apple n'autorise l'ajout à l'écran d'accueil que depuis Safari).",
-        done:"DILAN TV EST DÉJÀ INSTALLÉE"},
-    ar:{title:"تثبيت Dilan TV", intro:"أضف Dilan TV إلى الشاشة الرئيسية للآيفون / الآيباد.",
-        steps:[["اضغط على أيقونة <b>المشاركة</b> أسفل سفاري (مربع مع سهم ↑).","⬆︎"],
-               ["مرّر للأسفل واختر <b>«إضافة إلى الشاشة الرئيسية»</b>.","➕"],
-               ["اترك الاسم <b>Dilan TV</b> والأيقونة ثم اضغط <b>إضافة</b>.","🏷"],
-               ["ارجع إلى الشاشة الرئيسية وافتح <b>Dilan TV</b>.","📺"]],
-        open:"افتح Dilan TV", copy:"نسخ الرابط", copied:"تم نسخ الرابط ✓",
-        safari:"افتح هذا الموقع في <b>سفاري</b> لتثبيت التطبيق (آبل تسمح بالإضافة إلى الشاشة الرئيسية من سفاري فقط).",
-        done:"DILAN TV مثبّت بالفعل"},
-    en:{title:"Install Dilan TV", intro:"Add Dilan TV to your iPhone / iPad home screen.",
-        steps:[["Tap the <b>Share</b> icon at the bottom of Safari (square with an ↑ arrow).","⬆︎"],
-               ["Scroll and choose <b>“Add to Home Screen”</b>.","➕"],
-               ["Keep the name <b>Dilan TV</b> and the icon, then tap <b>Add</b>.","🏷"],
-               ["Go back to the home screen and open <b>Dilan TV</b>.","📺"]],
-        open:"OPEN DILAN TV", copy:"Copy link", copied:"Link copied ✓",
-        safari:"Open this site in <b>Safari</b> to install the app (Apple only allows Add to Home Screen from Safari).",
-        done:"DILAN TV IS ALREADY INSTALLED"}
-  };
-  var lang="fr";
-  var sheet=document.getElementById("iosSheet"), body=document.getElementById("sheetBody"),
-      box=document.getElementById("sheetBox");
-  function render(){
-    var t=L[lang], installed=isStandalone()||(localStorage.getItem("dilan_installed")==="1");
-    box.setAttribute("dir", lang==="ar"?"rtl":"ltr");
-    var html="";
-    if(installed){
-      html += "<h3>"+t.done+"</h3><div class='cta2'><a href='"+APP+"'>"+t.open+"</a></div>";
-    } else {
-      html += "<h3>"+t.title+"</h3><p class='small'>"+t.intro+"</p>";
-      if(isIOS() && !isSafari()){
-        html += "<div class='step'><div class='n'>!</div><div>"+t.safari+"</div></div>";
-      } else {
-        for(var i=0;i<t.steps.length;i++){
-          html += "<div class='step'><div class='n'>"+(i+1)+"</div><div>"+t.steps[i][0]+"</div>"+
-                  "<div class='ic'>"+t.steps[i][1]+"</div></div>";
-        }
-      }
-      html += "<div class='cta2'>"+
-              "<a href='"+APP+"'>"+t.open+"</a>"+
-              "<button class='ghost' type='button' id='sheetshare'>"+t.copy+"</button></div>";
-    }
-    body.innerHTML=html;
-    var b=document.getElementById("sheetshare");
-    if(b) b.addEventListener("click",function(){
-      var url=location.origin+"/"+APP;
-      if(navigator.clipboard) navigator.clipboard.writeText(url);
-      b.textContent=L[lang].copied; setTimeout(function(){ b.textContent=L[lang].copy; },2000);
-    });
-  }
-  function open(){ sheet.classList.add("open"); sheet.setAttribute("aria-hidden","false"); render(); }
-  function close(){ sheet.classList.remove("open"); sheet.setAttribute("aria-hidden","true"); }
-  var ib=document.getElementById("installIOS"); if(ib) ib.addEventListener("click",open);
-  document.getElementById("sheetClose").addEventListener("click",close);
-  sheet.addEventListener("click",function(e){ if(e.target===sheet) close(); });
-  var tabs=document.querySelectorAll(".sheet-tabs button[data-lang]");
-  for(var i=0;i<tabs.length;i++) tabs[i].addEventListener("click",function(){
-    lang=this.getAttribute("data-lang");
-    for(var j=0;j<tabs.length;j++) tabs[j].classList.remove("on");
-    this.classList.add("on"); render();
-  });
-  if(window.matchMedia("(display-mode: standalone)").matches) try{ localStorage.setItem("dilan_installed","1"); }catch(e){}
-  if(location.search.indexOf("install=1")>=0) open();
-})();
-</script>
+<!-- ================= FEATURES ================= -->
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow">Dilan TV</span>
+      <h2 data-i18n="feat.title">Tout ce que tu regardes, réuni</h2>
+      <p data-i18n="feat.subtitle">Direct, films, séries et sports sur téléphone, tablette, box et TV Android.</p>
+    </div>
+    <div class="tabs reveal" role="tablist">
+      <button type="button" role="tab" data-tab="live" class="is-active" data-i18n="feat.tabLive">Direct</button>
+      <button type="button" role="tab" data-tab="movies" data-i18n="feat.tabMovies">Films</button>
+      <button type="button" role="tab" data-tab="series" data-i18n="feat.tabSeries">Séries</button>
+      <button type="button" role="tab" data-tab="sports" data-i18n="feat.tabSports">Sports</button>
+    </div>
+    <div class="panel reveal" role="tabpanel" data-panel="live">
+      <h3 data-i18n="feat.tabLive">Direct</h3>
+      <p data-i18n="feat.liveText">Plus de 5 000 chaînes arabes, françaises et internationales.</p>
+    </div>
+    <div class="panel reveal" role="tabpanel" data-panel="movies" hidden>
+      <h3 data-i18n="feat.tabMovies">Films</h3>
+      <p data-i18n="feat.moviesText">9 700 films en VF, VOSTFR et VO.</p>
+    </div>
+    <div class="panel reveal" role="tabpanel" data-panel="series" hidden>
+      <h3 data-i18n="feat.tabSeries">Séries</h3>
+      <p data-i18n="feat.seriesText">2 800 séries complètes.</p>
+    </div>
+    <div class="panel reveal" role="tabpanel" data-panel="sports" hidden>
+      <h3 data-i18n="feat.tabSports">Sports</h3>
+      <p data-i18n="feat.sportsText">Scores en direct, calendrier et analyses.</p>
+    </div>
+    <div class="more reveal" style="margin-top:18px">
+      <b data-i18n="feat.more">Et aussi</b><br>
+      <span data-i18n="feat.moreList">Recherche instantanée • Thème clair / sombre • Télécommande • Reprise d'épisode</span>
+    </div>
+  </div>
+</section>
 
-<script>
-  var here = location.origin + "/";
-  fetch("codes.json").then(function (r) { return r.json(); }).then(function (d) {
-    var c = document.getElementById("code");
-    var a = document.getElementById("codeapk");
-    if (c && d.short) c.textContent = d.short.replace(/^https?:\/\//, "");
-    if (a && d.short_apk) a.textContent = d.short_apk.replace(/^https?:\/\//, "");
-  }).catch(function () {});
-  fetch("panel.json").then(function (r) { return r.json(); }).then(function (p) {
-    var s = document.getElementById("xtserver");
-    var m = document.getElementById("m3uurl");
-    if (s) s.textContent = p.url;
-    if (m) m.textContent = p.url + "/playlist.m3u?username=dilan&password=dilan";
-  }).catch(function () {});
-  document.getElementById("link").textContent = here;
-  document.getElementById("url2").textContent = location.host;
-  var su = document.getElementById("shareurl");
-  if (su) su.textContent = here;
-  var cs = document.getElementById("copyshare");
-  if (cs) cs.addEventListener("click", function () {
-    if (navigator.clipboard) navigator.clipboard.writeText(here);
-    cs.textContent = "Copié ✓";
-    setTimeout(function () { cs.textContent = "Copier"; }, 2000);
-  });
-  var c = document.getElementById("copy");
-  c.addEventListener("click", function (e) {
-    e.preventDefault();
-    var t = here + " (APK : " + here + "DilanTV.apk)";
-    if (navigator.clipboard) navigator.clipboard.writeText(t);
-    c.textContent = "Lien copié ✓";
-    setTimeout(function () { c.textContent = "Copier le lien"; }, 2000);
-  });
-</script>
-<footer style="margin-top:28px;padding-top:16px;border-top:1px solid #243356;color:#94a3c4;font-size:13px;text-align:center">
-  <p>Dilan TV — v1.122 · <a href="ios.html" style="color:#20e3ff">Ouvrir l'application web (iOS)</a> ·
-  <a href="admin/" style="color:#20e3ff">Admin</a> ·
-  <a href="privacy.html" style="color:#20e3ff">Confidentialité</a> ·
-  <a href="terms.html" style="color:#20e3ff">Conditions</a></p>
+<!-- ================= DOWNLOAD ================= -->
+<section id="download">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="nav.download">Télécharger</span>
+      <h2 data-i18n="dl.title">Télécharger Dilan TV</h2>
+      <p data-i18n="dl.subtitle">Choisis ta plateforme.</p>
+    </div>
+    <div class="dl-grid" id="downloadGrid" aria-live="polite"></div>
+  </div>
+</section>
+
+<!-- ================= RESELLERS ================= -->
+<section id="resellers">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="nav.resellers">Revendeurs</span>
+      <h2 data-i18n="res.title">Trouve ton revendeur Dilan TV</h2>
+      <p data-i18n="res.subtitle">Obtiens l'accès et l'assistance auprès de nos revendeurs agréés.</p>
+    </div>
+    <div class="res-tools reveal">
+      <input type="search" data-res-search autocomplete="off"
+             data-i18n-attr="placeholder:res.search,aria-label:res.search">
+      <select data-res-country data-i18n-attr="aria-label:res.country"></select>
+      <label class="res-toggle">
+        <input type="checkbox" data-res-available>
+        <span data-i18n="res.availableOnly">Disponibles</span>
+      </label>
+    </div>
+    <p class="res-status" data-res-status role="status" aria-live="polite"></p>
+    <div class="res-grid" data-res-grid></div>
+    <div class="res-maplnk">
+      <button class="btn ghost" type="button" data-res-mapall hidden data-i18n="res.mapAll">Voir tous les revendeurs sur la carte</button>
+    </div>
+    <div class="res-map" data-res-map hidden></div>
+  </div>
+</section>
+
+<!-- ================= GUIDES ================= -->
+<section id="guides">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <span class="eyebrow" data-i18n="guide.title">Guides</span>
+      <h2 data-i18n="guide.title">Guides d'installation</h2>
+      <p data-i18n="guide.subtitle">Décodeur satellite, code TV, utilisation.</p>
+    </div>
+    <div class="grid-2">
+      <div class="g-card glass reveal">
+        <h3>📡 <span data-i18n="guide.satTitle">Décodeur satellite</span></h3>
+        <p data-i18n="guide.satText">Charge la liste M3U allégée.</p>
+        <p><a class="btn ghost sm" href="DilanTV.m3u" download>⬇︎ <span data-i18n="guide.satDownload">Télécharger DilanTV.m3u</span></a></p>
+        <p data-i18n="guide.satUrl">Si le décodeur accepte une URL, colle :</p>
+        <p><code id="m3uUrl" style="word-break:break-all">—</code></p>
+      </div>
+      <div class="g-card glass reveal">
+        <h3>📺 <span data-i18n="guide.tvTitle">Code d'installation TV</span></h3>
+        <p data-i18n="guide.tvText">Installe Downloader puis tape ce code.</p>
+        <p style="text-align:center"><span class="code-big" id="tvCode">—</span></p>
+        <p data-i18n="guide.tvApk">Lien APK direct :</p>
+        <p><code id="tvCodeApk">—</code></p>
+      </div>
+      <div class="g-card glass reveal">
+        <h3>🎮 <span data-i18n="guide.usageTitle">Utilisation</span></h3>
+        <ol>
+          <li data-i18n="guide.usage1">Écran d'accueil : DIRECT, FILMS, SÉRIES.</li>
+          <li data-i18n="guide.usage2">Dans une liste : OK lit la chaîne, encore OK plein écran.</li>
+          <li data-i18n="guide.usage3">Séries : saison puis épisode.</li>
+          <li data-i18n="guide.usage4">Retour : la flèche en haut à gauche.</li>
+        </ol>
+        <p class="pill" data-i18n="guide.single">Une seule lecture à la fois.</p>
+      </div>
+      <div class="g-card glass reveal">
+        <h3>📡 <span data-i18n="guide.usageTitle">Xtream Codes</span></h3>
+        <p data-i18n="guide.satUrl">Serveur Xtream (décodeurs compatibles) :</p>
+        <p>Serveur <code id="xtServer">—</code> · <code>dilan / dilan</code></p>
+        <p><a class="btn ghost sm" href="ios.html">🌐 <span data-i18n="foot.installIos">Application web (iOS)</span></a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box glass reveal">
+      <h2 data-i18n="contact.title">Besoin d'aide ?</h2>
+      <p style="color:var(--muted);margin:0" data-i18n="contact.subtitle">Une question sur l'installation ou l'abonnement ?</p>
+      <div class="contact-links" id="contactLinks">
+        <a class="btn" href="#resellers">📍 <span data-i18n="contact.resellersCta">Trouver un revendeur près de toi</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site">
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <div class="brandline">
+          <img src="logo.png" alt="Dilan TV" width="36" height="36">
+          <b>Dilan TV</b>
+        </div>
+        <p data-i18n="foot.desc">Dilan TV — application IPTV familiale.</p>
+      </div>
+      <div>
+        <h4 data-i18n="foot.download">Télécharger</h4>
+        <ul>
+          <li><a href="#download" data-i18n="nav.download">Télécharger</a></li>
+          <li><a href="DilanTV.apk" download>APK Android</a></li>
+          <li><a href="ios.html" data-i18n="foot.installIos">Application web (iOS)</a></li>
+          <li><a href="DilanTV.m3u" download>Playlist M3U</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 data-i18n="foot.legal">Informations</h4>
+        <ul>
+          <li><a href="#resellers" data-i18n="foot.resellers">Revendeurs</a></li>
+          <li><a href="#guides" data-i18n="guide.title">Guides</a></li>
+          <li><a href="privacy.html" data-i18n="foot.privacy">Confidentialité</a></li>
+          <li><a href="terms.html" data-i18n="foot.terms">Conditions</a></li>
+        </ul>
+      </div>
+      <div id="socialCol" hidden>
+        <h4 data-i18n="foot.follow">Nous suivre</h4>
+        <ul id="socialList"></ul>
+      </div>
+    </div>
+    <div class="bottom">
+      <span id="rights"></span>
+      <span>
+        <a href="admin/" data-i18n="nav.contact">Admin</a> ·
+        <a href="privacy.html" data-i18n="foot.privacy">Confidentialité</a> ·
+        <a href="terms.html" data-i18n="foot.terms">Conditions</a>
+      </span>
+    </div>
+  </div>
 </footer>
+
+<!-- ================= iOS SHEET ================= -->
+<div id="iosSheet" class="sheet" aria-hidden="true">
+  <div class="sheet-box" id="iosBox" role="dialog" aria-modal="true" aria-labelledby="iosTitleEl">
+    <div style="display:flex">
+      <button type="button" class="sheet-x" id="iosClose" data-i18n-attr="aria-label:common.close">✕</button>
+    </div>
+    <div id="iosBody"></div>
+  </div>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/downloads.js"></script>
+<script src="assets/js/resellers.js"></script>
+<script src="assets/js/landing.js"></script>
 </body>
 </html>

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dilan TV — Espace revendeur</title>
+<meta name="description" content="Espace revendeur Dilan TV : connexion, abonnés, crédits et tarifs réels de votre marché.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#7c4dff">
+<meta name="color-scheme" content="dark light">
+<link rel="icon" href="app-icon.png">
+<link rel="apple-touch-icon" href="app-icon.png">
+<link rel="manifest" href="reseller.webmanifest">
+<link rel="stylesheet" href="assets/css/landing.css">
+<link rel="stylesheet" href="assets/css/reseller.css">
+<script>
+(function(){try{
+  var t=localStorage.getItem("dilan_theme");
+  if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+  document.documentElement.setAttribute("data-theme",t);
+  var l=localStorage.getItem("dilan_lang");if(l){document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("dir",l==="ar"?"rtl":"ltr");}
+}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+</script>
+</head>
+<body class="portal-body">
+
+<!-- ================= LOGIN ================= -->
+<div id="loginView" class="login-wrap">
+  <form class="login-card glass" id="loginForm">
+    <div class="brand-row">
+      <img src="app-icon.png" alt="Dilan TV" width="48" height="48">
+      <h1 data-i18n="portal.title">Espace revendeur</h1>
+    </div>
+    <p class="sub" data-i18n="portal.login">Connexion revendeur</p>
+    <div class="field">
+      <label for="ru" data-i18n="portal.username">Identifiant</label>
+      <input id="ru" name="username" type="text" autocomplete="username" required>
+    </div>
+    <div class="field">
+      <label for="rp" data-i18n="portal.password">Mot de passe</label>
+      <input id="rp" name="password" type="password" autocomplete="current-password" required>
+    </div>
+    <p class="login-err" id="loginErr" role="alert"></p>
+    <button class="btn" type="submit" id="loginBtn" data-i18n="portal.signin">Se connecter</button>
+    <div class="lang" role="group" data-i18n-attr="aria-label:a11y.lang">
+      <button type="button" data-set-lang="fr">FR</button>
+      <button type="button" data-set-lang="ar">ع</button>
+      <button type="button" data-set-lang="en">EN</button>
+    </div>
+  </form>
+</div>
+
+<!-- ================= PORTAL ================= -->
+<div id="appView" class="portal" hidden>
+  <aside class="p-side" aria-label="Navigation">
+    <div class="p-brand"><img src="app-icon.png" alt="" width="38" height="38"><b>Dilan TV</b></div>
+    <nav class="p-nav" id="pNav">
+      <button type="button" data-view="dashboard" class="is-active">📊 <span data-i18n="portal.nav.dashboard">Tableau de bord</span></button>
+      <button type="button" data-view="pricing">🏷 <span data-i18n="portal.nav.pricing">Tarifs</span></button>
+      <button type="button" data-view="subscribers">👥 <span data-i18n="portal.nav.subscribers">Abonnés</span></button>
+      <button type="button" data-view="credits">🎟 <span data-i18n="portal.nav.credits">Crédits</span></button>
+      <button type="button" data-view="guide">📘 <span data-i18n="portal.nav.guide">Guide</span></button>
+    </nav>
+    <div class="p-foot">
+      <span class="conn" id="conn"><i></i><span id="connText" data-i18n="portal.online">Connecté</span></span>
+      <button class="btn ghost sm" id="installBtn" type="button" hidden>⤓ <span data-i18n="portal.install">Installer</span></button>
+      <button class="btn ghost sm" id="logoutBtn" type="button">⎋ <span data-i18n="portal.logout">Déconnexion</span></button>
+    </div>
+  </aside>
+
+  <main class="p-main">
+    <header class="p-top">
+      <div class="who">
+        <h2 id="whoName">—</h2>
+        <p id="whoSub">—</p>
+      </div>
+      <span class="chip" id="chipMarket">—</span>
+      <span class="chip tier" id="chipTier">—</span>
+      <div class="lang" role="group" data-i18n-attr="aria-label:a11y.lang">
+        <button type="button" data-set-lang="fr">FR</button>
+        <button type="button" data-set-lang="ar">ع</button>
+        <button type="button" data-set-lang="en">EN</button>
+      </div>
+    </header>
+    <div class="offline-banner" id="offlineBanner" hidden>⚠️ <span data-i18n="portal.offline">Hors ligne</span></div>
+    <div id="pView"></div>
+  </main>
+</div>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/reseller-portal.js"></script>
+</body>
+</html>

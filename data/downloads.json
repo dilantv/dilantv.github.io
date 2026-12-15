@@ -1,0 +1,19 @@
+{
+  "version": "1.174",
+  "releaseDate": "2026-12-14",
+  "fileSize": 6611953,
+  "minimumAndroidVersion": "5.0",
+  "status": "available",
+  "sha256": "6182c64c1057c0ffdef01ff608e7c2e366f0d677e35e6095cf24a9c70aebd26d",
+  "releaseNotes": "",
+  "androidApkUrl": "DilanTV.apk",
+  "androidTvApkUrl": "DilanTV.apk",
+  "webAppUrl": "ios.html",
+  "iosUrl": "ios.html",
+  "targets": {
+    "android": {},
+    "tv": {},
+    "web": {},
+    "ios": {}
+  }
+}
