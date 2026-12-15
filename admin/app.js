@@ -1103,6 +1103,17 @@ async function loadResellerDashboard() {
     kpi("Ventes", s.sales_count || 0) + kpi("Total acheté (gros)", (s.wholesale_total || 0) + " DZD") +
     kpi("Marge cumulée", (s.margin_total || 0) + " DZD") +
     `<p class="hint" style="margin-top:8px">${(s.credit || 0) > 0 ? "Tu peux générer des accès." : esc((d.contacts && d.contacts.message) || "Crédit épuisé.")}</p>`;
+  renderContacts(d.contacts);
+}
+function renderContacts(c) {
+  const el = $("#rsv-contacts"); if (!el) return;
+  c = c || {};
+  const row = (label, val, href) => val ? `<div class="list-row"><span>${label}</span><b>${href ? `<a href="${esc(href)}" target="_blank">${esc(val)}</a>` : esc(val)}</b><button class="btn sm" onclick="copyTxt('${esc(val)}')">⧉</button></div>` : "";
+  el.innerHTML = row("Email", c.contact_email, c.contact_email ? "mailto:" + c.contact_email : "") +
+    row("Téléphone", c.contact_phone, c.contact_phone ? "tel:" + c.contact_phone : "") +
+    row("WhatsApp", c.contact_whatsapp, c.contact_whatsapp ? "https://wa.me/" + String(c.contact_whatsapp).replace(/[^0-9]/g, "") : "") +
+    row("Telegram", c.contact_telegram, c.contact_telegram ? "https://t.me/" + String(c.contact_telegram).replace(/^@/, "") : "") ||
+    `<p class="hint">Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.</p>`;
 }
 function rsvDur() { const v = $("#rsv-dur").value; if (v !== "custom") $("#rsv-days").value = v; }
 function rsvQuote() {
