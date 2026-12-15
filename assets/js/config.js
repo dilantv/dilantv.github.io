@@ -39,7 +39,7 @@ DILANTV.DOWNLOADS = {
   androidTvApkUrl: "DilanTV.apk",            /* same build, TV install path */
   webAppUrl: "ios.html",                     /* web-app / PWA entry */
   iosUrl: "ios.html",                        /* iOS PWA entry (Safari) */
-  resellerAppUrl: "reseller.html",           /* reseller portal (login + local pricing) */
+  resellerAppUrl: "https://ai.smtn.dz/admin/reseller", /* espace revendeur reel (panneau ai.smtn.dz) */
 
   /* Per-target overrides — optional. Any key here wins over the shared value
    * above for that single card (url / size / minAndroid / releaseDate / status). */
