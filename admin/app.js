@@ -1169,21 +1169,21 @@ function renderContacts(c) {
     `<p class="hint">Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.</p>`;
 }
 function rsvDur() { const v = $("#rsv-dur").value; if (v !== "custom") $("#rsv-days").value = v; }
-function rsvQuote() {
-  const el = $("#rsv-quote"); if (!el || !RSV_PRICE) return;
+let RSV_QUOTE_TOKEN = 0;
+async function rsvQuote() {
+  const el = $("#rsv-quote"); if (!el) return;
   const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
   const tier = $("#rsv-tier").value;
-  const base = (RSV_PRICE.per_day || 0) * days;
-  const wsPct = (RSV_PRICE.inputs.wholesale_pct || 0) / 100;
-  // estimation linéaire (le serveur recalcule précisément à la génération)
-  const estStd = Math.round(base);
-  const estPro = Math.round(base * (1 + (RSV_PRICE.inputs.pro_pct || 0) / 100));
-  const pub = tier === "pro" ? estPro : estStd;
-  const ws = Math.round(pub * (1 - wsPct));
-  RSV_PRICE._days = days; RSV_PRICE._tier = tier;
-  el.innerHTML = `<div class="list-row"><span>Prix public conseillé</span><b>${pub} ${RSV_PRICE.currency}</b></div>
-    <div class="list-row"><span>Prix de gros (ton achat)</span><b>${ws} ${RSV_PRICE.currency}</b></div>
-    <div class="list-row"><span>Ta marge</span><b>${pub - ws} ${RSV_PRICE.currency}</b></div>`;
+  const tok = ++RSV_QUOTE_TOKEN;
+  el.innerHTML = `<div class="small muted">Calcul serveur…</div>`;
+  const d = await api(`/api/reseller/quote?days=${days}&tier=${tier}`);
+  if (tok !== RSV_QUOTE_TOKEN) return;
+  if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
+  const q = d.quote || {};
+  el.innerHTML = `<div class="list-row"><span>Prix public (grille)</span><b>${q.public} ${q.currency}</b></div>
+    <div class="list-row"><span>Prix de gros (ton achat)</span><b>${q.wholesale} ${q.currency}</b></div>
+    <div class="list-row"><span>Ta marge</span><b>${q.margin} ${q.currency}</b></div>
+    <p class="hint" style="margin-top:6px">Prix serveur exact — identique à la carte générée.</p>`;
 }
 async function rsvCreate() {
   const tier = $("#rsv-tier").value, kind = $("#rsv-kind").value;
