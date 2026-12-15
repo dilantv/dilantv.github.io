@@ -988,11 +988,60 @@ async function loadActivation() {
       <td>${c.tier === "pro" ? '<span class="badge ok">PRO</span>' : '<span class="badge">standard</span>'}</td>
       <td>${c.expires_at ? fmt(c.expires_at) : "illimité"}</td><td>${statusBadge(c.status)}</td><td class="small">${esc(c.note)}</td>
       <td class="r nowrap">
+        <button class="btn sm" onclick="xtCodeFill('${esc(c.code)}')" title="Générer l'accès Xtream">Xtream</button>
         <button class="btn sm" onclick="setActivationTier('${esc(c.code)}','${c.tier === "pro" ? "standard" : "pro"}')">${c.tier === "pro" ? "Retirer Pro" : "Passer Pro"}</button>
         <button class="btn sm" onclick="renewActivation('${esc(c.code)}',30)">+30j</button>
         <button class="btn sm" onclick="renewActivation('${esc(c.code)}',365)">+1an</button>
         <button class="btn sm danger" onclick="delActivation('${esc(c.code)}')">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun code");
+  loadGateway();
 }
+function xtCodeFill(code) { const i = $("#xt-code"); if (i) { i.value = code; genXtream(); } }
+async function loadGateway() {
+  const el = $("#gw-state"); if (!el) return;
+  el.innerHTML = skel(3);
+  const d = await api("/api/gateway");
+  if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
+  const sv = d.servers || [];
+  el.innerHTML = `<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:10px">
+      <span class="badge ok">Capacité : ${d.total_capacity} flux</span>
+      <span class="badge">En cours : ${d.total_active}</span>
+      <span class="badge">Serveurs : ${sv.length}</span></div>` +
+    `<table><thead><tr><th>ID</th><th>Serveur</th><th>Statut</th><th>Actifs</th><th>Capacité</th><th>Libre</th></tr></thead><tbody>` +
+    sv.map(s => `<tr><td>${s.id}</td><td><strong>${esc(s.name)}</strong></td><td>${statusBadge(s.last_status)}</td>
+      <td>${s.active_streams}</td><td>${s.max_conn}</td><td>${s.capacity_left}</td></tr>`).join("") + `</tbody></table>`;
+}
+
+let xtAccess = null;
+async function genXtream() {
+  const code = ($("#xt-code").value || "").trim();
+  if (!code) return toast("Entre un code d'activation", "bad");
+  const d = await api("/api/xtream/access?code=" + encodeURIComponent(code));
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  xtAccess = d;
+  const exp = d.expires_at ? fmt(d.expires_at) : "illimité";
+  $("#xt-out").innerHTML = `<div class="row" style="gap:10px;flex-wrap:wrap;margin-bottom:8px">
+      <span class="badge ok">${d.active ? "Actif" : "Inactif"}</span>
+      <span class="badge">${d.tier === "pro" ? "Pack Pro" : "Standard"}</span>
+      <span class="badge">Expire : ${exp}</span></div>
+    <div class="list-row"><span>URL Xtream</span><code>${esc(d.url)}</code></div>
+    <div class="list-row"><span>Utilisateur</span><code>${esc(d.username)}</code></div>
+    <div class="list-row"><span>Mot de passe</span><code>${esc(d.password)}</code></div>
+    <div class="list-row"><span>Playlist M3U</span><code style="word-break:break-all">${esc(d.m3u)}</code></div>`;
+  loadGateway();
+}
+function copyXtream() {
+  if (!xtAccess) return toast("Génère d'abord un accès", "bad");
+  const txt = `Type: Xtream Codes\nURL: ${xtAccess.url}\nUtilisateur: ${xtAccess.username}\nMot de passe: ${xtAccess.password}\nM3U: ${xtAccess.m3u}`;
+  const done = () => toast("Accès Xtream copié", "ok");
+  if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(done).catch(() => fallbackCopy(txt));
+  else fallbackCopy(txt);
+}
+function fallbackCopy(txt) {
+  const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); toast("Accès Xtream copié", "ok"); } catch (e) { toast("Copie impossible", "bad"); }
+  ta.remove();
+}
+
 async function toggleRequireActivation(on) { const d = await api("/api/app/settings", { method: "PUT", body: JSON.stringify({ require_activation: on }) }); toast(d.ok ? ("Activation requise : " + (d.require_activation ? "OUI" : "NON")) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); }
 function actPlan() { const v = $("#act-plan").value; if (v !== "custom") $("#act-days").value = v; }
 async function addActivation() {

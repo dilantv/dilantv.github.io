@@ -517,6 +517,21 @@
           </div>
           <p class="small muted" style="margin-top:8px">Un code Standard garde : chaînes, films, séries, replay, sport. Le pack se change à tout moment sans recréer le code.</p>
         </div>
+        <div class="card">
+          <h3>Générateur d'accès Xtream</h3>
+          <p class="hint">Même catalogue, mêmes catégories. Le serveur répartit automatiquement les flux sur les serveurs disponibles (capacité = somme des serveurs).</p>
+          <div class="row">
+            <input id="xt-code" placeholder="code d'activation (ex. 5475341387)">
+            <button class="btn primary" onclick="genXtream()">Générer</button>
+            <button class="btn" onclick="copyXtream()">Copier</button>
+          </div>
+          <div id="xt-out" class="small" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h3>Capacité du gateway</h3>
+          <p class="hint">Flux simultanés possibles = somme des connexions autorisées par serveur. Un serveur plein est évité automatiquement.</p>
+          <div id="gw-state"></div>
+        </div>
         <div class="card"><div class="table-wrap" id="activations"></div></div>
       </section>
 
