@@ -1125,6 +1125,24 @@ async function loadResellerDashboard() {
     kpi("Marge cumulée", (s.margin_total || 0) + " DZD") +
     `<p class="hint" style="margin-top:8px">${(s.credit || 0) > 0 ? "Tu peux générer des accès." : esc((d.contacts && d.contacts.message) || "Crédit épuisé.")}</p>`;
   renderContacts(d.contacts);
+  renderResellerIdentity(d);
+}
+function renderResellerIdentity(d) {
+  const el = $("#rsv-idcard"); if (!el) return;
+  const s = (d && d.stats) || {};
+  const me = ME || {};
+  el.innerHTML = `<div style="background:linear-gradient(135deg,#0b3d2e,#14634a,#1f8f66);color:#eafff5;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
+      <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · RESELLER</b><span class="badge ok">${esc(me.role || "reseller")}</span></div>
+      <div style="margin-top:10px;font-size:15px"><b>${esc(me.name || me.email || "")}</b></div>
+      <div style="font-size:11px;opacity:.85">${esc(me.email || "")} · ID #${esc(me.id || "")}</div>
+      <div style="display:flex;gap:18px;margin-top:12px;font-size:12px">
+        <div><div style="opacity:.75">Crédit</div><b>${s.credit || 0} DZD</b></div>
+        <div><div style="opacity:.75">Ventes</div><b>${s.sales_count || 0}</b></div>
+        <div><div style="opacity:.75">Marge</div><b>${s.margin_total || 0} DZD</b></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn sm" onclick="copyTxt('${esc(me.email || "")}')">⧉ Email</button>
+      <button class="btn sm" onclick="copyTxt('${esc(me.id || "")}')">⧉ ID reseller</button></div>`;
 }
 function renderContacts(c) {
   const el = $("#rsv-contacts"); if (!el) return;
@@ -1185,16 +1203,6 @@ function rsvCard(d, save) {
       <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · Utilisateur ${esc(a.username || "")} · Mot de passe ${esc(a.password || "")}</div>
     </div>
     ${row("URL Xtream", a.url || "")}${row("Utilisateur", a.username || "")}${row("Mot de passe", a.password || "")}${row("Playlist M3U", a.m3u || "")}${row("Prix public", (pr.public || "") + " " + (pr.currency || ""))}${row("Prix de gros", (pr.wholesale || "") + " " + (pr.currency || ""))}`;
-  if (d.kind === "android" && d.app) {
-    const app = d.app;
-    const el2 = document.createElement("div");
-    el2.style.marginTop = "12px";
-    el2.innerHTML = `<div class="card" style="margin:0"><h3 style="margin:0 0 6px">App Android — ${esc(app.version || "")}</h3>
-      <a class="btn primary" href="${esc(app.apk || "")}" target="_blank" rel="noopener">⬇ Télécharger l'APK DilanTV</a>
-      <div style="margin-top:8px">${(app.steps || []).map(s => `<div class="small" style="padding:3px 0">${esc(s)}</div>`).join("")}</div>
-      <div class="small muted" style="margin-top:6px">SHA1 : <code>${esc(app.sha1 || "")}</code></div></div>`;
-    el.appendChild(el2);
-  }
   if (save !== false) { try { localStorage.setItem("dt_rsv_card", JSON.stringify({ code: d.code, kind: d.kind, tier: d.tier, days: d.days, expires_at: d.expires_at, access: a, price: pr, app: d.app || null })); } catch (e) {} }
 }
 function showClientCard(code, tier, days, expires, scroll) {
