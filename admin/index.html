@@ -568,13 +568,22 @@
         <div class="card"><h3>Nouveau reseller</h3>
           <div class="row"><input id="rs-email" placeholder="email"><input id="rs-pass" type="password" placeholder="mot de passe"><input id="rs-name" placeholder="nom / société"><button class="btn primary" onclick="createReseller()">Créer</button></div>
           <p class="hint">Le reseller se connecte au panneau et ne voit que son espace + ses clients.</p></div>
+        <div class="card"><h3>Résumé</h3><div id="rs-dash"></div></div>
         <div class="card"><h3>Resellers</h3><div class="table-wrap" id="rs-list"></div></div>
+        <div class="card"><h3>Contacts (affichés au reseller sans crédit)</h3>
+          <div class="grid cols-2">
+            <div><label class="f">Email</label><input id="ct-email"><label class="f">Téléphone</label><input id="ct-phone"></div>
+            <div><label class="f">WhatsApp</label><input id="ct-whatsapp"><label class="f">Telegram</label><input id="ct-telegram"></div>
+          </div>
+          <button class="btn primary" style="margin-top:10px" onclick="saveContacts()">Enregistrer les contacts</button>
+        </div>
       </section>
 
       <!-- ESPACE REVENDEUR -->
       <section id="tab-reseller" class="tab hidden">
         <div class="page-head"><div><h1>Espace revendeur</h1><p>Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
           <button class="btn" onclick="loadResellerSpace()">↻</button></div>
+        <div class="card"><h3>Mon tableau de bord</h3><div id="rsv-dash"></div></div>
         <div class="grid cols-2">
           <div class="card"><h3>Nouvel accès client</h3>
             <div class="row">

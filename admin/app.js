@@ -1046,10 +1046,34 @@ async function saveFinance() {
 /* ---------- resellers (admin) ---------- */
 async function loadResellers() {
   const el = $("#rs-list"); if (!el) return; el.innerHTML = skel(3);
-  const d = await api("/api/resellers");
+  const [d, dash] = await Promise.all([api("/api/resellers"), api("/api/reseller/dashboard")]);
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
-  el.innerHTML = (d.resellers || []).length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Ventes</th><th>Créé</th></tr></thead><tbody>` +
-    d.resellers.map(r => `<tr><td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(r.name)}</td><td><b>${r.sales}</b></td><td class="muted small">${fmt(r.created_at)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
+  const t = dash.ok && dash.totals ? dash.totals : {};
+  const sum = $("#rs-dash");
+  if (sum) sum.innerHTML = kpi("Resellers", (d.resellers || []).length) + kpi("Crédit en circulation", (t.credit || 0) + " DZD") +
+    kpi("Total vendu (public)", (t.public || 0) + " DZD", null, true) + kpi("Total encaissé (gros)", (t.wholesale || 0) + " DZD") + kpi("Ventes", t.sales || 0);
+  el.innerHTML = (d.resellers || []).length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Crédit</th><th>Ventes</th><th>Vendu (public)</th><th>Encaissé (gros)</th><th></th></tr></thead><tbody>` +
+    d.resellers.map(r => `<tr><td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(r.name)}</td><td><b>${r.credit} DZD</b></td><td>${r.sales}</td><td>${r.public_total} DZD</td><td>${r.wholesale_total} DZD</td>
+      <td class="r nowrap"><button class="btn sm primary" onclick="creditReseller(${r.id})">＋ Crédit</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
+  loadContacts();
+}
+function creditReseller(id) {
+  openModal("Recharger le crédit", `<label class="f">Montant à ajouter (DZD)</label><input id="cr-amount" type="number" value="1000"><label class="f">Note</label><input id="cr-note" value="recharge">`, async () => {
+    const d = await api("/api/reseller/credit", { method: "POST", body: JSON.stringify({ user_id: id, amount: parseFloat($("#cr-amount").value || "0"), mode: "add", note: $("#cr-note").value }) });
+    toast(d.ok ? ("Crédit : " + d.credit + " DZD") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadResellers();
+  }, "Ajouter");
+}
+async function loadContacts() {
+  const d = await api("/api/contacts"); if (!d.ok) return; const c = d.contacts || {};
+  if ($("#ct-email")) $("#ct-email").value = c.contact_email || "";
+  if ($("#ct-phone")) $("#ct-phone").value = c.contact_phone || "";
+  if ($("#ct-whatsapp")) $("#ct-whatsapp").value = c.contact_whatsapp || "";
+  if ($("#ct-telegram")) $("#ct-telegram").value = c.contact_telegram || "";
+}
+async function saveContacts() {
+  const body = { contact_email: $("#ct-email").value.trim(), contact_phone: $("#ct-phone").value.trim(), contact_whatsapp: $("#ct-whatsapp").value.trim(), contact_telegram: $("#ct-telegram").value.trim() };
+  const d = await api("/api/contacts", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Contacts enregistrés" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
 }
 async function createReseller() {
   const body = { email: $("#rs-email").value.trim(), password: $("#rs-pass").value, name: $("#rs-name").value.trim(), role: "reseller" };
@@ -1064,7 +1088,19 @@ let RSV_PRICE = null;
 async function loadResellerSpace() {
   const d = await api("/api/reseller/pricing");
   RSV_PRICE = d.ok ? d.pricing : null;
-  rsvQuote(); loadResellerClients();
+  loadResellerDashboard(); loadResellerClients();
+}
+let RSV_DASH = null;
+async function loadResellerDashboard() {
+  const el = $("#rsv-dash"); if (!el) return; el.innerHTML = skel(2);
+  const d = await api("/api/reseller/dashboard");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  RSV_DASH = d;
+  const s = d.stats || {};
+  el.innerHTML = kpi("Crédit restant", (s.credit || 0) + " DZD", "pour acheter des accès", true) +
+    kpi("Ventes", s.sales_count || 0) + kpi("Total acheté (gros)", (s.wholesale_total || 0) + " DZD") +
+    kpi("Marge cumulée", (s.margin_total || 0) + " DZD") +
+    `<p class="hint" style="margin-top:8px">${(s.credit || 0) > 0 ? "Tu peux générer des accès." : esc((d.contacts && d.contacts.message) || "Crédit épuisé.")}</p>`;
 }
 function rsvDur() { const v = $("#rsv-dur").value; if (v !== "custom") $("#rsv-days").value = v; }
 function rsvQuote() {
@@ -1087,9 +1123,22 @@ async function rsvCreate() {
   const tier = $("#rsv-tier").value, kind = $("#rsv-kind").value;
   const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
   const d = await api("/api/reseller/create", { method: "POST", body: JSON.stringify({ kind, tier, days }) });
-  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  if (!d.ok) {
+    if (d.code === "CREDIT_REQUIRED") {
+      const c = d.contacts || {};
+      $("#rsv-card").innerHTML = `<div style="background:linear-gradient(135deg,#3a1c1c,#5c2a2a);color:#ffe9e9;border-radius:16px;padding:18px">
+        <b>Crédit épuisé</b><p style="margin:8px 0;font-size:12px">Il te faut ${esc(d.needed)} DZD (crédit : ${esc(d.credit)}). Contacte-nous pour recharger :</p>
+        <div>Email : <b>${esc(c.contact_email || "")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_email || "")}')">⧉</button></div>
+        <div>Téléphone : <b>${esc(c.contact_phone || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_phone || "")}')">⧉</button></div>
+        <div>WhatsApp : <b>${esc(c.contact_whatsapp || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_whatsapp || "")}')">⧉</button></div>
+        <div>Telegram : <b>${esc(c.contact_telegram || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_telegram || "")}')">⧉</button></div>
+      </div>`;
+      toast("Crédit insuffisant — contacte-nous", "bad"); return;
+    }
+    return toast(d.error || "Erreur", "bad");
+  }
   toast("Accès créé : " + d.code, "ok");
-  rsvCard(d); loadResellerClients();
+  rsvCard(d); loadResellerDashboard(); loadResellerClients();
 }
 function rsvCard(d) {
   const el = $("#rsv-card"); if (!el) return;
