@@ -1090,7 +1090,16 @@ let RSV_PRICE = null;
 async function loadResellerSpace() {
   const d = await api("/api/reseller/pricing");
   RSV_PRICE = d.ok ? d.pricing : null;
+  restoreResellerCard();
   loadResellerDashboard(); loadResellerClients(); loadResellerApp();
+}
+function restoreResellerCard() {
+  const el = $("#rsv-card"); if (!el) return;
+  try {
+    const raw = localStorage.getItem("dt_rsv_card");
+    if (raw) { const d = JSON.parse(raw); if (d && d.code) { rsvCard(d, false); return; } }
+  } catch (e) {}
+  el.innerHTML = `<p class="hint">Aucune carte pour l'instant. Choisis la durée, clique « Calculer le prix » puis « Générer l'accès + carte ». La dernière carte générée reste affichée ici.</p>`;
 }
 async function loadResellerApp() {
   const el = $("#rsv-app"); if (!el) return; el.innerHTML = skel(2);
@@ -1165,7 +1174,7 @@ async function rsvCreate() {
   toast("Accès créé : " + d.code, "ok");
   rsvCard(d); loadResellerDashboard(); loadResellerClients();
 }
-function rsvCard(d) {
+function rsvCard(d, save) {
   const el = $("#rsv-card"); if (!el) return;
   const a = d.access || {}, pr = d.price || {};
   const row = (label, val) => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px"><span style="opacity:.75;font-size:11px">${label}</span><span style="font-family:monospace">${esc(val)}</span><button class="btn sm" onclick="copyTxt('${esc(val).replace(/'/g, "\\'")}')">⧉</button></div>`;
@@ -1186,14 +1195,29 @@ function rsvCard(d) {
       <div class="small muted" style="margin-top:6px">SHA1 : <code>${esc(app.sha1 || "")}</code></div></div>`;
     el.appendChild(el2);
   }
+  if (save !== false) { try { localStorage.setItem("dt_rsv_card", JSON.stringify({ code: d.code, kind: d.kind, tier: d.tier, days: d.days, expires_at: d.expires_at, access: a, price: pr, app: d.app || null })); } catch (e) {} }
+}
+function showClientCard(code, tier, days, expires, scroll) {
+  const host = "https://ai.smtn.dz";
+  const d = { ok: true, code: code, kind: "xtream", tier: tier || "standard", days: days || 0, expires_at: expires || 0,
+    access: { url: host, username: code, password: code,
+      m3u: host + "/get.php?username=" + encodeURIComponent(code) + "&password=" + encodeURIComponent(code) + "&type=m3u_plus&output=ts" },
+    price: null };
+  rsvCard(d, false);
+  if (scroll) { const el = $("#rsv-card"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
 function copyTxt(t) { const done = () => toast("Copié", "ok"); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(() => {}); else toast(t); }
 async function loadResellerClients() {
   const el = $("#rsv-clients"); if (!el) return; el.innerHTML = skel(3);
   const d = await api("/api/reseller/clients");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
-  el.innerHTML = (d.clients || []).length ? `<table><thead><tr><th>Code</th><th>Pack</th><th>Jours</th><th>Expire</th><th>Statut</th><th>Note</th></tr></thead><tbody>` +
-    d.clients.map(c => `<tr><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${c.days}</td><td>${c.expires_at ? fmt(c.expires_at) : "—"}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun client");
+  const rows = d.clients || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>Code</th><th>Pack</th><th>Jours</th><th>Expire</th><th>Statut</th><th>Note</th></tr></thead><tbody>` +
+    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${c.days}</td><td>${c.expires_at ? fmt(c.expires_at) : "—"}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun client");
+  if (rows.length) {
+    let has = false; try { has = !!localStorage.getItem("dt_rsv_card"); } catch (e) {}
+    if (!has) showClientCard(rows[0].code, rows[0].tier || "standard", parseInt(rows[0].days, 10) || 0, parseInt(rows[0].expires_at, 10) || 0, 0);
+  }
 }
 
 async function loadActivation() {
