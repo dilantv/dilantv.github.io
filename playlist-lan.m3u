@@ -21,7 +21,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/1337.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/1339.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1340" group-title="ALGERIE",AR:Algerie.TV8
 http://192.168.1.6:8088/p/live/dilan/dilan/1340.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1341" group-title="ALGERIE",AR:Algerie.TV9 
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1341" group-title="ALGERIE",AR:Algerie.TV9
 http://192.168.1.6:8088/p/live/dilan/dilan/1341.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1357" group-title="ALGERIE",AR:Alheddaf.TV
 http://192.168.1.6:8088/p/live/dilan/dilan/1357.ts
@@ -1261,7 +1261,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/1756.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/1765.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1778" group-title="ARABIC",ISL:Bin.Othaimeen
 http://192.168.1.6:8088/p/live/dilan/dilan/1778.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1767" group-title="ARABIC",ISL:EL.Mahadra 
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1767" group-title="ARABIC",ISL:EL.Mahadra
 http://192.168.1.6:8088/p/live/dilan/dilan/1767.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1766" group-title="ARABIC",ISL:Iqraa
 http://192.168.1.6:8088/p/live/dilan/dilan/1766.ts
@@ -1537,7 +1537,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/1483.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/1487.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1486" group-title="ARABIC",UAE:Dubai.Zaman
 http://192.168.1.6:8088/p/live/dilan/dilan/1486.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1494" group-title="ARABIC",UAE:Fujairah.TV 
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1494" group-title="ARABIC",UAE:Fujairah.TV
 http://192.168.1.6:8088/p/live/dilan/dilan/1494.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1485" group-title="ARABIC",UAE:Noor.Dubai
 http://192.168.1.6:8088/p/live/dilan/dilan/1485.ts
@@ -1587,7 +1587,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/1629.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/1630.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1627" group-title="ARABIC",YEM:Yemen.Today
 http://192.168.1.6:8088/p/live/dilan/dilan/1627.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1931" group-title="ARABE 4K",Al Rayyan Al Qadeem  H265
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1931" group-title="ARABE 4K",Al Rayyan Al Qadeem H265
 http://192.168.1.6:8088/p/live/dilan/dilan/1931.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1860" group-title="ARABE 4K",AR:A3.Algerie.4K
 http://192.168.1.6:8088/p/live/dilan/dilan/1860.ts
@@ -2175,7 +2175,7 @@ http://192.168.1.6:8088/live/dilan/dilan/15272.ts
 http://192.168.1.6:8088/live/dilan/dilan/15273.ts
 #EXTINF:-1 tvg-logo="" group-title="France",Euronews Russian
 http://192.168.1.6:8088/live/dilan/dilan/15274.ts
-#EXTINF:-1 tvg-logo="" group-title="France",Euronews Ελληνικά
+#EXTINF:-1 tvg-logo="" group-title="Greece",Euronews Ελληνικά
 http://192.168.1.6:8088/live/dilan/dilan/15275.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/16613" group-title="France",Eurosport 1 (Russia)
 http://192.168.1.6:8088/live/dilan/dilan/16613.ts
@@ -2433,7 +2433,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/581.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/514.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/311" group-title="FRANCE SD",FR:Comedie.SD
 http://192.168.1.6:8088/p/live/dilan/dilan/311.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/582" group-title="FRANCE FHD",FR:Comedy.Central.FHD  
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/582" group-title="FRANCE FHD",FR:Comedy.Central.FHD
 http://192.168.1.6:8088/p/live/dilan/dilan/582.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/312" group-title="FRANCE SD",FR:Comedy.Central.SD
 http://192.168.1.6:8088/p/live/dilan/dilan/312.ts
@@ -3563,123 +3563,123 @@ http://192.168.1.6:8088/p/live/dilan/dilan/1018.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/1019.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/1020" group-title="SHAHID VIP",AR:Shahid.TV9
 http://192.168.1.6:8088/p/live/dilan/dilan/1020.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18215" group-title="Movies: Shorts","A Calamitous Elopement" (1908) director D. W. Griffith (1908)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18215" group-title="Movies: Shorts",A Calamitous Elopement" (1908) director D. W. Griffith (1908)
 http://192.168.1.6:8088/p/live/dilan/dilan/18215.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18216" group-title="Movies: Shorts","A Child Of The Ghetto" (1910) director D. W. Griffith (1910)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18216" group-title="Movies: Shorts",A Child Of The Ghetto" (1910) director D. W. Griffith (1910)
 http://192.168.1.6:8088/p/live/dilan/dilan/18216.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18217" group-title="Movies: Shorts","A Dozen Socks" (1927) starring Alice Day (1927)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18217" group-title="Movies: Shorts",A Dozen Socks" (1927) starring Alice Day (1927)
 http://192.168.1.6:8088/p/live/dilan/dilan/18217.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18218" group-title="Movies: Shorts","A Drunkard's Reformation" (1909) director D. W. Griffith starring Arthur V. Johnson (1909)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18218" group-title="Movies: Shorts",A Drunkard's Reformation" (1909) director D. W. Griffith starring Arthur V. Johnson (1909)
 http://192.168.1.6:8088/p/live/dilan/dilan/18218.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18376" group-title="Movies: Silent","A Man There Was" (1917) director Victor Sjöström (Seastrom) (1917)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18376" group-title="Movies: Silent",A Man There Was" (1917) director Victor Sjöström (Seastrom) (1917)
 http://192.168.1.6:8088/p/live/dilan/dilan/18376.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18219" group-title="Movies: Shorts","A Strange Meeting" (1909) director D. W. Griffith starring Arthur V. Johnson (1909)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18219" group-title="Movies: Shorts",A Strange Meeting" (1909) director D. W. Griffith starring Arthur V. Johnson (1909)
 http://192.168.1.6:8088/p/live/dilan/dilan/18219.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18220" group-title="Movies: Shorts","A Tale of Two Cities" (1911) starring Florence Turner (1911)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18220" group-title="Movies: Shorts",A Tale of Two Cities" (1911) starring Florence Turner (1911)
 http://192.168.1.6:8088/p/live/dilan/dilan/18220.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18692" group-title="Movies: World Classics","Afsoongar" – 1953 – Pars Film Production. "فیلم ایرانی "افسونگر (2021)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18692" group-title="Movies: World Classics",Afsoongar" – 1953 – Pars Film Production. "فیلم ایرانی "افسونگر (2021)
 http://192.168.1.6:8088/p/live/dilan/dilan/18692.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18221" group-title="Movies: Shorts","As It Is in Life" (1910) director D. W. Griffith – cinematographer Billy Bitzer (1910)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18221" group-title="Movies: Shorts",As It Is in Life" (1910) director D. W. Griffith – cinematographer Billy Bitzer (1910)
 http://192.168.1.6:8088/p/live/dilan/dilan/18221.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18377" group-title="Movies: Silent","Blue Blazes Rawden" (1918)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18377" group-title="Movies: Silent",Blue Blazes Rawden" (1918)
 http://192.168.1.6:8088/p/live/dilan/dilan/18377.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18378" group-title="Movies: Silent","Broken Blossoms" (1919) director D. W. Griffith – cinematographer Billy Bitzer (1919)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18378" group-title="Movies: Silent",Broken Blossoms" (1919) director D. W. Griffith – cinematographer Billy Bitzer (1919)
 http://192.168.1.6:8088/p/live/dilan/dilan/18378.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18379" group-title="Movies: Silent","Camille" (1921)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18379" group-title="Movies: Silent",Camille" (1921)
 http://192.168.1.6:8088/p/live/dilan/dilan/18379.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18222" group-title="Movies: Shorts","Cinderella" (1911) starring Florence La Badie (1911)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18222" group-title="Movies: Shorts",Cinderella" (1911) starring Florence La Badie (1911)
 http://192.168.1.6:8088/p/live/dilan/dilan/18222.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18223" group-title="Movies: Shorts","Dr. Jekyll and Mr. Hyde" (1912) starring James Cruze and Florence La Badie (1912)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18223" group-title="Movies: Shorts",Dr. Jekyll and Mr. Hyde" (1912) starring James Cruze and Florence La Badie (1912)
 http://192.168.1.6:8088/p/live/dilan/dilan/18223.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18380" group-title="Movies: Silent","Dr. Jekyll and Mr. Hyde" (1920) director John S. Robertson (1920)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18380" group-title="Movies: Silent",Dr. Jekyll and Mr. Hyde" (1920) director John S. Robertson (1920)
 http://192.168.1.6:8088/p/live/dilan/dilan/18380.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18224" group-title="Movies: Shorts","Edgar Allan Poe" (1909) director D. W. Griffith – cinematographer Billy Bitzer (1909)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18224" group-title="Movies: Shorts",Edgar Allan Poe" (1909) director D. W. Griffith – cinematographer Billy Bitzer (1909)
 http://192.168.1.6:8088/p/live/dilan/dilan/18224.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18381" group-title="Movies: Silent","He Who Gets Slapped" (1924) starring Lon Chaney (1924)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18381" group-title="Movies: Silent",He Who Gets Slapped" (1924) starring Lon Chaney (1924)
 http://192.168.1.6:8088/p/live/dilan/dilan/18381.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18382" group-title="Movies: Silent","Hearts of the world" (1918) director D. W. Griffith starring Lillian Gish and Robert Harron (1918)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18382" group-title="Movies: Silent",Hearts of the world" (1918) director D. W. Griffith starring Lillian Gish and Robert Harron (1918)
 http://192.168.1.6:8088/p/live/dilan/dilan/18382.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18383" group-title="Movies: Silent","Ingeborg Holm" (1913) director Victor Sjöström (Seastrom) (1913)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18383" group-title="Movies: Silent",Ingeborg Holm" (1913) director Victor Sjöström (Seastrom) (1913)
 http://192.168.1.6:8088/p/live/dilan/dilan/18383.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18384" group-title="Movies: Silent","Intolerance" (1916) director D. W. Griffith – cinematographer Billy Bitzer (1916)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18384" group-title="Movies: Silent",Intolerance" (1916) director D. W. Griffith – cinematographer Billy Bitzer (1916)
 http://192.168.1.6:8088/p/live/dilan/dilan/18384.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18385" group-title="Movies: Silent","Judith Of Bethulia" (1914) director D. W. Griffith – cinematographer Billy Bitzer (1914)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18385" group-title="Movies: Silent",Judith Of Bethulia" (1914) director D. W. Griffith – cinematographer Billy Bitzer (1914)
 http://192.168.1.6:8088/p/live/dilan/dilan/18385.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18225" group-title="Movies: Shorts","Lines of White on a Sullen Sea" (1909) director D. W. Griffith (1909)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18225" group-title="Movies: Shorts",Lines of White on a Sullen Sea" (1909) director D. W. Griffith (1909)
 http://192.168.1.6:8088/p/live/dilan/dilan/18225.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18226" group-title="Movies: Shorts","Lonely Villa" (1909) director D. W. Griffith (1909)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18226" group-title="Movies: Shorts",Lonely Villa" (1909) director D. W. Griffith (1909)
 http://192.168.1.6:8088/p/live/dilan/dilan/18226.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18386" group-title="Movies: Silent","Made for Love" (1926)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18386" group-title="Movies: Silent",Made for Love" (1926)
 http://192.168.1.6:8088/p/live/dilan/dilan/18386.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18387" group-title="Movies: Silent","Male and Female" (1919) starring Thomas Meighan and Gloria Swanson (1919)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18387" group-title="Movies: Silent",Male and Female" (1919) starring Thomas Meighan and Gloria Swanson (1919)
 http://192.168.1.6:8088/p/live/dilan/dilan/18387.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18780" group-title="Movies: World Classics","Nuclear War – Power of Decision" (1958) – United States Air Force Special Film Project 416 (1958)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18780" group-title="Movies: World Classics",Nuclear War – Power of Decision" (1958) – United States Air Force Special Film Project 416 (1958)
 http://192.168.1.6:8088/p/live/dilan/dilan/18780.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18388" group-title="Movies: Silent","One Exciting Night" (1922) director D. W. Griffith (1922)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18388" group-title="Movies: Silent",One Exciting Night" (1922) director D. W. Griffith (1922)
 http://192.168.1.6:8088/p/live/dilan/dilan/18388.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18389" group-title="Movies: Silent","Orphans of the Storm" (1921) director D. W. Griffith – cinematographer Billy Bitzer (1921)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18389" group-title="Movies: Silent",Orphans of the Storm" (1921) director D. W. Griffith – cinematographer Billy Bitzer (1921)
 http://192.168.1.6:8088/p/live/dilan/dilan/18389.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18693" group-title="Movies: World Classics","Osta Karim Nokaretim" – 1973 – Pars Film Production (2021)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18693" group-title="Movies: World Classics",Osta Karim Nokaretim" – 1973 – Pars Film Production (2021)
 http://192.168.1.6:8088/p/live/dilan/dilan/18693.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18390" group-title="Movies: Silent","Our Hospitality" (1923) starring Buster Keaton and Joe Roberts (1923)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18390" group-title="Movies: Silent",Our Hospitality" (1923) starring Buster Keaton and Joe Roberts (1923)
 http://192.168.1.6:8088/p/live/dilan/dilan/18390.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18227" group-title="Movies: Shorts","Ramona" (1910) director D. W. Griffith – cinematographer Billy Bitzer (1910)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18227" group-title="Movies: Shorts",Ramona" (1910) director D. W. Griffith – cinematographer Billy Bitzer (1910)
 http://192.168.1.6:8088/p/live/dilan/dilan/18227.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18391" group-title="Movies: Silent","Scaramouche" (1923) director Rex Ingram starring Ramon Novarro (1923)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18391" group-title="Movies: Silent",Scaramouche" (1923) director Rex Ingram starring Ramon Novarro (1923)
 http://192.168.1.6:8088/p/live/dilan/dilan/18391.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18392" group-title="Movies: Silent","Sherlock Jr." (1924) starring Buster Keaton (1924)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18392" group-title="Movies: Silent",Sherlock Jr." (1924) starring Buster Keaton (1924)
 http://192.168.1.6:8088/p/live/dilan/dilan/18392.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18393" group-title="Movies: Silent","Tess of the Storm Country" (1922) director John S. Robertson with Mary Pickford (1922)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18393" group-title="Movies: Silent",Tess of the Storm Country" (1922) director John S. Robertson with Mary Pickford (1922)
 http://192.168.1.6:8088/p/live/dilan/dilan/18393.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18228" group-title="Movies: Shorts","The Awakening" (1909) director D. W. Griffith starring Arthur V. Johnson (1909)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18228" group-title="Movies: Shorts",The Awakening" (1909) director D. W. Griffith starring Arthur V. Johnson (1909)
 http://192.168.1.6:8088/p/live/dilan/dilan/18228.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18394" group-title="Movies: Silent","The Beloved Rogue" (1927) starring John Barrymore and Marceline Day (1927)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18394" group-title="Movies: Silent",The Beloved Rogue" (1927) starring John Barrymore and Marceline Day (1927)
 http://192.168.1.6:8088/p/live/dilan/dilan/18394.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18395" group-title="Movies: Silent","The Flapper" (1920) starring Olive Thomas (1920)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18395" group-title="Movies: Silent",The Flapper" (1920) starring Olive Thomas (1920)
 http://192.168.1.6:8088/p/live/dilan/dilan/18395.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18396" group-title="Movies: Silent","The General" (1926) starring Buster Keaton (1926)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18396" group-title="Movies: Silent",The General" (1926) starring Buster Keaton (1926)
 http://192.168.1.6:8088/p/live/dilan/dilan/18396.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18397" group-title="Movies: Silent","The Hunchback of Notre Dame" (1923) starring Lon Chaney and Patsy Ruth Miller (1923)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18397" group-title="Movies: Silent",The Hunchback of Notre Dame" (1923) starring Lon Chaney and Patsy Ruth Miller (1923)
 http://192.168.1.6:8088/p/live/dilan/dilan/18397.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18398" group-title="Movies: Silent","The Mark of Zorro" (1920) starring Douglas Fairbanks (1920)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18398" group-title="Movies: Silent",The Mark of Zorro" (1920) starring Douglas Fairbanks (1920)
 http://192.168.1.6:8088/p/live/dilan/dilan/18398.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18229" group-title="Movies: Shorts","The Musketeers Of Pig Alley" (1912) director D. W. Griffith – cinematographer Billy Bitzer (1912)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18229" group-title="Movies: Shorts",The Musketeers Of Pig Alley" (1912) director D. W. Griffith – cinematographer Billy Bitzer (1912)
 http://192.168.1.6:8088/p/live/dilan/dilan/18229.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18399" group-title="Movies: Silent","The Navigator" (1924) starring Buster Keaton (1924)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18399" group-title="Movies: Silent",The Navigator" (1924) starring Buster Keaton (1924)
 http://192.168.1.6:8088/p/live/dilan/dilan/18399.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18400" group-title="Movies: Silent","The Outlaw and His Wife" (1918) starring Victor Sjöström (Seastrom) (1918)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18400" group-title="Movies: Silent",The Outlaw and His Wife" (1918) starring Victor Sjöström (Seastrom) (1918)
 http://192.168.1.6:8088/p/live/dilan/dilan/18400.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18401" group-title="Movies: Silent","The Penalty" (1920) starring Lon Chaney (1920)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18401" group-title="Movies: Silent",The Penalty" (1920) starring Lon Chaney (1920)
 http://192.168.1.6:8088/p/live/dilan/dilan/18401.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18402" group-title="Movies: Silent","The Phantom Carriage" (1921) director Victor Sjöström (Seastrom) (1921)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18402" group-title="Movies: Silent",The Phantom Carriage" (1921) director Victor Sjöström (Seastrom) (1921)
 http://192.168.1.6:8088/p/live/dilan/dilan/18402.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18403" group-title="Movies: Silent","The Phantom of the Opera" (1925) starring Lon Chaney (1925)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18403" group-title="Movies: Silent",The Phantom of the Opera" (1925) starring Lon Chaney (1925)
 http://192.168.1.6:8088/p/live/dilan/dilan/18403.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18404" group-title="Movies: Silent","The Primitive Lover" (1922)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18404" group-title="Movies: Silent",The Primitive Lover" (1922)
 http://192.168.1.6:8088/p/live/dilan/dilan/18404.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18405" group-title="Movies: Silent","The Prisoner of Zenda" (1922)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18405" group-title="Movies: Silent",The Prisoner of Zenda" (1922)
 http://192.168.1.6:8088/p/live/dilan/dilan/18405.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18230" group-title="Movies: Shorts","The Rocky Road" (1910) director D. W. Griffith (1910)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18230" group-title="Movies: Shorts",The Rocky Road" (1910) director D. W. Griffith (1910)
 http://192.168.1.6:8088/p/live/dilan/dilan/18230.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18406" group-title="Movies: Silent","The Sea Hawk" (1924)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18406" group-title="Movies: Silent",The Sea Hawk" (1924)
 http://192.168.1.6:8088/p/live/dilan/dilan/18406.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18694" group-title="Movies: World Classics","The Thief & The Cop" Pars Film Productions – 1969." دزد و پاسبان" (2021)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18694" group-title="Movies: World Classics",The Thief & The Cop" Pars Film Productions – 1969." دزد و پاسبان" (2021)
 http://192.168.1.6:8088/p/live/dilan/dilan/18694.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18407" group-title="Movies: Silent","The Thief of Bagdad" (1924) starring Douglas Fairbanks (1924)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18407" group-title="Movies: Silent",The Thief of Bagdad" (1924) starring Douglas Fairbanks (1924)
 http://192.168.1.6:8088/p/live/dilan/dilan/18407.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18408" group-title="Movies: Silent","The White Outlaw" (1925) starring Jack Hoxie and Marceline Day (1925)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18408" group-title="Movies: Silent",The White Outlaw" (1925) starring Jack Hoxie and Marceline Day (1925)
 http://192.168.1.6:8088/p/live/dilan/dilan/18408.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18409" group-title="Movies: Silent","The White Rose" (1923) – director D. W. Griffith (1923)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18409" group-title="Movies: Silent",The White Rose" (1923) – director D. W. Griffith (1923)
 http://192.168.1.6:8088/p/live/dilan/dilan/18409.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18410" group-title="Movies: Silent","Three Ages" (1923) starring Buster Keaton and Joe Roberts (1923)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18410" group-title="Movies: Silent",Three Ages" (1923) starring Buster Keaton and Joe Roberts (1923)
 http://192.168.1.6:8088/p/live/dilan/dilan/18410.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18411" group-title="Movies: Silent","True Heart Susie" (1919) director D. W. Griffith starring Lillian Gish and Robert Harron (1919)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18411" group-title="Movies: Silent",True Heart Susie" (1919) director D. W. Griffith starring Lillian Gish and Robert Harron (1919)
 http://192.168.1.6:8088/p/live/dilan/dilan/18411.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18448" group-title="Movies: World Classics","Victory" (1919)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18448" group-title="Movies: World Classics",Victory" (1919)
 http://192.168.1.6:8088/p/live/dilan/dilan/18448.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18412" group-title="Movies: Silent","Way Down East" (1920) director D. W. Griffith – cinematographer Billy Bitzer (1920)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18412" group-title="Movies: Silent",Way Down East" (1920) director D. W. Griffith – cinematographer Billy Bitzer (1920)
 http://192.168.1.6:8088/p/live/dilan/dilan/18412.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18449" group-title="Movies: World Classics",'49-'17 (1917)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18449" group-title="Movies: World Classics",49-'17 (1917)
 http://192.168.1.6:8088/p/live/dilan/dilan/18449.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/18231" group-title="Movies: Shorts",0547 Fashions Favorite 20 30 59 03 3mb (1940)
 http://192.168.1.6:8088/p/live/dilan/dilan/18231.ts
@@ -4257,7 +4257,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/3600.ts
 http://192.168.1.6:8088/p/live/dilan/dilan/3572.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/3673" group-title="AFRICA",AF:Kalsan.TV.somail
 http://192.168.1.6:8088/p/live/dilan/dilan/3673.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/3642" group-title="AFRICA",AF:KC2.Rwanda 
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/3642" group-title="AFRICA",AF:KC2.Rwanda
 http://192.168.1.6:8088/p/live/dilan/dilan/3642.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/3543" group-title="AFRICA",AF:LA3.CI
 http://192.168.1.6:8088/p/live/dilan/dilan/3543.ts
@@ -8759,7 +8759,7 @@ http://192.168.1.6:8088/live/dilan/dilan/14885.ts
 http://192.168.1.6:8088/live/dilan/dilan/14886.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/17452" group-title="Italy",Euro TV
 http://192.168.1.6:8088/live/dilan/dilan/17452.ts
-#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/14887" group-title="PUBLIC NEWS",Euro TV (Greece) (480p)
+#EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/14887" group-title="Greece",Euro TV (Greece) (480p)
 http://192.168.1.6:8088/live/dilan/dilan/14887.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/14889" group-title="PUBLIC NEWS",Euronews English (720p)
 http://192.168.1.6:8088/live/dilan/dilan/14889.ts
