@@ -720,7 +720,8 @@ function openServerModal() { openModal("Nouveau serveur", serverForm(), async ()
   const body = { name: $("#srv-name").value.trim(), url: $("#srv-url").value.trim(), role: $("#srv-role").value, enabled: $("#srv-enabled").checked };
   if (!body.url) return toast("URL requise", "bad");
   const d = await api("/api/servers", { method: "POST", body: JSON.stringify(body) });
-  if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Serveur ajouté", "ok"); closeModal(); loadServers();
+  if (!d.ok) return toast(d.error || "Erreur", "bad"); toast("Serveur ajouté — synchronisation du catalogue…", "ok"); closeModal(); loadServers();
+  if (d.id) aggSyncOne(d.id);
 }, "Créer"); }
 function editServer(s) { openModal("Éditer le serveur", serverForm(s), async () => {
   const role = $("#srv-role").value;
