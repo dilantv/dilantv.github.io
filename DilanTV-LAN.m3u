@@ -592,7 +592,7 @@ http://192.168.1.6:8088/p/live/dilan/dilan/78.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/94" group-title="SPORTS FR",FR:Canal+Pre.league.HD
 http://192.168.1.6:8088/p/live/dilan/dilan/94.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/90" group-title="SPORTS FR",FR:CANAL+SD
-http://192.168.1.6:8088/p/live/dilan/dilan/90.ts
+http://192.168.1.6:8088/live/dilan/dilan/90.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/89" group-title="SPORTS FR",FR:Canal+Sport.4K
 http://192.168.1.6:8088/p/live/dilan/dilan/89.ts
 #EXTINF:-1 tvg-logo="http://192.168.1.6:8088/logo/l/87" group-title="SPORTS FR",FR:Canal+Sport.HD
