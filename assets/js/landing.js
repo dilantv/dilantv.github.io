@@ -95,7 +95,7 @@
   function initPanelData() {
     fetchJSON("codes.json").then(function (d) {
       var c = $("#tvCode"), a = $("#tvCodeApk");
-      if (c && d.short) c.textContent = String(d.short).replace(/^https?:\/\//, "");
+      if (c) c.textContent = d.tv_code ? String(d.tv_code) : (d.short ? String(d.short).replace(/^https?:\/\//, "") : "—");
       if (a && d.short_apk) a.textContent = String(d.short_apk).replace(/^https?:\/\//, "");
     }).catch(function () {});
     fetchJSON("panel.json").then(function (p) {
