@@ -6,12 +6,13 @@
 <title>Dilan TV — Direct • Films • Séries • Sports</title>
 <meta name="description" content="Dilan TV : plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Télécharge l'APK pour Android, Android TV, box et iPhone, ou trouve un revendeur agréé près de toi.">
 <meta name="keywords" content="Dilan TV, IPTV, APK Android, Android TV, films, séries, sport, revendeur agréé">
-<meta name="theme-color" content="#7c4dff">
+<meta name="theme-color" content="#08091b">
 <meta name="color-scheme" content="dark light">
 <link rel="canonical" id="canonical" href="https://dilantv.github.io/">
 <link rel="icon" href="app-icon.png">
 <link rel="apple-touch-icon" href="app-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" as="image" href="logo.png">
 <link rel="stylesheet" href="assets/css/landing.css">
 
 <!-- SEO / social -->
@@ -37,8 +38,7 @@
 <!-- Set theme + language before paint to avoid any flash -->
 <script>
 (function(){try{
-  var t=localStorage.getItem("dilan_theme");
-  if(!t)t=(window.matchMedia&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light";
+  var t=localStorage.getItem("dilan_theme")||"dark";
   document.documentElement.setAttribute("data-theme",t);
   var l=localStorage.getItem("dilan_lang");if(l){document.documentElement.setAttribute("lang",l);document.documentElement.setAttribute("dir",l==="ar"?"rtl":"ltr");}
 }catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
@@ -66,7 +66,7 @@
 <header class="site">
   <div class="wrap nav">
     <a class="logo" href="#home" aria-label="Dilan TV">
-      <img src="app-icon.png" alt="Dilan TV" width="40" height="40">
+      <img src="app-icon.png" alt="Dilan TV" width="38" height="38">
       <b>Dilan TV</b>
     </a>
     <nav class="menu" id="navMenu" aria-label="Principal">
@@ -74,9 +74,9 @@
       <a href="#features" data-goto-tab="movies" data-i18n="nav.movies">Films</a>
       <a href="#features" data-goto-tab="series" data-i18n="nav.series">Séries</a>
       <a href="#features" data-goto-tab="sports" data-i18n="nav.sports">Sports</a>
-      <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
       <a href="#download" data-i18n="nav.download">Télécharger</a>
       <a href="#resellers" data-i18n="nav.resellers">Revendeurs</a>
+      <a href="#guides" data-i18n="guide.title">Guides</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="tools">
@@ -96,32 +96,34 @@
 <!-- ================= HERO ================= -->
 <section id="home">
   <div class="wrap hero">
-    <div>
+    <div class="hero-copy">
       <span class="badge">🍿 <span data-i18n="hero.badge">Application IPTV familiale</span></span>
-      <h1 data-i18n="hero.title">Toute la TV, dans une seule application</h1>
-      <p class="lead" data-i18n="hero.subtitle">Plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Installe l'APK en une minute — aucun compte à créer.</p>
-      <div class="cta">
+      <h1 class="gradient reveal" data-i18n="hero.title">Toute la TV, dans une seule application</h1>
+      <p class="lead reveal" data-i18n="hero.subtitle">Plus de 5 000 chaînes en direct, 9 700 films et 2 800 séries. Installe l'APK en une minute — aucun compte à créer.</p>
+      <div class="hero-actions reveal">
         <a class="btn" href="#download">⬇︎ <span data-i18n="hero.ctaDownload">Télécharger l'application</span></a>
         <a class="btn ghost" href="#resellers">📍 <span data-i18n="hero.ctaReseller">Trouver un revendeur</span></a>
       </div>
-      <div class="stats">
+      <div class="stats reveal">
         <div class="stat"><b>5 000+</b><span data-i18n="hero.statChannels">chaînes en direct</span></div>
         <div class="stat"><b>9 700</b><span data-i18n="hero.statMovies">films</span></div>
         <div class="stat"><b>2 800</b><span data-i18n="hero.statSeries">séries</span></div>
         <div class="stat"><b>0</b><span data-i18n="hero.statNoAccount">sans compte</span></div>
       </div>
     </div>
-    <div class="art">
-      <img src="app-icon.png" alt="Dilan TV — mascotte" width="300" height="300" fetchpriority="high">
+    <div class="hero-art reveal">
+      <div class="halo"></div>
+      <div class="orbit"></div>
+      <img class="hero-logo" src="logo.png" alt="Dilan TV" width="440" height="440" loading="eager">
     </div>
   </div>
 </section>
 
 <!-- ================= FEATURES ================= -->
-<section id="features">
+<section id="features" class="section">
   <div class="wrap">
     <div class="sec-head reveal">
-      <span class="eyebrow">Dilan TV</span>
+      <span class="eyebrow" data-i18n="nav.features">Fonctionnalités</span>
       <h2 data-i18n="feat.title">Tout ce que tu regardes, réuni</h2>
       <p data-i18n="feat.subtitle">Direct, films, séries et sports sur téléphone, tablette, box et TV Android.</p>
     </div>
@@ -131,31 +133,31 @@
       <button type="button" role="tab" data-tab="series" data-i18n="feat.tabSeries">Séries</button>
       <button type="button" role="tab" data-tab="sports" data-i18n="feat.tabSports">Sports</button>
     </div>
-    <div class="panel reveal" role="tabpanel" data-panel="live">
-      <h3 data-i18n="feat.tabLive">Direct</h3>
-      <p data-i18n="feat.liveText">Plus de 5 000 chaînes arabes, françaises et internationales.</p>
-    </div>
-    <div class="panel reveal" role="tabpanel" data-panel="movies" hidden>
-      <h3 data-i18n="feat.tabMovies">Films</h3>
-      <p data-i18n="feat.moviesText">9 700 films en VF, VOSTFR et VO.</p>
-    </div>
-    <div class="panel reveal" role="tabpanel" data-panel="series" hidden>
-      <h3 data-i18n="feat.tabSeries">Séries</h3>
-      <p data-i18n="feat.seriesText">2 800 séries complètes.</p>
-    </div>
-    <div class="panel reveal" role="tabpanel" data-panel="sports" hidden>
-      <h3 data-i18n="feat.tabSports">Sports</h3>
-      <p data-i18n="feat.sportsText">Scores en direct, calendrier et analyses.</p>
-    </div>
-    <div class="more reveal" style="margin-top:18px">
-      <b data-i18n="feat.more">Et aussi</b><br>
-      <span data-i18n="feat.moreList">Recherche instantanée • Thème clair / sombre • Télécommande • Reprise d'épisode</span>
+    <div class="panels reveal">
+      <div class="panel glass" data-panel="live">
+        <h3 data-i18n="feat.tabLive">Direct</h3>
+        <p data-i18n="feat.liveText">Plus de 5 000 chaînes arabes, françaises et internationales.</p>
+      </div>
+      <div class="panel glass" data-panel="movies" hidden>
+        <h3 data-i18n="feat.tabMovies">Films</h3>
+        <p data-i18n="feat.moviesText">9 700 films en VF, VOSTFR et VO.</p>
+      </div>
+      <div class="panel glass" data-panel="series" hidden>
+        <h3 data-i18n="feat.tabSeries">Séries</h3>
+        <p data-i18n="feat.seriesText">2 800 séries complètes.</p>
+      </div>
+      <div class="panel glass" data-panel="sports" hidden>
+        <h3 data-i18n="feat.tabSports">Sports</h3>
+        <p data-i18n="feat.sportsText">Scores en direct, calendrier et analyses.</p>
+      </div>
+      <p class="more glass"><b data-i18n="feat.more">Et aussi</b><br>
+        <span data-i18n="feat.moreList">Recherche instantanée • Thème clair / sombre • Télécommande • Reprise d'épisode</span></p>
     </div>
   </div>
 </section>
 
 <!-- ================= DOWNLOAD ================= -->
-<section id="download">
+<section id="download" class="section">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="nav.download">Télécharger</span>
@@ -167,7 +169,7 @@
 </section>
 
 <!-- ================= RESELLERS ================= -->
-<section id="resellers">
+<section id="resellers" class="section">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="nav.resellers">Revendeurs</span>
@@ -176,7 +178,7 @@
     </div>
     <div class="res-tools reveal">
       <input type="search" data-res-search autocomplete="off"
-             data-i18n-attr="placeholder:res.search,aria-label:res.search">
+             data-i18n-attr="placeholder:res.search,aria-label:res.search" placeholder="Rechercher un revendeur, une ville…">
       <label class="res-toggle">
         <input type="checkbox" data-res-available>
         <span data-i18n="res.availableOnly">Disponibles</span>
@@ -185,14 +187,14 @@
     <p class="res-status" data-res-status role="status" aria-live="polite"></p>
     <div class="res-grid" data-res-grid></div>
     <div class="res-maplnk">
-      <button class="btn ghost" type="button" data-res-mapall hidden data-i18n="res.mapAll">Voir tous les revendeurs sur la carte</button>
+      <button class="btn ghost sm" type="button" data-res-mapall hidden data-i18n="res.mapAll">Voir tous les revendeurs sur la carte</button>
     </div>
     <div class="res-map" data-res-map hidden></div>
   </div>
 </section>
 
 <!-- ================= GUIDES ================= -->
-<section id="guides">
+<section id="guides" class="section">
   <div class="wrap">
     <div class="sec-head reveal">
       <span class="eyebrow" data-i18n="guide.title">Guides</span>
@@ -234,16 +236,12 @@
   </div>
 </section>
 
-<!-- ================= CONTACT ================= -->
-<section id="contact">
-  <div class="wrap">
-    <div class="contact-box glass reveal">
-      <h2 data-i18n="contact.title">Besoin d'aide ?</h2>
-      <p style="color:var(--muted);margin:0" data-i18n="contact.subtitle">Une question sur l'installation ou l'abonnement ?</p>
-      <div class="contact-links" id="contactLinks">
-        <a class="btn" href="#resellers">📍 <span data-i18n="contact.resellersCta">Trouver un revendeur près de toi</span></a>
-      </div>
-    </div>
+<!-- ================= CONTACT / CTA ================= -->
+<section id="contact" class="wrap cta reveal">
+  <h2><span data-i18n="contact.title">Besoin d'aide ?</span></h2>
+  <p data-i18n="contact.subtitle">Une question sur l'installation ou l'abonnement ?</p>
+  <div class="contact-links" id="contactLinks">
+    <a class="btn" href="#resellers">📍 <span data-i18n="contact.resellersCta">Trouver un revendeur près de toi</span></a>
   </div>
 </section>
 </main>
@@ -251,21 +249,17 @@
 <!-- ================= FOOTER ================= -->
 <footer class="site">
   <div class="wrap">
-    <div class="cols">
+    <div class="foot-grid">
       <div>
-        <div class="brandline">
-          <img src="logo.png" alt="Dilan TV" width="36" height="36">
-          <b>Dilan TV</b>
-        </div>
+        <div class="brand-lead"><img src="app-icon.png" alt="Dilan TV" width="34" height="34"><span>Dilan TV</span></div>
         <p data-i18n="foot.desc">Dilan TV — application IPTV familiale.</p>
       </div>
       <div>
         <h4 data-i18n="foot.download">Télécharger</h4>
         <ul>
           <li><a href="#download" data-i18n="nav.download">Télécharger</a></li>
-          <li><a href="DilanTV.apk" download>APK Android</a></li>
+          <li><a href="DilanTV.apk" data-i18n="nav.downloadBtn">APK Android</a></li>
           <li><a href="ios.html" data-i18n="foot.installIos">Application web (iOS)</a></li>
-          <li><a href="DilanTV.m3u" download>Playlist M3U</a></li>
         </ul>
       </div>
       <div>
@@ -282,7 +276,7 @@
         <ul id="socialList"></ul>
       </div>
     </div>
-    <div class="bottom">
+    <div class="foot-bottom">
       <span id="rights"></span>
       <span>
         <a href="admin/" data-i18n="nav.contact">Admin</a> ·
@@ -293,12 +287,11 @@
   </div>
 </footer>
 
-<!-- ================= iOS SHEET ================= -->
+<!-- iOS install sheet -->
 <div id="iosSheet" class="sheet" aria-hidden="true">
   <div class="sheet-box" id="iosBox" role="dialog" aria-modal="true" aria-labelledby="iosTitleEl">
-    <div style="display:flex">
-      <button type="button" class="sheet-x" id="iosClose" data-i18n-attr="aria-label:common.close">✕</button>
-    </div>
+    <h3 id="iosTitleEl" style="margin-bottom:10px">Installer Dilan TV</h3>
+    <button type="button" class="sheet-x" id="iosClose" data-i18n-attr="aria-label:common.close">✕</button>
     <div id="iosBody"></div>
   </div>
 </div>
