@@ -958,13 +958,21 @@ async function loadProfile() {
     <div class="kv"><span>Nom</span><b>${esc(u.name || "—")}</b></div>
     <div class="kv"><span>Créé le</span><b>${fmt(u.created_at)}</b></div>`;
   $("#pf-name").value = u.name || "";
+  if ($("#pf-phone")) $("#pf-phone").value = u.phone || "";
+  if ($("#pf-location")) $("#pf-location").value = u.location || "";
+  if ($("#pf-whatsapp")) $("#pf-whatsapp").value = u.whatsapp || "";
   $("#pf-session").innerHTML =
     `<div class="kv"><span>Session</span><b>${ACCESS ? "active" : "—"}</b></div>
      <div class="kv"><span>API</span><b>${esc(API)}</b></div>
      <div class="kv"><span>Jeton</span><b>${ACCESS ? "présent (local)" : "—"}</b></div>`;
 }
 async function saveProfileName() {
-  const d = await api("/api/profile", { method: "POST", body: JSON.stringify({ name: $("#pf-name").value.trim() }) });
+  const body = { name: $("#pf-name").value.trim() };
+  if ($("#pf-phone")) body.phone = $("#pf-phone").value.trim();
+  if ($("#pf-location")) body.location = $("#pf-location").value.trim();
+  if ($("#pf-whatsapp")) body.whatsapp = $("#pf-whatsapp").value.trim();
+  const d = await api("/api/profile", { method: "POST", body: JSON.stringify(body) });
+  if (d.ok && ME) { ME.name = d.name; ME.phone = d.phone; ME.location = d.location; ME.whatsapp = d.whatsapp; }
   toast(d.ok ? "Nom enregistré" : (d.error || "Échec"), d.ok ? "ok" : "bad");
   if (d.ok && ME) { ME.name = d.name; }
   loadProfile();
@@ -1054,8 +1062,8 @@ async function loadResellers() {
   const sum = $("#rs-dash");
   if (sum) sum.innerHTML = kpi("Resellers", (d.resellers || []).length) + kpi("Crédit en circulation", (t.credit || 0) + " DZD") +
     kpi("Total vendu (public)", (t.public || 0) + " DZD", null, true) + kpi("Total encaissé (gros)", (t.wholesale || 0) + " DZD") + kpi("Ventes", t.sales || 0);
-  el.innerHTML = (d.resellers || []).length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Crédit</th><th>Ventes</th><th>Vendu (public)</th><th>Encaissé (gros)</th><th></th></tr></thead><tbody>` +
-    d.resellers.map(r => `<tr><td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(r.name)}</td><td><b>${r.credit} DZD</b></td><td>${r.sales}</td><td>${r.public_total} DZD</td><td>${r.wholesale_total} DZD</td>
+  el.innerHTML = (d.resellers || []).length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Téléphone</th><th>Localisation</th><th>Crédit</th><th>Ventes</th><th>Vendu (public)</th><th>Encaissé (gros)</th><th></th></tr></thead><tbody>` +
+    d.resellers.map(r => `<tr><td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(r.name)}</td><td class="small">${esc(r.phone || "—")}</td><td class="small">${esc(r.location || "—")}</td><td><b>${r.credit} DZD</b></td><td>${r.sales}</td><td>${r.public_total} DZD</td><td>${r.wholesale_total} DZD</td>
       <td class="r nowrap"><button class="btn sm primary" onclick="creditReseller(${r.id})">＋ Crédit</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
   loadContacts();
 }
@@ -1135,14 +1143,20 @@ function renderResellerIdentity(d) {
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · RESELLER</b><span class="badge ok">${esc(me.role || "reseller")}</span></div>
       <div style="margin-top:10px;font-size:15px"><b>${esc(me.name || me.email || "")}</b></div>
       <div style="font-size:11px;opacity:.85">${esc(me.email || "")} · ID #${esc(me.id || "")}</div>
+      <div style="font-size:11px;opacity:.9;margin-top:6px">${me.phone ? "📞 " + esc(me.phone) : ""} ${me.location ? " · 📍 " + esc(me.location) : ""} ${me.whatsapp ? " · 💬 " + esc(me.whatsapp) : ""}</div>
       <div style="display:flex;gap:18px;margin-top:12px;font-size:12px">
         <div><div style="opacity:.75">Crédit</div><b>${s.credit || 0} DZD</b></div>
         <div><div style="opacity:.75">Ventes</div><b>${s.sales_count || 0}</b></div>
         <div><div style="opacity:.75">Marge</div><b>${s.margin_total || 0} DZD</b></div>
       </div>
     </div>
-    <div class="row" style="margin-top:10px"><button class="btn sm" onclick="copyTxt('${esc(me.email || "")}')">⧉ Email</button>
-      <button class="btn sm" onclick="copyTxt('${esc(me.id || "")}')">⧉ ID reseller</button></div>`;
+    <div class="row" style="margin-top:10px">
+      <button class="btn sm" onclick="copyTxt('${esc(me.email || "")}')">⧉ Email</button>
+      <button class="btn sm" onclick="copyTxt('${esc(me.phone || "")}')">⧉ Téléphone</button>
+      <button class="btn sm" onclick="copyTxt('${esc(me.whatsapp || "")}')">⧉ WhatsApp</button>
+      ${me.whatsapp ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${String(me.whatsapp).replace(/[^0-9]/g, "")}">💬 Ouvrir WhatsApp</a>` : ""}
+      ${me.location ? `<a class="btn sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(me.location)}">📍 Localisation</a>` : ""}
+    </div>`;
 }
 function renderContacts(c) {
   const el = $("#rsv-contacts"); if (!el) return;
