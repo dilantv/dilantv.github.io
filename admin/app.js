@@ -1090,7 +1090,19 @@ let RSV_PRICE = null;
 async function loadResellerSpace() {
   const d = await api("/api/reseller/pricing");
   RSV_PRICE = d.ok ? d.pricing : null;
-  loadResellerDashboard(); loadResellerClients();
+  loadResellerDashboard(); loadResellerClients(); loadResellerApp();
+}
+async function loadResellerApp() {
+  const el = $("#rsv-app"); if (!el) return; el.innerHTML = skel(2);
+  const d = await api("/api/reseller/app");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const a = d.app || {};
+  el.innerHTML = `<div class="list-row"><span>Version</span><b>${esc(a.version || "")} (code ${a.code || 0})</b></div>
+    <div class="list-row"><span>APK</span><a class="btn sm primary" href="${esc(a.apk || "")}" target="_blank" rel="noopener">⬇ Télécharger / Partager</a></div>
+    <div class="list-row"><span>SHA1</span><code class="small">${esc(a.sha1 || "")}</code><button class="btn sm" onclick="copyTxt('${esc(a.apk || "")}')">⧉ lien</button></div>
+    <div class="small muted" style="margin-top:8px">Standard : ${esc((a.standard_features || []).join(" · "))}</div>
+    <div class="small muted">Pack Pro : ${esc((a.pro_features || []).join(" · "))}</div>
+    <p class="hint" style="margin-top:6px">Donne le lien APK + le code d'activation au client. L'app inclut chaînes, films, séries, sport et (en Pro) Watch Together + Live Creator TikTok.</p>`;
 }
 let RSV_DASH = null;
 async function loadResellerDashboard() {
@@ -1164,6 +1176,16 @@ function rsvCard(d) {
       <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · Utilisateur ${esc(a.username || "")} · Mot de passe ${esc(a.password || "")}</div>
     </div>
     ${row("URL Xtream", a.url || "")}${row("Utilisateur", a.username || "")}${row("Mot de passe", a.password || "")}${row("Playlist M3U", a.m3u || "")}${row("Prix public", (pr.public || "") + " " + (pr.currency || ""))}${row("Prix de gros", (pr.wholesale || "") + " " + (pr.currency || ""))}`;
+  if (d.kind === "android" && d.app) {
+    const app = d.app;
+    const el2 = document.createElement("div");
+    el2.style.marginTop = "12px";
+    el2.innerHTML = `<div class="card" style="margin:0"><h3 style="margin:0 0 6px">App Android — ${esc(app.version || "")}</h3>
+      <a class="btn primary" href="${esc(app.apk || "")}" target="_blank" rel="noopener">⬇ Télécharger l'APK DilanTV</a>
+      <div style="margin-top:8px">${(app.steps || []).map(s => `<div class="small" style="padding:3px 0">${esc(s)}</div>`).join("")}</div>
+      <div class="small muted" style="margin-top:6px">SHA1 : <code>${esc(app.sha1 || "")}</code></div></div>`;
+    el.appendChild(el2);
+  }
 }
 function copyTxt(t) { const done = () => toast("Copié", "ok"); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(() => {}); else toast(t); }
 async function loadResellerClients() {
