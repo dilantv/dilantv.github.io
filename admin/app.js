@@ -87,8 +87,8 @@ async function api(path, opts = {}) {
 }
 
 /* ---------- auth ---------- */
-function showLogin() { $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
-function showApp() { $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden"); }
+function showLogin() { document.body.classList.add("is-login"); $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
+function showApp() { document.body.classList.remove("is-login"); $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden"); }
 async function boot() {
   try {
     const me = await api("/api/auth/me");
@@ -97,7 +97,7 @@ async function boot() {
     applyRole();
     ccInit();
     showApp(); nav(tabFromLocation(), false);
-    ccLoadNotifs();
+    if (ME && (ME.role === "admin" || ME.role === "owner")) ccLoadNotifs();
   } catch { logout(); }
 }
 async function login() {
@@ -149,7 +149,7 @@ function ccCrumbs(name) {
   var group = "";
   if (link) { var p = link.previousElementSibling; while (p && !p.classList.contains("side-group")) p = p.previousElementSibling; if (p) group = p.textContent.trim(); }
   var lbl = link ? ((link.querySelector(".lbl") || link).textContent || name).trim() : name;
-  el.innerHTML = '<span>Control Center</span><span class="sep">/</span>' + (group ? ('<span>' + esc(group) + '</span><span class="sep">/</span>') : '') + '<b>' + esc(lbl) + '</b>';
+  el.innerHTML = '<span>' + esc(t("brand.center")) + '</span><span class="sep">/</span>' + (group ? ('<span>' + esc(group) + '</span><span class="sep">/</span>') : '') + '<b>' + esc(lbl) + '</b>';
 }
 function ccInitSearch() {
   var i = document.getElementById("globalSearch"); if (!i) return;
@@ -166,65 +166,195 @@ function ccInitSearch() {
     if (first && first.dataset.tab) { nav(first.dataset.tab); i.value = ""; }
   });
 }
-function ccRenderNotifs(d) {
-  var list = document.getElementById("notifList"), cnt = document.getElementById("notifCount");
-  var alerts = (d && d.alerts) || [];
-  if (cnt) { cnt.hidden = !alerts.length; cnt.textContent = alerts.length; }
-  if (list) list.innerHTML = alerts.length
-    ? alerts.map(function (a) { return '<div class="notif-item ' + esc(a.level || '') + '"><div class="t">' + esc(a.title || a.kind || '') + '</div><div class="d">' + esc(a.detail || '') + '</div></div>'; }).join("")
-    : '<div class="notif-empty">Aucune alerte — tout est nominal.</div>';
+let CC_NOTIF_DATA = null, CC_NOTIF_ERR = "";
+function ccNotifTitle(a) {
+  var map = { server: "notif.server", activation: "notif.activation", channel: "notif.channel" };
+  return (a && a.kind && map[a.kind]) ? t(map[a.kind]) : ((a && (a.title || a.kind)) || "");
 }
-async function ccLoadNotifs() { if (!ME) return; try { var d = await api("/api/notifications"); ccRenderNotifs(d && d.ok ? d : {}); } catch (e) {} }
+function ccNotifMeta(a) {
+  var kind = (a && a.kind) || "";
+  var map = {
+    server: { tab: "servers", icon: "🖥️" },
+    activation: { tab: "activation", icon: "🎟️" },
+    channel: { tab: "channels", icon: "📺" }
+  };
+  return map[kind] || { tab: "", icon: a && a.level === "bad" ? "⛔" : (a && a.level === "warn" ? "⚠️" : "ℹ️") };
+}
+function ccNotifGo(tab) {
+  var p = document.getElementById("notifPanel"), b = document.getElementById("notifBtn");
+  if (p) p.classList.add("hidden");
+  if (b) b.setAttribute("aria-expanded", "false");
+  if (tab) { try { nav(tab); } catch (e) {} }
+}
+function ccRenderNotifs(d, err) {
+  CC_NOTIF_DATA = d || null; CC_NOTIF_ERR = err || "";
+  var list = document.getElementById("notifList"), cnt = document.getElementById("notifCount");
+  var headCnt = document.getElementById("notifHeadCount"), foot = document.getElementById("notifFoot");
+  var alerts = (d && d.alerts) || [];
+  if (cnt) { cnt.hidden = !alerts.length || !!err; cnt.textContent = alerts.length; }
+  if (headCnt) { headCnt.hidden = !alerts.length || !!err; headCnt.textContent = alerts.length; }
+  if (foot) {
+    foot.hidden = !alerts.length || !!err;
+    if (alerts.length && !err) foot.textContent = t("notif.foot", { n: alerts.length });
+  }
+  if (!list) return;
+  if (err) { list.innerHTML = '<div class="notif-empty notif-error">' + esc(err) + '</div>'; return; }
+  list.innerHTML = alerts.length
+    ? alerts.map(function (a) {
+        var meta = ccNotifMeta(a);
+        var inner = '<span class="notif-ic">' + meta.icon + '</span><span class="notif-txt"><span class="t">' + esc(ccNotifTitle(a)) + '</span><span class="d">' + esc(a.detail || '') + '</span></span>';
+        if (meta.tab) return '<button type="button" role="menuitem" class="notif-item ' + esc(a.level || '') + '" onclick="ccNotifGo(\'' + meta.tab + '\')">' + inner + '<span class="notif-arrow">›</span></button>';
+        return '<div role="listitem" class="notif-item ' + esc(a.level || '') + '">' + inner + '</div>';
+      }).join("")
+    : '<div class="notif-empty">' + esc(t("notif.empty")) + '</div>';
+}
+async function ccLoadNotifs() {
+  if (!ME || (ME.role !== "admin" && ME.role !== "owner")) return;
+  var list = document.getElementById("notifList");
+  if (list) list.innerHTML = '<div class="notif-empty"><span class="spinner"></span> ' + esc(t("notif.loading")) + '</div>';
+  try {
+    var d = await api("/api/notifications");
+    if (!d || !d.ok) { ccRenderNotifs({}, d && d.error ? (t("notif.error") + " (" + d.error + ")") : t("notif.error")); return; }
+    ccRenderNotifs(d, "");
+  } catch (e) { ccRenderNotifs({}, t("notif.error")); }
+}
 function ccInitNotifs() {
   var b = document.getElementById("notifBtn"), p = document.getElementById("notifPanel"), r = document.getElementById("notifRefresh");
   if (!b || !p) return;
-  b.addEventListener("click", function (e) {
-    e.stopPropagation();
-    var hidden = p.classList.toggle("hidden");
-    b.setAttribute("aria-expanded", String(!hidden));
-    if (!hidden) ccLoadNotifs();
-  });
+  function setOpen(open) {
+    p.classList.toggle("hidden", !open);
+    b.setAttribute("aria-expanded", String(open));
+    if (open) ccLoadNotifs();
+  }
+  b.addEventListener("click", function (e) { e.stopPropagation(); setOpen(p.classList.contains("hidden")); });
   if (r) r.addEventListener("click", function (e) { e.stopPropagation(); ccLoadNotifs(); });
-  document.addEventListener("click", function (e) { if (!p.classList.contains("hidden") && !p.contains(e.target) && e.target !== b) p.classList.add("hidden"); });
+  document.addEventListener("click", function (e) { if (!p.classList.contains("hidden") && !p.contains(e.target) && !b.contains(e.target)) setOpen(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && !p.classList.contains("hidden")) { setOpen(false); b.focus(); } });
+  p.addEventListener("click", function (e) { e.stopPropagation(); });
 }
 
-/* ---------- Phase 9 — i18n shell + RTL ---------- */
+/* ---------- Phase 9 — i18n admin + reseller, RTL ---------- */
 const CC_LANG = {
-  fr: { groups: ["Vue d'ensemble","Contenu","Sources & serveurs","Exploitation","Communauté","Business","Intelligence","Communication","Système"],
-        tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" } },
-  en: { groups: ["Overview","Content","Sources & servers","Operations","Community","Business","Intelligence","Communication","System"],
-        tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" } },
-  ar: { groups: ["نظرة عامة","المحتوى","المصادر والخوادم","العمليات","المجتمع","الأعمال","الذكاء الاصطناعي","التواصل","النظام"],
-        tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" } }
+  fr: {
+    groups: ["Vue d'ensemble","Contenu","Sources & serveurs","Exploitation","Communauté","Business","Intelligence","Communication","Système"],
+    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
+    ui: {
+      "brand.center":"Control Center","brand.tag":"Control Center",
+      "top.search":"Rechercher un module…","top.notif":"Notifications","top.lang":"Langue / direction","top.theme":"Thème clair / sombre","top.logout":"Déconnexion","top.menu":"Menu","top.collapse":"Réduire / déplier le menu",
+      "login.tag":"Admin","login.title":"Connexion administrateur","login.sub":"Gestion IPTV · contenu · serveurs · abonnements","login.email":"Email","login.password":"Mot de passe","login.submit":"Se connecter",
+      "notif.title":"Alertes système","notif.refresh":"Actualiser","notif.loading":"Chargement des alertes…","notif.empty":"Aucune alerte — tout est nominal.","notif.error":"Alertes indisponibles","notif.server":"Serveur hors ligne","notif.activation":"Abonnement bientôt expiré","notif.channel":"Chaînes sans flux","notif.foot":"{n} alerte(s) active(s) · actualisé automatiquement",
+      "dash.title":"Tableau de bord","dash.sub":"Vue exécutive · métriques réelles issues de la base et des journaux.","dash.d7":"7 jours","dash.d14":"14 jours","dash.refresh":"Actualiser","dash.activity":"Activité sur 14 jours","dash.activityHint":"Actions admin, tests de flux et événements sécurité.","dash.legendAdmin":"Admin","dash.legendTests":"Tests","dash.legendSec":"Sécurité","dash.alerts":"Alertes","dash.alertsHint":"Dérivées de l'état réel du système.","dash.health":"Santé des serveurs","dash.healthHint":"Dernier état connu par serveur.","dash.quick":"Actions rapides","dash.quickHint":"Accès direct aux opérations courantes.","dash.recent":"Activité récente","dash.recentHint":"Dernières actions administrateur journalisées.","dash.agents":"Agents IA","dash.agentsHint":"État réel des agents et approbations en attente.",
+      "dash.kpiUsers":"Utilisateurs","dash.appareils":"{n} appareils","dash.kpiChannels":"Chaînes actives","dash.total":"{n} au total","dash.kpiVod":"Contenu VOD","dash.films":"{n} films","dash.seriesEps":"{s} séries · {e} épisodes","dash.kpiServers":"Serveurs opérationnels","dash.offline":"{n} hors ligne","dash.kpiSubs":"Abonnements actifs","dash.expiring":"{n} bientôt expirés","dash.kpiTests":"Tests 24h","dash.sources":"{a}/{b} sources actives","dash.kpiSec":"Sécurité 24h","dash.events":"événements journalisés","dash.kpiAgents":"Agents IA actifs","dash.pending":"{n} approbation(s) en attente",
+      "dash.emptyChart":"Aucune série d'activité disponible.","dash.noAlerts":"Aucune alerte","dash.nominal":"Tout est nominal.","dash.noActions":"Aucune action journalisée","dash.noAgents":"Aucun agent configuré","dash.noAgentsHint":"Données réelles uniquement.","dash.pendingAlert":"{n} approbation(s) en attente","dash.actionRequired":"Action requise avant exécution.","dash.view":"Voir","dash.foot":"Sur {d} jours : {l} action(s) admin · {t} test(s) de flux · {s} événement(s) sécurité.","dash.serverUnavailable":"Santé des serveurs indisponible","dash.noServer":"Aucun serveur",
+      "quick.users":"Utilisateurs","quick.usersSub":"Comptes & rôles","quick.channels":"Chaînes","quick.channelsSub":"Live & sources","quick.servers":"Serveurs","quick.serversSub":"Santé & capacité","quick.security":"Sécurité","quick.securitySub":"Sessions & audit","quick.monitoring":"Monitoring","quick.monitoringSub":"Tests & latence","quick.ai":"IA & Opik","quick.aiSub":"Agents & observabilité",
+      "res.title":"Espace revendeur","res.sub":"Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.","res.refresh":"Actualiser","res.myCard":"Ma carte reseller","res.myDash":"Mon tableau de bord","res.contact":"Contact support (recharge de crédit)","res.app":"App Android (pour tes clients)","res.newAccess":"Nouvel accès client","res.d30":"1 mois","res.d90":"3 mois","res.d180":"6 mois","res.d365":"12 mois","res.dcustom":"Jours…","res.days":"jours","res.calc":"Calculer le prix","res.generate":"Générer l'accès + carte","res.clientCard":"Carte client","res.myClients":"Mes clients",
+      "res.creditLeft":"Crédit restant","res.creditForAccess":"pour acheter des accès","res.sales":"Ventes","res.totalBought":"Total acheté (gros)","res.margin":"Marge cumulée","res.creditOk":"Tu peux générer des accès.","res.creditNone":"Crédit épuisé.","res.credit":"Crédit","res.marginLabel":"Marge","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Télécharger / Partager","res.standardFeatures":"Standard","res.proFeatures":"Pack Pro","res.appHint":"Donne le lien APK + le code d'activation au client. L'app inclut chaînes, films, séries, sport et (en Pro) Watch Together + Live Creator TikTok.","res.noCard":"Aucune carte pour l'instant. Choisis la durée, clique « Calculer le prix » puis « Générer l'accès + carte ». La dernière carte générée reste affichée ici.","res.noContact":"Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.","res.email":"Email","res.phone":"Téléphone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Localisation","res.openWhatsapp":"Ouvrir WhatsApp","res.calcServer":"Calcul serveur…","res.publicPrice":"Prix public (grille)","res.wholesalePrice":"Prix de gros (ton achat)","res.yourMargin":"Ta marge","res.quoteNote":"Prix serveur exact — identique à la carte générée.","res.creditExhausted":"Crédit épuisé","res.needCredit":"Il te faut {need} DZD (crédit : {credit}). Contacte-nous pour recharger :","res.creditInsufficient":"Crédit insuffisant — contacte-nous","res.accessCreated":"Accès créé : {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Jours","res.expire":"Expire","res.statusCol":"Statut","res.note":"Note","res.noneClients":"Aucun client","res.urlXtream":"URL Xtream","res.username":"Utilisateur","res.password":"Mot de passe","res.playlist":"Playlist M3U","res.public":"Prix public","res.wholesale":"Prix de gros","res.duration":"Durée : {d} jours · {p} {cur} (gros {w})","res.copied":"Copié","res.copiedLink":"Lien copié"
+    }
+  },
+  en: {
+    groups: ["Overview","Content","Sources & servers","Operations","Community","Business","Intelligence","Communication","System"],
+    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
+    ui: {
+      "brand.center":"Control Center","brand.tag":"Control Center",
+      "top.search":"Search a module…","top.notif":"Notifications","top.lang":"Language / direction","top.theme":"Light / dark theme","top.logout":"Sign out","top.menu":"Menu","top.collapse":"Collapse / expand menu",
+      "login.tag":"Admin","login.title":"Administrator sign in","login.sub":"IPTV management · content · servers · subscriptions","login.email":"Email","login.password":"Password","login.submit":"Sign in",
+      "notif.title":"System alerts","notif.refresh":"Refresh","notif.loading":"Loading alerts…","notif.empty":"No alerts — everything is nominal.","notif.error":"Alerts unavailable","notif.server":"Server offline","notif.activation":"Subscription expiring soon","notif.channel":"Channels without stream","notif.foot":"{n} active alert(s) · auto-refreshed",
+      "dash.title":"Dashboard","dash.sub":"Executive view · real metrics from database and logs.","dash.d7":"7 days","dash.d14":"14 days","dash.refresh":"Refresh","dash.activity":"Activity over 14 days","dash.activityHint":"Admin actions, stream tests and security events.","dash.legendAdmin":"Admin","dash.legendTests":"Tests","dash.legendSec":"Security","dash.alerts":"Alerts","dash.alertsHint":"Derived from actual system state.","dash.health":"Server health","dash.healthHint":"Last known state per server.","dash.quick":"Quick actions","dash.quickHint":"Direct access to common operations.","dash.recent":"Recent activity","dash.recentHint":"Latest logged administrator actions.","dash.agents":"AI agents","dash.agentsHint":"Actual agent state and pending approvals.",
+      "dash.kpiUsers":"Users","dash.appareils":"{n} devices","dash.kpiChannels":"Active channels","dash.total":"{n} total","dash.kpiVod":"VOD content","dash.films":"{n} movies","dash.seriesEps":"{s} series · {e} episodes","dash.kpiServers":"Operational servers","dash.offline":"{n} offline","dash.kpiSubs":"Active subscriptions","dash.expiring":"{n} expiring soon","dash.kpiTests":"Tests 24h","dash.sources":"{a}/{b} active sources","dash.kpiSec":"Security 24h","dash.events":"logged events","dash.kpiAgents":"Active AI agents","dash.pending":"{n} pending approval(s)",
+      "dash.emptyChart":"No activity series available.","dash.noAlerts":"No alerts","dash.nominal":"Everything is nominal.","dash.noActions":"No logged actions","dash.noAgents":"No agent configured","dash.noAgentsHint":"Real data only.","dash.pendingAlert":"{n} pending approval(s)","dash.actionRequired":"Action required before execution.","dash.view":"View","dash.foot":"Over {d} days: {l} admin action(s) · {t} stream test(s) · {s} security event(s).","dash.serverUnavailable":"Server health unavailable","dash.noServer":"No server",
+      "quick.users":"Users","quick.usersSub":"Accounts & roles","quick.channels":"Channels","quick.channelsSub":"Live & sources","quick.servers":"Servers","quick.serversSub":"Health & capacity","quick.security":"Security","quick.securitySub":"Sessions & audit","quick.monitoring":"Monitoring","quick.monitoringSub":"Tests & latency","quick.ai":"AI & Opik","quick.aiSub":"Agents & observability",
+      "res.title":"Reseller area","res.sub":"Create a client access (Android or Xtream) with wholesale price and virtual card.","res.refresh":"Refresh","res.myCard":"My reseller card","res.myDash":"My dashboard","res.contact":"Support contact (credit top-up)","res.app":"Android app (for your clients)","res.newAccess":"New client access","res.d30":"1 month","res.d90":"3 months","res.d180":"6 months","res.d365":"12 months","res.dcustom":"Days…","res.days":"days","res.calc":"Calculate price","res.generate":"Generate access + card","res.clientCard":"Client card","res.myClients":"My clients",
+      "res.creditLeft":"Remaining credit","res.creditForAccess":"to buy accesses","res.sales":"Sales","res.totalBought":"Total purchased (wholesale)","res.margin":"Cumulative margin","res.creditOk":"You can generate accesses.","res.creditNone":"Credit exhausted.","res.credit":"Credit","res.marginLabel":"Margin","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Download / Share","res.standardFeatures":"Standard","res.proFeatures":"Pro pack","res.appHint":"Give the APK link + activation code to the client. The app includes channels, movies, series, sports and (in Pro) Watch Together + TikTok Live Creator.","res.noCard":"No card yet. Choose duration, click “Calculate price” then “Generate access + card”. The last generated card stays displayed here.","res.noContact":"No contact configured — the admin must fill them in Business → Resellers → Contacts.","res.email":"Email","res.phone":"Phone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Location","res.openWhatsapp":"Open WhatsApp","res.calcServer":"Server calculation…","res.publicPrice":"Public price (grid)","res.wholesalePrice":"Wholesale price (your cost)","res.yourMargin":"Your margin","res.quoteNote":"Exact server price — identical to the generated card.","res.creditExhausted":"Credit exhausted","res.needCredit":"You need {need} DZD (credit: {credit}). Contact us to top up:","res.creditInsufficient":"Insufficient credit — contact us","res.accessCreated":"Access created: {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Days","res.expire":"Expires","res.statusCol":"Status","res.note":"Note","res.noneClients":"No clients","res.urlXtream":"Xtream URL","res.username":"Username","res.password":"Password","res.playlist":"M3U playlist","res.public":"Public price","res.wholesale":"Wholesale price","res.duration":"Duration: {d} days · {p} {cur} (wholesale {w})","res.copied":"Copied","res.copiedLink":"Link copied"
+    }
+  },
+  ar: {
+    groups: ["نظرة عامة","المحتوى","المصادر والخوادم","العمليات","المجتمع","الأعمال","الذكاء الاصطناعي","التواصل","النظام"],
+    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
+    ui: {
+      "brand.center":"مركز التحكم","brand.tag":"مركز التحكم",
+      "top.search":"ابحث عن وحدة…","top.notif":"الإشعارات","top.lang":"اللغة / الاتجاه","top.theme":"الوضع الفاتح / الداكن","top.logout":"تسجيل الخروج","top.menu":"القائمة","top.collapse":"طي / توسيع القائمة",
+      "login.tag":"مشرف","login.title":"تسجيل دخول المشرف","login.sub":"إدارة IPTV · المحتوى · الخوادم · الاشتراكات","login.email":"البريد الإلكتروني","login.password":"كلمة المرور","login.submit":"تسجيل الدخول",
+      "notif.title":"تنبيهات النظام","notif.refresh":"تحديث","notif.loading":"جارٍ تحميل التنبيهات…","notif.empty":"لا توجد تنبيهات — كل شيء طبيعي.","notif.error":"التنبيهات غير متاحة","notif.server":"خادم غير متصل","notif.activation":"اشتراك ينتهي قريباً","notif.channel":"قنوات بدون بث","notif.foot":"{n} تنبيه نشط · تحديث تلقائي",
+      "dash.title":"لوحة التحكم","dash.sub":"نظرة تنفيذية · مؤشرات حقيقية من قاعدة البيانات والسجلات.","dash.d7":"7 أيام","dash.d14":"14 يوماً","dash.refresh":"تحديث","dash.activity":"النشاط خلال 14 يوماً","dash.activityHint":"إجراءات المشرف واختبارات البث وأحداث الأمان.","dash.legendAdmin":"المشرف","dash.legendTests":"الاختبارات","dash.legendSec":"الأمان","dash.alerts":"التنبيهات","dash.alertsHint":"مستخرجة من الحالة الفعلية للنظام.","dash.health":"حالة الخوادم","dash.healthHint":"آخر حالة معروفة لكل خادم.","dash.quick":"إجراءات سريعة","dash.quickHint":"وصول مباشر للعمليات الشائعة.","dash.recent":"النشاط الأخير","dash.recentHint":"آخر إجراءات المشرف المسجلة.","dash.agents":"وكلاء الذكاء الاصطناعي","dash.agentsHint":"الحالة الفعلية للوكلاء والموافقات المعلقة.",
+      "dash.kpiUsers":"المستخدمون","dash.appareils":"{n} أجهزة","dash.kpiChannels":"القنوات النشطة","dash.total":"{n} إجمالاً","dash.kpiVod":"محتوى VOD","dash.films":"{n} فيلماً","dash.seriesEps":"{s} مسلسلاً · {e} حلقة","dash.kpiServers":"خوادم تعمل","dash.offline":"{n} غير متصل","dash.kpiSubs":"اشتراكات نشطة","dash.expiring":"{n} تنتهي قريباً","dash.kpiTests":"اختبارات 24س","dash.sources":"{a}/{b} مصادر نشطة","dash.kpiSec":"أمان 24س","dash.events":"أحداث مسجلة","dash.kpiAgents":"وكلاء نشطون","dash.pending":"{n} موافقة معلقة",
+      "dash.emptyChart":"لا توجد بيانات نشاط متاحة.","dash.noAlerts":"لا توجد تنبيهات","dash.nominal":"كل شيء طبيعي.","dash.noActions":"لا توجد إجراءات مسجلة","dash.noAgents":"لا يوجد وكيل مُعد","dash.noAgentsHint":"بيانات حقيقية فقط.","dash.pendingAlert":"{n} موافقة معلقة","dash.actionRequired":"إجراء مطلوب قبل التنفيذ.","dash.view":"عرض","dash.foot":"خلال {d} يوماً: {l} إجراء مشرف · {t} اختبار بث · {s} حدث أمان.","dash.serverUnavailable":"حالة الخوادم غير متاحة","dash.noServer":"لا يوجد خادم",
+      "quick.users":"المستخدمون","quick.usersSub":"الحسابات والأدوار","quick.channels":"القنوات","quick.channelsSub":"البث والمصادر","quick.servers":"الخوادم","quick.serversSub":"الحالة والسعة","quick.security":"الأمان","quick.securitySub":"الجلسات والتدقيق","quick.monitoring":"المراقبة","quick.monitoringSub":"الاختبارات وزمن الاستجابة","quick.ai":"الذكاء وOpik","quick.aiSub":"الوكلاء والمراقبة",
+      "res.title":"فضاء الموزع","res.sub":"أنشئ وصولاً للعميل (Android أو Xtream) بسعر الجملة وببطاقة افتراضية.","res.refresh":"تحديث","res.myCard":"بطاقة الموزع","res.myDash":"لوحة التحكم","res.contact":"التواصل مع الدعم (شحن الرصيد)","res.app":"تطبيق Android (لعملائك)","res.newAccess":"وصول عميل جديد","res.d30":"شهر واحد","res.d90":"3 أشهر","res.d180":"6 أشهر","res.d365":"12 شهراً","res.dcustom":"أيام…","res.days":"أيام","res.calc":"احسب السعر","res.generate":"إنشاء الوصول + البطاقة","res.clientCard":"بطاقة العميل","res.myClients":"عملائي",
+      "res.creditLeft":"الرصيد المتبقي","res.creditForAccess":"لشراء أوصول","res.sales":"المبيعات","res.totalBought":"إجمالي الشراء (جملة)","res.margin":"الهامش المتراكم","res.creditOk":"يمكنك إنشاء أوصول.","res.creditNone":"الرصيد منتهٍ.","res.credit":"الرصيد","res.marginLabel":"الهامش","res.version":"الإصدار","res.apk":"APK","res.downloadShare":"⬇ تحميل / مشاركة","res.standardFeatures":"قياسي","res.proFeatures":"باقة Pro","res.appHint":"أعطِ رابط APK ورمز التفعيل للعميل. التطبيق يشمل القنوات والأفلام والمسلسلات والرياضة و(في Pro) Watch Together وLive Creator TikTok.","res.noCard":"لا توجد بطاقة بعد. اختر المدة ثم «احسب السعر» ثم «إنشاء الوصول + البطاقة». تبقى آخر بطاقة هنا.","res.noContact":"لا توجد جهة اتصال مُعدة — على المشرف إدخالها في الأعمال → الموزعون → جهات الاتصال.","res.email":"البريد","res.phone":"الهاتف","res.whatsapp":"واتساب","res.telegram":"تيليغرام","res.location":"الموقع","res.openWhatsapp":"فتح واتساب","res.calcServer":"حساب الخادم…","res.publicPrice":"السعر العام (الشبكة)","res.wholesalePrice":"سعر الجملة (تكلفتك)","res.yourMargin":"هامشك","res.quoteNote":"سعر الخادم الدقيق — مطابق للبطاقة المُنشأة.","res.creditExhausted":"الرصيد منتهٍ","res.needCredit":"تحتاج {need} دج (الرصيد: {credit}). تواصل معنا للشحن:","res.creditInsufficient":"رصيد غير كافٍ — تواصل معنا","res.accessCreated":"تم إنشاء الوصول: {code}","res.code":"الرمز","res.pack":"الباقة","res.daysCol":"الأيام","res.expire":"ينتهي","res.statusCol":"الحالة","res.note":"ملاحظة","res.noneClients":"لا يوجد عملاء","res.urlXtream":"رابط Xtream","res.username":"المستخدم","res.password":"كلمة المرور","res.playlist":"قائمة M3U","res.public":"السعر العام","res.wholesale":"سعر الجملة","res.duration":"المدة: {d} يوماً · {p} {cur} (جملة {w})","res.copied":"تم النسخ","res.copiedLink":"تم نسخ الرابط"
+    }
+  }
 };
 let CC_LANG_CUR = "fr";
+const CC_TITLES = { fr: "DilanTV — Control Center", en: "DilanTV — Control Center", ar: "DilanTV — مركز التحكم" };
+function t(key, vars) {
+  const cur = (CC_LANG[CC_LANG_CUR] && CC_LANG[CC_LANG_CUR].ui) || {};
+  const fr = CC_LANG.fr.ui || {};
+  let out = cur[key] != null ? cur[key] : (fr[key] != null ? fr[key] : key);
+  if (vars) for (const k in vars) out = out.split("{" + k + "}").join(String(vars[k]));
+  return out;
+}
 function applyLang(lang) {
   if (!CC_LANG[lang]) lang = "fr";
   CC_LANG_CUR = lang;
   const dict = CC_LANG[lang];
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  if (CC_TITLES[lang]) document.title = CC_TITLES[lang];
   try { localStorage.setItem("dilan_lang", lang); } catch (e) {}
+  ccWrapLabels();
   $$(".navlink[data-tab]").forEach(a => {
     const k = a.dataset.tab; if (!k) return;
-    if (!a.dataset.lblFr) { const el = a.querySelector(".lbl"); if (el) a.dataset.lblFr = el.textContent.trim(); }
-    const el = a.querySelector(".lbl"); if (el && dict.tabs[k]) el.textContent = " " + dict.tabs[k];
+    const el = a.querySelector(".lbl");
+    if (el && !a.dataset.lblFr) a.dataset.lblFr = el.textContent.trim();
+    if (el && dict.tabs[k]) el.textContent = " " + dict.tabs[k];
   });
-  const groups = $$(".side-group");
-  groups.forEach((g, i) => {
+  $$(".side-group").forEach(g => {
     if (!g.dataset.lblFr) g.dataset.lblFr = g.textContent.trim();
-    const orig = g.dataset.lblFr; const idx = CC_LANG.fr.groups.indexOf(orig);
+    const idx = CC_LANG.fr.groups.indexOf(g.dataset.lblFr);
     if (idx >= 0 && dict.groups[idx]) g.textContent = dict.groups[idx];
   });
+  $$("[data-i18n]").forEach(el => { const k = el.dataset.i18n; if (k) el.textContent = t(k); });
+  $$("[data-i18n-ph]").forEach(el => { const k = el.dataset.i18nPh; if (k) el.setAttribute("placeholder", t(k)); });
+  $$("[data-i18n-title]").forEach(el => { const k = el.dataset.i18nTitle; if (k) el.setAttribute("title", t(k)); });
+  $$("[data-i18n-aria]").forEach(el => { const k = el.dataset.i18nAria; if (k) el.setAttribute("aria-label", t(k)); });
+  $$("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   const b = document.getElementById("langBtn"); if (b) b.textContent = lang.toUpperCase();
-  try { if ($("#crumbs")) ccCrumbs((location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "") || "dash")); } catch (e) {}
+  if ($("#crumbs")) ccCrumbs(CURRENT_TAB || "dash");
+  if (CC_NOTIF_DATA || CC_NOTIF_ERR) ccRenderNotifs(CC_NOTIF_DATA, CC_NOTIF_ERR);
+  if (ME) {
+    try {
+      if (ME.role === "reseller" && CURRENT_TAB === "reseller") loadResellerSpace();
+      else if ((ME.role === "admin" || ME.role === "owner") && CURRENT_TAB === "dash") loadDash();
+    } catch (e) {}
+  }
 }
-function cycleLang() { applyLang(CC_LANG_CUR === "fr" ? "ar" : CC_LANG_CUR === "ar" ? "en" : "fr"); }
-function ccInit() { ccInitSidebar(); ccInitSearch(); ccInitNotifs(); var lb = document.getElementById("langBtn"); if (lb) lb.addEventListener("click", cycleLang); var l = "fr"; try { l = localStorage.getItem("dilan_lang") || "fr"; } catch (e) {} applyLang(l); }
+function ccInitLang() {
+  const b = document.getElementById("langBtn"), menu = document.getElementById("langMenu");
+  function closeMenu() { if (menu) menu.classList.add("hidden"); if (b) b.setAttribute("aria-expanded", "false"); }
+  if (b && menu) {
+    b.addEventListener("click", function (e) {
+      e.stopPropagation();
+      const open = menu.classList.toggle("hidden") === false;
+      b.setAttribute("aria-expanded", String(open));
+    });
+    menu.addEventListener("click", function (e) {
+      const btn = e.target.closest("[data-lang]");
+      if (btn) { applyLang(btn.dataset.lang); closeMenu(); }
+      e.stopPropagation();
+    });
+    document.addEventListener("click", function (e) { if (!menu.classList.contains("hidden") && !menu.contains(e.target) && !b.contains(e.target)) closeMenu(); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") closeMenu(); });
+  }
+  $$(".login-lang [data-lang]").forEach(btn => btn.addEventListener("click", function () { applyLang(btn.dataset.lang); }));
+}
+let CC_INIT = false;
+function ccInit() { if (CC_INIT) return; CC_INIT = true; ccInitSidebar(); ccInitSearch(); ccInitNotifs(); ccInitLang(); try { setInterval(function () { if (ME && (ME.role === "admin" || ME.role === "owner") && document.visibilityState !== "hidden") ccLoadNotifs(); }, 60000); } catch (e) {} }
 
+let CURRENT_TAB = "dash";
 function nav(name, push = true) {
   if (!TABS.includes(name)) name = "dash";
   if (!ME && name !== "dash") { showLogin(); return; }
+  CURRENT_TAB = name;
   $$(".navlink").forEach(a => a.classList.toggle("on", a.dataset.tab === name));
   $$(".tab").forEach(s => s.classList.toggle("hidden", s.id !== "tab-" + name));
   const want = BASE + (name === "dash" ? "" : name);
@@ -251,7 +381,7 @@ function renderDashChart() {
   const box = $("#dash-chart"), foot = $("#dash-chart-foot");
   if (!box) return;
   const all = DASH_SERIES || [];
-  if (!all.length) { box.innerHTML = `<div class="chart-empty">Aucune série d'activité disponible.</div>`; if (foot) foot.textContent = ""; return; }
+  if (!all.length) { box.innerHTML = `<div class="chart-empty">${esc(t('dash.emptyChart'))}</div>`; if (foot) foot.textContent = ""; return; }
   const rows = all.slice(-DASH_DAYS);
   const max = Math.max(1, ...rows.map(r => (r.logs || 0) + (r.tests || 0) + (r.security || 0)));
   const fmtDay = d => { const dt = new Date(d * 1000); return dt.toLocaleDateString(undefined, { day: "2-digit", month: "short" }); };
@@ -271,7 +401,7 @@ function renderDashChart() {
   }).join("");
   const sum = rows.reduce((a, r) => ({ logs: a.logs + (r.logs || 0), tests: a.tests + (r.tests || 0), security: a.security + (r.security || 0) }),
     { logs: 0, tests: 0, security: 0 });
-  if (foot) foot.textContent = `Sur ${rows.length} jours : ${sum.logs} action(s) admin · ${sum.tests} test(s) de flux · ${sum.security} événement(s) sécurité.`;
+  if (foot) foot.textContent = t('dash.foot', { d: rows.length, l: sum.logs, t: sum.tests, s: sum.security });
 }
 async function loadDash() {
   const box = $("#dash-kpis");
@@ -287,19 +417,19 @@ async function loadDash() {
   const st = d.stats || {};
   const pct = (st.servers && st.servers_working != null) ? `${st.servers_working}/${st.servers}` : "—";
   box.innerHTML =
-    kpi("Utilisateurs", st.users, (st.devices != null ? st.devices + " appareils" : ""), true) +
-    kpi("Chaînes actives", st.channels_active, (st.channels != null ? st.channels + " au total" : "")) +
-    kpi("Contenu VOD", (st.movies != null ? st.movies + " films" : "—"), (st.series != null ? st.series + " séries · " + (st.episodes || 0) + " épisodes" : "")) +
-    kpi("Serveurs opérationnels", pct, (st.servers_offline != null ? st.servers_offline + " hors ligne" : "")) +
-    kpi("Abonnements actifs", st.activations_active, (st.activations_expiring != null ? st.activations_expiring + " bientôt expirés" : "")) +
-    kpi("Tests 24h", st.tests_24h, (st.sources != null ? st.sources_enabled + "/" + st.sources + " sources actives" : "")) +
-    kpi("Sécurité 24h", d.security_24h != null ? d.security_24h : "—", "événements journalisés") +
-    kpi("Agents IA actifs", st.agents_enabled != null ? `${st.agents_enabled}/${st.agents || 0}` : "—", (st.approvals_pending != null ? st.approvals_pending + " approbation(s) en attente" : ""));
+    kpi(t("dash.kpiUsers"), st.users, (st.devices != null ? t("dash.appareils", { n: st.devices }) : ""), true) +
+    kpi(t("dash.kpiChannels"), st.channels_active, (st.channels != null ? t("dash.total", { n: st.channels }) : "")) +
+    kpi(t("dash.kpiVod"), (st.movies != null ? t("dash.films", { n: st.movies }) : "—"), (st.series != null ? t("dash.seriesEps", { s: st.series, e: st.episodes || 0 }) : "")) +
+    kpi(t("dash.kpiServers"), pct, (st.servers_offline != null ? t("dash.offline", { n: st.servers_offline }) : "")) +
+    kpi(t("dash.kpiSubs"), st.activations_active, (st.activations_expiring != null ? t("dash.expiring", { n: st.activations_expiring }) : "")) +
+    kpi(t("dash.kpiTests"), st.tests_24h, (st.sources != null ? t("dash.sources", { a: st.sources_enabled, b: st.sources }) : "")) +
+    kpi(t("dash.kpiSec"), d.security_24h != null ? d.security_24h : "—", t("dash.events")) +
+    kpi(t("dash.kpiAgents"), st.agents_enabled != null ? `${st.agents_enabled}/${st.agents || 0}` : "—", (st.approvals_pending != null ? t("dash.pending", { n: st.approvals_pending }) : ""));
   const alerts = d.alerts || [];
   const alertBox = $("#dash-alerts");
   if (alertBox) alertBox.innerHTML = alerts.length
     ? alerts.map(a => `<div class="alert-row ${esc(a.level || "")}"><span>${a.level === "bad" ? "⛔" : a.level === "warn" ? "⚠️" : "ℹ️"}</span><div><div class="t">${esc(a.title || a.kind || "")}</div><div class="d">${esc(a.detail || "")}</div></div></div>`).join("")
-    : `<div class="alert-row"><span>✅</span><div><div class="t">Aucune alerte</div><div class="d">Tout est nominal.</div></div></div>`;
+    : `<div class="alert-row"><span>✅</span><div><div class="t">${esc(t('dash.noAlerts'))}</div><div class="d">${esc(t('dash.nominal'))}</div></div></div>`;
   const srv = d.servers || [];
   const healthEl = $("#dash-health");
   if (healthEl) {
@@ -308,8 +438,8 @@ async function loadDash() {
       // /api/dashboard n'inclut pas la liste des serveurs : on la charge à part.
       api("/api/servers").then(r => {
         const list = (r && r.servers) || [];
-        healthEl.innerHTML = list.length ? list.map(x => `<div class="dash-row"><span>${statusBadge(x.last_status)}</span><div><div class="t">${esc(x.name)}</div><div class="d">${esc(x.role || "")}</div></div><span class="meta">${x.latency_ms || 0} ms</span></div>`).join("") : empty("Aucun serveur");
-      }).catch(() => { healthEl.innerHTML = empty("Santé des serveurs indisponible"); });
+        healthEl.innerHTML = list.length ? list.map(x => `<div class="dash-row"><span>${statusBadge(x.last_status)}</span><div><div class="t">${esc(x.name)}</div><div class="d">${esc(x.role || "")}</div></div><span class="meta">${x.latency_ms || 0} ms</span></div>`).join("") : empty(t("dash.noServer"));
+      }).catch(() => { healthEl.innerHTML = empty(t("dash.serverUnavailable")); });
       healthEl.innerHTML = `<div class="skel" style="height:44px;border-radius:10px;margin-bottom:6px"></div>`.repeat(3);
     }
   }
@@ -318,15 +448,15 @@ async function loadDash() {
   const recentEl = $("#dash-recent");
   if (recentEl) {
     const recent = d.recent || [];
-    recentEl.innerHTML = recent.length ? `<div class="dash-list">` + recent.map(r => `<div class="dash-row"><div><div class="t">${esc(r.action || "action")}</div><div class="d">${esc((r.email || "système") + (r.detail ? " · " + r.detail : ""))}</div></div><span class="meta">${ago(r.ts)}</span></div>`).join("") + `</div>` : empty("Aucune action journalisée");
+    recentEl.innerHTML = recent.length ? `<div class="dash-list">` + recent.map(r => `<div class="dash-row"><div><div class="t">${esc(r.action || "action")}</div><div class="d">${esc((r.email || "système") + (r.detail ? " · " + r.detail : ""))}</div></div><span class="meta">${ago(r.ts)}</span></div>`).join("") + `</div>` : empty(t("dash.noActions"));
   }
   const agentsEl = $("#dash-agents");
   if (agentsEl) {
     const agents = d.agents || [];
     const rows = [];
     if (agents.length) rows.push(...agents.map(a => `<div class="dash-row"><span>${statusBadge(a.enabled ? (a.last_status || "ACTIF") : "INACTIF")}</span><div><div class="t">${esc(a.name || ("Agent #" + a.id))}</div><div class="d">${esc(a.mode || "manual")}${a.last_run ? " · " + ago(a.last_run) : ""}</div></div></div>`));
-    else rows.push(`<div class="dash-row"><div><div class="t">Aucun agent configuré</div><div class="d">Données réelles uniquement.</div></div></div>`);
-    if (st.approvals_pending) rows.push(`<div class="dash-row"><div><div class="t">${st.approvals_pending} approbation(s) en attente</div><div class="d">Action requise avant exécution.</div></div><span class="meta"><button class="btn sm" onclick="nav('agents')">Voir</button></span></div>`);
+    else rows.push(`<div class="dash-row"><div><div class="t">${esc(t('dash.noAgents'))}</div><div class="d">${esc(t('dash.noAgentsHint'))}</div></div></div>`);
+    if (st.approvals_pending) rows.push(`<div class="dash-row"><div><div class="t">${esc(t('dash.pendingAlert', { n: st.approvals_pending }))}</div><div class="d">${esc(t('dash.actionRequired'))}</div></div><span class="meta"><button class="btn sm" onclick="nav('agents')">${esc(t('dash.view'))}</button></span></div>`);
     agentsEl.innerHTML = `<div class="dash-list">` + rows.join("") + `</div>`;
   }
 }
@@ -1213,12 +1343,15 @@ function applyRole() {
   const admin = role === "admin" || role === "owner";
   const reseller = role === "reseller";
   const show = (t, on) => { const a = document.querySelector('.navlink[data-tab="' + t + '"]'); if (a) a.classList.toggle("hidden", !on); };
+  const nw = document.querySelector(".notif-wrap"); if (nw) nw.classList.toggle("hidden", !admin);
+  const lw = document.querySelector(".lang-wrap"); if (lw) lw.classList.remove("hidden");
+  const gname = g => { if (!g.dataset.lblFr) g.dataset.lblFr = g.textContent.trim(); return g.dataset.lblFr; };
   show("finance", admin); show("resellers", admin); show("reseller", admin || reseller);
   const groups = document.querySelectorAll(".side-group");
-  groups.forEach(g => { if (g.textContent.trim() === "Business") g.classList.toggle("hidden", !admin && !reseller); });
+  groups.forEach(g => { const n = gname(g); if (n === "Business") g.classList.toggle("hidden", !admin && !reseller); });
   if (reseller) {
     document.querySelectorAll(".navlink").forEach(a => { const t = a.dataset.tab; if (t !== "reseller" && t !== "profile") a.classList.add("hidden"); });
-    groups.forEach(g => { const n = g.textContent.trim(); if (n !== "" && n !== "Business" && n !== "Système") g.classList.add("hidden"); });
+    groups.forEach(g => { const n = gname(g); if (n !== "" && n !== "Business" && n !== "Système") g.classList.add("hidden"); });
   }
 }
 
@@ -1305,19 +1438,19 @@ function restoreResellerCard() {
     const raw = localStorage.getItem("dt_rsv_card");
     if (raw) { const d = JSON.parse(raw); if (d && d.code) { rsvCard(d, false); return; } }
   } catch (e) {}
-  el.innerHTML = `<p class="hint">Aucune carte pour l'instant. Choisis la durée, clique « Calculer le prix » puis « Générer l'accès + carte ». La dernière carte générée reste affichée ici.</p>`;
+  el.innerHTML = `<p class="hint">${esc(t('res.noCard'))}</p>`;
 }
 async function loadResellerApp() {
   const el = $("#rsv-app"); if (!el) return; el.innerHTML = skel(2);
   const d = await api("/api/reseller/app");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const a = d.app || {};
-  el.innerHTML = `<div class="list-row"><span>Version</span><b>${esc(a.version || "")} (code ${a.code || 0})</b></div>
-    <div class="list-row"><span>APK</span><a class="btn sm primary" href="${esc(a.apk || "")}" target="_blank" rel="noopener">⬇ Télécharger / Partager</a></div>
+  el.innerHTML = `<div class="list-row"><span>${esc(t('res.version'))}</span><b>${esc(a.version || "")} (code ${a.code || 0})</b></div>
+    <div class="list-row"><span>${esc(t('res.apk'))}</span><a class="btn sm primary" href="${esc(a.apk || "")}" target="_blank" rel="noopener">${esc(t('res.downloadShare'))}</a></div>
     <div class="list-row"><span>SHA1</span><code class="small">${esc(a.sha1 || "")}</code><button class="btn sm" onclick="copyTxt('${esc(a.apk || "")}')">⧉ lien</button></div>
-    <div class="small muted" style="margin-top:8px">Standard : ${esc((a.standard_features || []).join(" · "))}</div>
-    <div class="small muted">Pack Pro : ${esc((a.pro_features || []).join(" · "))}</div>
-    <p class="hint" style="margin-top:6px">Donne le lien APK + le code d'activation au client. L'app inclut chaînes, films, séries, sport et (en Pro) Watch Together + Live Creator TikTok.</p>`;
+    <div class="small muted" style="margin-top:8px">${esc(t('res.standardFeatures'))} : ${esc((a.standard_features || []).join(" · "))}</div>
+    <div class="small muted">${esc(t('res.proFeatures'))} : ${esc((a.pro_features || []).join(" · "))}</div>
+    <p class="hint" style="margin-top:6px">${esc(t('res.appHint'))}</p>`;
 }
 let RSV_DASH = null;
 async function loadResellerDashboard() {
@@ -1326,10 +1459,10 @@ async function loadResellerDashboard() {
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   RSV_DASH = d;
   const s = d.stats || {};
-  el.innerHTML = kpi("Crédit restant", (s.credit || 0) + " DZD", "pour acheter des accès", true) +
-    kpi("Ventes", s.sales_count || 0) + kpi("Total acheté (gros)", (s.wholesale_total || 0) + " DZD") +
-    kpi("Marge cumulée", (s.margin_total || 0) + " DZD") +
-    `<p class="hint" style="margin-top:8px">${(s.credit || 0) > 0 ? "Tu peux générer des accès." : esc((d.contacts && d.contacts.message) || "Crédit épuisé.")}</p>`;
+  el.innerHTML = kpi(t("res.creditLeft"), (s.credit || 0) + " DZD", t("res.creditForAccess"), true) +
+    kpi(t("res.sales"), s.sales_count || 0) + kpi(t("res.totalBought"), (s.wholesale_total || 0) + " DZD") +
+    kpi(t("res.margin"), (s.margin_total || 0) + " DZD") +
+    `<p class="hint" style="margin-top:8px">${(s.credit || 0) > 0 ? esc(t("res.creditOk")) : esc((d.contacts && d.contacts.message) || t("res.creditNone"))}</p>`;
   renderContacts(d.contacts);
   renderResellerIdentity(d);
 }
@@ -1343,28 +1476,28 @@ function renderResellerIdentity(d) {
       <div style="font-size:11px;opacity:.85">${esc(me.email || "")} · ID #${esc(me.id || "")}</div>
       <div style="font-size:11px;opacity:.9;margin-top:6px">${me.phone ? "📞 " + esc(me.phone) : ""} ${me.location ? " · 📍 " + esc(me.location) : ""} ${me.whatsapp ? " · 💬 " + esc(me.whatsapp) : ""}</div>
       <div style="display:flex;gap:18px;margin-top:12px;font-size:12px">
-        <div><div style="opacity:.75">Crédit</div><b>${s.credit || 0} DZD</b></div>
-        <div><div style="opacity:.75">Ventes</div><b>${s.sales_count || 0}</b></div>
-        <div><div style="opacity:.75">Marge</div><b>${s.margin_total || 0} DZD</b></div>
+        <div><div style="opacity:.75">${esc(t('res.credit'))}</div><b>${s.credit || 0} DZD</b></div>
+        <div><div style="opacity:.75">${esc(t('res.sales'))}</div><b>${s.sales_count || 0}</b></div>
+        <div><div style="opacity:.75">${esc(t('res.marginLabel'))}</div><b>${s.margin_total || 0} DZD</b></div>
       </div>
     </div>
     <div class="row" style="margin-top:10px">
-      <button class="btn sm" onclick="copyTxt('${esc(me.email || "")}')">⧉ Email</button>
-      <button class="btn sm" onclick="copyTxt('${esc(me.phone || "")}')">⧉ Téléphone</button>
-      <button class="btn sm" onclick="copyTxt('${esc(me.whatsapp || "")}')">⧉ WhatsApp</button>
-      ${me.whatsapp ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${String(me.whatsapp).replace(/[^0-9]/g, "")}">💬 Ouvrir WhatsApp</a>` : ""}
-      ${me.location ? `<a class="btn sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(me.location)}">📍 Localisation</a>` : ""}
+      <button class="btn sm" onclick="copyTxt('${esc(me.email || "")}')">⧉ ${esc(t('res.email'))}</button>
+      <button class="btn sm" onclick="copyTxt('${esc(me.phone || "")}')">⧉ ${esc(t('res.phone'))}</button>
+      <button class="btn sm" onclick="copyTxt('${esc(me.whatsapp || "")}')">⧉ ${esc(t('res.whatsapp'))}</button>
+      ${me.whatsapp ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${String(me.whatsapp).replace(/[^0-9]/g, "")}">💬 ${esc(t('res.openWhatsapp'))}</a>` : ""}
+      ${me.location ? `<a class="btn sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(me.location)}">📍 ${esc(t('res.location'))}</a>` : ""}
     </div>`;
 }
 function renderContacts(c) {
   const el = $("#rsv-contacts"); if (!el) return;
   c = c || {};
   const row = (label, val, href) => val ? `<div class="list-row"><span>${label}</span><b>${href ? `<a href="${esc(href)}" target="_blank">${esc(val)}</a>` : esc(val)}</b><button class="btn sm" onclick="copyTxt('${esc(val)}')">⧉</button></div>` : "";
-  el.innerHTML = row("Email", c.contact_email, c.contact_email ? "mailto:" + c.contact_email : "") +
-    row("Téléphone", c.contact_phone, c.contact_phone ? "tel:" + c.contact_phone : "") +
+  el.innerHTML = row(t("res.email"), c.contact_email, c.contact_email ? "mailto:" + c.contact_email : "") +
+    row(t("res.phone"), c.contact_phone, c.contact_phone ? "tel:" + c.contact_phone : "") +
     row("WhatsApp", c.contact_whatsapp, c.contact_whatsapp ? "https://wa.me/" + String(c.contact_whatsapp).replace(/[^0-9]/g, "") : "") +
     row("Telegram", c.contact_telegram, c.contact_telegram ? "https://t.me/" + String(c.contact_telegram).replace(/^@/, "") : "") ||
-    `<p class="hint">Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.</p>`;
+    `<p class="hint">${esc(t("res.noContact"))}</p>`;
 }
 function rsvDur() { const v = $("#rsv-dur").value; if (v !== "custom") $("#rsv-days").value = v; }
 let RSV_QUOTE_TOKEN = 0;
@@ -1373,15 +1506,15 @@ async function rsvQuote() {
   const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
   const tier = $("#rsv-tier").value;
   const tok = ++RSV_QUOTE_TOKEN;
-  el.innerHTML = `<div class="small muted">Calcul serveur…</div>`;
+  el.innerHTML = `<div class="small muted">${esc(t("res.calcServer"))}</div>`;
   const d = await api(`/api/reseller/quote?days=${days}&tier=${tier}`);
   if (tok !== RSV_QUOTE_TOKEN) return;
   if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
   const q = d.quote || {};
-  el.innerHTML = `<div class="list-row"><span>Prix public (grille)</span><b>${q.public} ${q.currency}</b></div>
-    <div class="list-row"><span>Prix de gros (ton achat)</span><b>${q.wholesale} ${q.currency}</b></div>
-    <div class="list-row"><span>Ta marge</span><b>${q.margin} ${q.currency}</b></div>
-    <p class="hint" style="margin-top:6px">Prix serveur exact — identique à la carte générée.</p>`;
+  el.innerHTML = `<div class="list-row"><span>${esc(t("res.publicPrice"))}</span><b>${q.public} ${q.currency}</b></div>
+    <div class="list-row"><span>${esc(t("res.wholesalePrice"))}</span><b>${q.wholesale} ${q.currency}</b></div>
+    <div class="list-row"><span>${esc(t("res.yourMargin"))}</span><b>${q.margin} ${q.currency}</b></div>
+    <p class="hint" style="margin-top:6px">${esc(t("res.quoteNote"))}</p>`;
 }
 async function rsvCreate() {
   const tier = $("#rsv-tier").value, kind = $("#rsv-kind").value;
@@ -1391,17 +1524,17 @@ async function rsvCreate() {
     if (d.code === "CREDIT_REQUIRED") {
       const c = d.contacts || {};
       $("#rsv-card").innerHTML = `<div style="background:linear-gradient(135deg,#3a1c1c,#5c2a2a);color:#ffe9e9;border-radius:16px;padding:18px">
-        <b>Crédit épuisé</b><p style="margin:8px 0;font-size:12px">Il te faut ${esc(d.needed)} DZD (crédit : ${esc(d.credit)}). Contacte-nous pour recharger :</p>
-        <div>Email : <b>${esc(c.contact_email || "")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_email || "")}')">⧉</button></div>
-        <div>Téléphone : <b>${esc(c.contact_phone || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_phone || "")}')">⧉</button></div>
+        <b>${esc(t("res.creditExhausted"))}</b><p style="margin:8px 0;font-size:12px">${esc(t("res.needCredit", { need: d.needed, credit: d.credit }))}</p>
+        <div>${esc(t("res.email"))} : <b>${esc(c.contact_email || "")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_email || "")}')">⧉</button></div>
+        <div>${esc(t("res.phone"))} : <b>${esc(c.contact_phone || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_phone || "")}')">⧉</button></div>
         <div>WhatsApp : <b>${esc(c.contact_whatsapp || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_whatsapp || "")}')">⧉</button></div>
         <div>Telegram : <b>${esc(c.contact_telegram || "—")}</b> <button class="btn sm" onclick="copyTxt('${esc(c.contact_telegram || "")}')">⧉</button></div>
       </div>`;
-      toast("Crédit insuffisant — contacte-nous", "bad"); return;
+      toast(t("res.creditInsufficient"), "bad"); return;
     }
     return toast(d.error || "Erreur", "bad");
   }
-  toast("Accès créé : " + d.code, "ok");
+  toast(t("res.accessCreated", { code: d.code }), "ok");
   rsvCard(d); loadResellerDashboard(); loadResellerClients();
 }
 function rsvCard(d, save) {
@@ -1411,10 +1544,10 @@ function rsvCard(d, save) {
   el.innerHTML = `<div style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#eaf6ff;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · ${d.tier === "pro" ? "PACK PRO" : "STANDARD"}</b><span class="badge ok">${d.kind === "android" ? "ANDROID" : "XTREAM"}</span></div>
       <div style="font-family:monospace;font-size:18px;margin-top:12px;letter-spacing:2px">${esc(d.code)}</div>
-      <div style="margin-top:10px;font-size:12px;opacity:.85">Durée : ${d.days} jours · ${pr.public || ""} ${pr.currency || ""} (gros ${pr.wholesale || ""})</div>
-      <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · Utilisateur ${esc(a.username || "")} · Mot de passe ${esc(a.password || "")}</div>
+      <div style="margin-top:10px;font-size:12px;opacity:.85">${esc(t("res.duration", { d: d.days, p: pr.public || "", cur: pr.currency || "", w: pr.wholesale || "" }))}</div>
+      <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · ${esc(t("res.username"))} ${esc(a.username || "")} · ${esc(t("res.password"))} ${esc(a.password || "")}</div>
     </div>
-    ${row("URL Xtream", a.url || "")}${row("Utilisateur", a.username || "")}${row("Mot de passe", a.password || "")}${row("Playlist M3U", a.m3u || "")}${row("Prix public", (pr.public || "") + " " + (pr.currency || ""))}${row("Prix de gros", (pr.wholesale || "") + " " + (pr.currency || ""))}`;
+    ${row(esc(t("res.urlXtream")), a.url || "")}${row(esc(t("res.username")), a.username || "")}${row(esc(t("res.password")), a.password || "")}${row(esc(t("res.playlist")), a.m3u || "")}${row(esc(t("res.public")), (pr.public || "") + " " + (pr.currency || ""))}${row(esc(t("res.wholesale")), (pr.wholesale || "") + " " + (pr.currency || ""))}`;
   if (save !== false) { try { localStorage.setItem("dt_rsv_card", JSON.stringify({ code: d.code, kind: d.kind, tier: d.tier, days: d.days, expires_at: d.expires_at, access: a, price: pr, app: d.app || null })); } catch (e) {} }
 }
 function showClientCard(code, tier, days, expires, scroll) {
@@ -1426,14 +1559,14 @@ function showClientCard(code, tier, days, expires, scroll) {
   rsvCard(d, false);
   if (scroll) { const el = $("#rsv-card"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "center" }); }
 }
-function copyTxt(t) { const done = () => toast("Copié", "ok"); if (navigator.clipboard) navigator.clipboard.writeText(t).then(done).catch(() => {}); else toast(t); }
+function copyTxt(v) { const done = () => toast((CC_LANG[CC_LANG_CUR] && CC_LANG[CC_LANG_CUR].ui && CC_LANG[CC_LANG_CUR].ui["res.copied"]) || "Copié", "ok"); if (navigator.clipboard) navigator.clipboard.writeText(v).then(done).catch(() => {}); else toast(v); }
 async function loadResellerClients() {
   const el = $("#rsv-clients"); if (!el) return; el.innerHTML = skel(3);
   const d = await api("/api/reseller/clients");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.clients || [];
-  el.innerHTML = rows.length ? `<table><thead><tr><th>Code</th><th>Pack</th><th>Jours</th><th>Expire</th><th>Statut</th><th>Note</th></tr></thead><tbody>` +
-    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${c.days}</td><td>${c.expires_at ? fmt(c.expires_at) : "—"}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun client");
+  el.innerHTML = rows.length ? `<table><thead><tr><th>${esc(t("res.code"))}</th><th>${esc(t("res.pack"))}</th><th>${esc(t("res.daysCol"))}</th><th>${esc(t("res.expire"))}</th><th>${esc(t("res.statusCol"))}</th><th>${esc(t("res.note"))}</th></tr></thead><tbody>` +
+    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${c.days}</td><td>${c.expires_at ? fmt(c.expires_at) : "—"}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty(t("res.noneClients"));
   if (rows.length) {
     let has = false; try { has = !!localStorage.getItem("dt_rsv_card"); } catch (e) {}
     if (!has) showClientCard(rows[0].code, rows[0].tier || "standard", parseInt(rows[0].days, 10) || 0, parseInt(rows[0].expires_at, 10) || 0, 0);
@@ -1817,6 +1950,9 @@ async function clearSportsCrashes() {
 /* ---------- init ---------- */
 document.addEventListener("DOMContentLoaded", () => {
   setTheme(localStorage.getItem("dt_theme") || "light");
+  ccInitLang();
+  var savedLang = "fr"; try { savedLang = localStorage.getItem("dilan_lang") || "fr"; } catch (e) {}
+  applyLang(savedLang);
   $("#apibase").textContent = API;
   $$(".navlink").forEach(a => a.onclick = () => nav(a.dataset.tab));
   $("#theme").onclick = toggleTheme;

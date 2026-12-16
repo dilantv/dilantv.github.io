@@ -35,22 +35,36 @@
 </svg>
 
 <header class="topbar">
-  <button class="iconbtn hamburger" id="burger" aria-label="Menu">☰</button>
-  <button class="iconbtn side-toggle" id="sidebarToggle" type="button" title="Réduire / déplier le menu" aria-label="Réduire le menu">⇤</button>
-  <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag">Control Center</span></div>
+  <button class="iconbtn hamburger" id="burger" aria-label="Menu" data-i18n-aria="top.menu">☰</button>
+  <button class="iconbtn side-toggle" id="sidebarToggle" type="button" title="Réduire / déplier le menu" aria-label="Réduire le menu" data-i18n-title="top.collapse" data-i18n-aria="top.collapse">⇤</button>
+  <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag" data-i18n="brand.center">Control Center</span></div>
   <div class="spacer"></div>
-  <div class="topsearch" role="search"><input id="globalSearch" type="search" placeholder="Rechercher un module…" autocomplete="off" aria-label="Recherche globale"></div>
+  <div class="topsearch" role="search"><input id="globalSearch" type="search" placeholder="Rechercher un module…" autocomplete="off" aria-label="Recherche globale" data-i18n-ph="top.search" data-i18n-aria="top.search"></div>
   <span id="who"></span>
   <div class="notif-wrap">
-    <button class="iconbtn" id="notifBtn" type="button" title="Notifications" aria-label="Notifications" aria-expanded="false">🔔<span class="dot-badge" id="notifCount" hidden>0</span></button>
-    <div class="notif-panel hidden" id="notifPanel">
-      <div class="notif-head"><b>Alertes système</b><button class="btn sm" id="notifRefresh" type="button">↻</button></div>
-      <div class="notif-list" id="notifList"></div>
+    <button class="iconbtn" id="notifBtn" type="button" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-controls="notifPanel" aria-expanded="false" data-i18n-title="top.notif" data-i18n-aria="top.notif">🔔<span class="dot-badge" id="notifCount" hidden>0</span></button>
+    <div class="notif-panel hidden" id="notifPanel" role="menu" aria-labelledby="notifBtn">
+      <div class="notif-head">
+        <b data-i18n="notif.title">Alertes système</b>
+        <div class="notif-actions">
+          <span class="notif-total" id="notifHeadCount" hidden></span>
+          <button class="btn sm" id="notifRefresh" type="button" title="Actualiser" aria-label="Actualiser" data-i18n-title="notif.refresh" data-i18n-aria="notif.refresh">↻</button>
+        </div>
+      </div>
+      <div class="notif-list" id="notifList" role="list"></div>
+      <div class="notif-foot" id="notifFoot" hidden></div>
     </div>
   </div>
-  <button class="iconbtn" id="langBtn" type="button" title="Langue / direction">FR</button>
-  <button class="iconbtn" id="theme" title="Thème clair / sombre">◐</button>
-  <button class="iconbtn hidden" id="logout" title="Déconnexion">⎋</button>
+  <div class="lang-wrap">
+    <button class="iconbtn" id="langBtn" type="button" title="Langue / direction" aria-label="Langue" aria-haspopup="true" aria-expanded="false" data-i18n-title="top.lang" data-i18n-aria="top.lang">FR</button>
+    <div class="lang-menu hidden" id="langMenu" role="menu">
+      <button type="button" role="menuitem" data-lang="fr"><span>FR</span> Français</button>
+      <button type="button" role="menuitem" data-lang="en"><span>EN</span> English</button>
+      <button type="button" role="menuitem" data-lang="ar"><span>AR</span> العربية</button>
+    </div>
+  </div>
+  <button class="iconbtn" id="theme" title="Thème clair / sombre" data-i18n-title="top.theme">◐</button>
+  <button class="iconbtn hidden" id="logout" title="Déconnexion" data-i18n-title="top.logout">⎋</button>
 </header>
 <nav class="crumbs" id="crumbs" aria-label="Fil d'ariane"></nav>
 
@@ -109,13 +123,16 @@
     <!-- ============ LOGIN ============ -->
     <section id="login" class="login-wrap">
       <div class="login-card">
-        <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag">Admin</span></div>
-        <h2>Connexion administrateur</h2>
-        <p class="muted small" style="margin:0 0 10px">Gestion IPTV · contenu · serveurs · abonnements</p>
-        <label class="f">Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
-        <label class="f">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+        <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag" data-i18n="login.tag">Admin</span></div>
+        <h2 data-i18n="login.title">Connexion administrateur</h2>
+        <p class="muted small" style="margin:0 0 10px" data-i18n="login.sub">Gestion IPTV · contenu · serveurs · abonnements</p>
+        <div class="login-lang" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">AR</button>
+        </div>
+        <label class="f" data-i18n="login.email">Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
+        <label class="f" data-i18n="login.password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
         <div class="row" style="margin-top:16px">
-          <button class="btn primary" style="flex:1;justify-content:center" onclick="login()">Se connecter</button>
+          <button class="btn primary" style="flex:1;justify-content:center" onclick="login()" data-i18n="login.submit">Se connecter</button>
         </div>
         <p id="logmsg" class="small" style="color:var(--bad);margin-top:12px"></p>
       </div>
@@ -126,44 +143,44 @@
       <!-- DASHBOARD -->
       <section id="tab-dash" class="tab hidden">
         <div class="page-head">
-          <div><h1>Tableau de bord</h1><p>Vue exécutive · métriques réelles issues de la base et des journaux.</p></div>
+          <div><h1 data-i18n="dash.title">Tableau de bord</h1><p data-i18n="dash.sub">Vue exécutive · métriques réelles issues de la base et des journaux.</p></div>
           <div class="cc-toolbar" style="margin:0">
             <div class="seg" id="dash-period">
-              <button class="seg-btn on" data-days="7" onclick="setDashPeriod(7)">7 jours</button>
-              <button class="seg-btn" data-days="14" onclick="setDashPeriod(14)">14 jours</button>
+              <button class="seg-btn on" data-days="7" onclick="setDashPeriod(7)" data-i18n="dash.d7">7 jours</button>
+              <button class="seg-btn" data-days="14" onclick="setDashPeriod(14)" data-i18n="dash.d14">14 jours</button>
             </div>
-            <button class="btn" onclick="loadDash()">↻ Actualiser</button>
+            <button class="btn" onclick="loadDash()">↻ <span data-i18n="dash.refresh">Actualiser</span></button>
           </div>
         </div>
         <div class="kpis" id="dash-kpis"></div>
         <div class="grid dash-main" style="margin-top:16px">
           <div class="card cc-glass dash-chart-card">
-            <div class="card-head"><div><h3>Activité sur 14 jours</h3><p class="hint">Actions admin, tests de flux et événements sécurité.</p></div>
-              <div class="chart-legend"><span><i class="lg blue"></i>Admin</span><span><i class="lg cyan"></i>Tests</span><span><i class="lg amber"></i>Sécurité</span></div></div>
+            <div class="card-head"><div><h3 data-i18n="dash.activity">Activité sur 14 jours</h3><p class="hint" data-i18n="dash.activityHint">Actions admin, tests de flux et événements sécurité.</p></div>
+              <div class="chart-legend"><span><i class="lg blue"></i><span data-i18n="dash.legendAdmin">Admin</span></span><span><i class="lg cyan"></i><span data-i18n="dash.legendTests">Tests</span></span><span><i class="lg amber"></i><span data-i18n="dash.legendSec">Sécurité</span></span></div></div>
             <div id="dash-chart" class="chart"></div>
             <div id="dash-chart-foot" class="small muted"></div>
           </div>
           <div class="card cc-glass">
-            <h3>Alertes</h3><p class="hint">Dérivées de l'état réel du système.</p>
+            <h3 data-i18n="dash.alerts">Alertes</h3><p class="hint" data-i18n="dash.alertsHint">Dérivées de l'état réel du système.</p>
             <div id="dash-alerts" class="dash-alerts"></div>
           </div>
         </div>
         <div class="grid cols-2" style="margin-top:16px">
-          <div class="card cc-glass"><h3>Santé des serveurs</h3><p class="hint">Dernier état connu par serveur.</p><div id="dash-health"></div></div>
-          <div class="card cc-glass"><h3>Actions rapides</h3><p class="hint">Accès direct aux opérations courantes.</p>
+          <div class="card cc-glass"><h3 data-i18n="dash.health">Santé des serveurs</h3><p class="hint" data-i18n="dash.healthHint">Dernier état connu par serveur.</p><div id="dash-health"></div></div>
+          <div class="card cc-glass"><h3 data-i18n="dash.quick">Actions rapides</h3><p class="hint" data-i18n="dash.quickHint">Accès direct aux opérations courantes.</p>
             <div class="quick-grid">
-              <button class="quick" onclick="nav('users')"><b>👥 Utilisateurs</b><span>Comptes &amp; rôles</span></button>
-              <button class="quick" onclick="nav('channels')"><b>📺 Chaînes</b><span>Live &amp; sources</span></button>
-              <button class="quick" onclick="nav('servers')"><b>🖥️ Serveurs</b><span>Santé &amp; capacité</span></button>
-              <button class="quick" onclick="nav('security')"><b>🛡️ Sécurité</b><span>Sessions &amp; audit</span></button>
-              <button class="quick" onclick="nav('monitoring')"><b>📈 Monitoring</b><span>Tests &amp; latence</span></button>
-              <button class="quick" onclick="nav('ai')"><b>🤖 IA &amp; Opik</b><span>Agents &amp; observabilité</span></button>
+              <button class="quick" onclick="nav('users')"><b>👥 <span data-i18n="quick.users">Utilisateurs</span></b><span data-i18n="quick.usersSub">Comptes &amp; rôles</span></button>
+              <button class="quick" onclick="nav('channels')"><b>📺 <span data-i18n="quick.channels">Chaînes</span></b><span data-i18n="quick.channelsSub">Live &amp; sources</span></button>
+              <button class="quick" onclick="nav('servers')"><b>🖥️ <span data-i18n="quick.servers">Serveurs</span></b><span data-i18n="quick.serversSub">Santé &amp; capacité</span></button>
+              <button class="quick" onclick="nav('security')"><b>🛡️ <span data-i18n="quick.security">Sécurité</span></b><span data-i18n="quick.securitySub">Sessions &amp; audit</span></button>
+              <button class="quick" onclick="nav('monitoring')"><b>📈 <span data-i18n="quick.monitoring">Monitoring</span></b><span data-i18n="quick.monitoringSub">Tests &amp; latence</span></button>
+              <button class="quick" onclick="nav('ai')"><b>🤖 <span data-i18n="quick.ai">IA &amp; Opik</span></b><span data-i18n="quick.aiSub">Agents &amp; observabilité</span></button>
             </div>
           </div>
         </div>
         <div class="grid cols-2" style="margin-top:16px">
-          <div class="card cc-glass"><h3>Activité récente</h3><p class="hint">Dernières actions administrateur journalisées.</p><div id="dash-recent"></div></div>
-          <div class="card cc-glass"><h3>Agents IA</h3><p class="hint">État réel des agents et approbations en attente.</p><div id="dash-agents"></div></div>
+          <div class="card cc-glass"><h3 data-i18n="dash.recent">Activité récente</h3><p class="hint" data-i18n="dash.recentHint">Dernières actions administrateur journalisées.</p><div id="dash-recent"></div></div>
+          <div class="card cc-glass"><h3 data-i18n="dash.agents">Agents IA</h3><p class="hint" data-i18n="dash.agentsHint">État réel des agents et approbations en attente.</p><div id="dash-agents"></div></div>
         </div>
       </section>
 
@@ -639,27 +656,27 @@
 
       <!-- ESPACE REVENDEUR -->
       <section id="tab-reseller" class="tab hidden">
-        <div class="page-head"><div><h1>Espace revendeur</h1><p>Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
-          <button class="btn" onclick="loadResellerSpace()">↻</button></div>
-        <div class="card"><h3>Ma carte reseller</h3><div id="rsv-idcard"></div></div>
-        <div class="card"><h3>Mon tableau de bord</h3><div id="rsv-dash"></div></div>
-        <div class="card"><h3>Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
-        <div class="card"><h3>App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
+        <div class="page-head"><div><h1 data-i18n="res.title">Espace revendeur</h1><p data-i18n="res.sub">Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
+          <button class="btn" onclick="loadResellerSpace()" title="Actualiser" data-i18n-title="res.refresh">↻</button></div>
+        <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
+        <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
+        <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
+        <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
         <div class="grid cols-2">
-          <div class="card"><h3>Nouvel accès client</h3>
+          <div class="card"><h3 data-i18n="res.newAccess">Nouvel accès client</h3>
             <div class="row">
               <select id="rsv-kind"><option value="xtream">Xtream (receiver)</option><option value="android">Android (app)</option></select>
               <select id="rsv-tier" onchange="rsvQuote()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
-              <select id="rsv-dur" onchange="rsvDur()"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option><option value="custom">Jours…</option></select>
-              <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()">
-              <button class="btn" onclick="rsvQuote()">Calculer le prix</button>
+              <select id="rsv-dur" onchange="rsvDur()"><option value="30" data-i18n="res.d30">1 mois</option><option value="90" data-i18n="res.d90">3 mois</option><option value="180" data-i18n="res.d180">6 mois</option><option value="365" data-i18n="res.d365">12 mois</option><option value="custom" data-i18n="res.dcustom">Jours…</option></select>
+              <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()" data-i18n-ph="res.days">
+              <button class="btn" onclick="rsvQuote()" data-i18n="res.calc">Calculer le prix</button>
             </div>
             <div id="rsv-quote" style="margin-top:12px"></div>
-            <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()">Générer l'accès + carte</button>
+            <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()" data-i18n="res.generate">Générer l'accès + carte</button>
           </div>
-          <div class="card"><h3>Carte client</h3><div id="rsv-card"></div></div>
+          <div class="card"><h3 data-i18n="res.clientCard">Carte client</h3><div id="rsv-card"></div></div>
         </div>
-        <div class="card"><h3>Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
+        <div class="card"><h3 data-i18n="res.myClients">Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
       </section>
 
       <!-- SUPPORT -->
@@ -754,6 +771,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261216c"></script>
+<script src="app.js?v=20261216e"></script>
 </body>
 </html>
