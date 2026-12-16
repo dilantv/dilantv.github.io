@@ -342,3 +342,10 @@ footer.site{border-top:1px solid var(--line);padding:44px 0 34px;margin-top:20px
 [data-theme="light"] .hero-logo{filter:drop-shadow(0 24px 36px rgba(40,50,120,.20))}
 [data-theme="light"] .halo{background:radial-gradient(circle,rgba(118,44,255,.14) 0,rgba(22,120,255,.10) 46%,transparent 70%)}
 [data-theme="light"] .orbit{border-color:rgba(118,44,255,.18)}
+
+/* ---- real vector icons (tabs, downloads, guides) ---- */
+.tabs [data-tab]{display:inline-flex;align-items:center;gap:8px}
+.tabs [data-tab] svg{width:17px;height:17px;flex:none}
+.dl-ic svg{width:24px;height:24px;stroke:var(--cyan);fill:none}
+.g-card h3{display:flex;align-items:center;gap:9px}
+.g-card .gi{width:20px;height:20px;flex:none;color:var(--cyan);stroke:currentColor}
