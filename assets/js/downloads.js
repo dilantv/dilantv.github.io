@@ -15,6 +15,14 @@
   var APK_MIME = "application/vnd.android.package-archive";
 
   /* ---- target table (which config key feeds which card) ------------------ */
+  var ICONS = {
+    android: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="5" width="12" height="15" rx="2.5"/><path d="M9 2.5 10.5 5M15 2.5 13.5 5M9.5 10h.01M14.5 10h.01M10 16h4"/></svg>',
+    tv: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 18.5V21"/></svg>',
+    web: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 2.5 15.3 0 18M12 3c-2.5 2.7-2.5 15.3 0 18"/></svg>',
+    ios: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.8h2"/></svg>',
+    reseller: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5M3 12h18M10.5 12v2h3v-2"/></svg>'
+  };
+
   var TARGETS = [
     { key: "android", kind: "apk", urlKey: "androidApkUrl", icon: "🤖", titleKey: "dl.androidTitle", descKey: "dl.androidDesc", stepKey: "dl.stepAndroid", showAndroid: true },
     { key: "tv", kind: "apk", urlKey: "androidTvApkUrl", icon: "📺", titleKey: "dl.tvTitle", descKey: "dl.tvDesc", stepKey: "dl.stepTv", showAndroid: true },
@@ -108,7 +116,7 @@
     return '' +
       '<article class="dl-card glass" data-target="' + t.key + '">' +
         '<header class="dl-card-head">' +
-          '<span class="dl-ic" aria-hidden="true">' + t.icon + "</span>" +
+          '<span class="dl-ic" aria-hidden="true">' + (ICONS[t.key] || t.icon) + "</span>" +
           '<div class="dl-card-t"><h3>' + T(t.titleKey) + "</h3><p>" + T(t.descKey) + "</p></div>" +
           statusBadge(o.status) +
         "</header>" +
