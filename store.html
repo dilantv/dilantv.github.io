@@ -17,10 +17,10 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="index.html"><img src="app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
+    <a class="brand" href="landing.html"><img src="app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
     <div style="display:flex;gap:8px;align-items:center">
       <button id="themeBtn" class="link" type="button" aria-label="Thème clair / sombre" title="Thème clair / sombre">🌓</button>
-      <a class="link" href="index.html">← Retour au site</a>
+      <a class="link" href="landing.html">← Retour au site</a>
     </div>
   </header>
 
@@ -42,7 +42,7 @@
 
   <footer class="footer">
     <span>© <span id="year"></span> Dilan TV · Boutique revendeur</span>
-    <span><a href="index.html">Site officiel</a> · <a href="terms.html">Conditions</a> · <a href="privacy.html">Confidentialité</a></span>
+    <span><a href="landing.html">Site officiel</a> · <a href="terms.html">Conditions</a> · <a href="privacy.html">Confidentialité</a></span>
   </footer>
 </div>
 
@@ -68,7 +68,7 @@
     $("shopTitle").innerHTML = "Boutique <span class='grad'>introuvable</span>";
     $("shopSub").textContent = msg || "Ce lien de revendeur n'est pas valide.";
     $("shopMeta").innerHTML = "";
-    $("shopActions").innerHTML = '<a class="btn ghost" href="index.html#resellers">Trouver un revendeur</a>';
+    $("shopActions").innerHTML = '<a class="btn ghost" href="landing.html#resellers">Trouver un revendeur</a>';
     $("grid").innerHTML = '<div class="empty">Aucun produit à afficher. Retournez à l\'annuaire des revendeurs.</div>';
   }
 
