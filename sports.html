@@ -4,15 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Dilan TV — Sports</title>
-<meta name="theme-color" content="#0b1226">
+<meta name="theme-color" content="#08091b">
+<script>/* theme boot — share the landing page choice (runs before paint) */(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("dilan_theme")||"dark");}catch(e){}})();</script>
 <style>
-  :root{--bg:#0b1226;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.14);
-    --txt:#f3f6ff;--muted:#9aa6cc;--a1:#20e3ff;--a2:#9b5cff;--a3:#ff4fa3}
+  :root{--bg:#08091b;--panel:rgba(255,255,255,.07);--line:rgba(255,255,255,.11);
+    --txt:#f7f7ff;--muted:#a9abc5;--a1:#20d9ff;--a2:#762cff;--a3:#ec20e9}
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   body{margin:0;min-height:100vh;color:var(--txt);font:16px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-    background:radial-gradient(900px 500px at 0% 0%,rgba(32,227,255,.12),transparent 60%),
-      radial-gradient(800px 460px at 100% 5%,rgba(155,92,255,.14),transparent 60%),
-      linear-gradient(160deg,var(--bg),#0a0f1f 60%,#0c1330);
+    background:radial-gradient(900px 500px at 0% 0%,rgba(32,217,255,.12),transparent 60%),
+      radial-gradient(800px 460px at 100% 5%,rgba(118,44,255,.14),transparent 60%),
+      linear-gradient(160deg,var(--bg),#0b0d24 60%,#0a0f1f);
     padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
   header{display:flex;align-items:center;gap:10px;padding:14px}
   a.back{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;
@@ -23,7 +24,7 @@
   .scroll::-webkit-scrollbar{display:none}
   .chip{flex:0 0 auto;border:1px solid var(--line);background:var(--panel);color:var(--muted);
     padding:8px 14px;border-radius:999px;font-size:13px}
-  .chip.on{background:rgba(32,227,255,.16);border-color:rgba(32,227,255,.6);color:var(--txt)}
+  .chip.on{background:rgba(32,217,255,.16);border-color:rgba(32,217,255,.6);color:var(--txt)}
   .status{padding:2px 16px 8px;color:var(--muted);font-size:12px;min-height:18px}
   .list{padding:0 12px 90px;display:flex;flex-direction:column;gap:8px}
   .match{padding:11px 13px;border-radius:14px;background:var(--panel);border:1px solid rgba(255,255,255,.08)}
@@ -39,6 +40,13 @@
     border-top-color:var(--a1);animation:sp .8s linear infinite;margin:24px auto}
   @keyframes sp{to{transform:rotate(360deg)}}
   .empty{padding:30px 18px;text-align:center;color:var(--muted)}
+  /* light theme — shares the landing page palette so the choice travels */
+  [data-theme="light"]{--bg:#f4f6ff;--panel:rgba(18,20,44,.05);--line:rgba(18,20,44,.12);
+    --txt:#12142c;--muted:#565a7d;--a1:#0b5fd0;--a2:#762cff;--a3:#c0223f}
+  [data-theme="light"] body{background:radial-gradient(900px 500px at 0% 0%,rgba(22,120,255,.10),transparent 60%),
+    radial-gradient(800px 460px at 100% 5%,rgba(118,44,255,.10),transparent 60%),var(--bg)}
+  [data-theme="light"] .match,[data-theme="light"] th,[data-theme="light"] td{border-color:rgba(18,20,44,.10)}
+  [data-theme="light"] .spin{border-color:rgba(18,20,44,.15);border-top-color:var(--a1)}
 </style>
 </head>
 <body>

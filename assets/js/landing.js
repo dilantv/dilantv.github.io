@@ -26,28 +26,61 @@
   /* ---- mobile nav -------------------------------------------------------- */
   function initNav() {
     var burger = $("#navBurger"), menu = $("#navMenu");
-    if (burger && menu) burger.addEventListener("click", function () {
-      var open = menu.classList.toggle("is-open");
-      burger.setAttribute("aria-expanded", open ? "true" : "false");
-    });
-    $$("#navMenu a").forEach(function (a) {
-      a.addEventListener("click", function () {
-        if (menu) menu.classList.remove("is-open");
-        if (burger) burger.setAttribute("aria-expanded", "false");
-      });
-    });
+    function setMenu(open) {
+      if (!menu) return;
+      menu.classList.toggle("is-open", open);
+      if (burger) burger.setAttribute("aria-expanded", open ? "true" : "false");
+      document.body.style.overflow = open ? "hidden" : "";
+    }
+    if (burger && menu) burger.addEventListener("click", function () { setMenu(!menu.classList.contains("is-open")); });
+    $$("#navMenu a").forEach(function (a) { a.addEventListener("click", function () { setMenu(false); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape" && menu && menu.classList.contains("is-open")) setMenu(false); });
   }
 
   /* ---- feature tabs (also drives Movies / Series / Sports nav) ----------- */
   function showTab(name) {
-    $$("[data-tab]").forEach(function (b) { b.classList.toggle("is-active", b.getAttribute("data-tab") === name); b.setAttribute("aria-selected", b.getAttribute("data-tab") === name ? "true" : "false"); });
+    $$("[data-tab]").forEach(function (b) {
+      var on = b.getAttribute("data-tab") === name;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
+      b.setAttribute("tabindex", on ? "0" : "-1");
+    });
     $$("[data-panel]").forEach(function (p) { p.hidden = p.getAttribute("data-panel") !== name; });
   }
   function initTabs() {
-    $$("[data-tab]").forEach(function (b) { b.addEventListener("click", function () { showTab(b.getAttribute("data-tab")); }); });
+    var tabs = $$("[data-tab]");
+    var panels = $$("[data-panel]");
+    /* Complete the ARIA tabs pattern (container already has role="tablist"):
+     * ids + aria-controls + tabpanel roles + roving tabindex + arrow-key nav. */
+    tabs.forEach(function (b) {
+      var name = b.getAttribute("data-tab");
+      var panel = panels.filter(function (p) { return p.getAttribute("data-panel") === name; })[0];
+      b.id = b.id || ("tab-" + name);
+      b.setAttribute("aria-controls", "panel-" + name);
+      if (panel) {
+        panel.id = panel.id || ("panel-" + name);
+        panel.setAttribute("role", "tabpanel");
+        panel.setAttribute("aria-labelledby", b.id);
+        panel.setAttribute("tabindex", "0");
+      }
+      b.addEventListener("click", function () { showTab(name); });
+      b.addEventListener("keydown", function (e) {
+        var i = tabs.indexOf(b), n = -1, rtl = document.documentElement.getAttribute("dir") === "rtl";
+        if (e.key === "ArrowRight") n = rtl ? i - 1 : i + 1;
+        else if (e.key === "ArrowLeft") n = rtl ? i + 1 : i - 1;
+        else if (e.key === "ArrowDown") n = i + 1;
+        else if (e.key === "ArrowUp") n = i - 1;
+        else if (e.key === "Home") n = 0;
+        else if (e.key === "End") n = tabs.length - 1;
+        if (n > -1) { e.preventDefault(); n = (n + tabs.length) % tabs.length; tabs[n].focus(); showTab(tabs[n].getAttribute("data-tab")); }
+      });
+    });
     $$("[data-goto-tab]").forEach(function (a) {
       a.addEventListener("click", function () { setTimeout(function () { showTab(a.getAttribute("data-goto-tab")); }, 200); });
     });
+    /* Reflect the initial state (aria-selected / tabindex) before first interaction. */
+    var active = tabs.filter(function (b) { return b.classList.contains("is-active"); })[0] || tabs[0];
+    if (active) showTab(active.getAttribute("data-tab"));
   }
 
   /* ---- reveal on scroll -------------------------------------------------- */
@@ -113,6 +146,7 @@
   function initIOS() {
     var sheet = $("#iosSheet"), body = $("#iosBody"), box = $("#iosBox");
     if (!sheet) return;
+    var lastFocus = null;
     function renderSheet() {
       var app = (window.DILANTV.DOWNLOADS && DILANTV.DOWNLOADS.iosUrl) || "ios.html";
       var installed = isStandalone() || store("dilan_installed") === "1";
@@ -130,12 +164,36 @@
       }
       body.innerHTML = html;
     }
-    function open() { sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false"); renderSheet(); }
-    function close() { sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true"); }
+    function open() {
+      lastFocus = document.activeElement;
+      sheet.classList.add("open"); sheet.setAttribute("aria-hidden", "false");
+      renderSheet();
+      if (!box.hasAttribute("tabindex")) box.setAttribute("tabindex", "-1");
+      var f = box.querySelector(".sheet-x") || box;
+      if (f && f.focus) f.focus();
+    }
+    function close() {
+      sheet.classList.remove("open"); sheet.setAttribute("aria-hidden", "true");
+      if (lastFocus && lastFocus.focus) lastFocus.focus();
+      lastFocus = null;
+    }
     DILANTV.ios = { open: open, close: close, render: renderSheet };
     $("#iosClose").addEventListener("click", close);
     sheet.addEventListener("click", function (e) { if (e.target === sheet) close(); });
-    document.addEventListener("keydown", function (e) { if (e.key === "Escape") close(); });
+    function focusables() {
+      return $$("a[href],button:not([disabled]),input,select,textarea,[tabindex]", box)
+        .filter(function (el) { return el.offsetParent !== null || el === box; });
+    }
+    document.addEventListener("keydown", function (e) {
+      if (!sheet.classList.contains("open")) return;
+      if (e.key === "Escape") { close(); return; }
+      if (e.key !== "Tab") return;
+      var f = focusables();
+      if (!f.length) { e.preventDefault(); box.focus(); return; }
+      var first = f[0], last = f[f.length - 1], a = document.activeElement;
+      if (e.shiftKey && (a === first || a === box)) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && a === last) { e.preventDefault(); first.focus(); }
+    });
     if (isStandalone()) store("dilan_installed", "1");
   }
 

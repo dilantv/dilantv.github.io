@@ -51,8 +51,8 @@ h1{font-size:clamp(30px,5vw,52px);line-height:1.06;letter-spacing:-.04em;margin:
    Thème clair — switch (boutique)
    ========================================================================== */
 [data-theme="light"]{
-  --bg:#f4f6ff;--panel:#ffffff;--panel2:#eef1ff;--text:#12142c;--muted:#565a7d;--faint:#7b7f9e;
-  --line:rgba(18,20,44,.10);--ok:#0a8f53;
+  --bg:#f4f6ff;--panel:#ffffff;--panel2:#eef1ff;--text:#12142c;--muted:#565a7d;--faint:#5a5f7a;
+  --line:rgba(18,20,44,.10);--ok:#0a7a45;
 }
 [data-theme="light"] body{
   background:radial-gradient(ellipse at 80% 0%,rgba(118,44,255,.10),transparent 38%),radial-gradient(ellipse at 0% 30%,rgba(22,120,255,.08),transparent 42%),var(--bg);
