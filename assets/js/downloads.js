@@ -174,6 +174,19 @@
     a.href = url; a.setAttribute("download", "DilanTV.apk"); a.hidden = false;
   }
 
+  /* Cross-origin / unsupported streaming: ask the browser to download directly. */
+  function directDownload(url) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.target = "_self";
+    a.rel = "noopener";
+    a.setAttribute("download", "");
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 1500);
+  }
+
   function saveBlob(blob, filename) {
     var url = URL.createObjectURL(blob);
     var a = document.createElement("a");
@@ -270,8 +283,9 @@
       lock(card, false);
     } catch (err) {
       /* Streaming blocked (CORS/aborted) -> direct download fallback. */
-      setState(card, "fallback", T("dl.errorNetwork"));
+      setState(card, "fallback", T("dl.fallbackStarted"));
       manualLink(card, o.url);
+      directDownload(o.url);
       var goDirect = document.createElement("button");
       goDirect.type = "button"; goDirect.className = "btn dl-retry";
       goDirect.textContent = T("dl.retry");

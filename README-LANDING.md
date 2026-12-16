@@ -70,7 +70,14 @@ Clés de `DILANTV.DOWNLOADS` (surchargées par l'API puis par `data/downloads.js
   barre de progression réelle, calcul SHA-256 quand `crypto.subtle` est disponible,
   état « préparation / téléchargement / vérification / terminé / erreur », blocage
   des double-clics, bouton « Réessayer » et lien de téléchargement direct manuel en
-  repli si le streaming est bloqué. Le fichier n'est **jamais** exécuté par la page.
+  repli si le streaming est bloqué. Si le streaming échoue (CORS/réseau), un
+  téléchargement direct est lancé automatiquement en plus du lien manuel. Le fichier
+  n'est **jamais** exécuté par la page.
+  - Côté serveur (`ai.smtn.dz`), `.htaccess` ajoute pour les `*.apk` :
+    `Access-Control-Allow-Origin: *`, `Access-Control-Expose-Headers`,
+    `Cross-Origin-Resource-Policy: cross-origin` et
+    `Content-Disposition: attachment; filename=DilanTV.apk`, ce qui autorise le
+    streaming depuis `https://dilantv.github.io/` et force le téléchargement.
 - Web / iOS / espace revendeur : navigation simple (ou feuille d'installation iOS).
 - Si `url` est vide ou `status` vaut `coming_soon` / `maintenance` : bouton désactivé et
   badge adapté, aucune URL factice.
