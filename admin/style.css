@@ -396,3 +396,7 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
 #tab-wallet .card-head .btn,
 #tab-sales .card-head .btn{align-self:center}
 #tab-wallet input,#tab-sales input,#tab-wallet select,#tab-sales select,#rsv-wallet input,#rsv-wallet select,#rsv-sim input,#rsv-sim select{max-width:100%}
+
+/* Monospace helper used by tables/logs */
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.small.mono{font-size:11.5px}
