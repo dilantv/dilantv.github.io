@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "store", "ai", "agents", "logs", "security", "version", "profile"];
+const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "discovery", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "store", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -238,7 +238,7 @@ function ccInitNotifs() {
 const CC_LANG = {
   fr: {
     groups: ["Vue d'ensemble","Contenu","Sources & serveurs","Exploitation","Communauté","Business","Intelligence","Communication","Système"],
-    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", store:"Store / POS", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
+    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", discovery:"Content Discovery", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", store:"Store / POS", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
     ui: {
       "brand.center":"Control Center","brand.tag":"Control Center",
       "top.search":"Rechercher un module…","top.notif":"Notifications","top.lang":"Langue / direction","top.theme":"Thème clair / sombre","top.logout":"Déconnexion","top.menu":"Menu","top.collapse":"Réduire / déplier le menu",
@@ -255,7 +255,7 @@ const CC_LANG = {
   },
   en: {
     groups: ["Overview","Content","Sources & servers","Operations","Community","Business","Intelligence","Communication","System"],
-    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", store:"Store / POS", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
+    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", discovery:"Content Discovery", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", store:"Store / POS", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
     ui: {
       "brand.center":"Control Center","brand.tag":"Control Center",
       "top.search":"Search a module…","top.notif":"Notifications","top.lang":"Language / direction","top.theme":"Light / dark theme","top.logout":"Sign out","top.menu":"Menu","top.collapse":"Collapse / expand menu",
@@ -272,7 +272,7 @@ const CC_LANG = {
   },
   ar: {
     groups: ["نظرة عامة","المحتوى","المصادر والخوادم","العمليات","المجتمع","الأعمال","الذكاء الاصطناعي","التواصل","النظام"],
-    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", store:"المتجر / نقاط البيع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
+    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", discovery:"مركز اكتشاف المحتوى", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", store:"المتجر / نقاط البيع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
     ui: {
       "brand.center":"مركز التحكم","brand.tag":"مركز التحكم",
       "top.search":"ابحث عن وحدة…","top.notif":"الإشعارات","top.lang":"اللغة / الاتجاه","top.theme":"الوضع الفاتح / الداكن","top.logout":"تسجيل الخروج","top.menu":"القائمة","top.collapse":"طي / توسيع القائمة",
@@ -367,11 +367,205 @@ function nav(name, push = true) {
   }
   closeSidebar();
   try { ccCrumbs(name); } catch (e) {}
-  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, store: loadStore, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
+  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, discovery: loadDiscovery, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, store: loadStore, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
 function closeSidebar() { $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); }
+
+/* ---------- Content Discovery Center ---------- */
+let DISC = { state: null, kind: "movie", rows: [], reviews: [] };
+function discKindLabel(k) { return k === "movie" ? "Films" : k === "series" ? "Séries" : "Chaînes TV"; }
+function discStateBadge(s) {
+  const v = String(s || "staged").toLowerCase();
+  const cls = v === "applied" || v === "linked" || v === "ok" || v === "done" ? "ok" : (v === "rejected" || v === "error" ? "bad" : (v === "ready" ? "warn" : ""));
+  return badge(v.toUpperCase(), cls);
+}
+async function loadDiscovery() {
+  const ov = $("#disc-overview"); if (ov) ov.innerHTML = skel();
+  const [st, pl, ag, au] = await Promise.all([
+    api("/api/discovery/state"), api("/api/discovery/playlists"),
+    api("/api/discovery/agent"), api("/api/discovery/audit?limit=120")
+  ]);
+  DISC.state = st.ok ? st : null;
+  discRenderOverview(st);
+  discRenderPlaylists(pl);
+  discRenderAgent(ag);
+  discRenderAudit(au);
+  await discLoadKind(DISC.kind || "movie");
+  await discLoadReview();
+}
+function discRenderOverview(st) {
+  const el = $("#disc-overview"); if (!el) return;
+  if (!st || !st.ok) { el.innerHTML = empty((st && st.error) || "État indisponible"); return; }
+  const t = st.totals || {}, by = st.by_kind || {}, s = st.scheduler || {};
+  el.innerHTML = `<div class="kpis">` +
+    kpi("Chaînes en base", t.channels, "existantes, non modifiées") +
+    kpi("Films", t.movies, "catalogue actuel") +
+    kpi("Séries", t.series, "catalogue actuel") +
+    kpi("Catégories", t.categories, "préservées") +
+    kpi("En attente de revue", t.review_pending, "catégories inconnues", t.review_pending > 0) +
+    kpi("Fiches découvertes", t.items_staged, `${by.movie || 0} films · ${by.series || 0} séries · ${by.channel || 0} chaînes`) +
+    kpi("Sources", t.sources, `${t.runs || 0} exécution(s)`) +
+    kpi("Playlists versionnées", t.playlists, "rollback disponible") + `</div>` +
+    `<div class="grid cols-2" style="margin-top:12px"><div class="card cc-glass"><h3>Planificateur</h3>` +
+    `<p class="hint">${s.enabled ? (s.paused ? "Activé mais en pause" : "Actif") : "Désactivé"} · intervalle ${Math.round((s.interval_s || 0) / 60)} min · concurrence ${s.concurrency || 0}</p>` +
+    `<p class="small muted">Dernier run : ${s.last_run ? fmt(s.last_run) : "—"} · statut ${esc(s.last_status || "idle")} · verrou ${s.lock_until > Math.floor(Date.now() / 1000) ? "actif" : "libre"}</p>` +
+    `<div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="discScan(false)">▶ Lancer une découverte</button><button class="btn" onclick="discAgent('pause')">⏸ Pause</button><button class="btn" onclick="discAgent('resume')">▶ Reprendre</button><button class="btn" onclick="discSelftest()">✓ Tests de validation</button></div></div>` +
+    `<div class="card cc-glass"><h3>Dernières exécutions</h3><div class="table-wrap">` +
+    ((st.recent_runs || []).length ? `<table><thead><tr><th>#</th><th>Clé</th><th>Statut</th><th>Début</th><th>Compteurs</th></tr></thead><tbody>` +
+      st.recent_runs.map(r => `<tr><td>${r.id}</td><td class="mono">${esc(r.run_key)}</td><td>${discStateBadge(r.status)}</td><td class="small muted">${fmt(r.started)}</td><td class="small mono">${esc(r.counts || "{}")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune exécution")) +
+    `</div></div></div>`;
+}
+async function discLoadKind(kind) {
+  DISC.kind = kind || "movie";
+  $$(".disc-kind").forEach(b => b.classList.toggle("on", b.dataset.kind === DISC.kind));
+  const el = $("#disc-items"); if (!el) return;
+  el.innerHTML = skel();
+  const q = ($("#disc-q") && $("#disc-q").value.trim()) || "";
+  const d = await api(`/api/discovery/${DISC.kind === "movie" ? "movies" : DISC.kind === "series" ? "series" : "channels"}?limit=80&q=${encodeURIComponent(q)}`);
+  if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
+  DISC.rows = d.rows || [];
+  if (!DISC.rows.length) { el.innerHTML = empty("Aucune fiche découverte pour " + discKindLabel(DISC.kind)); return; }
+  el.innerHTML = `<table><thead><tr><th>ID</th><th>Titre</th><th>Année</th><th>Catégorie</th><th>Statut</th><th>Source</th><th></th></tr></thead><tbody>` +
+    DISC.rows.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.title)}</b><div class="small muted mono">${esc((r.metadata && (r.metadata.url || r.metadata.external_id)) || "")}</div></td><td>${r.year || "—"}</td><td>${esc(r.category || "—")}</td><td>${discStateBadge(r.status)}</td><td class="small muted">#${r.source_id || 0}</td><td class="row" style="gap:4px"><button class="btn sm" onclick="discApplyItem(${r.id})">Valider</button><button class="btn sm ghost" onclick="discRejectItem(${r.id})">Rejeter</button></td></tr>`).join("") + `</tbody></table>`;
+}
+async function discLoadReview() {
+  const el = $("#disc-review"); if (!el) return;
+  el.innerHTML = skel();
+  const d = await api("/api/discovery/review?status=pending");
+  if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
+  DISC.reviews = d.rows || [];
+  if (!DISC.reviews.length) { el.innerHTML = empty("Aucune revue en attente"); return; }
+  el.innerHTML = `<table><thead><tr><th>ID</th><th>Nom</th><th>Raison</th><th>Catégorie source</th><th></th></tr></thead><tbody>` +
+    DISC.reviews.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.raw_name)}</b><div class="small muted">${esc(r.kind)} · #${r.item_id}</div></td><td>${esc(r.reason)}</td><td>${esc((r.payload && r.payload.category) || "—")}</td><td class="row" style="gap:4px"><button class="btn sm primary" onclick="discReviewAct(${r.id},'approve')">Approuver</button><button class="btn sm ghost" onclick="discReviewAct(${r.id},'reject')">Rejeter</button></td></tr>`).join("") + `</tbody></table>`;
+}
+async function discApplyItem(id) {
+  const row = DISC.rows.find(r => +r.id === +id);
+  const cat = prompt("Catégorie existante cible (aucune création implicite) :", (row && (row.category || (row.metadata && row.metadata.category))) || "");
+  if (!cat) return;
+  const d = await api("/api/discovery/item", { method: "POST", body: JSON.stringify({ id, action: "apply", category: cat }) });
+  toast(d.ok ? "Fiche appliquée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) loadDiscovery();
+}
+async function discRejectItem(id) {
+  const d = await api("/api/discovery/item", { method: "POST", body: JSON.stringify({ id, action: "reject" }) });
+  toast(d.ok ? "Fiche rejetée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) discLoadKind(DISC.kind);
+}
+async function discReviewAct(id, action) {
+  let category = "";
+  if (action === "approve") {
+    const r = DISC.reviews.find(x => +x.id === +id);
+    category = prompt("Catégorie existante cible :", (r && r.payload && r.payload.category) || "") || "";
+    if (!category) return;
+  }
+  const d = await api("/api/discovery/review", { method: "POST", body: JSON.stringify({ id, action, category }) });
+  toast(d.ok ? "Revue traitée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) { discLoadReview(); discLoadKind(DISC.kind); discRefreshState(); }
+}
+async function discRefreshState() {
+  const st = await api("/api/discovery/state");
+  DISC.state = st.ok ? st : null;
+  discRenderOverview(st);
+}
+async function discScan(auto) {
+  toast("Découverte en cours…", "warn");
+  const d = await api("/api/discovery/scan", { method: "POST", body: JSON.stringify({ budget: 3, max_items: 40, auto: !!auto }) });
+  toast(d.ok ? (d.duplicate ? "Cycle déjà exécuté (idempotent)" : `Terminé : ${JSON.stringify(d.counts || {})}`) : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) { discRefreshState(); discLoadKind(DISC.kind); discLoadReview(); discRenderAgent(await api("/api/discovery/agent")); }
+}
+async function discSourceSave() {
+  const name = $("#disc-s-name").value.trim(), url = $("#disc-s-url").value.trim(), kind = $("#disc-s-kind").value;
+  if (!url) return toast("URL requise", "bad");
+  const d = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ name, url, kind, enabled: true, action: "save" }) });
+  toast(d.ok ? "Source enregistrée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) { $("#disc-s-name").value = ""; $("#disc-s-url").value = ""; loadDiscovery(); }
+}
+async function discSourceFetch(id) {
+  const d = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ id, action: "fetch", max_items: 60, auto: false }) });
+  toast(d.ok ? ("Source lue · " + JSON.stringify(d.import || {})) : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) { discRefreshState(); discLoadKind(DISC.kind); discLoadReview(); }
+}
+async function discSourceDelete(id) {
+  const d = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ id, action: "delete" }) });
+  toast(d.ok ? "Source supprimée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) loadDiscovery();
+}
+function discRenderAgent(ag) {
+  const el = $("#disc-agent"); if (!el) return;
+  const s = (ag && ag.scheduler) || {};
+  const lock = (ag && ag.lock) || {};
+  el.innerHTML = `<div class="grid cols-2"><div class="card cc-glass"><h3>Agent de découverte</h3>
+    <div class="grid cols-2" style="gap:10px">
+      <div><label class="f">Intervalle (secondes)</label><input id="disc-a-interval" type="number" min="300" value="${s.interval_s || 21600}"></div>
+      <div><label class="f">Concurrence (1–10)</label><input id="disc-a-concurrency" type="number" min="1" max="10" value="${s.concurrency || 3}"></div>
+      <div><label class="f">Tentatives max</label><input id="disc-a-retries" type="number" min="1" max="8" value="${s.max_retries || 3}"></div>
+      <div><label class="f">État</label><input value="${s.enabled ? (s.paused ? "en pause" : "actif") : "désactivé"}" disabled></div>
+    </div>
+    <p class="small muted">Verrou : ${lock.active ? "actif jusqu'à " + fmt(lock.until) : "libre"} · dernier statut ${esc(s.last_status || "idle")}</p>
+    <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="discAgentSave()">Enregistrer</button><button class="btn" onclick="discAgent('pause')">Pause</button><button class="btn" onclick="discAgent('resume')">Reprendre</button><button class="btn" onclick="discScan(false)">Run manuel</button><button class="btn" onclick="discScan(true)">Run + auto-approbation</button></div>
+  </div><div class="card cc-glass"><h3>Sources de découverte</h3>
+    <div class="row"><input id="disc-s-name" placeholder="Nom"><input id="disc-s-url" placeholder="https://…/playlist.m3u"><select id="disc-s-kind"><option value="m3u">M3U</option><option value="json">JSON</option></select><button class="btn primary" onclick="discSourceSave()">Ajouter</button></div>
+    <p class="small muted">Respectez robots.txt, les conditions d'utilisation, les limites de débit et n'ajoutez que des sources autorisées.</p>
+    <div class="table-wrap" style="margin-top:8px">` +
+    ((DISC.state && DISC.state.sources || []).length ? `<table><thead><tr><th>#</th><th>Nom</th><th>Type</th><th>Statut</th><th>Dernière lecture</th><th></th></tr></thead><tbody>` +
+      DISC.state.sources.map(x => `<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${esc(x.kind)}</td><td>${discStateBadge(x.status)}</td><td class="small muted">${fmt(x.last_fetch)}</td><td class="row" style="gap:4px"><button class="btn sm" onclick="discSourceFetch(${x.id})">Lire</button><button class="btn sm ghost" onclick="discSourceDelete(${x.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune source")) +
+    `</div></div></div>`;
+}
+async function discAgentSave() {
+  const body = { action: "config", interval_s: +$("#disc-a-interval").value, concurrency: +$("#disc-a-concurrency").value, max_retries: +$("#disc-a-retries").value };
+  const d = await api("/api/discovery/agent", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Planificateur enregistré" : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) discRenderAgent(await api("/api/discovery/agent"));
+}
+async function discAgent(action) {
+  const d = await api("/api/discovery/agent", { method: "POST", body: JSON.stringify({ action }) });
+  toast(d.ok ? ("Planificateur : " + action) : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  discRenderAgent(await api("/api/discovery/agent"));
+  if (action === "run") { discRefreshState(); discLoadKind(DISC.kind); discLoadReview(); }
+}
+function discRenderPlaylists(d) {
+  const el = $("#disc-playlists"); if (!el) return;
+  if (!d || !d.ok) { el.innerHTML = empty((d && d.error) || "Erreur"); return; }
+  const pls = d.playlists || [];
+  el.innerHTML = (pls.length ? pls.map(p => `<div class="card cc-glass"><div class="card-head"><div><h3>${esc(p.name)}</h3><p class="hint">Version active v${p.active_version} · ${esc(p.format)}</p></div><div class="row" style="gap:6px"><button class="btn sm" onclick="discPlaylistValidate(${p.id})">Valider</button><button class="btn sm" onclick="discPlaylistBuild()">Régénérer</button></div></div>` +
+    `<div class="table-wrap"><table><thead><tr><th>Version</th><th>Entrées</th><th>Taille</th><th>Note</th><th>Créée</th><th></th></tr></thead><tbody>` +
+    (p.versions || []).map(v => `<tr><td>v${v.version}${+v.version === +p.active_version ? " (active)" : ""}</td><td>${v.entries}</td><td>${v.size}</td><td class="small">${esc(v.note)}</td><td class="small muted">${fmt(v.created_at)}</td><td>${+v.version === +p.active_version ? "" : `<button class="btn sm" onclick="discPlaylistRollback(${p.id},${v.version})">Rollback</button>`}</td></tr>`).join("") +
+    `</tbody></table></div></div>`).join("") : empty("Aucune playlist versionnée — générez-en une"));
+}
+async function discPlaylistBuild() {
+  const name = prompt("Nom de la playlist :", "master");
+  if (!name) return;
+  const d = await api("/api/discovery/playlist", { method: "POST", body: JSON.stringify({ action: "build", name, save: true, limit: 20000, base_url: location.origin }) });
+  toast(d.ok ? `Playlist v${d.version} enregistrée (${d.entries} entrées)` : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) discRenderPlaylists(await api("/api/discovery/playlists"));
+}
+async function discPlaylistRollback(id, version) {
+  if (!confirm(`Restaurer la version v${version} ? L'historique est conservé.`)) return;
+  const d = await api("/api/discovery/playlist", { method: "POST", body: JSON.stringify({ action: "rollback", playlist_id: id, version }) });
+  toast(d.ok ? `Rollback effectué (v${d.version})` : (d.error || "Échec"), d.ok ? "ok" : "bad");
+  if (d.ok) discRenderPlaylists(await api("/api/discovery/playlists"));
+}
+async function discPlaylistValidate(id) {
+  const d = await api("/api/discovery/playlist", { method: "POST", body: JSON.stringify({ action: "validate", playlist_id: id }) });
+  toast(d.ok ? `Playlist cohérente (${d.entries} entrées)` : ("Incohérences : " + (d.issues || []).slice(0, 6).join(" · ")), d.ok ? "ok" : "bad");
+}
+function discRenderAudit(au) {
+  const el = $("#disc-audit"); if (!el) return;
+  if (!au || !au.ok) { el.innerHTML = empty((au && au.error) || "Erreur"); return; }
+  const rows = au.rows || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Date</th><th>Acteur</th><th>Action</th><th>Détail</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r.id}</td><td class="small muted">${fmt(r.ts)}</td><td class="small">${esc(r.actor)}</td><td class="mono small">${esc(r.action)}</td><td class="small">${esc(r.detail)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun événement");
+}
+async function discSelftest() {
+  const d = await api("/api/discovery/selftest", { method: "POST", body: "{}" });
+  if (!d.ok && !d.tests) return toast(d.error || "Échec", "bad");
+  const rows = d.tests || [];
+  openModal("Tests — Content Discovery", `<p class="hint">${d.passed}/${d.total} tests passés sur le serveur de production.</p><div class="table-wrap"><table><thead><tr><th>Test</th><th>Résultat</th><th>Détail</th></tr></thead><tbody>` +
+    rows.map(t => `<tr><td class="mono small">${esc(t.name)}</td><td>${t.pass ? badge("OK", "ok") : badge("ÉCHEC", "bad")}</td><td class="small">${esc(t.detail)}</td></tr>`).join("") + `</tbody></table></div>`, null, "Fermer", true);
+  toast(`${d.passed}/${d.total} tests passés`, d.ok ? "ok" : "bad");
+}
 
 /* ---------- dashboard ---------- */
 let DASH_SERIES = [], DASH_DAYS = 7;

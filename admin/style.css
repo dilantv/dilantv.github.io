@@ -364,3 +364,9 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
 #tab-store .check input,#tab-resellers .check input{width:auto;margin:0;padding:0}
 #store-pos .row > input,#store-pos .row > select{flex:1;min-width:100px}
 #store-shop .row > input,#rsv-idcard .row > input{min-width:160px}
+
+/* Content Discovery Center */
+.disc-kind.on{background:linear-gradient(135deg,var(--accent,#0a84c8),var(--accent2,#6f45e8));color:#fff;border-color:transparent}
+#tab-discovery .card.cc-glass + .card.cc-glass{margin-top:12px}
+#disc-playlists>.card{margin:8px 0;padding:12px}
+#disc-playlists .card-head{padding:0 0 6px}

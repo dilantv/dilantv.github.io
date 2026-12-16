@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216g">
+<link rel="stylesheet" href="style.css?v=20261216h">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -80,6 +80,7 @@
     <a class="navlink" data-tab="movies"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg> Films</a>
     <a class="navlink" data-tab="series"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Séries</a>
     <a class="navlink" data-tab="playlists"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Playlists</a>
+    <a class="navlink" data-tab="discovery"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> Content Discovery</a>
 
     <div class="side-group">Sources & serveurs</div>
     <a class="navlink" data-tab="sources"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Sources IPTV</a>
@@ -258,6 +259,25 @@
           <div class="row"><input id="p-name" placeholder="nom"><input id="p-url" placeholder="https://…/playlist.m3u">
             <button class="btn primary" onclick="addPlaylist()">Ajouter</button></div></div>
         <div class="card"><div class="table-wrap" id="playlists"></div></div>
+      </section>
+
+      <!-- CONTENT DISCOVERY CENTER -->
+      <section id="tab-discovery" class="tab hidden">
+        <div class="page-head"><div><h1>Content Discovery Center</h1><p>Découverte autonome des films, séries et chaînes TV — validation, catégories préservées, revue et playlists versionnées.</p></div>
+          <div class="row" style="gap:8px"><button class="btn" onclick="discSelftest()">✓ Tests serveur</button><button class="btn" onclick="loadDiscovery()">↻ Actualiser</button></div></div>
+        <div id="disc-overview"></div>
+        <div class="card cc-glass" style="margin-top:12px">
+          <div class="card-head"><div><h3>Films, séries &amp; chaînes découverts</h3><p class="hint">Rien n'est écrit en base avant validation ; les doublons et catégories inconnues sont bloqués.</p></div>
+            <div class="row" style="gap:6px"><button class="btn sm disc-kind on" data-kind="movie" onclick="discLoadKind('movie')">Films</button><button class="btn sm disc-kind" data-kind="series" onclick="discLoadKind('series')">Séries</button><button class="btn sm disc-kind" data-kind="channel" onclick="discLoadKind('channel')">Chaînes TV</button></div></div>
+          <div class="toolbar"><input id="disc-q" placeholder="Rechercher un titre découvert…" oninput="discLoadKind(DISC.kind)"><span class="small muted">Validation manuelle ou auto-approbation contrôlée</span></div>
+          <div class="table-wrap" id="disc-items"></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card cc-glass"><div class="card-head"><div><h3>File de revue admin</h3><p class="hint">Catégories inconnues, flux non vérifiés : aucune création implicite.</p></div><button class="btn sm" onclick="discLoadReview()">↻</button></div><div class="table-wrap" id="disc-review"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Playlist Manager</h3><p class="hint">Format M3U conservé, versions horodatées, rollback sans perte d'historique.</p></div><button class="btn primary sm" onclick="discPlaylistBuild()">＋ Générer</button></div><div id="disc-playlists"></div></div>
+        </div>
+        <div id="disc-agent" style="margin-top:12px"></div>
+        <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Audit History</h3><p class="hint">Toutes les décisions de découverte, catégories et playlists.</p></div><button class="btn sm" onclick="loadDiscovery()">↻</button></div><div class="table-wrap" id="disc-audit"></div></div>
       </section>
 
       <!-- SOURCES -->
@@ -814,6 +834,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261216g"></script>
+<script src="app.js?v=20261216h"></script>
 </body>
 </html>

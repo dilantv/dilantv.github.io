@@ -50,6 +50,29 @@
   .prayer{display:flex;gap:8px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px;margin:10px 0}
   .prayer span{flex:1;min-width:64px;font-size:11px;color:var(--muted);text-align:center}
   .prayer span b{display:block;color:var(--txt);font-size:12px;margin-bottom:2px}
+  .islamic{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:13px 14px;margin:10px 0;
+    box-shadow:0 8px 24px rgba(20,30,80,.06)}
+  .islamic .salam{font-size:18px;font-weight:800;color:var(--a2);text-align:center}
+  .islamic .hijri{font-size:24px;font-weight:800;text-align:center;margin:6px 0 2px;color:var(--txt)}
+  .islamic .ar-date{font-size:12px;color:var(--muted);text-align:center}
+  .islamic .fr-date{font-size:11px;color:var(--muted);text-align:center;margin-top:2px}
+  .islamic .rowline{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;font-size:12.5px;
+    border-top:1px solid var(--line)}
+  .islamic .rowline:first-of-type{border-top:0}
+  .islamic .rowline b{color:var(--a1)}
+  .islamic .rowline small{color:var(--muted);font-size:11px}
+  .islamic h4{margin:2px 0 8px;font-size:12px;letter-spacing:.08em;color:var(--a1);text-transform:uppercase}
+  .islamic .count{text-align:center;font-size:22px;font-weight:800;color:var(--a2);letter-spacing:.06em}
+  .islamic .corr{display:flex;gap:8px;justify-content:center;align-items:center;margin-top:8px}
+  .islamic .corr button{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:10px;padding:5px 10px;font-size:12px;cursor:pointer}
+  .prayer-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .prayer-actions .count{margin-left:auto;font-weight:800;color:var(--a1);font-size:14px}
+  .prayer-settings{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:12px;margin:8px 0}
+  .prayer-settings label{display:block;font-size:11px;color:var(--muted);margin:6px 0 3px}
+  .prayer-settings input,.prayer-settings select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);
+    background:var(--field);color:var(--txt);font-size:14px}
+  .prayer-settings .save{width:100%;margin-top:10px;padding:11px;border:0;border-radius:11px;font-weight:800;
+    background:linear-gradient(105deg,var(--a2),var(--a1));color:#fff;cursor:pointer}
 
   /* ---------- home cards (Android style) ---------- */
   .searchbar{width:100%;display:flex;align-items:center;gap:10px;padding:13px 15px;
@@ -217,7 +240,24 @@
   <!-- ACCUEIL -->
   <section id="homeScreen">
     <div class="hello" id="hello">Dilan TV · Direct, films, séries et sport</div>
+    <div id="islamic-card" class="islamic"></div>
     <div id="prayer" class="prayer"></div>
+    <div class="prayer-actions"><button class="chip" id="prayerSettingsBtn" type="button">⚙ Réglages prière</button><span class="count" id="prayerCountdown">--:--:--</span></div>
+    <div id="prayer-settings" class="prayer-settings hidden">
+      <label>Ville</label><input id="ps-city" placeholder="Alger">
+      <label>Pays</label><input id="ps-country" placeholder="Algeria">
+      <label>Méthode de calcul</label><select id="ps-method">
+        <option value="3">Ligue islamique mondiale (MWL)</option><option value="2">ISNA (Amérique du Nord)</option>
+        <option value="4">Umm al-Qura (Makkah)</option><option value="5">Autorité égyptienne</option>
+        <option value="1">Université de Karachi</option><option value="13">France (UOIF)</option>
+        <option value="15">Algérie (Ministère des Affaires religieuses)</option><option value="12">Turquie</option>
+      </select>
+      <label>École (Asr)</label><select id="ps-school"><option value="0">Shafi'i / Maliki / Hanbali</option><option value="1">Hanafi</option></select>
+      <label>Correction Hijri (observation de la lune)</label><select id="ps-offset"><option value="-3">-3 jours</option><option value="-2">-2 jours</option><option value="-1">-1 jour</option><option value="0" selected>Aucune</option><option value="1">+1 jour</option><option value="2">+2 jours</option><option value="3">+3 jours</option></select>
+      <button class="save" id="ps-save" type="button">Enregistrer et actualiser</button>
+    </div>
+    <div id="ramadan-card" class="islamic"></div>
+    <div id="islamic-events" class="islamic"></div>
     <button class="searchbar" id="homeSearch">
       <svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/><path d="M16.2 16.2L21 21"/></svg>
       <span>Rechercher une chaîne, un film, une série…</span>
@@ -666,7 +706,8 @@
 })();
 </script>
 
-<!-- adhkar + prayer (kept from the original page) -->
+<!-- Espace islamique : Hijri corrigeable, prières, adhkar, événements, Ramadan -->
+<script src="islamic.js"></script>
 <script>
 (function(){
   var T=['','t1','t2','t3','t4'];
@@ -674,22 +715,147 @@
   function apply(){ var c=document.body.className.replace(/\bt[1-4]\b/g,'').trim(); document.body.className=c; if(T[idx]) document.body.className=(c?c+' ':'')+T[idx]; }
   window.__islCycle=function(){ idx=(idx+1)%5; localStorage.setItem('isl_theme',String(idx)); apply(); };
   apply();
+
   var ADH=[["سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","Gloire à Allah et louange à Lui"],["اللَّهُ أَكْبَرُ","Allah est le plus grand"],["الْحَمْدُ لِلَّهِ","Louange à Allah"],["لَا إِلَهَ إِلَّا اللَّهُ","Il n'y a de divinité qu'Allah"],["أَسْتَغْفِرُ اللَّهَ","Je demande pardon à Allah"],["بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ","Au nom d'Allah, le Tout Miséricordieux"]];
-  var ai=0; function tick(){ var el=document.getElementById('adhkar'); if(el){ var a=ADH[ai%ADH.length]; el.textContent=a[0]+"  ·  "+a[1]; ai++; } }
-  setInterval(tick,6000); tick();
-  function renderPrayer(j){ try{
-    var t=j.data.timings; var n=["Fajr","Dhuhr","Asr","Maghrib","Isha"]; var rows="";
-    for(var i=0;i<5;i++){ var tm=String(t[n[i]]).replace(/\s.*$/,''); var sep=i>0?"border-top:1px solid var(--line);":"";
-      rows+="<div style='display:flex;justify-content:space-between;padding:6px 2px;font-size:13px;"+sep+"'><span>"+n[i]+"</span><b style='color:var(--a1)'>"+tm+"</b></div>"; }
-    document.getElementById('prayer').innerHTML=
-      "<div style='flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px'>"+
-      "<div style='text-align:center;font-size:10px;color:var(--a1);letter-spacing:.1em;margin-bottom:2px'>HORAIRES DE PRIÈRE · ALGER</div>"+rows+"</div>";
-  }catch(e){} }
-  function loadPrayer(){ var el=document.getElementById('prayer'); if(!el) return; var c=localStorage.getItem('prayer_json'); var w=parseInt(localStorage.getItem('prayer_t')||'0',10);
-    if(c){ try{renderPrayer(JSON.parse(c));}catch(e){} }
-    if(!c || Date.now()-w>3600000){ fetch('https://api.aladhan.com/v1/timingsByCity?method=3&city=Alger&country=Algeria').then(function(r){return r.json();}).then(function(j){ localStorage.setItem('prayer_json',JSON.stringify(j)); localStorage.setItem('prayer_t',String(Date.now())); renderPrayer(j); }).catch(function(){}); }
+  var ai=0; function adhkarTick(){ var el=document.getElementById('adhkar'); if(el){ var a=ADH[ai%ADH.length]; el.textContent=a[0]+"  ·  "+a[1]; ai++; } }
+  setInterval(adhkarTick,6000); adhkarTick();
+
+  function ls(k,d){ try{ var v=localStorage.getItem(k); return v===null?d:v; }catch(e){ return d; } }
+  function settings(){
+    return { city: ls('prayer_city','Alger'), country: ls('prayer_country','Algeria'),
+      method: parseInt(ls('prayer_method','3'),10)||3, school: parseInt(ls('prayer_school','0'),10)||0,
+      offset: Math.max(-3,Math.min(3,parseInt(ls('hijri_offset','0'),10)||0)) };
   }
-  setTimeout(loadPrayer,400);
+  function saveSettings(s){
+    localStorage.setItem('prayer_city',s.city); localStorage.setItem('prayer_country',s.country);
+    localStorage.setItem('prayer_method',String(s.method)); localStorage.setItem('prayer_school',String(s.school));
+    localStorage.setItem('hijri_offset',String(s.offset));
+  }
+  function today(){ var d=new Date(); return [d.getFullYear(),d.getMonth()+1,d.getDate()]; }
+  function renderIslamic(){
+    var o=settings(), g=today(), h=DilanIslamic.todayHijri(o.offset);
+    var el=document.getElementById('islamic-card'); if(!el) return;
+    el.innerHTML="<div class='salam'>السَّلَامُ عَلَيْكُمْ</div>"
+      +"<div class='hijri'>"+DilanIslamic.hijriAr(h)+"</div>"
+      +"<div class='ar-date'>"+DilanIslamic.hijriFr(h)+" · "+DilanIslamic.gregorianAr(g[0],g[1],g[2])+"</div>"
+      +"<div class='fr-date'>"+DilanIslamic.gregorianFr(g[0],g[1],g[2])+"</div>"
+      +"<div class='corr'><button type='button' id='hijriMinus'>−1 jour</button><span>Correction : "+o.offset+" j</span><button type='button' id='hijriPlus'>+1 jour</button></div>";
+    document.getElementById('hijriMinus').onclick=function(){ o.offset=Math.max(-3,o.offset-1); saveSettings(o); renderIslamic(); };
+    document.getElementById('hijriPlus').onclick=function(){ o.offset=Math.min(3,o.offset+1); saveSettings(o); renderIslamic(); };
+
+    var r=DilanIslamic.ramadanInfo(o.offset), rc=document.getElementById('ramadan-card');
+    if(rc){
+      if(r.active){
+        var t=prayerState.timings||{};
+        rc.innerHTML="<h4>Ramadan</h4><div class='rowline'><span>Jour</span><b>"+r.day+" / 30</b></div>"
+          +"<div class='rowline'><span>Suhoor (Fajr)</span><b>"+(t.Fajr||'—')+"</b></div>"
+          +"<div class='rowline'><span>Iftar (Maghrib)</span><b>"+(t.Maghrib||'—')+"</b></div>"
+          +"<div class='rowline'><span>Reste</span><small>"+r.left+" jour(s) avant Aïd al-Fitr</small></div>";
+      } else {
+        var st=r.start;
+        rc.innerHTML="<h4>Ramadan</h4><div class='rowline'><span>Prochain Ramadan</span><b>"+st[2]+" "+DilanIslamic.gregorianFr(st[0],st[1],st[2])+"</b></div>"
+          +"<div class='rowline'><span>Année hégirienne</span><small>"+r.year+" H</small></div>"
+          +"<div class='rowline'><span>Compte à rebours</span><small>"+Math.max(0,r.days)+" jour(s)</small></div>";
+      }
+    }
+    var ev=DilanIslamic.upcomingEvents(o.offset,4), ec=document.getElementById('islamic-events');
+    if(ec){
+      ec.innerHTML="<h4>Événements islamiques</h4>"+ev.map(function(e){
+        return "<div class='rowline'><span>"+e.nameAr+"<br><small>"+e.nameFr+"</small></span><b>"+e.gregorian[2]+" "+DilanIslamic.gregorianFr(e.gregorian[0],e.gregorian[1],e.gregorian[2]).replace(/^\S+ /,'')+"</b></div>";
+      }).join("")+"<div class='fr-date' style='text-align:left;margin-top:6px'>Dates calculées — l'annonce officielle peut décaler d'un jour.</div>";
+    }
+    // synchronise les champs de réglages
+    var c=document.getElementById('ps-city'); if(c){ c.value=o.city; document.getElementById('ps-country').value=o.country;
+      document.getElementById('ps-method').value=String(o.method); document.getElementById('ps-school').value=String(o.school);
+      document.getElementById('ps-offset').value=String(o.offset); }
+  }
+
+  var prayerState={timings:null,next:null,json:null};
+  function hmToday(hm){ var p=String(hm).replace(/\s.*$/,'').split(':'); if(p.length<2) return null; var d=new Date(); d.setHours(parseInt(p[0],10),parseInt(p[1],10),0,0); return d; }
+  function computeNext(t){
+    var names=['Fajr','Dhuhr','Asr','Maghrib','Isha'], now=Date.now(), best=null, bestName='', bestTime='';
+    names.forEach(function(n){ var d=hmToday(t[n]); if(!d) return; var diff=d.getTime()-now; if(diff>0 && (!best||diff<best)){ best=diff; bestName=n; bestTime=d; } });
+    if(!best){ var d=hmToday(t.Fajr); if(d){ d.setDate(d.getDate()+1); best=d.getTime()-now; bestName='Fajr'; bestTime=d; } }
+    return best?{name:bestName,time:bestTime,ms:best}:null;
+  }
+  function pad(n){ return (n<10?'0':'')+n; }
+  function tickCountdown(){
+    var el=document.getElementById('prayerCountdown'); if(!el) return;
+    if(!prayerState.next){ el.textContent='--:--:--'; return; }
+    var left=prayerState.next.ms-(Date.now()-prayerState.next.at);
+    if(left<=0){ el.textContent='00:00:00'; loadPrayer(true); return; }
+    var s=Math.floor(left/1000), h=Math.floor(s/3600), m=Math.floor((s%3600)/60), sec=s%60;
+    el.textContent=pad(h)+':'+pad(m)+':'+pad(sec);
+  }
+  setInterval(tickCountdown,1000);
+
+  function renderPrayer(j){
+    try{
+      var t=j.data.timings, names=['Fajr','Dhuhr','Asr','Maghrib','Isha'], rows='';
+      prayerState.timings=t;
+      prayerState.next=computeNext(t);
+      if(prayerState.next) prayerState.next.at=Date.now();
+      var nextName=prayerState.next?prayerState.next.name:'';
+      for(var i=0;i<5;i++){
+        var tm=String(t[names[i]]).replace(/\s.*$/,'');
+        var sep=i>0?"border-top:1px solid var(--line);":"";
+        var hl=names[i]===nextName?"color:var(--a2);font-weight:800;":"";
+        rows+="<div style='display:flex;justify-content:space-between;padding:6px 2px;font-size:13px;"+sep+hl+"'><span>"+names[i]+"</span><b style='color:var(--a1)'>"+tm+"</b></div>";
+      }
+      var o=settings();
+      var el=document.getElementById('prayer');
+      el.innerHTML="<div style='flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:10px'>"
+        +"<div style='display:flex;justify-content:space-between;gap:8px;font-size:10px;color:var(--a1);letter-spacing:.08em;margin-bottom:4px'><span>HORAIRES DE PRIÈRE</span><span>"+o.city+"</span></div>"+rows
+        +"<div style='text-align:center;font-size:11px;color:var(--muted);margin-top:6px'>Prochaine : <b style='color:var(--a2)'>"+(prayerState.next?prayerState.next.name+' '+String(t[prayerState.next.name]).replace(/\s.*$/,'')+' · dans '+Math.round(prayerState.next.ms/60000)+' min':'—')+"</b></div></div>";
+      tickCountdown();
+      renderIslamic();
+    }catch(e){}
+  }
+  function loadPrayer(force){
+    var el=document.getElementById('prayer'); if(!el) return;
+    var o=settings();
+    var cached=ls('prayer_json',''), stamp=parseInt(ls('prayer_t','0'),10)||0;
+    var cachedKey=ls('prayer_key','');
+    var key=o.city+'|'+o.country+'|'+o.method+'|'+o.school;
+    if(!force && cached && cachedKey===key){ try{renderPrayer(JSON.parse(cached));}catch(e){} if(Date.now()-stamp<3600000) return; }
+    var d=new Date(), day=pad(d.getDate())+'-'+pad(d.getMonth()+1)+'-'+d.getFullYear();
+    var url='https://api.aladhan.com/v1/timingsByCity/'+day+'?method='+o.method+'&school='+o.school
+      +'&city='+encodeURIComponent(o.city)+'&country='+encodeURIComponent(o.country);
+    fetch(url,{cache:'no-store'}).then(function(r){return r.json();}).then(function(j){
+      localStorage.setItem('prayer_json',JSON.stringify(j)); localStorage.setItem('prayer_t',String(Date.now())); localStorage.setItem('prayer_key',key);
+      renderPrayer(j);
+    }).catch(function(){
+      if(cached){ try{renderPrayer(JSON.parse(cached));}catch(e){} }
+      var c=document.getElementById('prayerCountdown'); if(c) c.textContent='hors ligne';
+    });
+  }
+
+  function togglePrayerSettings(){
+    var p=document.getElementById('prayer-settings'); if(!p) return;
+    p.classList.toggle('hidden');
+    if(!p.classList.contains('hidden')){
+      var o=settings(); document.getElementById('ps-city').value=o.city; document.getElementById('ps-country').value=o.country;
+      document.getElementById('ps-method').value=String(o.method); document.getElementById('ps-school').value=String(o.school);
+      document.getElementById('ps-offset').value=String(o.offset);
+    }
+  }
+  function savePrayerSettings(){
+    var o=settings();
+    o.city=document.getElementById('ps-city').value.trim()||'Alger';
+    o.country=document.getElementById('ps-country').value.trim()||'Algeria';
+    o.method=parseInt(document.getElementById('ps-method').value,10)||3;
+    o.school=parseInt(document.getElementById('ps-school').value,10)||0;
+    o.offset=Math.max(-3,Math.min(3,parseInt(document.getElementById('ps-offset').value,10)||0));
+    saveSettings(o);
+    localStorage.removeItem('prayer_json'); localStorage.removeItem('prayer_t'); localStorage.removeItem('prayer_key');
+    document.getElementById('prayer-settings').classList.add('hidden');
+    renderIslamic(); loadPrayer(true);
+  }
+  var sb=document.getElementById('prayerSettingsBtn'); if(sb) sb.onclick=togglePrayerSettings;
+  var ss=document.getElementById('ps-save'); if(ss) ss.onclick=savePrayerSettings;
+
+  renderIslamic();
+  setTimeout(function(){ loadPrayer(false); },350);
 })();
 </script>
 <script>

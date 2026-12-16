@@ -1,5 +1,5 @@
-const CACHE = "dilantv-ios-v13";
-const SHELL = ["ios.html", "sports.html", "manifest.webmanifest", "logo.png", "app-icon.png"];
+const CACHE = "dilantv-ios-v14";
+const SHELL = ["ios.html", "islamic.js", "sports.html", "manifest.webmanifest", "logo.png", "app-icon.png"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
