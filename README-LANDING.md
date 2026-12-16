@@ -14,8 +14,7 @@ so a language switch rebuilds every string at once.
 
 | File | Role |
 |---|---|
-| `landing.html` | The landing page (header, hero, features, download, resellers, guides, contact, footer, iOS sheet) |
-| `index.html` | Root entry: instantly redirects to `ios.html` (the web app), forwarding `?query` + `#hash` |
+| `index.html` | The landing page (header, hero, features, download, resellers, guides, contact, footer, iOS sheet) |
 | `assets/css/landing.css` | All styles: themes, glass, neon cards, responsive grid, RTL |
 | `assets/js/config.js` | `DILANTV.DOWNLOADS`, `DILANTV.SITE`, API base, source chain |
 | `assets/js/i18n.js` | FR/AR/EN dictionaries + `t()` / `apply()` / `setLang()` (RTL aware) |
