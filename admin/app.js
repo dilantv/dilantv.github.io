@@ -401,7 +401,7 @@ function walletResellers() {
   el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Reseller</th><th>Solde</th><th>Acheté</th><th>Consommé</th><th>Ventes</th><th>Revenu</th><th>Tier</th><th>Statut</th><th>Dernière</th><th></th></tr></thead><tbody>` +
     rows.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.name || r.email)}</b><div class="small muted">${esc(r.email)}</div></td>
       <td><b>${r.balance} DZD</b></td><td>${r.total_purchased}</td><td>${r.total_consumed}</td><td>${r.sales_count}</td><td>${r.revenue} DZD</td>
-      <td><select onchange="walletTier(${r.id},this.value)">${["bronze","silver","gold"].map(t=>`<option value="${t}" ${r.tier===t?"selected":""}>${t}</option>`).join("")}</select></td>
+      <td><select onchange="walletTier(${r.id},this.value)" style="width:110px">${["bronze","silver","gold"].map(t=>`<option value="${t}" ${r.tier===t?"selected":""}>${t}</option>`).join("")}</select></td>
       <td>${r.status === "active" ? badge("ACTIF","ok") : badge("SUSPENDU","bad")}</td>
       <td class="small muted">${r.last_transaction ? fmt(r.last_transaction.ts)+"<br>"+esc(r.last_transaction.type) : "—"}</td>
       <td class="r nowrap"><button class="btn sm primary" onclick="walletCredit(${r.id})">＋ Crédit</button> <button class="btn sm" onclick="walletCredit(${r.id},'set')">Définir</button> <button class="btn sm ${r.status==='active'?'danger':''}" onclick="walletSuspend(${r.id},'${r.status==='active'?'suspended':'active'}')">${r.status==='active'?'Suspendre':'Réactiver'}</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
@@ -573,7 +573,7 @@ function rsvSimRender() {
     <select id="sim-days"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option></select>
     <input id="sim-qty" type="number" value="1" min="1" style="max-width:90px"><button class="btn sm primary" onclick="rsvSimAdd()">＋ Ajouter</button>
     <button class="btn sm" onclick="rsvSimRun()">Calculer (serveur)</button></div>
-    <div id="sim-items" class="small" style="margin-top:8px">${RSV_SIM.items.map((x, i) => `• ${x.qty}× ${x.plan} ${x.days}j <button class="btn sm ghost" onclick="RSV_SIM.items.splice(${i},1);rsvSimRender()">✕</button>`).join("<br>") || "Aucune combinaison ajoutée."}</div>
+    <div id="sim-items" class="small" style="margin-top:8px">${RSV_SIM.items.map((x, i) => `• ${x.qty}× ${x.plan} ${x.days}j <button class="btn sm" onclick="RSV_SIM.items.splice(${i},1);rsvSimRender()">✕</button>`).join("<br>") || "Aucune combinaison ajoutée."}</div>
     <div id="sim-result" style="margin-top:8px"></div>`;
   const sel = $("#sim-pack"); if (sel) sel.onchange = () => { RSV_SIM.packId = +sel.value; };
 }
@@ -602,7 +602,7 @@ async function loadSalesAI(panel) {
 function salesSubnav() {
   const el = $("#sales-subnav"); if (!el) return;
   const items = [["overview","Vue d'ensemble"],["advisor","Conseiller AI"],["analytics","Analytique"],["customers","Clients directs"],["resellers","Réseau resellers"],["simulator","Simulateur packs"],["marketing","Studio marketing"],["campaigns","Campagnes"],["retention","Rétention"],["forecast","Prévisions"],["competitors","Concurrence"],["settings","Réglages"],["activity","Activité"]];
-  el.innerHTML = items.map(([k, l]) => `<button class="chip ${SALES.panel===k?"on":""}" onclick="loadSalesAI('${k}')">${esc(l)}</button>`).join("");
+  el.innerHTML = items.map(([k, l]) => `<button type="button" class="btn sm ${SALES.panel===k?"primary":""}" onclick="loadSalesAI('${k}')">${esc(l)}</button>`).join("");
 }
 function salesRender() {
   const el = $("#sales-panel"); if (!el) return;
@@ -775,7 +775,7 @@ async function discLoadKind(kind) {
   DISC.rows = d.rows || [];
   if (!DISC.rows.length) { el.innerHTML = empty("Aucune fiche découverte pour " + discKindLabel(DISC.kind)); return; }
   el.innerHTML = `<table><thead><tr><th>ID</th><th>Titre</th><th>Année</th><th>Catégorie</th><th>Statut</th><th>Source</th><th></th></tr></thead><tbody>` +
-    DISC.rows.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.title)}</b><div class="small muted mono">${esc((r.metadata && (r.metadata.url || r.metadata.external_id)) || "")}</div></td><td>${r.year || "—"}</td><td>${esc(r.category || "—")}</td><td>${discStateBadge(r.status)}</td><td class="small muted">#${r.source_id || 0}</td><td class="row" style="gap:4px"><button class="btn sm" onclick="discApplyItem(${r.id})">Valider</button><button class="btn sm ghost" onclick="discRejectItem(${r.id})">Rejeter</button></td></tr>`).join("") + `</tbody></table>`;
+    DISC.rows.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.title)}</b><div class="small muted mono">${esc((r.metadata && (r.metadata.url || r.metadata.external_id)) || "")}</div></td><td>${r.year || "—"}</td><td>${esc(r.category || "—")}</td><td>${discStateBadge(r.status)}</td><td class="small muted">#${r.source_id || 0}</td><td class="row" style="gap:4px"><button class="btn sm" onclick="discApplyItem(${r.id})">Valider</button><button class="btn sm" onclick="discRejectItem(${r.id})">Rejeter</button></td></tr>`).join("") + `</tbody></table>`;
 }
 async function discLoadReview() {
   const el = $("#disc-review"); if (!el) return;
@@ -785,7 +785,7 @@ async function discLoadReview() {
   DISC.reviews = d.rows || [];
   if (!DISC.reviews.length) { el.innerHTML = empty("Aucune revue en attente"); return; }
   el.innerHTML = `<table><thead><tr><th>ID</th><th>Nom</th><th>Raison</th><th>Catégorie source</th><th></th></tr></thead><tbody>` +
-    DISC.reviews.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.raw_name)}</b><div class="small muted">${esc(r.kind)} · #${r.item_id}</div></td><td>${esc(r.reason)}</td><td>${esc((r.payload && r.payload.category) || "—")}</td><td class="row" style="gap:4px"><button class="btn sm primary" onclick="discReviewAct(${r.id},'approve')">Approuver</button><button class="btn sm ghost" onclick="discReviewAct(${r.id},'reject')">Rejeter</button></td></tr>`).join("") + `</tbody></table>`;
+    DISC.reviews.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.raw_name)}</b><div class="small muted">${esc(r.kind)} · #${r.item_id}</div></td><td>${esc(r.reason)}</td><td>${esc((r.payload && r.payload.category) || "—")}</td><td class="row" style="gap:4px"><button class="btn sm primary" onclick="discReviewAct(${r.id},'approve')">Approuver</button><button class="btn sm" onclick="discReviewAct(${r.id},'reject')">Rejeter</button></td></tr>`).join("") + `</tbody></table>`;
 }
 async function discApplyItem(id) {
   const row = DISC.rows.find(r => +r.id === +id);
@@ -857,7 +857,7 @@ function discRenderAgent(ag) {
     <p class="small muted">Respectez robots.txt, les conditions d'utilisation, les limites de débit et n'ajoutez que des sources autorisées.</p>
     <div class="table-wrap" style="margin-top:8px">` +
     ((DISC.state && DISC.state.sources || []).length ? `<table><thead><tr><th>#</th><th>Nom</th><th>Type</th><th>Statut</th><th>Dernière lecture</th><th></th></tr></thead><tbody>` +
-      DISC.state.sources.map(x => `<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${esc(x.kind)}</td><td>${discStateBadge(x.status)}</td><td class="small muted">${fmt(x.last_fetch)}</td><td class="row" style="gap:4px"><button class="btn sm" onclick="discSourceFetch(${x.id})">Lire</button><button class="btn sm ghost" onclick="discSourceDelete(${x.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune source")) +
+      DISC.state.sources.map(x => `<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${esc(x.kind)}</td><td>${discStateBadge(x.status)}</td><td class="small muted">${fmt(x.last_fetch)}</td><td class="row" style="gap:4px"><button class="btn sm" onclick="discSourceFetch(${x.id})">Lire</button><button class="btn sm" onclick="discSourceDelete(${x.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune source")) +
     `</div></div></div>`;
 }
 async function discAgentSave() {
