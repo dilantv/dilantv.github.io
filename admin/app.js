@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "ai", "agents", "logs", "security", "version", "profile"];
+const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -187,7 +187,40 @@ function ccInitNotifs() {
   if (r) r.addEventListener("click", function (e) { e.stopPropagation(); ccLoadNotifs(); });
   document.addEventListener("click", function (e) { if (!p.classList.contains("hidden") && !p.contains(e.target) && e.target !== b) p.classList.add("hidden"); });
 }
-function ccInit() { ccInitSidebar(); ccInitSearch(); ccInitNotifs(); }
+
+/* ---------- Phase 9 — i18n shell + RTL ---------- */
+const CC_LANG = {
+  fr: { groups: ["Vue d'ensemble","Contenu","Sources & serveurs","Exploitation","Communauté","Business","Intelligence","Communication","Système"],
+        tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" } },
+  en: { groups: ["Overview","Content","Sources & servers","Operations","Community","Business","Intelligence","Communication","System"],
+        tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" } },
+  ar: { groups: ["نظرة عامة","المحتوى","المصادر والخوادم","العمليات","المجتمع","الأعمال","الذكاء الاصطناعي","التواصل","النظام"],
+        tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" } }
+};
+let CC_LANG_CUR = "fr";
+function applyLang(lang) {
+  if (!CC_LANG[lang]) lang = "fr";
+  CC_LANG_CUR = lang;
+  const dict = CC_LANG[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+  try { localStorage.setItem("dilan_lang", lang); } catch (e) {}
+  $$(".navlink[data-tab]").forEach(a => {
+    const k = a.dataset.tab; if (!k) return;
+    if (!a.dataset.lblFr) { const el = a.querySelector(".lbl"); if (el) a.dataset.lblFr = el.textContent.trim(); }
+    const el = a.querySelector(".lbl"); if (el && dict.tabs[k]) el.textContent = " " + dict.tabs[k];
+  });
+  const groups = $$(".side-group");
+  groups.forEach((g, i) => {
+    if (!g.dataset.lblFr) g.dataset.lblFr = g.textContent.trim();
+    const orig = g.dataset.lblFr; const idx = CC_LANG.fr.groups.indexOf(orig);
+    if (idx >= 0 && dict.groups[idx]) g.textContent = dict.groups[idx];
+  });
+  const b = document.getElementById("langBtn"); if (b) b.textContent = lang.toUpperCase();
+  try { if ($("#crumbs")) ccCrumbs((location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "") || "dash")); } catch (e) {}
+}
+function cycleLang() { applyLang(CC_LANG_CUR === "fr" ? "ar" : CC_LANG_CUR === "ar" ? "en" : "fr"); }
+function ccInit() { ccInitSidebar(); ccInitSearch(); ccInitNotifs(); var lb = document.getElementById("langBtn"); if (lb) lb.addEventListener("click", cycleLang); var l = "fr"; try { l = localStorage.getItem("dilan_lang") || "fr"; } catch (e) {} applyLang(l); }
 
 function nav(name, push = true) {
   if (!TABS.includes(name)) name = "dash";
@@ -200,41 +233,135 @@ function nav(name, push = true) {
   }
   closeSidebar();
   try { ccCrumbs(name); } catch (e) {}
-  const fn = { dash: loadDash, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
+  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
 function closeSidebar() { $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); }
 
 /* ---------- dashboard ---------- */
+let DASH_SERIES = [], DASH_DAYS = 7;
 function kpi(label, val, sub, accent) { return `<div class="kpi ${accent ? "accent" : ""}"><div class="k"><span>${esc(label)}</span></div><div class="v">${esc(val == null ? "—" : val)}</div><div class="s">${esc(sub || "")}</div></div>`; }
+function setDashPeriod(days) {
+  DASH_DAYS = days;
+  $$("#dash-period .seg-btn").forEach(b => b.classList.toggle("on", Number(b.dataset.days) === days));
+  renderDashChart();
+}
+function renderDashChart() {
+  const box = $("#dash-chart"), foot = $("#dash-chart-foot");
+  if (!box) return;
+  const all = DASH_SERIES || [];
+  if (!all.length) { box.innerHTML = `<div class="chart-empty">Aucune série d'activité disponible.</div>`; if (foot) foot.textContent = ""; return; }
+  const rows = all.slice(-DASH_DAYS);
+  const max = Math.max(1, ...rows.map(r => (r.logs || 0) + (r.tests || 0) + (r.security || 0)));
+  const fmtDay = d => { const dt = new Date(d * 1000); return dt.toLocaleDateString(undefined, { day: "2-digit", month: "short" }); };
+  box.innerHTML = rows.map((r, i) => {
+    const total = (r.logs || 0) + (r.tests || 0) + (r.security || 0);
+    const h = v => v ? Math.max(3, Math.round((v / max) * 100)) : 0;
+    const lbl = rows.length > 7 ? (i % 2 === 0 ? fmtDay(r.day) : "") : fmtDay(r.day);
+    return `<div class="chart-col" title="${fmtDay(r.day)} · admin ${r.logs || 0} · tests ${r.tests || 0} · sécurité ${r.security || 0}">
+      <div class="chart-stack">
+        ${r.tests ? `<div class="chart-bar tests" style="height:${h(r.tests)}%"></div>` : ""}
+        ${r.logs ? `<div class="chart-bar logs" style="height:${h(r.logs)}%"></div>` : ""}
+        ${r.security ? `<div class="chart-bar sec" style="height:${h(r.security)}%"></div>` : ""}
+        ${total === 0 ? `<div class="chart-bar" style="height:2px;background:var(--line)"></div>` : ""}
+      </div>
+      <div class="chart-day">${esc(lbl)}</div>
+    </div>`;
+  }).join("");
+  const sum = rows.reduce((a, r) => ({ logs: a.logs + (r.logs || 0), tests: a.tests + (r.tests || 0), security: a.security + (r.security || 0) }),
+    { logs: 0, tests: 0, security: 0 });
+  if (foot) foot.textContent = `Sur ${rows.length} jours : ${sum.logs} action(s) admin · ${sum.tests} test(s) de flux · ${sum.security} événement(s) sécurité.`;
+}
 async function loadDash() {
-  const box = $("#dash-kpis"); box.innerHTML = `<div class="kpi"><div class="skel" style="width:60%"></div></div>`.repeat(4);
-  const [s, n, srv] = await Promise.all([api("/api/stats"), api("/api/notifications"), api("/api/servers")]);
-  if (!s.ok) { box.innerHTML = empty(s.error || "Erreur"); return; }
-  const st = s.stats;
+  const box = $("#dash-kpis");
+  box.innerHTML = `<div class="kpi"><div class="skel" style="width:60%"></div></div>`.repeat(8);
+  let d;
+  try { d = await api("/api/dashboard"); } catch (e) { d = { ok: false, error: "Service indisponible" }; }
+  if (!d || !d.ok) {
+    // Repli honnête sur les endpoints existants si /api/dashboard n'est pas déployé.
+    const [s, n, srv] = await Promise.all([api("/api/stats"), api("/api/notifications"), api("/api/servers")]).catch(() => [{}, {}, {}]);
+    if (!s || !s.ok) { box.innerHTML = empty((d && d.error) || (s && s.error) || "Erreur"); return; }
+    d = { ok: true, stats: Object.assign({}, s.stats, { users_7d: null, security_24h: null }), alerts: n.alerts || [], series: [], recent: [], agents: [] };
+  }
+  const st = d.stats || {};
+  const pct = (st.servers && st.servers_working != null) ? `${st.servers_working}/${st.servers}` : "—";
   box.innerHTML =
-    kpi("Utilisateurs", st.users, st.devices + " appareils", true) +
-    kpi("Chaînes", st.channels, st.channels_active + " actives") +
-    kpi("Films", st.movies, "") + kpi("Séries", st.series, st.episodes + " épisodes") +
-    kpi("Serveurs", (st.servers_working || 0) + "/" + st.servers, (st.servers_offline || 0) + " hors ligne") +
-    kpi("Sources IPTV", st.sources, st.sources_enabled + " actives") +
-    kpi("Abonnements actifs", st.activations_active, st.activations_expiring + " bientôt expirés") +
-    kpi("Tests 24h", st.tests_24h, st.tests + " au total");
-  const alerts = (n.alerts || []);
-  $("#dash-alerts").innerHTML = alerts.length ? alerts.map(a => `<div class="alert ${a.level}"><span>${a.level === "bad" ? "⛔" : "⚠️"}</span><div><div class="t">${esc(a.title)}</div><div class="small muted">${esc(a.detail)}</div></div></div>`).join("") : `<div class="alert"><span>✅</span><div><div class="t">Aucune alerte</div><div class="small muted">Tout est nominal.</div></div></div>`;
-  const sv = (srv.servers || []);
-  $("#dash-health").innerHTML = sv.length ? sv.map(x => `<div class="list-row"><span>${statusBadge(x.last_status)}</span><strong>${esc(x.name)}</strong><span class="muted small">${esc(x.role)}</span><span style="margin-left:auto" class="small muted">${x.latency_ms || 0} ms</span></div>`).join("") : empty("Aucun serveur");
+    kpi("Utilisateurs", st.users, (st.devices != null ? st.devices + " appareils" : ""), true) +
+    kpi("Chaînes actives", st.channels_active, (st.channels != null ? st.channels + " au total" : "")) +
+    kpi("Contenu VOD", (st.movies != null ? st.movies + " films" : "—"), (st.series != null ? st.series + " séries · " + (st.episodes || 0) + " épisodes" : "")) +
+    kpi("Serveurs opérationnels", pct, (st.servers_offline != null ? st.servers_offline + " hors ligne" : "")) +
+    kpi("Abonnements actifs", st.activations_active, (st.activations_expiring != null ? st.activations_expiring + " bientôt expirés" : "")) +
+    kpi("Tests 24h", st.tests_24h, (st.sources != null ? st.sources_enabled + "/" + st.sources + " sources actives" : "")) +
+    kpi("Sécurité 24h", d.security_24h != null ? d.security_24h : "—", "événements journalisés") +
+    kpi("Agents IA actifs", st.agents_enabled != null ? `${st.agents_enabled}/${st.agents || 0}` : "—", (st.approvals_pending != null ? st.approvals_pending + " approbation(s) en attente" : ""));
+  const alerts = d.alerts || [];
+  const alertBox = $("#dash-alerts");
+  if (alertBox) alertBox.innerHTML = alerts.length
+    ? alerts.map(a => `<div class="alert-row ${esc(a.level || "")}"><span>${a.level === "bad" ? "⛔" : a.level === "warn" ? "⚠️" : "ℹ️"}</span><div><div class="t">${esc(a.title || a.kind || "")}</div><div class="d">${esc(a.detail || "")}</div></div></div>`).join("")
+    : `<div class="alert-row"><span>✅</span><div><div class="t">Aucune alerte</div><div class="d">Tout est nominal.</div></div></div>`;
+  const srv = d.servers || [];
+  const healthEl = $("#dash-health");
+  if (healthEl) {
+    if (srv.length) healthEl.innerHTML = srv.map(x => `<div class="dash-row"><span>${statusBadge(x.last_status)}</span><div><div class="t">${esc(x.name)}</div><div class="d">${esc(x.role || "")}</div></div><span class="meta">${x.latency_ms || 0} ms</span></div>`).join("");
+    else {
+      // /api/dashboard n'inclut pas la liste des serveurs : on la charge à part.
+      api("/api/servers").then(r => {
+        const list = (r && r.servers) || [];
+        healthEl.innerHTML = list.length ? list.map(x => `<div class="dash-row"><span>${statusBadge(x.last_status)}</span><div><div class="t">${esc(x.name)}</div><div class="d">${esc(x.role || "")}</div></div><span class="meta">${x.latency_ms || 0} ms</span></div>`).join("") : empty("Aucun serveur");
+      }).catch(() => { healthEl.innerHTML = empty("Santé des serveurs indisponible"); });
+      healthEl.innerHTML = `<div class="skel" style="height:44px;border-radius:10px;margin-bottom:6px"></div>`.repeat(3);
+    }
+  }
+  DASH_SERIES = d.series || [];
+  renderDashChart();
+  const recentEl = $("#dash-recent");
+  if (recentEl) {
+    const recent = d.recent || [];
+    recentEl.innerHTML = recent.length ? `<div class="dash-list">` + recent.map(r => `<div class="dash-row"><div><div class="t">${esc(r.action || "action")}</div><div class="d">${esc((r.email || "système") + (r.detail ? " · " + r.detail : ""))}</div></div><span class="meta">${ago(r.ts)}</span></div>`).join("") + `</div>` : empty("Aucune action journalisée");
+  }
+  const agentsEl = $("#dash-agents");
+  if (agentsEl) {
+    const agents = d.agents || [];
+    const rows = [];
+    if (agents.length) rows.push(...agents.map(a => `<div class="dash-row"><span>${statusBadge(a.enabled ? (a.last_status || "ACTIF") : "INACTIF")}</span><div><div class="t">${esc(a.name || ("Agent #" + a.id))}</div><div class="d">${esc(a.mode || "manual")}${a.last_run ? " · " + ago(a.last_run) : ""}</div></div></div>`));
+    else rows.push(`<div class="dash-row"><div><div class="t">Aucun agent configuré</div><div class="d">Données réelles uniquement.</div></div></div>`);
+    if (st.approvals_pending) rows.push(`<div class="dash-row"><div><div class="t">${st.approvals_pending} approbation(s) en attente</div><div class="d">Action requise avant exécution.</div></div><span class="meta"><button class="btn sm" onclick="nav('agents')">Voir</button></span></div>`);
+    agentsEl.innerHTML = `<div class="dash-list">` + rows.join("") + `</div>`;
+  }
 }
 
 /* ---------- users ---------- */
+let USERS = [];
+const ROLE_NAMES = { owner: "Owner", admin: "Admin", reseller: "Reseller", user: "Utilisateur", suspended: "Suspendu" };
+function renderUsers() {
+  const el = $("#users"); if (!el) return;
+  const q = ($("#u-q") ? $("#u-q").value : "").trim().toLowerCase();
+  const f = $("#u-filter") ? $("#u-filter").value : "";
+  const rows = USERS.filter(u => (!q || ((u.email || "") + " " + (u.name || "")).toLowerCase().includes(q)) && (!f || u.role === f));
+  const cnt = $("#u-count"); if (cnt) cnt.textContent = rows.length + " / " + USERS.length + " compte(s)";
+  if (!rows.length) { el.innerHTML = empty("Aucun utilisateur"); return; }
+  el.innerHTML = `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Rôle</th><th>Créé</th><th></th></tr></thead><tbody>` +
+    rows.map(u => `<tr><td>${u.id}</td><td>${esc(u.email)}</td><td>${esc(u.name || "—")}</td><td>${badge(ROLE_NAMES[u.role] || u.role, u.role === "suspended" ? "bad" : (u.role === "admin" || u.role === "owner" ? "info" : ""))}</td><td class="small muted">${fmt(u.created_at)}</td><td class="r nowrap">` +
+      (u.role !== "owner" ? (u.role === "suspended"
+        ? `<button class="btn sm" onclick="suspendUser(${u.id}, false, 'user')">Réactiver</button> `
+        : `<button class="btn sm" onclick="suspendUser(${u.id}, true)">Suspendre</button> `) : "") +
+      `<button class="btn sm danger" onclick="delUser(${u.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>`;
+}
 async function loadUsers() {
-  const el = $("#users"); el.innerHTML = skel();
+  const el = $("#users"); if (!el) return;
+  el.innerHTML = skel();
   const d = await api("/api/users");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
-  if (!d.users.length) { el.innerHTML = empty("Aucun utilisateur"); return; }
-  el.innerHTML = `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Rôle</th><th>Créé</th><th></th></tr></thead><tbody>` +
-    d.users.map(u => `<tr><td>${u.id}</td><td>${esc(u.email)}</td><td>${esc(u.name)}</td><td>${badge(u.role, u.role === "admin" || u.role === "owner" ? "info" : "")}</td><td class="small muted">${fmt(u.created_at)}</td><td class="r"><button class="btn sm danger" onclick="delUser(${u.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>`;
+  USERS = d.users || [];
+  renderUsers();
+}
+function suspendUser(id, suspend, restore) {
+  const label = suspend ? "Suspendre ce compte et révoquer ses sessions ?" : "Réactiver ce compte ?";
+  confirmBox(label, async () => {
+    const d = await api("/api/security/suspend", { method: "POST", body: JSON.stringify({ user_id: id, suspend, restore_role: restore || "user" }) });
+    closeModal(); toast(d.ok ? (suspend ? "Compte suspendu" : "Compte réactivé") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadUsers();
+  }, suspend);
 }
 async function addUser() {
   const email = $("#u-email").value.trim(), password = $("#u-pass").value, role = $("#u-role").value;
@@ -1405,6 +1532,189 @@ async function exportBackup() {
   const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
   const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "dilantv-backup-" + Date.now() + ".json"; a.click(); URL.revokeObjectURL(a.href);
   toast("Sauvegarde exportée", "ok");
+}
+
+/* ---------- Phase 4 — Support & Communication ---------- */
+async function loadSupport() {
+  const el = $("#tk-list"); if (!el) return;
+  el.innerHTML = skel(6);
+  const p = new URLSearchParams();
+  const st = $("#tk-status") ? $("#tk-status").value : "";
+  const pr = $("#tk-priority") ? $("#tk-priority").value : "";
+  const q = $("#tk-q") ? $("#tk-q").value.trim() : "";
+  if (st) p.set("status", st); if (pr) p.set("priority", pr); if (q) p.set("q", q);
+  const d = await api("/api/support/tickets" + (p.toString() ? "?" + p : ""));
+  if (!d.ok) { el.innerHTML = empty(d.error || "Tickets indisponibles"); return; }
+  const rows = d.tickets || [];
+  const lvl = x => x === "urgent" ? "bad" : x === "high" ? "warn" : x === "new" ? "info" : "";
+  const sum = $("#tk-summary");
+  if (sum) {
+    const by = s => rows.filter(t => t.status === s).length;
+    sum.innerHTML = `<div class="quick-grid">
+      <div class="quick"><b>${rows.length}</b><span>Tickets affichés</span></div>
+      <div class="quick"><b>${by("new")}</b><span>Nouveaux</span></div>
+      <div class="quick"><b>${by("open") + by("in_progress")}</b><span>En traitement</span></div>
+      <div class="quick"><b>${rows.filter(t => t.priority === "urgent").length}</b><span>Urgents</span></div>
+    </div>`;
+  }
+  el.innerHTML = rows.length ? `<table><thead><tr><th>Réf.</th><th>Sujet</th><th>Catégorie</th><th>Priorité</th><th>Statut</th><th>Demandeur</th><th>Mis à jour</th></tr></thead><tbody>` +
+    rows.map(t => `<tr style="cursor:pointer" onclick="viewTicket(${t.id})"><td><code>TKT-${String(t.id).padStart(6, "0")}</code></td><td><strong>${esc(t.subject)}</strong></td><td>${esc(t.category || "general")}</td><td>${badge(t.priority || "normal", lvl(t.priority))}</td><td>${badge(t.status || "new")}</td><td class="small muted">${esc(t.requester_email || t.requester_code || ("#" + (t.requester_user_id || "—")))}</td><td class="small muted">${ago(t.updated)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun ticket");
+}
+function openTicketModal() {
+  openModal("Nouveau ticket", `
+    <label class="f">Sujet</label><input id="nt-subject" placeholder="Résumé du problème">
+    <div class="row"><select id="nt-cat"><option value="general">Général</option><option value="technical">Technique</option><option value="billing">Facturation</option><option value="account">Compte</option></select>
+      <select id="nt-prio"><option value="normal">Normale</option><option value="high">Haute</option><option value="urgent">Urgente</option><option value="low">Basse</option></select></div>
+    <label class="f">Description</label><textarea id="nt-desc" rows="4"></textarea>`, async () => {
+    const subject = $("#nt-subject").value.trim();
+    if (!subject) { toast("Sujet requis", "bad"); return; }
+    const r = await api("/api/support/tickets", { method: "POST", body: JSON.stringify({ subject, description: $("#nt-desc").value, category: $("#nt-cat").value, priority: $("#nt-prio").value }) });
+    if (!r.ok) { toast(r.error || "Erreur", "bad"); return; }
+    toast("Ticket créé (" + r.ref + ")", "ok"); closeModal(); loadSupport();
+  }, "Créer le ticket");
+}
+async function viewTicket(id) {
+  const d = await api("/api/support/ticket?id=" + id);
+  if (!d.ok) { toast(d.error || "Ticket introuvable", "bad"); return; }
+  const t = d.ticket, msgs = d.messages || [];
+  const thread = msgs.length ? msgs.map(m => `<div class="tk-msg ${m.internal ? "internal" : ""}"><div class="tk-meta"><b>${esc(m.author_email || m.author_role || "système")}</b><span>${ago(m.ts)}</span>${m.internal ? badge("Note interne", "warn") : ""}</div><div class="tk-body">${esc(m.body)}</div></div>`).join("") : empty("Aucun message");
+  openModal("TKT-" + String(id).padStart(6, "0") + " · " + t.subject, `
+    <div class="row" style="margin-bottom:10px">
+      <select id="tkv-status">${["new","open","in_progress","waiting_user","resolved","closed"].map(x => `<option value="${x}" ${x === t.status ? "selected" : ""}>${x}</option>`).join("")}</select>
+      <select id="tkv-prio">${["low","normal","high","urgent"].map(x => `<option value="${x}" ${x === t.priority ? "selected" : ""}>${x}</option>`).join("")}</select>
+      <button class="btn" type="button" onclick="updateTicket(${id})">Mettre à jour</button>
+    </div>
+    <div class="small muted" style="margin-bottom:8px">${esc(t.requester_email || t.requester_code || "demandeur externe")} · créé ${fmt(t.ts)}</div>
+    <div class="tk-thread">${thread}</div>
+    <label class="f">Réponse</label><textarea id="tkv-reply" rows="3" placeholder="Écrire une réponse…"></textarea>
+    <label class="small" style="display:flex;gap:6px;align-items:center;margin-top:6px"><input type="checkbox" id="tkv-internal" style="width:auto"> Note interne (non visible du client)</label>`,
+    async () => {
+      const body = $("#tkv-reply").value.trim();
+      if (!body) { toast("Message vide", "bad"); return; }
+      const r = await api("/api/support/reply", { method: "POST", body: JSON.stringify({ ticket_id: id, body, internal: $("#tkv-internal").checked ? 1 : 0 }) });
+      if (!r.ok) { toast(r.error || "Erreur", "bad"); return; }
+      closeModal(); toast("Réponse envoyée", "ok"); loadSupport();
+    }, "Envoyer la réponse");
+}
+async function updateTicket(id) {
+  const r = await api("/api/support/ticket", { method: "POST", body: JSON.stringify({ id, status: $("#tkv-status").value, priority: $("#tkv-prio").value }) });
+  if (!r.ok) { toast(r.error || "Erreur", "bad"); return; }
+  toast("Ticket mis à jour", "ok"); closeModal(); loadSupport();
+}
+
+let COMM_ANN = [], COMM_TPL = [];
+async function loadComm() {
+  const [a, t] = await Promise.all([api("/api/announcements"), api("/api/templates")]);
+  const an = $("#an-list"), tp = $("#tp-list");
+  if (an) {
+    if (!a.ok) an.innerHTML = empty(a.error || "Indisponible");
+    else {
+      COMM_ANN = a.announcements || [];
+      an.innerHTML = COMM_ANN.length ? `<div class="dash-list">` + COMM_ANN.map(x => `<div class="dash-row"><div><div class="t">${esc(x.title)}</div><div class="d">${esc(x.audience || "all")} · ${esc(x.status || "draft")} · ${ago(x.updated || x.ts)}</div></div><span class="meta"><button class="btn sm" onclick="editAnnouncement(${x.id})">Modifier</button></span></div>`).join("") + `</div>` : empty("Aucune annonce");
+    }
+  }
+  if (tp) {
+    if (!t.ok) tp.innerHTML = empty(t.error || "Indisponible");
+    else {
+      COMM_TPL = t.templates || [];
+      tp.innerHTML = COMM_TPL.length ? `<div class="dash-list">` + COMM_TPL.map(x => `<div class="dash-row"><div><div class="t">${esc(x.name)}</div><div class="d">${esc(x.lang || "fr")} · ${esc(x.category || "general")} · ${esc(x.subject || "")}</div></div><span class="meta"><button class="btn sm danger" onclick="delTemplate(${x.id})">Suppr.</button></span></div>`).join("") + `</div>` : empty("Aucun modèle");
+    }
+  }
+}
+function editAnnouncement(id) {
+  const x = COMM_ANN.find(v => Number(v.id) === Number(id)); if (!x) return;
+  $("#an-id").value = x.id; $("#an-title").value = x.title || "";
+  $("#an-audience").value = x.audience || "all"; $("#an-status").value = x.status || "draft";
+  $("#an-fr").value = x.body_fr || ""; $("#an-ar").value = x.body_ar || ""; $("#an-en").value = x.body_en || "";
+  const t = $("#an-form-title"); if (t) t.textContent = "Modifier l'annonce #" + x.id;
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function resetAnnouncement() {
+  ["an-id", "an-title", "an-fr", "an-ar", "an-en"].forEach(id => { const e = document.getElementById(id); if (e) e.value = ""; });
+  const t = $("#an-form-title"); if (t) t.textContent = "Nouvelle annonce";
+}
+async function saveAnnouncement() {
+  const title = $("#an-title").value.trim();
+  if (!title) { toast("Titre requis", "bad"); return; }
+  const body = { id: Number($("#an-id").value || 0), title, audience: $("#an-audience").value, status: $("#an-status").value, body_fr: $("#an-fr").value, body_ar: $("#an-ar").value, body_en: $("#an-en").value };
+  const r = await api("/api/announcements", { method: "POST", body: JSON.stringify(body) });
+  if (!r.ok) { toast(r.error || "Erreur", "bad"); return; }
+  toast("Annonce enregistrée", "ok"); resetAnnouncement(); loadComm();
+}
+async function saveTemplate() {
+  const name = $("#tp-name").value.trim();
+  if (!name) { toast("Nom requis", "bad"); return; }
+  const r = await api("/api/templates", { method: "POST", body: JSON.stringify({ name, lang: $("#tp-lang").value, category: $("#tp-cat").value, subject: $("#tp-subject").value, body: $("#tp-body").value }) });
+  if (!r.ok) { toast(r.error || "Erreur", "bad"); return; }
+  toast("Modèle enregistré", "ok"); ["tp-name", "tp-subject", "tp-body"].forEach(id => { const e = document.getElementById(id); if (e) e.value = ""; }); loadComm();
+}
+function delTemplate(id) {
+  confirmBox("Supprimer ce modèle ?", async () => {
+    const r = await api("/api/templates/delete", { method: "POST", body: JSON.stringify({ id }) });
+    closeModal(); toast(r.ok ? "Modèle supprimé" : (r.error || "Erreur"), r.ok ? "ok" : "bad"); loadComm();
+  });
+}
+
+/* ---------- Phase 5 — Security center ---------- */
+let SEC_ROLES = [];
+async function loadSecurity() {
+  const ov = $("#sec-overview");
+  if (ov) {
+    const me = await api("/api/security/me");
+    const perms = (me && me.permissions) || [];
+    ov.innerHTML = (ME ? `<div class="list-row"><span>Email</span><strong>${esc(ME.email)}</strong></div><div class="list-row"><span>Rôle technique</span>${badge(me.role || ME.role, "info")}</div><div class="list-row"><span>ID</span><code>${esc(ME.id)}</code></div>` : empty("—")) +
+      `<div class="sec-perms">${perms.length ? perms.map(p => `<span class="perm-chip">${esc(p)}</span>`).join("") : `<span class="muted small">Permissions indisponibles</span>`}</div>`;
+  }
+  loadSecSessions(); loadSecRoles(); loadSecEvents(); loadSecAudit();
+}
+async function loadSecAudit() {
+  const el = $("#sec-audit"); if (!el) return;
+  el.innerHTML = skel(4);
+  const a = await api("/api/admin/logs");
+  el.innerHTML = (a.ok && (a.logs || []).length) ? `<table><thead><tr><th>Quand</th><th>Action</th><th>Acteur</th><th>Détail</th></tr></thead><tbody>` +
+    a.logs.slice(0, 60).map(l => `<tr><td class="small muted">${fmt(l.ts)}</td><td>${badge(l.action)}</td><td class="small muted">${esc(l.email || "#" + (l.user_id || "—"))}</td><td class="small">${esc(l.detail)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune action");
+}
+async function loadSecSessions() {
+  const el = $("#sec-sessions"); if (!el) return;
+  el.innerHTML = skel(3);
+  const d = await api("/api/security/sessions");
+  if (!d.ok) { el.innerHTML = empty(d.error || "Sessions indisponibles"); return; }
+  const rows = d.sessions || [];
+  el.innerHTML = rows.length ? `<div class="dash-list">` + rows.slice(0, 40).map(x => `<div class="dash-row"><div><div class="t">${esc(x.email || "#" + x.user_id)} <span class="muted small">${esc((x.ip || "").slice(0, 24))}</span></div><div class="d">${esc(x.id.slice(0, 12))}… · dernière activité ${ago(x.last_seen)}</div></div><span class="meta">${x.revoked ? badge("RÉVOQUÉE", "bad") : `<button class="btn sm danger" onclick="revokeSession('${esc(x.id)}')">Révoquer</button>`}</span></div>`).join("") + `</div>` : empty("Aucune session enregistrée");
+}
+async function revokeSession(id) {
+  const r = await api("/api/security/sessions/revoke", { method: "POST", body: JSON.stringify({ id }) });
+  toast(r.ok ? "Session révoquée" : (r.error || "Erreur"), r.ok ? "ok" : "bad"); loadSecSessions();
+}
+async function loadSecRoles() {
+  const el = $("#sec-roles"); if (!el) return;
+  el.innerHTML = skel(4);
+  const d = await api("/api/security/roles");
+  if (!d.ok) { el.innerHTML = empty(d.error || "Rôles indisponibles"); return; }
+  SEC_ROLES = d.roles || [];
+  const perms = d.permissions || []; const map = {};
+  (d.map || []).forEach(x => { (map[x.role_key] = map[x.role_key] || []).push(x.perm_key); });
+  el.innerHTML = SEC_ROLES.map(r => {
+    const isSuper = r.role_key === "super_admin";
+    const has = new Set(map[r.role_key] || []);
+    return `<div class="role-card"><div class="role-head"><strong>${esc(r.label || r.role_key)}</strong><code>${esc(r.role_key)}</code>${isSuper ? badge("Toutes permissions", "ok") : `<button class="btn sm primary" onclick="saveRole('${esc(r.role_key)}')">Enregistrer</button>`}</div>
+      <div class="sec-perms">${perms.map(p => `<label class="perm-check ${isSuper || has.has(p.perm_key) ? "on" : ""}"><input type="checkbox" data-role="${esc(r.role_key)}" value="${esc(p.perm_key)}" ${isSuper || has.has(p.perm_key) ? "checked" : ""} ${isSuper ? "disabled" : ""}>${esc(p.perm_key)}</label>`).join("")}</div></div>`;
+  }).join("");
+}
+async function saveRole(roleKey) {
+  const perms = Array.from(document.querySelectorAll(`input[type=checkbox][data-role="${roleKey}"]:checked`)).map(x => x.value);
+  const r = await api("/api/security/roles", { method: "POST", body: JSON.stringify({ role_key: roleKey, permissions: perms }) });
+  toast(r.ok ? "Permissions enregistrées" : (r.error || "Erreur"), r.ok ? "ok" : "bad"); loadSecRoles();
+}
+async function loadSecEvents() {
+  const el = $("#sec-events"); if (!el) return;
+  el.innerHTML = skel(3);
+  const lv = $("#sec-level") ? $("#sec-level").value : "";
+  const d = await api("/api/security/events" + (lv ? "?level=" + encodeURIComponent(lv) : ""));
+  if (!d.ok) { el.innerHTML = empty(d.error || "Événements indisponibles"); return; }
+  const ev = d.events || [];
+  el.innerHTML = ev.length ? `<table><thead><tr><th>Quand</th><th>Niveau</th><th>Type</th><th>Détail</th><th>IP</th></tr></thead><tbody>` +
+    ev.map(x => `<tr><td class="small muted">${fmt(x.ts)}</td><td>${badge((x.level || "info").toUpperCase(), x.level === "high" ? "bad" : x.level === "warning" ? "warn" : "info")}</td><td>${esc(x.kind)}</td><td class="small">${esc(x.detail || "")}</td><td class="small muted">${esc(x.ip || "")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun événement");
 }
 
 /* ---------- version ---------- */

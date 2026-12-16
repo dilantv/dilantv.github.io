@@ -241,3 +241,73 @@ body.is-login .crumbs{display:none}
 
 /* RTL-ready logical spacing */
 [dir="rtl"] .crumbs .sep{transform:scaleX(-1)}
+
+
+/* ===== Phase 3 — executive dashboard ===== */
+.seg{display:inline-flex;background:var(--surface-2);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px}
+.seg-btn{border:0;background:transparent;color:var(--muted);padding:6px 12px;border-radius:999px;font-size:12.5px;font-weight:600;cursor:pointer}
+.seg-btn.on{background:var(--brand);color:#fff}
+.card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.card-head h3{margin:0}
+.chart-legend{display:flex;gap:12px;font-size:11.5px;color:var(--muted);flex-wrap:wrap}
+.chart-legend .lg{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}
+.lg.blue{background:var(--cc-blue)} .lg.cyan{background:var(--cc-cyan)} .lg.amber{background:var(--cc-warn)}
+.dash-chart-card{min-height:280px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:190px;padding:10px 4px 4px;border-bottom:1px solid var(--line);overflow-x:auto}
+.chart-col{flex:1 0 22px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px;min-width:22px}
+.chart-stack{width:100%;max-width:26px;height:100%;display:flex;flex-direction:column-reverse;justify-content:flex-start;gap:2px}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;min-height:0;transition:height .2s ease}
+.chart-bar.logs{background:linear-gradient(180deg,var(--cc-blue),#1d4ed8)}
+.chart-bar.tests{background:linear-gradient(180deg,var(--cc-cyan),#0e7490)}
+.chart-bar.sec{background:linear-gradient(180deg,var(--cc-warn),#b45309)}
+.chart-day{font-size:10px;color:var(--muted);white-space:nowrap}
+.chart-empty{padding:40px 12px;text-align:center;color:var(--muted);font-size:13px}
+#dash-chart-foot{margin-top:8px}
+.dash-main{grid-template-columns:1.55fr 1fr}
+@media (max-width:980px){ .dash-main{grid-template-columns:1fr} }
+.quick-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.quick{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:12px 14px;border-radius:var(--r-sm);border:1px solid var(--line);background:var(--surface-2);color:var(--txt);cursor:pointer;text-align:left;font:inherit;transition:border-color .15s ease,transform .15s ease}
+.quick:hover{border-color:var(--brand);transform:translateY(-1px)}
+.quick b{font-size:13px}.quick span{font-size:11.5px;color:var(--muted)}
+.dash-alerts{display:flex;flex-direction:column;gap:8px;max-height:240px;overflow:auto}
+.alert-row{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:var(--r-sm);border:1px solid var(--line);border-inline-start:3px solid var(--brand);background:var(--surface-2)}
+.alert-row.bad{border-inline-start-color:var(--bad)} .alert-row.warn{border-inline-start-color:var(--warn)}
+.alert-row .t{font-weight:700;font-size:12.5px} .alert-row .d{font-size:11.5px;color:var(--muted)}
+.dash-list{display:flex;flex-direction:column;gap:6px;max-height:260px;overflow:auto}
+.dash-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line)}
+.dash-row .t{font-size:12.5px;font-weight:600}.dash-row .d{font-size:11.5px;color:var(--muted)}
+.dash-row .meta{margin-left:auto;font-size:11px;color:var(--muted);white-space:nowrap}
+.kpi .v.big{font-size:26px}
+.kpi .trend{font-size:11px;color:var(--muted)}
+
+/* ===== Phase 4/5 — Support, Communication, Security ===== */
+.sec-perms{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.perm-chip{font-size:11px;padding:3px 8px;border-radius:999px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted)}
+.role-card{border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;margin-bottom:10px;background:var(--surface-2)}
+.role-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.role-head .btn{margin-inline-start:auto}
+.perm-check{display:inline-flex;align-items:center;gap:5px;font-size:11px;padding:3px 8px;border-radius:999px;border:1px solid var(--line);cursor:pointer;background:var(--surface)}
+.perm-check input{width:auto;margin:0;padding:0}
+.perm-check.on{border-color:color-mix(in srgb,var(--brand) 45%,transparent);color:var(--txt)}
+.tk-thread{display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;margin-bottom:12px}
+.tk-msg{padding:10px 12px;border-radius:var(--r-sm);background:var(--surface-2);border:1px solid var(--line)}
+.tk-msg.internal{border-inline-start:3px solid var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--surface-2))}
+.tk-meta{display:flex;gap:8px;align-items:center;font-size:11.5px;color:var(--muted);margin-bottom:4px}
+.tk-body{font-size:13px;white-space:pre-wrap}
+
+/* ===== Phase 9 — RTL support ===== */
+[dir="rtl"] body{font-family:Inter,"Segoe UI",Tahoma,Arial,sans-serif}
+[dir="rtl"] .sidebar{border-right:0;border-left:1px solid var(--line)}
+[dir="rtl"] .navlink .pill{margin-left:0;margin-right:auto}
+[dir="rtl"] .notif-panel{inset-inline-end:auto;inset-inline-start:0}
+[dir="rtl"] .quick{text-align:right}
+[dir="rtl"] .dash-row .meta{margin-left:0;margin-right:auto}
+[dir="rtl"] .role-head .btn{margin-inline-start:0;margin-inline-end:auto}
+[dir="rtl"] input,[dir="rtl"] select,[dir="rtl"] textarea{text-align:right}
+@media (max-width:720px){
+  .page-head{align-items:flex-start}
+  .page-head h1{font-size:19px}
+  .kpis{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+  .card{padding:14px}
+  .notif-panel{width:min(94vw,360px)}
+}

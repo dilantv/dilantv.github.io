@@ -48,6 +48,7 @@
       <div class="notif-list" id="notifList"></div>
     </div>
   </div>
+  <button class="iconbtn" id="langBtn" type="button" title="Langue / direction">FR</button>
   <button class="iconbtn" id="theme" title="Thème clair / sombre">◐</button>
   <button class="iconbtn hidden" id="logout" title="Déconnexion">⎋</button>
 </header>
@@ -91,6 +92,10 @@
     <a class="navlink" data-tab="ai"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg> IA (TokenHarbor)</a>
     <a class="navlink" data-tab="agents"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> AI Center</a>
 
+    <div class="side-group">Communication</div>
+    <a class="navlink" data-tab="support"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Support &amp; tickets</a>
+    <a class="navlink" data-tab="communication"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> Annonces &amp; modèles</a>
+
     <div class="side-group">Système</div>
     <a class="navlink" data-tab="logs"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Journaux</a>
     <a class="navlink" data-tab="security"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Sécurité</a>
@@ -120,24 +125,63 @@
     <div id="app" class="hidden">
       <!-- DASHBOARD -->
       <section id="tab-dash" class="tab hidden">
-        <div class="page-head"><div><h1>Tableau de bord</h1><p>Métriques réelles issues de la base D1.</p></div>
-          <button class="btn" onclick="loadDash()">↻ Actualiser</button></div>
+        <div class="page-head">
+          <div><h1>Tableau de bord</h1><p>Vue exécutive · métriques réelles issues de la base et des journaux.</p></div>
+          <div class="cc-toolbar" style="margin:0">
+            <div class="seg" id="dash-period">
+              <button class="seg-btn on" data-days="7" onclick="setDashPeriod(7)">7 jours</button>
+              <button class="seg-btn" data-days="14" onclick="setDashPeriod(14)">14 jours</button>
+            </div>
+            <button class="btn" onclick="loadDash()">↻ Actualiser</button>
+          </div>
+        </div>
         <div class="kpis" id="dash-kpis"></div>
+        <div class="grid dash-main" style="margin-top:16px">
+          <div class="card cc-glass dash-chart-card">
+            <div class="card-head"><div><h3>Activité sur 14 jours</h3><p class="hint">Actions admin, tests de flux et événements sécurité.</p></div>
+              <div class="chart-legend"><span><i class="lg blue"></i>Admin</span><span><i class="lg cyan"></i>Tests</span><span><i class="lg amber"></i>Sécurité</span></div></div>
+            <div id="dash-chart" class="chart"></div>
+            <div id="dash-chart-foot" class="small muted"></div>
+          </div>
+          <div class="card cc-glass">
+            <h3>Alertes</h3><p class="hint">Dérivées de l'état réel du système.</p>
+            <div id="dash-alerts" class="dash-alerts"></div>
+          </div>
+        </div>
         <div class="grid cols-2" style="margin-top:16px">
-          <div class="card"><h3>Alertes</h3><p class="hint">Dérivées de l'état réel du système.</p><div id="dash-alerts"></div></div>
-          <div class="card"><h3>Santé des serveurs</h3><p class="hint">Dernier état connu.</p><div id="dash-health"></div></div>
+          <div class="card cc-glass"><h3>Santé des serveurs</h3><p class="hint">Dernier état connu par serveur.</p><div id="dash-health"></div></div>
+          <div class="card cc-glass"><h3>Actions rapides</h3><p class="hint">Accès direct aux opérations courantes.</p>
+            <div class="quick-grid">
+              <button class="quick" onclick="nav('users')"><b>👥 Utilisateurs</b><span>Comptes &amp; rôles</span></button>
+              <button class="quick" onclick="nav('channels')"><b>📺 Chaînes</b><span>Live &amp; sources</span></button>
+              <button class="quick" onclick="nav('servers')"><b>🖥️ Serveurs</b><span>Santé &amp; capacité</span></button>
+              <button class="quick" onclick="nav('security')"><b>🛡️ Sécurité</b><span>Sessions &amp; audit</span></button>
+              <button class="quick" onclick="nav('monitoring')"><b>📈 Monitoring</b><span>Tests &amp; latence</span></button>
+              <button class="quick" onclick="nav('ai')"><b>🤖 IA &amp; Opik</b><span>Agents &amp; observabilité</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Activité récente</h3><p class="hint">Dernières actions administrateur journalisées.</p><div id="dash-recent"></div></div>
+          <div class="card cc-glass"><h3>Agents IA</h3><p class="hint">État réel des agents et approbations en attente.</p><div id="dash-agents"></div></div>
         </div>
       </section>
 
       <!-- USERS -->
       <section id="tab-users" class="tab hidden">
-        <div class="page-head"><div><h1>Utilisateurs</h1><p>Comptes et rôles.</p></div></div>
-        <div class="card"><h3>Créer un utilisateur</h3>
+        <div class="page-head"><div><h1>Utilisateurs</h1><p>Comptes, rôles, suspension et sécurité des accès.</p></div>
+          <button class="btn" onclick="loadUsers()">↻ Actualiser</button></div>
+        <div class="card cc-glass"><h3>Créer un utilisateur</h3>
           <div class="row"><input id="u-email" placeholder="email"><input id="u-pass" type="password" placeholder="mot de passe">
-            <select id="u-role"><option value="user">user</option><option value="admin">admin</option></select>
+            <select id="u-role"><option value="user">user</option><option value="admin">admin</option><option value="reseller">reseller</option></select>
             <button class="btn primary" onclick="addUser()">Créer</button></div>
         </div>
-        <div class="card"><div class="table-wrap" id="users"></div></div>
+        <div class="card cc-glass">
+          <div class="toolbar"><input id="u-q" placeholder="Rechercher email / nom…" oninput="renderUsers()">
+            <select id="u-filter" onchange="renderUsers()"><option value="">Tous rôles</option><option value="admin">Admin</option><option value="reseller">Reseller</option><option value="user">Utilisateur</option><option value="suspended">Suspendu</option></select>
+            <span class="small muted" id="u-count"></span></div>
+          <div class="table-wrap" id="users"></div>
+        </div>
       </section>
 
       <!-- DEVICES -->
@@ -618,15 +662,72 @@
         <div class="card"><h3>Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
       </section>
 
+      <!-- SUPPORT -->
+      <section id="tab-support" class="tab hidden">
+        <div class="page-head"><div><h1>Support &amp; tickets</h1><p>Boîte de réception unifiée : demandes, réponses, priorités et statuts.</p></div>
+          <button class="btn primary" onclick="openTicketModal()">+ Nouveau ticket</button></div>
+        <div class="grid cols-2">
+          <div class="card cc-glass"><h3>Filtres</h3>
+            <div class="row">
+              <select id="tk-status" onchange="loadSupport()"><option value="">Tous statuts</option><option value="new">Nouveau</option><option value="open">Ouvert</option><option value="in_progress">En cours</option><option value="waiting_user">En attente client</option><option value="resolved">Résolu</option><option value="closed">Fermé</option></select>
+              <select id="tk-priority" onchange="loadSupport()"><option value="">Toutes priorités</option><option value="urgent">Urgente</option><option value="high">Haute</option><option value="normal">Normale</option><option value="low">Basse</option></select>
+              <input id="tk-q" placeholder="Rechercher…" oninput="loadSupport()">
+            </div>
+          </div>
+          <div class="card cc-glass"><h3>Résumé</h3><div id="tk-summary"></div></div>
+        </div>
+        <div class="card cc-glass"><div class="table-wrap" id="tk-list"></div></div>
+      </section>
+
+      <!-- COMMUNICATION -->
+      <section id="tab-communication" class="tab hidden">
+        <div class="page-head"><div><h1>Annonces &amp; modèles</h1><p>Diffusion multilingue aux utilisateurs et réponses types.</p></div></div>
+        <div class="grid cols-2">
+          <div class="card cc-glass"><h3 id="an-form-title">Nouvelle annonce</h3>
+            <input type="hidden" id="an-id">
+            <label class="f">Titre</label><input id="an-title" placeholder="Titre de l'annonce">
+            <div class="grid cols-2" style="gap:10px">
+              <div><label class="f">Audience</label><select id="an-audience"><option value="all">Tous</option><option value="resellers">Revendeurs</option><option value="admins">Administrateurs</option><option value="users">Utilisateurs</option></select></div>
+              <div><label class="f">Statut</label><select id="an-status"><option value="draft">Brouillon</option><option value="published">Publiée</option><option value="scheduled">Planifiée</option></select></div>
+            </div>
+            <label class="f">Message (FR)</label><textarea id="an-fr" rows="3"></textarea>
+            <label class="f">Message (AR)</label><textarea id="an-ar" rows="2" dir="rtl"></textarea>
+            <label class="f">Message (EN)</label><textarea id="an-en" rows="2"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn primary" onclick="saveAnnouncement()">Publier / enregistrer</button><button class="btn ghost" onclick="resetAnnouncement()">Réinitialiser</button></div>
+          </div>
+          <div class="card cc-glass"><h3>Annonces</h3><div id="an-list"></div></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Nouveau modèle</h3>
+            <div class="row"><input id="tp-name" placeholder="Nom"><select id="tp-lang"><option value="fr">FR</option><option value="ar">AR</option><option value="en">EN</option></select><select id="tp-cat"><option value="general">Général</option><option value="billing">Facturation</option><option value="technical">Technique</option><option value="sales">Commercial</option></select></div>
+            <label class="f">Sujet</label><input id="tp-subject">
+            <label class="f">Corps</label><textarea id="tp-body" rows="3"></textarea>
+            <button class="btn primary" style="margin-top:10px" onclick="saveTemplate()">Enregistrer le modèle</button>
+          </div>
+          <div class="card cc-glass"><h3>Modèles enregistrés</h3><div id="tp-list"></div></div>
+        </div>
+      </section>
+
       <!-- SECURITY -->
       <section id="tab-security" class="tab hidden">
-        <div class="page-head"><div><h1>Sécurité</h1><p>Rôles, audit, sauvegarde.</p></div></div>
+        <div class="page-head"><div><h1>Sécurité</h1><p>Identités, rôles et permissions, sessions actives, événements et audit.</p></div>
+          <button class="btn" onclick="loadSecurity()">↻ Actualiser</button></div>
         <div class="grid cols-2">
-          <div class="card"><h3>Compte connecté</h3><div id="sec-overview"></div></div>
-          <div class="card"><h3>Sauvegarde</h3><p class="hint">Export JSON des tables de configuration (sans secrets).</p>
+          <div class="card cc-glass"><h3>Compte connecté</h3><div id="sec-overview"></div></div>
+          <div class="card cc-glass"><h3>Sauvegarde</h3><p class="hint">Export JSON des tables de configuration (sans secrets).</p>
             <button class="btn" onclick="exportBackup()">⬇ Télécharger la sauvegarde</button></div>
         </div>
-        <div class="card"><h3>Dernières actions administrateur</h3><div class="table-wrap" id="sec-audit"></div></div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Sessions actives</h3><p class="hint">Révoquez une session ouverte immédiatement.</p><div id="sec-sessions"></div></div>
+          <div class="card cc-glass"><h3>Rôles &amp; permissions</h3><p class="hint">Contrôle serveur : chaque action vérifie la permission requise.</p><div id="sec-roles"></div></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Événements sécurité</h3>
+            <div class="toolbar" style="margin-bottom:8px"><select id="sec-level" onchange="loadSecEvents()"><option value="">Tous niveaux</option><option value="high">Élevé</option><option value="warning">Avertissement</option><option value="info">Information</option></select></div>
+            <div id="sec-events" style="max-height:320px;overflow:auto"></div>
+          </div>
+          <div class="card cc-glass"><h3>Dernières actions administrateur</h3><div class="table-wrap" id="sec-audit"></div></div>
+        </div>
       </section>
 
       <!-- VERSION -->
@@ -653,6 +754,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261215b"></script>
+<script src="app.js?v=20261216c"></script>
 </body>
 </html>
