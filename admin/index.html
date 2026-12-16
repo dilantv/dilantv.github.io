@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216k">
+<link rel="stylesheet" href="style.css?v=20261216l">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -633,7 +633,7 @@
           <div class="row">
             <select id="act-plan" onchange="actPlan()">
               <option value="30">1 mois (30 j)</option><option value="90">3 mois (90 j)</option>
-              <option value="365">1 an (365 j)</option><option value="0">Illimité</option>
+              <option value="365">1 an (365 j)</option><option value="0">Illimité (comme 5475341387)</option>
               <option value="custom">Personnalisé…</option></select>
             <input id="act-days" type="number" placeholder="jours" style="max-width:120px">
             <input id="act-code" placeholder="code (vide = généré)">
@@ -643,6 +643,7 @@
               <option value="pro">Pack Pro</option>
             </select>
             <button class="btn primary" onclick="addActivation()">Créer</button>
+            <button class="btn" onclick="quickUnlimited()" title="Crée un code sans expiration, pack Pro, comme 5475341387">Code illimité</button>
           </div>
         </div>
         <div class="card">
@@ -722,7 +723,7 @@
             <div class="row">
               <select id="rsv-kind"><option value="xtream">Xtream (receiver)</option><option value="android">Android (app)</option></select>
               <select id="rsv-tier" onchange="rsvQuote()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
-              <select id="rsv-dur" onchange="rsvDur()"><option value="30" data-i18n="res.d30">1 mois</option><option value="90" data-i18n="res.d90">3 mois</option><option value="180" data-i18n="res.d180">6 mois</option><option value="365" data-i18n="res.d365">12 mois</option><option value="custom" data-i18n="res.dcustom">Jours…</option></select>
+              <select id="rsv-dur" onchange="rsvDur()"><option value="30" data-i18n="res.d30">1 mois</option><option value="90" data-i18n="res.d90">3 mois</option><option value="180" data-i18n="res.d180">6 mois</option><option value="365" data-i18n="res.d365">12 mois</option><option value="0" data-i18n="res.dunlimited">Illimité</option><option value="custom" data-i18n="res.dcustom">Jours…</option></select>
               <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()" data-i18n-ph="res.days">
               <button class="btn" onclick="rsvQuote()" data-i18n="res.calc">Calculer le prix</button>
             </div>
@@ -864,6 +865,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261216k"></script>
+<script src="app.js?v=20261216l"></script>
 </body>
 </html>
