@@ -749,9 +749,30 @@
 
       <!-- VERSION -->
       <section id="tab-version" class="tab hidden">
-        <div class="page-head"><div><h1>App / Version</h1><p>Dernière version publiée aux clients.</p></div></div>
-        <div class="card"><div class="table-wrap" id="version"></div>
-          <p class="small muted" style="margin-top:10px">L'APK est publié via le pipeline GitHub Pages.</p></div>
+        <div class="page-head"><div><h1>App / Version &amp; téléchargements</h1><p>Dernière version publiée et métadonnées du centre de téléchargement.</p></div>
+          <button class="btn" onclick="loadVersion()">↻ Actualiser</button></div>
+        <div class="card"><h3>Version publiée</h3><div class="table-wrap" id="version"></div>
+          <p class="small muted" style="margin-top:10px">L'APK et les métadonnées alimentent <code>/api/public/downloads</code> et la page d'accueil.</p></div>
+        <div class="card"><h3>Centre de téléchargement</h3>
+          <div class="grid cols-2">
+            <div><label class="f">Code de version (entier)</label><input id="dl-code" type="number" min="1" placeholder="174"></div>
+            <div><label class="f">Version affichée</label><input id="dl-version" placeholder="1.174"></div>
+            <div><label class="f">URL APK Android</label><input id="dl-apk" placeholder="https://ai.smtn.dz/DilanTV.apk"></div>
+            <div><label class="f">URL APK Android TV / box</label><input id="dl-tv" placeholder="https://ai.smtn.dz/DilanTV.apk"></div>
+            <div><label class="f">URL application web</label><input id="dl-web" placeholder="ios.html"></div>
+            <div><label class="f">URL iPhone / iPad</label><input id="dl-ios" placeholder="ios.html"></div>
+            <div><label class="f">URL espace revendeur</label><input id="dl-reseller" placeholder="https://ai.smtn.dz/admin/reseller"></div>
+            <div><label class="f">Nom du fichier</label><input id="dl-filename" placeholder="DilanTV.apk"></div>
+            <div><label class="f">Taille (octets)</label><input id="dl-size" type="number" min="0" placeholder="6611953"></div>
+            <div><label class="f">Date de publication</label><input id="dl-date" type="date"></div>
+            <div><label class="f">Android minimum</label><input id="dl-min" placeholder="5.0"></div>
+            <div><label class="f">Statut</label><select id="dl-status"><option value="available">Disponible</option><option value="coming_soon">Bientôt disponible</option><option value="maintenance">En maintenance</option></select></div>
+          </div>
+          <label class="f">SHA-256 de l'APK</label><input id="dl-sha" placeholder="Empreinte SHA-256 (64 caractères hex)">
+          <label class="f">Notes de version (affichées)</label><textarea id="dl-notes" rows="2" placeholder="Nouveautés de cette version"></textarea>
+          <button class="btn primary" style="margin-top:12px" onclick="saveDownloads()">Enregistrer les téléchargements</button>
+          <p class="small muted" style="margin-top:8px">Modifier l'URL ou la version met à jour la dernière entrée <code>app_versions</code> utilisée par l'application. Les champs vides restent masqués côté public.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -771,6 +792,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261216e"></script>
+<script src="app.js?v=20261216f"></script>
 </body>
 </html>

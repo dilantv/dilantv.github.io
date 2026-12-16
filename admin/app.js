@@ -1385,18 +1385,81 @@ async function saveFinance() {
 }
 
 /* ---------- resellers (admin) ---------- */
+let RESELLERS = [];
 async function loadResellers() {
   const el = $("#rs-list"); if (!el) return; el.innerHTML = skel(3);
   const [d, dash] = await Promise.all([api("/api/resellers"), api("/api/reseller/dashboard")]);
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  RESELLERS = d.resellers || [];
   const t = dash.ok && dash.totals ? dash.totals : {};
   const sum = $("#rs-dash");
-  if (sum) sum.innerHTML = kpi("Resellers", (d.resellers || []).length) + kpi("Crédit en circulation", (t.credit || 0) + " DZD") +
+  if (sum) sum.innerHTML = kpi("Resellers", RESELLERS.length) + kpi("Crédit en circulation", (t.credit || 0) + " DZD") +
     kpi("Total vendu (public)", (t.public || 0) + " DZD", null, true) + kpi("Total encaissé (gros)", (t.wholesale || 0) + " DZD") + kpi("Ventes", t.sales || 0);
-  el.innerHTML = (d.resellers || []).length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom</th><th>Téléphone</th><th>Localisation</th><th>Crédit</th><th>Ventes</th><th>Vendu (public)</th><th>Encaissé (gros)</th><th></th></tr></thead><tbody>` +
-    d.resellers.map(r => `<tr><td>${r.id}</td><td>${esc(r.email)}</td><td>${esc(r.name)}</td><td class="small">${esc(r.phone || "—")}</td><td class="small">${esc(r.location || "—")}</td><td><b>${r.credit} DZD</b></td><td>${r.sales}</td><td>${r.public_total} DZD</td><td>${r.wholesale_total} DZD</td>
-      <td class="r nowrap"><button class="btn sm primary" onclick="creditReseller(${r.id})">＋ Crédit</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
+  el.innerHTML = RESELLERS.length ? `<table><thead><tr><th>ID</th><th>Email</th><th>Nom / Société</th><th>Contact</th><th>Localisation</th><th>Statut annuaire</th><th>Crédit</th><th>Ventes</th><th>Vendu (public)</th><th>Encaissé (gros)</th><th></th></tr></thead><tbody>` +
+    RESELLERS.map(r => `<tr><td>${r.id}</td><td class="small">${esc(r.email)}</td><td><b>${esc(r.name)}</b><div class="small muted">${esc(r.business_name || "")}</div></td><td class="small">${esc(r.phone || "—")}<br>${esc(r.whatsapp || "")}</td><td class="small">${esc([r.city, r.country].filter(Boolean).join(", ") || r.location || "—")}</td>
+      <td class="small">${r.active ? badge("Actif", "ok") : badge("Inactif", "bad")} ${r.authorized ? badge("Agréé", "ok") : badge("Non agréé", "warn")} ${r.available ? badge("Dispo", "ok") : badge("Indispo", "warn")}</td>
+      <td><b>${r.credit} DZD</b></td><td>${r.sales}</td><td>${r.public_total} DZD</td><td>${r.wholesale_total} DZD</td>
+      <td class="r nowrap"><button class="btn sm" onclick="editReseller(${r.id})">Modifier</button> <button class="btn sm primary" onclick="creditReseller(${r.id})">＋ Crédit</button> <button class="btn sm danger" onclick="deleteReseller(${r.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
   loadContacts();
+}
+function editReseller(id) {
+  const r = RESELLERS.find(x => x.id === id);
+  if (!r) return toast("Revendeur introuvable", "bad");
+  const soc = r.social && typeof r.social === "object" ? r.social : {};
+  const v = (x) => esc(x == null ? "" : x);
+  const chk = (x) => x ? "checked" : "";
+  const html = `<div class="grid cols-2">
+    <div><label class="f">Nom affiché</label><input id="er-name" value="${v(r.name)}"></div>
+    <div><label class="f">Nom commercial / société</label><input id="er-biz" value="${v(r.business_name)}"></div>
+    <div><label class="f">Téléphone</label><input id="er-phone" value="${v(r.phone)}"></div>
+    <div><label class="f">WhatsApp (numéro ou lien)</label><input id="er-wa" value="${v(r.whatsapp)}"></div>
+    <div><label class="f">Pays</label><input id="er-country" value="${v(r.country)}" placeholder="Algérie"></div>
+    <div><label class="f">Ville</label><input id="er-city" value="${v(r.city)}" placeholder="Alger"></div>
+    <div><label class="f">Adresse</label><input id="er-address" value="${v(r.address)}"></div>
+    <div><label class="f">URL du logo</label><input id="er-logo" value="${v(r.logo)}" placeholder="https://…/logo.png"></div>
+    <div><label class="f">Lien Google Maps</label><input id="er-maps" value="${v(r.maps_url)}" placeholder="https://maps.google.com/…"></div>
+    <div><label class="f">Horaires d'ouverture</label><input id="er-hours" value="${v(r.opening_hours)}" placeholder="Sam–Jeu 09:00–18:00"></div>
+    <div><label class="f">Latitude</label><input id="er-lat" type="number" step="0.000001" value="${v(r.latitude)}"></div>
+    <div><label class="f">Longitude</label><input id="er-lng" type="number" step="0.000001" value="${v(r.longitude)}"></div>
+    <div><label class="f">Site web</label><input id="er-web" value="${v(r.website)}" placeholder="https://…"></div>
+    <div><label class="f">Facebook</label><input id="er-fb" value="${v(soc.facebook)}"></div>
+    <div><label class="f">Instagram</label><input id="er-ig" value="${v(soc.instagram)}"></div>
+    <div><label class="f">Telegram</label><input id="er-tg" value="${v(soc.telegram)}"></div>
+    <div><label class="f">YouTube</label><input id="er-yt" value="${v(soc.youtube)}"></div>
+    <div><label class="f">Nouveau mot de passe (optionnel)</label><input id="er-pass" type="password" placeholder="Laisser vide pour conserver"></div>
+  </div>
+  <label class="f">Description</label><textarea id="er-desc" rows="2">${esc(r.description || "")}</textarea>
+  <div class="row" style="margin-top:10px;gap:16px;flex-wrap:wrap">
+    <label class="check"><input type="checkbox" id="er-avail" ${chk(r.available)}> Disponible</label>
+    <label class="check"><input type="checkbox" id="er-auth" ${chk(r.authorized)}> Revendeur agréé</label>
+    <label class="check"><input type="checkbox" id="er-active" ${chk(r.active)}> Visible dans l'annuaire</label>
+  </div>`;
+  openModal("Modifier le revendeur #" + id, html, async () => { await saveReseller(id); }, "Enregistrer");
+}
+async function saveReseller(id) {
+  const social = {};
+  [["facebook", "#er-fb"], ["instagram", "#er-ig"], ["telegram", "#er-tg"], ["youtube", "#er-yt"]].forEach(([k, sel]) => { const val = $(sel).value.trim(); if (val) social[k] = val; });
+  const body = {
+    name: $("#er-name").value.trim(), businessName: $("#er-biz").value.trim(),
+    phone: $("#er-phone").value.trim(), whatsapp: $("#er-wa").value.trim(),
+    country: $("#er-country").value.trim(), city: $("#er-city").value.trim(), address: $("#er-address").value.trim(),
+    logo: $("#er-logo").value.trim(), mapsUrl: $("#er-maps").value.trim(), openingHours: $("#er-hours").value.trim(),
+    latitude: parseFloat($("#er-lat").value || "0") || 0, longitude: parseFloat($("#er-lng").value || "0") || 0,
+    website: $("#er-web").value.trim(), social, description: $("#er-desc").value.trim(),
+    available: $("#er-avail").checked ? 1 : 0, authorized: $("#er-auth").checked ? 1 : 0, active: $("#er-active").checked ? 1 : 0
+  };
+  const pw = $("#er-pass").value; if (pw) body.password = pw;
+  const d = await api("/api/resellers/" + id, { method: "PUT", body: JSON.stringify(body) });
+  toast(d.ok ? "Revendeur enregistré" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) { closeModal(); loadResellers(); }
+}
+function deleteReseller(id) {
+  const r = RESELLERS.find(x => x.id === id);
+  confirmBox("Supprimer définitivement le revendeur « " + (r ? r.name : ("#" + id)) + " » ? Son compte de connexion sera supprimé.", async () => {
+    const d = await api("/api/resellers/" + id, { method: "DELETE" });
+    toast(d.ok ? "Revendeur supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+    closeModal(); loadResellers();
+  });
 }
 function creditReseller(id) {
   openModal("Recharger le crédit", `<label class="f">Montant à ajouter (DZD)</label><input id="cr-amount" type="number" value="1000"><label class="f">Note</label><input id="cr-note" value="recharge">`, async () => {
@@ -1417,10 +1480,10 @@ async function saveContacts() {
   toast(d.ok ? "Contacts enregistrés" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
 }
 async function createReseller() {
-  const body = { email: $("#rs-email").value.trim(), password: $("#rs-pass").value, name: $("#rs-name").value.trim(), role: "reseller" };
+  const body = { email: $("#rs-email").value.trim(), password: $("#rs-pass").value, name: $("#rs-name").value.trim() };
   if (!body.email || !body.password) return toast("Email et mot de passe requis", "bad");
-  const d = await api("/api/users", { method: "POST", body: JSON.stringify(body) });
-  toast(d.ok ? "Reseller créé (#" + d.id + ")" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  const d = await api("/api/resellers", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Reseller créé (#" + d.id + ") — complète sa fiche annuaire" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
   if (d.ok) { $("#rs-email").value = ""; $("#rs-pass").value = ""; $("#rs-name").value = ""; loadResellers(); }
 }
 
@@ -1850,11 +1913,35 @@ async function loadSecEvents() {
     ev.map(x => `<tr><td class="small muted">${fmt(x.ts)}</td><td>${badge((x.level || "info").toUpperCase(), x.level === "high" ? "bad" : x.level === "warning" ? "warn" : "info")}</td><td>${esc(x.kind)}</td><td class="small">${esc(x.detail || "")}</td><td class="small muted">${esc(x.ip || "")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun événement");
 }
 
-/* ---------- version ---------- */
+/* ---------- version + téléchargements ---------- */
 async function loadVersion() {
-  const el = $("#version"); el.innerHTML = skel(2);
-  const d = await api("/api/app/version"); const v = d.version || {};
-  el.innerHTML = `<table><thead><tr><th>Code</th><th>Nom</th><th>URL APK</th><th>Notes</th><th>Publié</th></tr></thead><tbody><tr><td>${v.code || 0}</td><td><strong>${esc(v.name || "—")}</strong></td><td class="tr" title="${esc(v.url || "")}">${esc(v.url || "—")}</td><td class="small">${esc(v.notes || "")}</td><td class="small muted">${fmt(v.created_at)}</td></tr></tbody></table>`;
+  const el = $("#version"); if (el) el.innerHTML = skel(2);
+  const [d, dl] = await Promise.all([api("/api/app/version"), api("/api/downloads")]);
+  const v = d.version || {};
+  if (el) el.innerHTML = `<table><thead><tr><th>Code</th><th>Nom</th><th>URL APK</th><th>Notes</th><th>Publié</th></tr></thead><tbody><tr><td>${v.code || 0}</td><td><strong>${esc(v.name || "—")}</strong></td><td class="tr" title="${esc(v.url || "")}">${esc(v.url || "—")}</td><td class="small">${esc(v.notes || "")}</td><td class="small muted">${fmt(v.created_at)}</td></tr></tbody></table>`;
+  if (dl.ok && dl.downloads && $("#dl-code")) {
+    const x = dl.downloads;
+    const set = (id, val) => { const f = $(id); if (f) f.value = val == null ? "" : val; };
+    set("#dl-code", x.code || ""); set("#dl-version", x.version || ""); set("#dl-apk", x.androidApkUrl || "");
+    set("#dl-tv", x.androidTvApkUrl || ""); set("#dl-web", x.webAppUrl || ""); set("#dl-ios", x.iosUrl || "");
+    set("#dl-reseller", x.resellerAppUrl || ""); set("#dl-filename", x.filename || ""); set("#dl-size", x.fileSize || "");
+    set("#dl-date", x.releaseDate || ""); set("#dl-min", x.minimumAndroidVersion || ""); set("#dl-status", x.status || "available");
+    set("#dl-sha", x.sha256 || ""); set("#dl-notes", x.releaseNotes || "");
+  }
+}
+async function saveDownloads() {
+  const val = (id) => { const f = $(id); return f ? f.value.trim() : ""; };
+  const body = {
+    code: parseInt(val("#dl-code") || "0", 10) || 0, version: val("#dl-version"),
+    androidApkUrl: val("#dl-apk"), androidTvApkUrl: val("#dl-tv"), webAppUrl: val("#dl-web"), iosUrl: val("#dl-ios"),
+    resellerAppUrl: val("#dl-reseller"), filename: val("#dl-filename"), fileSize: parseInt(val("#dl-size") || "0", 10) || 0,
+    releaseDate: val("#dl-date"), minimumAndroidVersion: val("#dl-min"), status: val("#dl-status"),
+    sha256: val("#dl-sha"), releaseNotes: val("#dl-notes")
+  };
+  if (!body.version || !body.androidApkUrl) return toast("Version et URL APK requises", "bad");
+  const d = await api("/api/downloads", { method: "PUT", body: JSON.stringify(body) });
+  toast(d.ok ? "Téléchargements enregistrés" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) loadVersion();
 }
 
 /* ---------- Sports ---------- */

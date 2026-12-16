@@ -125,6 +125,7 @@
     var q = state.query.trim().toLowerCase();
     return state.all.filter(function (r) {
       if (state.availableOnly && !r.available) return false;
+      if (state.country && String(r.country || "").trim() !== state.country) return false;
       if (!q) return true;
       var hay = [r.name, r.businessName, r.city, r.country, r.address].filter(Boolean).join(" ").toLowerCase();
       return hay.indexOf(q) >= 0;

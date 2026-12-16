@@ -54,8 +54,9 @@ DILANTV.DOWNLOADS = {
 /* Public site details. Empty strings are simply hidden (never faked). */
 DILANTV.SITE = {
   brand: "Dilan TV",
-  contactEmail: "",
-  contactPhone: "",
+  contactEmail: "dilantv@gmail.com",
+  contactPhone: "+213550493983",
+  contactWhatsApp: "https://wa.me/+213550493983",
   /* Keep the short codes to whatever the panel actually publishes (codes.json). */
   sources: {
     codes: "codes.json",

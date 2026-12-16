@@ -240,7 +240,8 @@
       "foot.contact": "Contact",
       "foot.follow": "Nous suivre",
       "foot.rights": "© {year} Dilan TV. Contenu réservé à la famille.",
-      "foot.installIos": "Application web (iOS)"
+      "foot.installIos": "Application web (iOS)",
+      "foot.androidApk": "APK Android"
     },
 
     ar: {
@@ -471,7 +472,8 @@
       "foot.contact": "اتصل بنا",
       "foot.follow": "تابعنا",
       "foot.rights": "© {year} Dilan TV. المحتوى مخصّص للعائلة.",
-      "foot.installIos": "تطبيق الويب (iOS)"
+      "foot.installIos": "تطبيق الويب (iOS)",
+      "foot.androidApk": "تطبيق Android APK"
     },
 
     en: {
@@ -702,7 +704,8 @@
       "foot.contact": "Contact",
       "foot.follow": "Follow us",
       "foot.rights": "© {year} Dilan TV. Content reserved for the family.",
-      "foot.installIos": "Web app (iOS)"
+      "foot.installIos": "Web app (iOS)",
+      "foot.androidApk": "Android APK"
     }
   };
 

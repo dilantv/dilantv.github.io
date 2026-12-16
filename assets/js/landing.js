@@ -199,12 +199,24 @@
 
   /* ---- contact + social + footer year ------------------------------------ */
   function initContact() {
-    var host = $("#contactLinks"); if (!host) return;
     var s = DILANTV.SITE || {};
-    var html = '<a class="btn" href="#resellers">📍 ' + T("contact.resellersCta") + "</a>";
-    if (s.contactEmail) html += '<a class="btn ghost" href="mailto:' + s.contactEmail + '">✉️ ' + T("contact.email") + "</a>";
-    if (s.contactPhone) html += '<a class="btn ghost" href="tel:' + String(s.contactPhone).replace(/[^\d+]/g, "") + '">📞 ' + T("contact.phone") + "</a>";
-    host.innerHTML = html;
+    var host = $("#contactLinks");
+    if (host) {
+      var escA = function (v) { return String(v || "").replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); };
+      var html = '<a class="btn" href="#resellers">📍 ' + T("contact.resellersCta") + "</a>";
+      if (s.contactEmail) html += '<a class="btn ghost" href="mailto:' + escA(s.contactEmail) + '">✉️ ' + T("contact.email") + "</a>";
+      if (s.contactPhone) html += '<a class="btn ghost" href="tel:' + String(s.contactPhone).replace(/[^\d+]/g, "") + '">📞 ' + T("contact.phone") + "</a>";
+      if (s.contactWhatsApp) html += '<a class="btn ghost" href="' + escA(s.contactWhatsApp) + '" target="_blank" rel="noopener">💬 WhatsApp</a>';
+      host.innerHTML = html;
+    }
+    var foot = $("#footContact");
+    if (foot) {
+      var f = "";
+      if (s.contactEmail) f += '<a href="mailto:' + String(s.contactEmail).replace(/"/g, "&quot;") + '">✉️ ' + String(s.contactEmail).replace(/</g, "&lt;") + "</a>";
+      if (s.contactPhone) f += '<a href="tel:' + String(s.contactPhone).replace(/[^\d+]/g, "") + '">📞 ' + String(s.contactPhone).replace(/</g, "&lt;") + "</a>";
+      if (s.contactWhatsApp) f += '<a href="' + String(s.contactWhatsApp).replace(/"/g, "&quot;") + '" target="_blank" rel="noopener">💬 WhatsApp</a>';
+      foot.innerHTML = f;
+    }
   }
   function initSocial() {
     var s = (DILANTV.SITE && DILANTV.SITE.social) || {};

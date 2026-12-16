@@ -1,242 +1,239 @@
-# Dilan TV — landing page upgrade
+# Dilan TV — landing page, download center & reseller directory
 
-Download center + authorized resellers directory, added on top of the existing
-Dilan TV identity (logo, baby mascot, blue/cyan/purple/neon, glassmorphism),
-in three languages: **Français, العربية (RTL), English**.
+Cette page (`index.html`, servie sur `https://dilantv.github.io/`) regroupe :
 
-Nothing was redesigned from scratch — the branding, mascot, palette and the
-existing install guides are preserved. The copy is generated from dictionaries,
-so a language switch rebuilds every string at once.
+- la présentation de Dilan TV (hero, fonctionnalités, guides, contact) ;
+- le **centre de téléchargement** (Android, Android TV, web, iOS, espace revendeur) ;
+- l'**annuaire des revendeurs agréés** (recherche, filtre pays, disponibilité, téléphone, WhatsApp, Google Maps, carte Leaflet optionnelle) ;
+- le thème sombre/clair, les langues **FR / EN / AR + RTL** et les animations existantes.
 
----
-
-## 1. File map
-
-| File | Role |
-|---|---|
-| `index.html` | The landing page (header, hero, features, download, resellers, guides, contact, footer, iOS sheet) |
-| `assets/css/landing.css` | All styles: themes, glass, neon cards, responsive grid, RTL |
-| `assets/js/config.js` | `DILANTV.DOWNLOADS`, `DILANTV.SITE`, API base, source chain |
-| `assets/js/i18n.js` | FR/AR/EN dictionaries + `t()` / `apply()` / `setLang()` (RTL aware) |
-| `assets/js/downloads.js` | Download manager: cards, streaming progress, SHA-256 verify, retry |
-| `assets/js/resellers.js` | Directory: search, country/availability filters, WhatsApp/Maps, optional map |
-| `assets/js/landing.js` | Orchestration: theme, nav, tabs, reveal, panel data, iOS sheet |
-| `data/downloads.json` | Static download fallback (edited by hand or by the admin) |
-| `data/resellers.json` | Static reseller fallback — **empty by design**, see §4 |
-| `dilantv-panel/panel.py` | Backend: `resellers` table, `/api/public/*`, admin API, static serving |
-
-Script order at the end of `<body>` matters: config → i18n → downloads → resellers → landing.
+Le fichier `admin/` contient le panneau d'administration correspondant (déployé sur
+`https://ai.smtn.dz/admin/`). Le backend de production est en **PHP** : `ai-router.php`
+(déployé en `router.php`), `admin-api.php` et `admin-write.php`, avec la base SQLite
+`/home/smtndz/public_html/dilantv/data/dilantv.sqlite` (même base que l'application et
+le panneau). `dilantv-panel/panel.py` n'est **pas** utilisé pour ces endpoints.
 
 ---
 
-## 2. Download configuration (3 layers)
+## 1. Fichiers principaux
 
-Highest priority wins:
+| Fichier | Rôle |
+| --- | --- |
+| `index.html` | Page d'accueil (markup, sections, hero avec le mascotte `app-icon.png`, nav, footer). |
+| `assets/css/landing.css` | Styles sombre/clair, glassmorphism, responsive, RTL, badges, formulaires d'annuaire. |
+| `assets/js/config.js` | `API_BASE`, `CANONICAL_BASE`, `MAP_ENABLED`, valeurs par défaut `DOWNLOADS`, contacts et réseaux `SITE`, chaînes `SOURCES`. |
+| `assets/js/i18n.js` | Traductions FR / EN / AR (dont `dl.*`, `res.*`, `foot.*`, `contact.*`). |
+| `assets/js/downloads.js` | Résolution de la config de téléchargement, cartes plateformes, téléchargement en streaming, progression, vérification SHA-256, retry/fallback. |
+| `assets/js/resellers.js` | Chargement de l'annuaire, cartes, recherche nom/ville/adresse, filtres pays + disponibilité, états vide/erreur, WhatsApp/tel/Maps, carte Leaflet paresseuse. |
+| `assets/js/landing.js` | Thème, navigation mobile, onglets, révélation au scroll, copie, données `panel.json`/`codes.json`, feuille iOS, contacts/réseaux, démarrage des modules. |
+| `data/downloads.json` | Repli statique des métadonnées de téléchargement (mêmes valeurs réelles que l'APK publié). |
+| `data/resellers.json` | Repli statique volontairement vide (aucune donnée inventée) ; en production l'API fournit les vrais revendeurs. |
+| `README-LANDING.md` | Ce document. |
 
-1. **`GET {API_BASE}/api/public/downloads`** — the admin backend (live truth)
-2. **`data/downloads.json`** — static fallback
-3. **`DILANTV.DOWNLOADS`** in `assets/js/config.js` — built-in defaults
+### Ordre de résolution des données
 
-Merging is per-key, and per-target overrides live under `targets`.
+- **Téléchargements** : `GET {API_BASE}/api/public/downloads` → `data/downloads.json` → `DILANTV.DOWNLOADS` (inline). Le premier qui répond correctement gagne ; une URL absente désactive le bouton (« Bientôt disponible »), elle n'est jamais inventée.
+- **Revendeurs** : `GET {API_BASE}/api/public/resellers` → `data/resellers.json`. Si l'API échoue, le fichier local est utilisé (et signalé comme source locale) ; s'il est vide, l'état « annuaire bientôt disponible » s'affiche.
+- **Liens et contacts** : `DILANTV.SITE` dans `assets/js/config.js` (email, téléphone, WhatsApp, réseaux sociaux optionnels).
+
+---
+
+## 2. Configuration (`assets/js/config.js`)
 
 ```js
-DILANTV.DOWNLOADS = {
-  version: "1.174",
-  releaseDate: "2026-12-14",
-  fileSize: 6611953,                          // bytes
-  minimumAndroidVersion: "5.0",
-  status: "available",                        // available | coming_soon | maintenance
-  sha256: "6182c64c1057c0ffdef01ff608e7c2e366f0d677e35e6095cf24a9c70aebd26d",
-  releaseNotes: "",
-  androidApkUrl: "DilanTV.apk",
-  androidTvApkUrl: "DilanTV.apk",
-  webAppUrl: "ios.html",
-  iosUrl: "ios.html",
-  targets: { android:{}, tv:{}, web:{}, ios:{} }
+DILANTV.API_BASE = "https://ai.smtn.dz";       // backend PHP (CORS public ouvert)
+DILANTV.CANONICAL_BASE = "https://dilantv.github.io/";
+DILANTV.MAP_ENABLED = true;                    // Leaflet chargé uniquement si des coordonnées existent
+
+DILANTV.SITE = {
+  brand: "Dilan TV",
+  contactEmail: "dilantv@gmail.com",
+  contactPhone: "+213550493983",
+  contactWhatsApp: "https://wa.me/+213550493983",
+  social: { /* facebook, instagram, telegram, youtube… (vide = masqué) */ },
+  panelPort: "80"
 };
 ```
 
-**Rule — no fake links.** If a URL is empty *or* its `status` is `coming_soon`,
-the button is disabled and shows “Coming soon / قريباً / Bientôt disponible”.
-Nothing is ever pointed at a placeholder address.
+Clés de `DILANTV.DOWNLOADS` (surchargées par l'API puis par `data/downloads.json`) :
 
-The four cards (Android APK, Android TV, Web app, iOS) each show: icon, version,
-size, update date, minimum Android (where relevant), availability badge and a
-short install instruction. Web/iPhone cards open in the browser; Android/TV
-cards run the download manager.
+`version`, `releaseDate`, `fileSize` (octets), `minimumAndroidVersion`, `status`
+(`available` | `coming_soon` | `maintenance`), `sha256`, `releaseNotes`,
+`androidApkUrl`, `androidTvApkUrl`, `webAppUrl`, `iosUrl`, `resellerAppUrl`,
+`filename`, et le cas échéant `targets.android` / `targets.tv` / `targets.web` /
+`targets.ios` (`url`, `status`, `fileSize`, `minimumAndroidVersion`,
+`releaseDate`).
 
-### Download manager behaviour
-- Streams the file with `fetch` + `ReadableStream`, so real progress is shown
-  whenever the server sends `Content-Length`.
-- Streams the bytes into a Blob, computes **SHA-256** with `crypto.subtle` and
-  compares it with the configured `sha256`. Outcomes: verified ✓ / mismatch
-  (blocks the save) / not available (skipped, still downloadable).
-- Saves via `<a download>` with MIME `application/vnd.android.package-archive`.
-  It **never executes** the file — Android always asks the user to confirm.
-- States: *preparing → downloading → verifying → done / error*. Double clicks are
-  blocked while a transfer is running. On CORS/network failure it falls back to a
-  direct link and offers **Retry**.
+### Comportement des boutons de téléchargement
 
----
-
-## 3. Publish a new APK version
-
-```bash
-# 1. put the fresh build where the panel serves it from
-cp DilanTV.apk  ~/dilantv-web/DilanTV.apk
-#    (and/or the path in the setting "apk_path")
-
-# 2. checksum + size (the panel also computes sha256 by itself)
-sha256sum DilanTV.apk          # -> paste into data/downloads.json "sha256"
-stat -c%s  DilanTV.apk         # -> "fileSize"
-
-# 3. update the panel's version.json (code, name, size, sha1, built)
-
-# 4. update data/downloads.json: version, releaseDate, fileSize, sha256
-#    (or skip 4 if the site reads /api/public/downloads — it reads the real APK)
-```
-
-With the backend in the chain you do **not** touch the front-end at all: the
-panel derives version/date/size/sha256 from `version.json` and the APK on disk,
-and re-hashes the file automatically when it changes.
+- APK Android / Android TV : `fetch` en streaming (`application/vnd.android.package-archive`),
+  barre de progression réelle, calcul SHA-256 quand `crypto.subtle` est disponible,
+  état « préparation / téléchargement / vérification / terminé / erreur », blocage
+  des double-clics, bouton « Réessayer » et lien de téléchargement direct manuel en
+  repli si le streaming est bloqué. Le fichier n'est **jamais** exécuté par la page.
+- Web / iOS / espace revendeur : navigation simple (ou feuille d'installation iOS).
+- Si `url` est vide ou `status` vaut `coming_soon` / `maintenance` : bouton désactivé et
+  badge adapté, aucune URL factice.
 
 ---
 
-## 4. Resellers — data + adding one
+## 3. API publique (PHP, `ai-router.php`)
 
-The directory is **empty by design** (no invented businesses). Until you add
-real ones, the section shows “L’annuaire des revendeurs agréés arrive bientôt.”
+Toutes les routes `/api/public/*` sont servies avant l'authentification, avec
+`Access-Control-Allow-Origin: *` et `Cache-Control: no-store`. Elles n'exposent que
+des champs publics (aucun email, mot de passe, crédit ou secret).
 
-Data source order: `GET {API_BASE}/api/public/resellers` → `data/resellers.json`.
+### `GET /api/public/downloads`
+
+Construit à partir de la dernière ligne `app_versions` (`code`, `name`, `url`,
+`created_at`) et des réglages `dl_*` de la table `settings` :
 
 ```json
 {
-  "resellers": [
-    {
-      "id": "reseller-001",
-      "name": "RESELLER NAME",
-      "businessName": "BUSINESS NAME",
-      "country": "Algeria",
-      "city": "CITY",
-      "address": "FULL ADDRESS",
-      "phone": "213XXXXXXXXX",
-      "whatsapp": "213XXXXXXXXX",
-      "logo": "",
-      "mapsUrl": "",
-      "latitude": null,
-      "longitude": null,
-      "openingHours": "",
-      "available": true,
-      "authorized": true,
-      "description": "",
-      "website": "",
-      "social": { "facebook": "", "instagram": "", "telegram": "" }
-    }
-  ]
+  "ok": true,
+  "version": "1.174",
+  "code": 174,
+  "releaseDate": "2026-12-14",
+  "fileSize": 6611953,
+  "minimumAndroidVersion": "5.0",
+  "status": "available",
+  "sha256": "6182c64c1057c0ffdef01ff608e7c2e366f0d677e35e6095cf24a9c70aebd26d",
+  "releaseNotes": "",
+  "androidApkUrl": "https://ai.smtn.dz/DilanTV.apk",
+  "androidTvApkUrl": "https://ai.smtn.dz/DilanTV.apk",
+  "webAppUrl": "ios.html",
+  "iosUrl": "ios.html",
+  "resellerAppUrl": "https://ai.smtn.dz/admin/reseller",
+  "filename": "DilanTV.apk"
 }
 ```
 
-**How to add a reseller**
+### `GET /api/public/resellers`
 
-- *No backend:* append an object to the `resellers` array in
-  `data/resellers.json` and deploy. Only `name` is required; `authorized:false`
-  hides the entry from the public list.
-- *With the backend:* one admin call (see §5) — it is stored in SQLite and
-  appears immediately, no redeploy.
+Retourne les utilisateurs `role='reseller'` actifs (`active=1`), y compris les champs
+d'annuaire (fallback sur `location` / `credit` pour les anciens comptes) :
 
-Field notes:
-- `phone` / `whatsapp` must be **international format, digits only** (no `+`,
-  spaces or dashes). The card builds `tel:` and `https://wa.me/<digits>`.
-- `whatsapp` opens with the prefilled message *“Hello, I found your contact on
-  the official DilanTV website. I would like to get DilanTV.”* (translated per
-  language).
-- `latitude` / `longitude` enable the “View all on the map” button and, when
-  `DILANTV.MAP_ENABLED = true` in `config.js`, an embedded Leaflet map (lazy
-  loaded). `mapsUrl` alone still works for the single “View on map” button.
-
-Search matches name, business name, city, country and address. Filters: country
-dropdown (built from the data) and an availability checkbox. Layout: 3 cards
-desktop / 2 tablet / 1 mobile. Empty result and error states are handled.
-
----
-
-## 5. Backend integration (`dilantv-panel/panel.py`)
-
-Added to the existing Python `http.server` + SQLite architecture (reuses
-`settings`, `rows`, `run`, the `admin_ok()` Basic-auth guard):
-
-**Public (no auth, CORS `*`)**
-| Route | Returns |
-|---|---|
-| `GET /api/public/downloads` | version, releaseDate, fileSize, minimumAndroidVersion, status, sha256, URLs, updatedAt |
-| `GET /api/public/resellers` | `{resellers:[…public fields…], count, updatedAt}` |
-
-Only visitor-facing fields are exposed — no admin notes, no credentials.
-
-**Admin (Basic auth)**
-| Route | Body |
-|---|---|
-| `GET /api/resellers` | all rows (incl. inactive) |
-| `POST /api/resellers/save` | one reseller object → upsert |
-| `POST /api/resellers/delete` | `{"id":"…"}` |
-| `GET /api/downloads` | same payload as the public one |
-| `POST /api/downloads/save` | `dl_version, dl_release_date, dl_min_android, dl_status, dl_sha256, dl_release_notes, dl_android_url, dl_tv_url, dl_web_url, dl_ios_url` |
-
-```bash
-# add a reseller (replace admin:pass)
-curl -u admin:PASS -X POST http://127.0.0.1:8088/api/resellers/save \
-  -H 'Content-Type: application/json' \
-  -d '{"id":"res-001","name":"Exemple","city":"Blida","country":"Algeria",
-       "phone":"213555000000","whatsapp":"213555000000",
-       "latitude":36.47,"longitude":2.83,"available":true,"authorized":true}'
-
-# point the Android button somewhere else
-curl -u admin:PASS -X POST http://127.0.0.1:8088/api/downloads/save \
-  -H 'Content-Type: application/json' \
-  -d '{"dl_status":"available","dl_min_android":"5.0"}'
+```json
+{
+  "ok": true,
+  "count": 2,
+  "resellers": [{
+    "id": 3, "name": "Reseller 1", "businessName": "Reseller 1",
+    "city": "Alger", "country": "Algérie", "address": "Alger, Algérie",
+    "phone": "0550493983", "whatsapp": "+213550493983",
+    "logo": "", "mapsUrl": "",
+    "latitude": null, "longitude": null,
+    "available": true, "authorized": true,
+    "description": "", "openingHours": "", "website": "",
+    "social": {}
+  }]
+}
 ```
 
-Point the static site at the panel with `DILANTV.API_BASE` in
-`assets/js/config.js` (leave `""` when the panel serves the page itself — then
-the API is same-origin). The page degrades gracefully: if the API is down it
-falls back to `data/*.json`, and if that is missing too it shows the built-in
-defaults / an honest error — never stale data dressed as live.
+Les champs `business_name`, `country`, `city`, `address`, `logo`, `maps_url`,
+`opening_hours`, `description`, `website`, `social`, `available`, `authorized`,
+`active` sont ajoutés à la table `users` par la migration automatique `landing_v1`
+(exécutée par `ai-router.php` au premier chargement). `latitude`/`longitude` réutilisent
+les colonnes existantes ; `available=NULL` conserve l'ancien calcul automatique
+(`credit > 0`).
 
-### Static serving
-`panel.py` now also serves the upgraded site from `dilantv-web/` (`WEB_ROOT`):
-`/` → `index.html`, plus `/assets/*`, `/data/*`, images, APK, etc. It is
-path-traversal safe and only kicks in after every existing route, so
-`/admin`, `/DilanTV.apk`, `/version.json`, `/codes.json` … behave exactly as
-before. If `index.html` is absent it falls back to the old `landing.html`.
+Sur la page publique, les revendeurs `authorized:false` sont masqués, la recherche
+porte sur nom / société / ville / pays / adresse, et les filtres pays + disponibilité
+sont combinables.
 
 ---
 
-## 6. Test checklist
+## 4. API administrateur
 
-Verified locally (throwaway instance on :8099, then live on :8088):
+Auth JWT existante (`Authorization: Bearer <access_token>`, login
+`POST /api/auth/login`). Les écritures sont journalisées dans `admin_logs`.
 
-- [x] `GET /` serves the new page; all local refs resolve (15/15), HTML balanced
-- [x] `/assets/css/landing.css`, all JS → `200` with correct MIME
-- [x] `/api/public/downloads` → real version/size/sha256; `/api/public/settings` absent
-- [x] `/api/public/resellers` → empty by default; full row round-trips (floats, social JSON)
-- [x] admin CRUD: save → appears in public → delete → gone; unauthenticated `/api/resellers` → `401`
-- [x] path traversal (`/../dilantv-panel/panel.py`) → `404`
-- [x] APK served as `application/vnd.android.package-archive` with Content-Disposition
-- [x] JS loads under Node: config merge (api wins > json > inline), `fmtBytes`, i18n in 3 languages, RTL flag — 22/22 assertions pass
-- [x] i18n parity: 149 keys × 3 languages, no missing key referenced by the page
-- [ ] Manual pass in a real browser (theme toggle, language switch, a live download with progress + SHA, filters, WhatsApp/Maps links) — do this after deploy
+### Téléchargements
+
+- `GET /api/downloads` (admin) — configuration complète pour le panneau.
+- `PUT /api/downloads` (admin) — enregistre `releaseDate`, `fileSize`,
+  `minimumAndroidVersion`, `status`, `sha256`, `releaseNotes`, `androidApkUrl`,
+  `androidTvApkUrl`, `webAppUrl`, `iosUrl`, `resellerAppUrl`, `filename` et met à jour
+  (ou crée si le `code` change) la dernière ligne `app_versions` (`name`, `url`).
+
+### Revendeurs
+
+- `GET /api/resellers` (admin) — liste enrichie (champs annuaire, crédit, ventes, totaux).
+- `POST /api/resellers` (admin) — crée un compte `role='reseller'` avec email, mot de
+  passe et champs d'annuaire optionnels.
+- `PUT /api/resellers/<id>` (admin) — modifie nom, société, téléphone, WhatsApp, pays,
+  ville, adresse, logo, lien Maps, coordonnées, horaires, description, site, réseaux
+  sociaux (`social`), indicateurs `available` / `authorized` / `active`, crédit et mot
+  de passe optionnel.
+- `DELETE /api/resellers/<id>` (admin) — supprime le compte revendeur.
+- `GET /api/contacts` / `POST /api/contacts` — contacts affichés dans le panneau.
 
 ---
 
-## 7. Security — read this
+## 5. Utilisation du panneau (`https://ai.smtn.dz/admin/`)
 
-Two live secrets are exposed in this project and should be rotated:
+1. Se connecter avec un compte administrateur.
+2. **App / Version & téléchargements** : vérifier la version publiée puis renseigner
+   les champs du **Centre de téléchargement** (code, version, URL APK, taille en
+   octets, date, Android min., statut, SHA-256, notes) et cliquer sur
+   « Enregistrer les téléchargements ». Les valeurs sont immédiatement servies par
+   `/api/public/downloads`.
+3. **Resellers** : créer un revendeur (email + mot de passe + nom), puis cliquer sur
+   **Modifier** pour compléter sa fiche annuaire (logo, pays/ville/adresse, Maps,
+   coordonnées, horaires, description, réseaux, disponibilité, visibilité). Les
+   boutons **＋ Crédit** et **Suppr.** restent disponibles. Décocher « Visible dans
+   l'annuaire » retire le revendeur de `/api/public/resellers` sans supprimer son compte.
 
-1. A `thk_live_…` API key was pasted into the working session — treat it as
-   burned and rotate it.
-2. The `dilantv-web` git remote URL embeds a GitHub token
-   (`gho_…` in `git remote -v`). Anyone who sees the repo config has push
-   access. Rotate it and use a credential helper or SSH instead.
+### Publier un nouvel APK
 
-Also: keep `data/resellers.json` and the DB free of anything you would not show
-a visitor — the public endpoints serve exactly the fields listed in §5.
+1. Déposer le nouveau fichier `DilanTV.apk` à la racine de `ai.smtn.dz` (le serveur
+   le sert en `application/vnd.android.package-archive`).
+2. Calculer taille et empreintes :
+   ```bash
+   stat -c%s DilanTV.apk
+   sha256sum DilanTV.apk
+   sha1sum DilanTV.apk
+   ```
+3. Dans le panneau, onglet **App / Version & téléchargements** : mettre à jour le code
+   (entier croissant), la version affichée, l'URL APK, la taille, la date, le SHA-256,
+   le statut et les notes, puis enregistrer.
+4. Mettre à jour `version.json` / `data/downloads.json` si vous souhaitez que le repli
+   statique GitHub Pages reflète aussi la nouvelle version. La page en ligne utilise
+   l'API en priorité.
+
+### Ajouter / modifier un revendeur réel
+
+Passer par l'onglet **Resellers** du panneau (jamais inventer de coordonnées ou de
+liens). Un revendeur sans logo affiche ses initiales ; sans coordonnées, la carte
+Leaflet n'est pas chargée et les liens Maps utilisent l'adresse texte.
+
+---
+
+## 6. Déploiement
+
+- **Landing (GitHub Pages)** : committer les fichiers statiques modifiés et pousser
+  sur `dilantv/dilantv.github.io` (`main`). Ne pas utiliser `deploy_gh.sh` sur un
+  dépôt existant : il supprime `.git`.
+- **Backend + panneau (`ai.smtn.dz`)** : `deploy_sites.py` copie `dilantv-web/admin`
+  (base href `/admin/` pour le panneau, `/` pour la copie racine), `ai-router.php` →
+  `router.php`, `ai-htaccess.txt` → `.htaccess`, `admin-api.php` et `admin-write.php`,
+  puis envoie via `https://ai.smtn.dz/_put.php` protégé par `X-Dilantv-Key`
+  (secret `sql` de `.dilantv-secrets`). Le panneau `/admin/` est aussi mis à jour
+  dans le sous-dossier `admin/`.
+
+---
+
+## 7. Vérifications rapides
+
+```bash
+curl -s https://ai.smtn.dz/api/public/downloads
+curl -s https://ai.smtn.dz/api/public/resellers
+curl -sI https://ai.smtn.dz/DilanTV.apk
+# Landing locale :
+cd dilantv-web && python3 -m http.server 8137 --bind 127.0.0.1
+```
+
+L'audit navigateur (Chromium/Playwright) vérifie les cartes de téléchargement, les
+filtres pays/recherche/disponibilité, les états vides, le changement FR/AR/EN + RTL,
+l'absence de débordement horizontal en mobile, et le fonctionnement du panneau
+(onglet téléchargements, liste revendeurs, modale d'édition).

@@ -74,9 +74,9 @@
       <a href="#features" data-goto-tab="movies" data-i18n="nav.movies">Films</a>
       <a href="#features" data-goto-tab="series" data-i18n="nav.series">Séries</a>
       <a href="#features" data-goto-tab="sports" data-i18n="nav.sports">Sports</a>
+      <a href="#features" data-i18n="nav.features">Fonctionnalités</a>
       <a href="#download" data-i18n="nav.download">Télécharger</a>
       <a href="#resellers" data-i18n="nav.resellers">Revendeurs</a>
-      <a href="#guides" data-i18n="guide.title">Guides</a>
       <a href="#contact" data-i18n="nav.contact">Contact</a>
     </nav>
     <div class="tools">
@@ -179,6 +179,9 @@
     <div class="res-tools reveal">
       <input type="search" data-res-search autocomplete="off"
              data-i18n-attr="placeholder:res.search,aria-label:res.search" placeholder="Rechercher un revendeur, une ville…">
+      <select data-res-country aria-label="Pays" data-i18n-attr="aria-label:res.country">
+        <option value="">Tous les pays</option>
+      </select>
       <label class="res-toggle">
         <input type="checkbox" data-res-available>
         <span data-i18n="res.availableOnly">Disponibles</span>
@@ -253,12 +256,13 @@
       <div>
         <div class="brand-lead"><img src="app-icon.png" alt="Dilan TV" width="34" height="34"><span>Dilan TV</span></div>
         <p data-i18n="foot.desc">Dilan TV — application IPTV familiale.</p>
+        <div class="foot-contact" id="footContact"></div>
       </div>
       <div>
         <h4 data-i18n="foot.download">Télécharger</h4>
         <ul>
           <li><a href="#download" data-i18n="nav.download">Télécharger</a></li>
-          <li><a href="DilanTV.apk" data-i18n="nav.downloadBtn">APK Android</a></li>
+          <li><a href="DilanTV.apk" data-i18n="foot.androidApk">APK Android</a></li>
           <li><a href="ios.html" data-i18n="foot.installIos">Application web (iOS)</a></li>
         </ul>
       </div>

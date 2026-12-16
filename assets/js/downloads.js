@@ -94,7 +94,7 @@
   /* ---- card rendering ---------------------------------------------------- */
   function statusBadge(status) {
     var map = { available: "dl.available", coming_soon: "dl.comingSoon", maintenance: "dl.maintenance" };
-    var cls = { available: "is-ok", coming_soon: "is-soon", maintenance: "is-warn" };
+    var cls = { available: "is-ok", coming_soon: "is-soon", maintenance: "is-maint" };
     return '<span class="dl-badge ' + (cls[status] || "is-soon") + '">' + T(map[status] || "dl.comingSoon") + "</span>";
   }
   function metaRow(labelKey, value) {
@@ -104,7 +104,8 @@
 
   function cardHTML(cfg, t) {
     var o = resolveTarget(cfg, t);
-    var has = !!o.url && o.status !== "coming_soon";
+    if (!o.url) o.status = "coming_soon";
+    var has = !!o.url && o.status !== "coming_soon" && o.status !== "maintenance";
     var size = o.fileSize ? fmtBytes(o.fileSize) : "";
     var mins = t.showAndroid ? (o.minimumAndroidVersion || "") : "";
     var label = t.kind === "apk" ? T("dl.download") : T("dl.open");
