@@ -248,7 +248,7 @@ const CC_LANG = {
       "dash.kpiUsers":"Utilisateurs","dash.appareils":"{n} appareils","dash.kpiChannels":"Chaînes actives","dash.total":"{n} au total","dash.kpiVod":"Contenu VOD","dash.films":"{n} films","dash.seriesEps":"{s} séries · {e} épisodes","dash.kpiServers":"Serveurs opérationnels","dash.offline":"{n} hors ligne","dash.kpiSubs":"Abonnements actifs","dash.expiring":"{n} bientôt expirés","dash.kpiTests":"Tests 24h","dash.sources":"{a}/{b} sources actives","dash.kpiSec":"Sécurité 24h","dash.events":"événements journalisés","dash.kpiAgents":"Agents IA actifs","dash.pending":"{n} approbation(s) en attente",
       "dash.emptyChart":"Aucune série d'activité disponible.","dash.noAlerts":"Aucune alerte","dash.nominal":"Tout est nominal.","dash.noActions":"Aucune action journalisée","dash.noAgents":"Aucun agent configuré","dash.noAgentsHint":"Données réelles uniquement.","dash.pendingAlert":"{n} approbation(s) en attente","dash.actionRequired":"Action requise avant exécution.","dash.view":"Voir","dash.foot":"Sur {d} jours : {l} action(s) admin · {t} test(s) de flux · {s} événement(s) sécurité.","dash.serverUnavailable":"Santé des serveurs indisponible","dash.noServer":"Aucun serveur",
       "quick.users":"Utilisateurs","quick.usersSub":"Comptes & rôles","quick.channels":"Chaînes","quick.channelsSub":"Live & sources","quick.servers":"Serveurs","quick.serversSub":"Santé & capacité","quick.security":"Sécurité","quick.securitySub":"Sessions & audit","quick.monitoring":"Monitoring","quick.monitoringSub":"Tests & latence","quick.ai":"IA & Opik","quick.aiSub":"Agents & observabilité",
-      "res.title":"Espace revendeur","res.sub":"Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.","res.refresh":"Actualiser","res.myCard":"Ma carte reseller","res.myDash":"Mon tableau de bord","res.contact":"Contact support (recharge de crédit)","res.app":"App Android (pour tes clients)","res.newAccess":"Nouvel accès client","res.d30":"1 mois","res.d90":"3 mois","res.d180":"6 mois","res.d365":"12 mois","res.dcustom":"Jours…","res.days":"jours","res.calc":"Calculer le prix","res.generate":"Générer l'accès + carte","res.clientCard":"Carte client","res.myClients":"Mes clients",
+      "res.title":"Espace revendeur","res.sub":"Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.","res.refresh":"Actualiser","res.myCard":"Ma carte reseller","res.myDash":"Mon tableau de bord","res.contact":"Contact support (recharge de crédit)","res.app":"App Android (pour tes clients)","res.newAccess":"Nouvel accès client","res.d30":"1 mois","res.d90":"3 mois","res.d180":"6 mois","res.d365":"12 mois","res.dunlimited":"Illimité","res.dcustom":"Jours…","res.days":"jours","res.calc":"Calculer le prix","res.generate":"Générer l'accès + carte","res.clientCard":"Carte client","res.myClients":"Mes clients",
       "res.creditLeft":"Crédit restant","res.creditForAccess":"pour acheter des accès","res.sales":"Ventes","res.totalBought":"Total acheté (gros)","res.margin":"Marge cumulée","res.creditOk":"Tu peux générer des accès.","res.creditNone":"Crédit épuisé.","res.credit":"Crédit","res.marginLabel":"Marge","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Télécharger / Partager","res.standardFeatures":"Standard","res.proFeatures":"Pack Pro","res.appHint":"Donne le lien APK + le code d'activation au client. L'app inclut chaînes, films, séries, sport et (en Pro) Watch Together + Live Creator TikTok.","res.noCard":"Aucune carte pour l'instant. Choisis la durée, clique « Calculer le prix » puis « Générer l'accès + carte ». La dernière carte générée reste affichée ici.","res.noContact":"Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.","res.email":"Email","res.phone":"Téléphone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Localisation","res.openWhatsapp":"Ouvrir WhatsApp","res.calcServer":"Calcul serveur…","res.publicPrice":"Prix public (grille)","res.wholesalePrice":"Prix de gros (ton achat)","res.yourMargin":"Ta marge","res.quoteNote":"Prix serveur exact — identique à la carte générée.","res.creditExhausted":"Crédit épuisé","res.needCredit":"Il te faut {need} DZD (crédit : {credit}). Contacte-nous pour recharger :","res.creditInsufficient":"Crédit insuffisant — contacte-nous","res.accessCreated":"Accès créé : {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Jours","res.expire":"Expire","res.statusCol":"Statut","res.note":"Note","res.noneClients":"Aucun client","res.urlXtream":"URL Xtream","res.username":"Utilisateur","res.password":"Mot de passe","res.playlist":"Playlist M3U","res.public":"Prix public","res.wholesale":"Prix de gros","res.duration":"Durée : {d} jours · {p} {cur} (gros {w})","res.copied":"Copié","res.copiedLink":"Lien copié",
       "store.title":"Store / POS","store.sub":"Produits, stock, N° de série, ventes. DilanTV est le produit principal : inclus pour tout revendeur, non supprimable, synchronisé avec l'admin.","store.refresh":"Actualiser","store.shopTitle":"Ma boutique — lien client","store.posTitle":"POS — Nouvelle vente","store.productsTitle":"Produits","store.addProduct":"＋ Ajouter un produit","store.serialsTitle":"N° de série (S/N)","store.salesTitle":"Dernières ventes","store.adminTitle":"Store des revendeurs (sync admin)","store.adminHint":"DilanTV est le produit principal : inclus, non supprimable, visible chez tous les revendeurs."
     }
@@ -265,7 +265,7 @@ const CC_LANG = {
       "dash.kpiUsers":"Users","dash.appareils":"{n} devices","dash.kpiChannels":"Active channels","dash.total":"{n} total","dash.kpiVod":"VOD content","dash.films":"{n} movies","dash.seriesEps":"{s} series · {e} episodes","dash.kpiServers":"Operational servers","dash.offline":"{n} offline","dash.kpiSubs":"Active subscriptions","dash.expiring":"{n} expiring soon","dash.kpiTests":"Tests 24h","dash.sources":"{a}/{b} active sources","dash.kpiSec":"Security 24h","dash.events":"logged events","dash.kpiAgents":"Active AI agents","dash.pending":"{n} pending approval(s)",
       "dash.emptyChart":"No activity series available.","dash.noAlerts":"No alerts","dash.nominal":"Everything is nominal.","dash.noActions":"No logged actions","dash.noAgents":"No agent configured","dash.noAgentsHint":"Real data only.","dash.pendingAlert":"{n} pending approval(s)","dash.actionRequired":"Action required before execution.","dash.view":"View","dash.foot":"Over {d} days: {l} admin action(s) · {t} stream test(s) · {s} security event(s).","dash.serverUnavailable":"Server health unavailable","dash.noServer":"No server",
       "quick.users":"Users","quick.usersSub":"Accounts & roles","quick.channels":"Channels","quick.channelsSub":"Live & sources","quick.servers":"Servers","quick.serversSub":"Health & capacity","quick.security":"Security","quick.securitySub":"Sessions & audit","quick.monitoring":"Monitoring","quick.monitoringSub":"Tests & latency","quick.ai":"AI & Opik","quick.aiSub":"Agents & observability",
-      "res.title":"Reseller area","res.sub":"Create a client access (Android or Xtream) with wholesale price and virtual card.","res.refresh":"Refresh","res.myCard":"My reseller card","res.myDash":"My dashboard","res.contact":"Support contact (credit top-up)","res.app":"Android app (for your clients)","res.newAccess":"New client access","res.d30":"1 month","res.d90":"3 months","res.d180":"6 months","res.d365":"12 months","res.dcustom":"Days…","res.days":"days","res.calc":"Calculate price","res.generate":"Generate access + card","res.clientCard":"Client card","res.myClients":"My clients",
+      "res.title":"Reseller area","res.sub":"Create a client access (Android or Xtream) with wholesale price and virtual card.","res.refresh":"Refresh","res.myCard":"My reseller card","res.myDash":"My dashboard","res.contact":"Support contact (credit top-up)","res.app":"Android app (for your clients)","res.newAccess":"New client access","res.d30":"1 month","res.d90":"3 months","res.d180":"6 months","res.d365":"12 months","res.dunlimited":"Unlimited","res.dcustom":"Days…","res.days":"days","res.calc":"Calculate price","res.generate":"Generate access + card","res.clientCard":"Client card","res.myClients":"My clients",
       "res.creditLeft":"Remaining credit","res.creditForAccess":"to buy accesses","res.sales":"Sales","res.totalBought":"Total purchased (wholesale)","res.margin":"Cumulative margin","res.creditOk":"You can generate accesses.","res.creditNone":"Credit exhausted.","res.credit":"Credit","res.marginLabel":"Margin","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Download / Share","res.standardFeatures":"Standard","res.proFeatures":"Pro pack","res.appHint":"Give the APK link + activation code to the client. The app includes channels, movies, series, sports and (in Pro) Watch Together + TikTok Live Creator.","res.noCard":"No card yet. Choose duration, click “Calculate price” then “Generate access + card”. The last generated card stays displayed here.","res.noContact":"No contact configured — the admin must fill them in Business → Resellers → Contacts.","res.email":"Email","res.phone":"Phone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Location","res.openWhatsapp":"Open WhatsApp","res.calcServer":"Server calculation…","res.publicPrice":"Public price (grid)","res.wholesalePrice":"Wholesale price (your cost)","res.yourMargin":"Your margin","res.quoteNote":"Exact server price — identical to the generated card.","res.creditExhausted":"Credit exhausted","res.needCredit":"You need {need} DZD (credit: {credit}). Contact us to top up:","res.creditInsufficient":"Insufficient credit — contact us","res.accessCreated":"Access created: {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Days","res.expire":"Expires","res.statusCol":"Status","res.note":"Note","res.noneClients":"No clients","res.urlXtream":"Xtream URL","res.username":"Username","res.password":"Password","res.playlist":"M3U playlist","res.public":"Public price","res.wholesale":"Wholesale price","res.duration":"Duration: {d} days · {p} {cur} (wholesale {w})","res.copied":"Copied","res.copiedLink":"Link copied",
       "store.title":"Store / POS","store.sub":"Products, stock, serial numbers, sales. DilanTV is the main product: included for every reseller, non-deletable, synced with the admin.","store.refresh":"Refresh","store.shopTitle":"My shop — client link","store.posTitle":"POS — New sale","store.productsTitle":"Products","store.addProduct":"＋ Add product","store.serialsTitle":"Serial numbers (S/N)","store.salesTitle":"Latest sales","store.adminTitle":"Reseller stores (admin sync)","store.adminHint":"DilanTV is the main product: included, non-deletable, visible in every reseller store."
     }
@@ -282,7 +282,7 @@ const CC_LANG = {
       "dash.kpiUsers":"المستخدمون","dash.appareils":"{n} أجهزة","dash.kpiChannels":"القنوات النشطة","dash.total":"{n} إجمالاً","dash.kpiVod":"محتوى VOD","dash.films":"{n} فيلماً","dash.seriesEps":"{s} مسلسلاً · {e} حلقة","dash.kpiServers":"خوادم تعمل","dash.offline":"{n} غير متصل","dash.kpiSubs":"اشتراكات نشطة","dash.expiring":"{n} تنتهي قريباً","dash.kpiTests":"اختبارات 24س","dash.sources":"{a}/{b} مصادر نشطة","dash.kpiSec":"أمان 24س","dash.events":"أحداث مسجلة","dash.kpiAgents":"وكلاء نشطون","dash.pending":"{n} موافقة معلقة",
       "dash.emptyChart":"لا توجد بيانات نشاط متاحة.","dash.noAlerts":"لا توجد تنبيهات","dash.nominal":"كل شيء طبيعي.","dash.noActions":"لا توجد إجراءات مسجلة","dash.noAgents":"لا يوجد وكيل مُعد","dash.noAgentsHint":"بيانات حقيقية فقط.","dash.pendingAlert":"{n} موافقة معلقة","dash.actionRequired":"إجراء مطلوب قبل التنفيذ.","dash.view":"عرض","dash.foot":"خلال {d} يوماً: {l} إجراء مشرف · {t} اختبار بث · {s} حدث أمان.","dash.serverUnavailable":"حالة الخوادم غير متاحة","dash.noServer":"لا يوجد خادم",
       "quick.users":"المستخدمون","quick.usersSub":"الحسابات والأدوار","quick.channels":"القنوات","quick.channelsSub":"البث والمصادر","quick.servers":"الخوادم","quick.serversSub":"الحالة والسعة","quick.security":"الأمان","quick.securitySub":"الجلسات والتدقيق","quick.monitoring":"المراقبة","quick.monitoringSub":"الاختبارات وزمن الاستجابة","quick.ai":"الذكاء وOpik","quick.aiSub":"الوكلاء والمراقبة",
-      "res.title":"فضاء الموزع","res.sub":"أنشئ وصولاً للعميل (Android أو Xtream) بسعر الجملة وببطاقة افتراضية.","res.refresh":"تحديث","res.myCard":"بطاقة الموزع","res.myDash":"لوحة التحكم","res.contact":"التواصل مع الدعم (شحن الرصيد)","res.app":"تطبيق Android (لعملائك)","res.newAccess":"وصول عميل جديد","res.d30":"شهر واحد","res.d90":"3 أشهر","res.d180":"6 أشهر","res.d365":"12 شهراً","res.dcustom":"أيام…","res.days":"أيام","res.calc":"احسب السعر","res.generate":"إنشاء الوصول + البطاقة","res.clientCard":"بطاقة العميل","res.myClients":"عملائي",
+      "res.title":"فضاء الموزع","res.sub":"أنشئ وصولاً للعميل (Android أو Xtream) بسعر الجملة وببطاقة افتراضية.","res.refresh":"تحديث","res.myCard":"بطاقة الموزع","res.myDash":"لوحة التحكم","res.contact":"التواصل مع الدعم (شحن الرصيد)","res.app":"تطبيق Android (لعملائك)","res.newAccess":"وصول عميل جديد","res.d30":"شهر واحد","res.d90":"3 أشهر","res.d180":"6 أشهر","res.d365":"12 شهراً","res.dunlimited":"غير محدود","res.dcustom":"أيام…","res.days":"أيام","res.calc":"احسب السعر","res.generate":"إنشاء الوصول + البطاقة","res.clientCard":"بطاقة العميل","res.myClients":"عملائي",
       "res.creditLeft":"الرصيد المتبقي","res.creditForAccess":"لشراء أوصول","res.sales":"المبيعات","res.totalBought":"إجمالي الشراء (جملة)","res.margin":"الهامش المتراكم","res.creditOk":"يمكنك إنشاء أوصول.","res.creditNone":"الرصيد منتهٍ.","res.credit":"الرصيد","res.marginLabel":"الهامش","res.version":"الإصدار","res.apk":"APK","res.downloadShare":"⬇ تحميل / مشاركة","res.standardFeatures":"قياسي","res.proFeatures":"باقة Pro","res.appHint":"أعطِ رابط APK ورمز التفعيل للعميل. التطبيق يشمل القنوات والأفلام والمسلسلات والرياضة و(في Pro) Watch Together وLive Creator TikTok.","res.noCard":"لا توجد بطاقة بعد. اختر المدة ثم «احسب السعر» ثم «إنشاء الوصول + البطاقة». تبقى آخر بطاقة هنا.","res.noContact":"لا توجد جهة اتصال مُعدة — على المشرف إدخالها في الأعمال → الموزعون → جهات الاتصال.","res.email":"البريد","res.phone":"الهاتف","res.whatsapp":"واتساب","res.telegram":"تيليغرام","res.location":"الموقع","res.openWhatsapp":"فتح واتساب","res.calcServer":"حساب الخادم…","res.publicPrice":"السعر العام (الشبكة)","res.wholesalePrice":"سعر الجملة (تكلفتك)","res.yourMargin":"هامشك","res.quoteNote":"سعر الخادم الدقيق — مطابق للبطاقة المُنشأة.","res.creditExhausted":"الرصيد منتهٍ","res.needCredit":"تحتاج {need} دج (الرصيد: {credit}). تواصل معنا للشحن:","res.creditInsufficient":"رصيد غير كافٍ — تواصل معنا","res.accessCreated":"تم إنشاء الوصول: {code}","res.code":"الرمز","res.pack":"الباقة","res.daysCol":"الأيام","res.expire":"ينتهي","res.statusCol":"الحالة","res.note":"ملاحظة","res.noneClients":"لا يوجد عملاء","res.urlXtream":"رابط Xtream","res.username":"المستخدم","res.password":"كلمة المرور","res.playlist":"قائمة M3U","res.public":"السعر العام","res.wholesale":"سعر الجملة","res.duration":"المدة: {d} يوماً · {p} {cur} (جملة {w})","res.copied":"تم النسخ","res.copiedLink":"تم نسخ الرابط",
       "store.title":"المتجر / نقاط البيع","store.sub":"المنتجات والمخزون والأرقام التسلسلية والمبيعات. DilanTV هو المنتج الرئيسي: مشمول لكل موزع، غير قابل للحذف، ومتزامن مع المشرف.","store.refresh":"تحديث","store.shopTitle":"متجري — رابط العميل","store.posTitle":"نقطة البيع — بيع جديد","store.productsTitle":"المنتجات","store.addProduct":"＋ إضافة منتج","store.serialsTitle":"الأرقام التسلسلية (S/N)","store.salesTitle":"آخر المبيعات","store.adminTitle":"متاجر الموزعين (مزامنة المشرف)","store.adminHint":"DilanTV هو المنتج الرئيسي: مشمول، غير قابل للحذف، ومرئي لدى جميع الموزعين."
     }
@@ -427,7 +427,7 @@ function walletPricing() {
   const rows = (WALLET.pricing && WALLET.pricing.pricing) || [];
   if (!rows.length) { el.innerHTML = empty("Tarifs indisponibles"); return; }
   el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Plan</th><th>Durée</th><th>Prix de gros</th><th>Prix public</th><th>Marge</th><th>Actif</th></tr></thead><tbody>` +
-    rows.map(r => `<tr data-tier="${esc(r.tier)}" data-plan="${esc(r.plan)}" data-days="${r.days}"><td><b>${esc(r.tier)}</b></td><td>${esc(r.plan)}</td><td>${r.days} j</td>
+    rows.map(r => `<tr data-tier="${esc(r.tier)}" data-plan="${esc(r.plan)}" data-days="${r.days}"><td><b>${esc(r.tier)}</b></td><td>${esc(r.plan)}</td><td>${+r.days === 0 ? "Illimité" : r.days + " j"}</td>
       <td><input type="number" min="0" data-w value="${r.wholesale}" style="width:110px"></td>
       <td><input type="number" min="0" data-r value="${r.retail}" style="width:110px"></td>
       <td>${(r.retail - r.wholesale).toFixed(0)} DZD</td>
@@ -560,7 +560,7 @@ function rsvRecharge(packId) {
 }
 function rsvSimInit(packId) { RSV_SIM = { packId, items: [] }; rsvSimRender(); const el = $("#rsv-sim"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
 function rsvSimAdd() {
-  const plan = $("#sim-plan").value, days = +$("#sim-days").value, qty = Math.max(1, +$("#sim-qty").value || 1);
+  const plan = $("#sim-plan").value, days = +$("#sim-days").value || 0, qty = Math.max(1, +$("#sim-qty").value || 1);
   RSV_SIM.items.push({ plan, days, qty }); rsvSimRender();
 }
 function rsvSimRender() {
@@ -570,10 +570,10 @@ function rsvSimRender() {
   if (!RSV_SIM.packId) RSV_SIM.packId = packs[0].id;
   el.innerHTML = `<div class="row" style="gap:8px;flex-wrap:wrap"><select id="sim-pack">${packs.map(p => `<option value="${p.id}" ${+p.id === +RSV_SIM.packId ? "selected" : ""}>${esc(p.name)} — ${p.credit} DZD</option>`).join("")}</select>
     <select id="sim-plan"><option value="standard">Standard</option><option value="pro">Pro</option></select>
-    <select id="sim-days"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option></select>
+    <select id="sim-days"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option><option value="0">Illimité</option></select>
     <input id="sim-qty" type="number" value="1" min="1" style="max-width:90px"><button class="btn sm primary" onclick="rsvSimAdd()">＋ Ajouter</button>
     <button class="btn sm" onclick="rsvSimRun()">Calculer (serveur)</button></div>
-    <div id="sim-items" class="small" style="margin-top:8px">${RSV_SIM.items.map((x, i) => `• ${x.qty}× ${x.plan} ${x.days}j <button class="btn sm" onclick="RSV_SIM.items.splice(${i},1);rsvSimRender()">✕</button>`).join("<br>") || "Aucune combinaison ajoutée."}</div>
+    <div id="sim-items" class="small" style="margin-top:8px">${RSV_SIM.items.map((x, i) => `• ${x.qty}× ${x.plan} ${x.days === 0 ? "∞" : x.days + "j"} <button class="btn sm" onclick="RSV_SIM.items.splice(${i},1);rsvSimRender()">✕</button>`).join("<br>") || "Aucune combinaison ajoutée."}</div>
     <div id="sim-result" style="margin-top:8px"></div>`;
   const sel = $("#sim-pack"); if (sel) sel.onchange = () => { RSV_SIM.packId = +sel.value; };
 }
@@ -584,7 +584,7 @@ async function rsvSimRun() {
   el.innerHTML = `<div class="kpis">` + kpi("Coût de gros", d.total_wholesale + " DZD") + kpi("Revenu potentiel", d.total_retail + " DZD") + kpi("Profit potentiel", d.potential_profit + " DZD", null, true) + kpi("Abonnements", d.subscriptions) + kpi("Crédit restant", d.remaining_credit + " DZD") + `</div>` +
     (d.over_budget ? `<p class="hint" style="color:var(--bad)">${esc(d.error)}</p>` : "") +
     `<div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Plan</th><th>Durée</th><th>Max</th><th>Gros</th><th>Public</th><th>Revenu potentiel</th><th>Profit potentiel</th><th>Reste</th></tr></thead><tbody>` +
-    (d.matrix || []).map(m => `<tr><td>${esc(m.plan)}</td><td>${m.days} j</td><td>${m.max_qty}</td><td>${m.wholesale}</td><td>${m.retail}</td><td>${m.potential_revenue}</td><td><b>${m.potential_profit}</b></td><td>${m.remaining_credit}</td></tr>`).join("") + `</tbody></table></div>
+    (d.matrix || []).map(m => `<tr><td>${esc(m.plan)}</td><td>${+m.days === 0 ? "∞" : m.days + " j"}</td><td>${m.max_qty}</td><td>${m.wholesale}</td><td>${m.retail}</td><td>${m.potential_revenue}</td><td><b>${m.potential_profit}</b></td><td>${m.remaining_credit}</td></tr>`).join("") + `</tbody></table></div>
     <p class="hint">Résultats simulés, distincts des ventes réelles. Aucun débit n'a eu lieu.</p>`;
 }
 
@@ -822,15 +822,21 @@ async function discScan(auto) {
   toast(d.ok ? (d.duplicate ? "Cycle déjà exécuté (idempotent)" : `Terminé : ${JSON.stringify(d.counts || {})}`) : (d.error || "Échec"), d.ok ? "ok" : "bad");
   if (d.ok) { discRefreshState(); discLoadKind(DISC.kind); discLoadReview(); discRenderAgent(await api("/api/discovery/agent")); }
 }
-async function discSourceSave() {
-  const name = $("#disc-s-name").value.trim(), url = $("#disc-s-url").value.trim(), kind = $("#disc-s-kind").value;
+async function discSourceSave() {  const name = $("#disc-s-name").value.trim(), url = $("#disc-s-url").value.trim(), kind = $("#disc-s-kind").value;
   if (!url) return toast("URL requise", "bad");
   const d = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ name, url, kind, enabled: true, action: "save" }) });
   toast(d.ok ? "Source enregistrée" : (d.error || "Échec"), d.ok ? "ok" : "bad");
   if (d.ok) { $("#disc-s-name").value = ""; $("#disc-s-url").value = ""; loadDiscovery(); }
 }
-async function discSourceFetch(id) {
-  const d = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ id, action: "fetch", max_items: 60, auto: false }) });
+async function discMoovieland() {
+  if (!confirm("Confirmez-vous détenir les droits de diffusion des contenus importés depuis MovieLand ?\nSans cette autorisation, l'import est refusé. Les éléments restent en file de revue, jamais publiés automatiquement.")) return;
+  const s = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ name: "MovieLand", url: "https://www.moovieland.cc", kind: "moovieland", enabled: true, action: "save" }) });
+  if (!s.ok) return toast(s.error || "Source refusée", "bad");
+  const f = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ id: s.id, action: "fetch", rights_confirmed: true, max_items: 60, secure: true }) });
+  toast(f.ok ? ("MovieLand : " + (f.reviews || 0) + " éléments en revue, " + (f.existing || 0) + " déjà connus") : (f.error || f.message || "Import refusé"), f.ok ? "ok" : "bad");
+  if (f.ok) { loadDiscovery(); }
+}
+async function discSourceFetch(id) {  const d = await api("/api/discovery/source", { method: "POST", body: JSON.stringify({ id, action: "fetch", max_items: 60, auto: false }) });
   toast(d.ok ? ("Source lue · " + JSON.stringify(d.import || {})) : (d.error || "Échec"), d.ok ? "ok" : "bad");
   if (d.ok) { discRefreshState(); discLoadKind(DISC.kind); discLoadReview(); }
 }
@@ -853,7 +859,7 @@ function discRenderAgent(ag) {
     <p class="small muted">Verrou : ${lock.active ? "actif jusqu'à " + fmt(lock.until) : "libre"} · dernier statut ${esc(s.last_status || "idle")}</p>
     <div class="row" style="gap:8px;flex-wrap:wrap"><button class="btn primary" onclick="discAgentSave()">Enregistrer</button><button class="btn" onclick="discAgent('pause')">Pause</button><button class="btn" onclick="discAgent('resume')">Reprendre</button><button class="btn" onclick="discScan(false)">Run manuel</button><button class="btn" onclick="discScan(true)">Run + auto-approbation</button></div>
   </div><div class="card cc-glass"><h3>Sources de découverte</h3>
-    <div class="row"><input id="disc-s-name" placeholder="Nom"><input id="disc-s-url" placeholder="https://…/playlist.m3u"><select id="disc-s-kind"><option value="m3u">M3U</option><option value="json">JSON</option></select><button class="btn primary" onclick="discSourceSave()">Ajouter</button></div>
+    <div class="row"><input id="disc-s-name" placeholder="Nom"><input id="disc-s-url" placeholder="https://…/playlist.m3u"><select id="disc-s-kind"><option value="m3u">M3U</option><option value="json">JSON</option><option value="moovieland">MovieLand (droits requis)</option></select><button class="btn primary" onclick="discSourceSave()">Ajouter</button><button class="btn" onclick="discMoovieland()" title="Import réservé aux sources autorisées">Importer MovieLand (droits requis)</button></div>
     <p class="small muted">Respectez robots.txt, les conditions d'utilisation, les limites de débit et n'ajoutez que des sources autorisées.</p>
     <div class="table-wrap" style="margin-top:8px">` +
     ((DISC.state && DISC.state.sources || []).length ? `<table><thead><tr><th>#</th><th>Nom</th><th>Type</th><th>Statut</th><th>Dernière lecture</th><th></th></tr></thead><tbody>` +
@@ -1078,10 +1084,15 @@ function renderChannels() {
   state.ch.byId = {}; rows.forEach(c => state.ch.byId[c.id] = c);
   const el = $("#channels");
   el.innerHTML = slice.length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Statut</th><th>Flux</th><th></th></tr></thead><tbody>` +
-    slice.map(c => `<tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${c.active ? badge("active", "ok") : badge("inactive", "bad")}</td><td class="tr" title="${esc(c.url)}">${esc((c.url || "").slice(0, 60))}</td><td class="r nowrap"><button class="btn sm" onclick="editChannelById(${c.id})">Éditer</button> <button class="btn sm danger" onclick="delChannel(${c.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune chaîne");
+    slice.map(c => `<tr><td>${c.id}</td><td><strong>${esc(c.name)}</strong></td><td>${esc(c.category)}</td><td>${c.active ? badge("active", "ok") : badge("inactive", "bad")}</td><td class="tr" title="${esc(c.url)}">${esc((c.url || "").slice(0, 60))}</td><td class="r nowrap"><button class="btn sm" onclick="editChannelById(${c.id})">Éditer</button> <button class="btn sm" onclick="secureChannel(${c.id})" title="Chiffrer l'URL du flux au repos">🔒</button> <button class="btn sm danger" onclick="delChannel(${c.id})">✕</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune chaîne");
   $("#ch-pager").innerHTML = `<span>${total} chaîne(s) · page ${state.ch.page}/${pages}</span><button class="btn sm" ${state.ch.page <= 1 ? "disabled" : ""} onclick="chPage(-1)">‹</button><button class="btn sm" ${state.ch.page >= pages ? "disabled" : ""} onclick="chPage(1)">›</button>`;
 }
 function chPage(d) { state.ch.page += d; renderChannels(); }
+async function secureChannel(id, restore) {
+  const d = await api("/api/channels/secure", { method: "POST", body: JSON.stringify({ channel_id: id, restore: !!restore }) });
+  toast(d.ok ? (d.restored ? "URL restaurée" : ("URL chiffrée : " + (d.masked || ""))) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) chFetch();
+}
 function channelForm(c = {}) {
   return `<label class="f">Nom</label><input id="m-name" value="${esc(c.name || "")}">
     <label class="f">URL du flux</label><input id="m-url" value="${esc(c.url || "")}" placeholder="https://…/index.m3u8">
@@ -2116,7 +2127,8 @@ function rsvDur() { const v = $("#rsv-dur").value; if (v !== "custom") $("#rsv-d
 let RSV_QUOTE_TOKEN = 0;
 async function rsvQuote() {
   const el = $("#rsv-quote"); if (!el) return;
-  const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
+  const rawDays = $("#rsv-days").value !== "" ? $("#rsv-days").value : $("#rsv-dur").value;
+  const days = rawDays === "0" ? 0 : (parseInt(rawDays, 10) || 30);
   const tier = $("#rsv-tier").value;
   const tok = ++RSV_QUOTE_TOKEN;
   el.innerHTML = `<div class="small muted">${esc(t("res.calcServer"))}</div>`;
@@ -2131,8 +2143,9 @@ async function rsvQuote() {
 }
 async function rsvCreate() {
   const tier = $("#rsv-tier").value, kind = $("#rsv-kind").value;
-  const days = parseInt($("#rsv-days").value || $("#rsv-dur").value, 10) || 30;
-  const d = await api("/api/reseller/create", { method: "POST", body: JSON.stringify({ kind, tier, days }) });
+  const rawDays = $("#rsv-days").value !== "" ? $("#rsv-days").value : $("#rsv-dur").value;
+  const days = rawDays === "0" ? 0 : (parseInt(rawDays, 10) || 30);
+  const d = await api("/api/reseller/create", { method: "POST", body: JSON.stringify({ kind, tier, days, unlimited: days === 0 }) });
   if (!d.ok) {
     if (d.code === "CREDIT_REQUIRED") {
       const c = d.contacts || {};
@@ -2157,7 +2170,7 @@ function rsvCard(d, save) {
   el.innerHTML = `<div style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#eaf6ff;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · ${d.tier === "pro" ? "PACK PRO" : "STANDARD"}</b><span class="badge ok">${d.kind === "android" ? "ANDROID" : "XTREAM"}</span></div>
       <div style="font-family:monospace;font-size:18px;margin-top:12px;letter-spacing:2px">${esc(d.code)}</div>
-      <div style="margin-top:10px;font-size:12px;opacity:.85">${esc(t("res.duration", { d: d.days, p: pr.public || "", cur: pr.currency || "", w: pr.wholesale || "" }))}</div>
+      <div style="margin-top:10px;font-size:12px;opacity:.85">${esc(t("res.duration", { d: (+d.days === 0 ? "Illimité" : d.days), p: pr.public || "", cur: pr.currency || "", w: pr.wholesale || "" }))}</div>
       <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · ${esc(t("res.username"))} ${esc(a.username || "")} · ${esc(t("res.password"))} ${esc(a.password || "")}</div>
     </div>
     ${row(esc(t("res.urlXtream")), a.url || "")}${row(esc(t("res.username")), a.username || "")}${row(esc(t("res.password")), a.password || "")}${row(esc(t("res.playlist")), a.m3u || "")}${row(esc(t("res.public")), (pr.public || "") + " " + (pr.currency || ""))}${row(esc(t("res.wholesale")), (pr.wholesale || "") + " " + (pr.currency || ""))}`;
@@ -2179,7 +2192,7 @@ async function loadResellerClients() {
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.clients || [];
   el.innerHTML = rows.length ? `<table><thead><tr><th>${esc(t("res.code"))}</th><th>${esc(t("res.pack"))}</th><th>${esc(t("res.daysCol"))}</th><th>${esc(t("res.expire"))}</th><th>${esc(t("res.statusCol"))}</th><th>${esc(t("res.note"))}</th></tr></thead><tbody>` +
-    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${c.days}</td><td>${c.expires_at ? fmt(c.expires_at) : "—"}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty(t("res.noneClients"));
+    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${+c.days === 0 ? "∞" : c.days}</td><td>${+c.days === 0 ? "illimité" : (c.expires_at ? fmt(c.expires_at) : "—")}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty(t("res.noneClients"));
   if (rows.length) {
     let has = false; try { has = !!localStorage.getItem("dt_rsv_card"); } catch (e) {}
     if (!has) showClientCard(rows[0].code, rows[0].tier || "standard", parseInt(rows[0].days, 10) || 0, parseInt(rows[0].expires_at, 10) || 0, 0);
@@ -2232,7 +2245,7 @@ function renderStorePos() {
     <select id="pos-product" onchange="posToggle()">${STORE.products.filter(p => p.active !== 0).map(p => `<option value="${p.id}">${esc(p.name)}${p.is_main ? " (principal)" : ""}</option>`).join("")}</select>
     <div id="pos-serial-line" class="list-row" style="margin-top:8px;display:none"><span>S/N sélectionné</span><b><code id="pos-serial-val"></code></b><button class="btn sm" type="button" onclick="posClearSerial()">✕</button></div>
     <div id="pos-main" hidden><label class="f">Pack & durée (DilanTV)</label><div class="row"><select id="pos-tier" onchange="posToggle()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
-      <select id="pos-days" onchange="posToggle()"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option></select></div></div>
+      <select id="pos-days" onchange="posToggle()"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option><option value="0">Illimité</option></select></div></div>
     <div class="row" style="margin-top:8px"><input id="pos-qty" type="number" value="1" min="1" style="max-width:90px" oninput="posTotal()">
       <input id="pos-price" type="number" readonly style="max-width:130px" title="Prix automatique"></div>
     <div class="small muted" id="pos-total" style="margin-top:4px"></div>
@@ -2320,7 +2333,7 @@ function posAdd() {
   const unit = parseFloat(($("#pos-price") || {}).value || p.price || 0) || 0;
   if (p.serial_tracked && !POS_SELECTED_SERIAL) return toast("Scanne/sélectionne le N° de série", "bad");
   const line = { key: posCartKey(), product_id: p.id, name: p.name, qty: qty, unit_price: unit, serial: POS_SELECTED_SERIAL, is_main: !!(p.is_main || p.kind === "dilantv") };
-  if (line.is_main) { line.tier = ($("#pos-tier") || {}).value || "standard"; line.days = parseInt(($("#pos-days") || {}).value || "30", 10) || 30; }
+  if (line.is_main) { line.tier = ($("#pos-tier") || {}).value || "standard"; const rawPosDays = ($("#pos-days") || {}).value || "30"; line.days = rawPosDays === "0" ? 0 : (parseInt(rawPosDays, 10) || 30); }
   POS_CART.push(line);
   POS_SELECTED_SERIAL = ""; posClearSerial();
   const se = $("#pos-search"); if (se) se.value = "";
@@ -2334,7 +2347,7 @@ function renderPosCart() {
   if (!POS_CART.length) { el.innerHTML = '<p class="hint" style="margin:0">Panier vide — ajoute un ou plusieurs produits.</p>'; return; }
   const total = POS_CART.reduce((s, x) => s + x.unit_price * x.qty, 0);
   el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Qté</th><th>Prix</th><th>S/N</th><th>Total</th><th></th></tr></thead><tbody>` +
-    POS_CART.map(x => `<tr><td class="small">${esc(x.name)}${x.is_main ? ' <span class="badge ok">' + esc((x.tier || "standard").toUpperCase()) + " " + x.days + "j</span>" : ""}</td><td>${x.qty}</td><td>${x.unit_price}</td><td><code>${esc(x.serial || "—")}</code></td><td><b>${x.unit_price * x.qty} ${cur}</b></td><td class="r"><button class="btn sm danger" onclick="posRemove('${x.key}')">✕</button></td></tr>`).join("") +
+    POS_CART.map(x => `<tr><td class="small">${esc(x.name)}${x.is_main ? ' <span class="badge ok">' + esc((x.tier || "standard").toUpperCase()) + " " + (+x.days === 0 ? "∞" : x.days + "j") + "</span>" : ""}</td><td>${x.qty}</td><td>${x.unit_price}</td><td><code>${esc(x.serial || "—")}</code></td><td><b>${x.unit_price * x.qty} ${cur}</b></td><td class="r"><button class="btn sm danger" onclick="posRemove('${x.key}')">✕</button></td></tr>`).join("") +
     `</tbody></table></div>` +
     `<div class="row" style="margin-top:10px;justify-content:space-between"><b>Total panier : ${total} ${cur}</b><button class="btn primary" onclick="posCheckout()">💳 Encaisser le panier</button></div>`;
 }
@@ -2501,6 +2514,13 @@ function fallbackCopy(txt) {
 
 async function toggleRequireActivation(on) { const d = await api("/api/app/settings", { method: "PUT", body: JSON.stringify({ require_activation: on }) }); toast(d.ok ? ("Activation requise : " + (d.require_activation ? "OUI" : "NON")) : (d.error || "Erreur"), d.ok ? "ok" : "bad"); }
 function actPlan() { const v = $("#act-plan").value; if (v !== "custom") $("#act-days").value = v; }
+function quickUnlimited() {
+  const p = $("#act-plan"); if (p) p.value = "0";
+  const d = $("#act-days"); if (d) d.value = "0";
+  const t = $("#act-tier"); if (t) t.value = "pro";
+  const n = $("#act-note"); if (n && !n.value.trim()) n.value = "code illimité";
+  addActivation();
+}
 async function addActivation() {
   const days = parseInt($("#act-days").value || "0", 10) || 0;
   const body = { days, code: $("#act-code").value.trim(), note: $("#act-note").value.trim(), tier: ($("#act-tier") ? $("#act-tier").value : "standard") };
