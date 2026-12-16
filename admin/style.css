@@ -173,3 +173,71 @@ td.tr{font-family:ui-monospace,Menlo,monospace;font-size:12px;color:var(--muted)
 /* Real icon set (inline SVG, stroke = currentColor) */
 .ic{width:18px;height:18px;flex:0 0 18px;display:inline-block;vertical-align:-3px;margin-right:8px;color:inherit;opacity:.9}
 .navlink.active .ic{opacity:1}
+
+/* ==========================================================================
+   DilanTV Control Center — Design System (Phase 2)
+   Tokens, collapsible sidebar, breadcrumbs, notifications, global search
+   ========================================================================== */
+:root{
+  --cc-bg:#0a0f1e; --cc-surface:#0f1730; --cc-surface-2:#141f3d; --cc-surface-3:#1b2950;
+  --cc-line:rgba(255,255,255,.10); --cc-text:#e9eefc; --cc-muted:#93a0c4;
+  --cc-cyan:#22d3ee; --cc-blue:#3b82f6; --cc-violet:#8b5cf6;
+  --cc-ok:#22c55e; --cc-warn:#f59e0b; --cc-bad:#ef4444;
+  --cc-glass:linear-gradient(150deg,rgba(255,255,255,.07),rgba(255,255,255,.02));
+  --cc-shadow:0 10px 30px rgba(2,6,20,.45);
+  --sp-1:4px; --sp-2:8px; --sp-3:12px; --sp-4:16px; --sp-5:22px; --sp-6:30px;
+  --r-sm:10px; --r-md:14px; --r-lg:18px; --r-pill:999px;
+}
+[data-theme="dark"]{
+  --bg:var(--cc-bg); --surface:var(--cc-surface); --surface-2:var(--cc-surface-2); --surface-3:var(--cc-surface-3);
+  --line:var(--cc-line); --txt:var(--cc-text); --muted:var(--cc-muted);
+  --brand:var(--cc-blue); --brand-2:var(--cc-cyan); --brand-soft:#12213f;
+  --ok:#22c55e; --warn:#f59e0b; --bad:#ef4444;
+  --shadow:var(--cc-shadow);
+}
+[data-theme="dark"] body{background:radial-gradient(ellipse at 82% -10%,rgba(139,92,246,.14),transparent 42%),radial-gradient(ellipse at 0% 20%,rgba(34,211,238,.10),transparent 40%),var(--cc-bg)}
+[data-theme="dark"] .topbar,[data-theme="dark"] .sidebar{background:color-mix(in srgb,var(--cc-surface) 85%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+[data-theme="dark"] .card{background:var(--cc-glass);backdrop-filter:blur(10px);border-color:var(--cc-line)}
+
+/* collapsible sidebar (desktop) */
+.sidebar{transition:width .18s ease,flex-basis .18s ease}
+.side-toggle{display:inline-grid}
+@media (max-width:920px){ .side-toggle{display:none} }
+body.side-collapsed .sidebar{width:74px;flex:0 0 74px;padding-inline:8px}
+body.side-collapsed .sidebar .lbl{display:none}
+body.side-collapsed .sidebar .side-group{height:8px;padding:4px 0;color:transparent;overflow:hidden}
+body.side-collapsed .sidebar .navlink{justify-content:center;padding:10px 8px}
+body.side-collapsed .sidebar .ic{margin-right:0}
+body.side-collapsed .side-foot{display:none}
+body.side-collapsed .main{max-width:1400px}
+
+/* breadcrumbs */
+.crumbs{display:flex;align-items:center;gap:8px;padding:10px clamp(14px,3vw,30px) 0;color:var(--muted);font-size:12.5px;min-height:34px}
+.crumbs a{color:var(--muted)} .crumbs b{color:var(--txt);font-weight:700} .crumbs .sep{opacity:.5}
+body.is-login .crumbs{display:none}
+
+/* global search */
+.topsearch input{width:230px;padding:8px 12px;border-radius:var(--r-pill);background:var(--surface-2);border:1px solid var(--line)}
+@media (max-width:1100px){ .topsearch{display:none} }
+
+/* notification center */
+.notif-wrap{position:relative}
+.dot-badge{position:absolute;top:-4px;inset-inline-end:-4px;min-width:17px;height:17px;border-radius:9px;background:var(--bad);color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px}
+.notif-panel{position:absolute;inset-inline-end:0;top:46px;width:min(92vw,380px);max-height:60vh;overflow:auto;z-index:90;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--r-md);box-shadow:var(--shadow)}
+.notif-head{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surface)}
+.notif-list{display:flex;flex-direction:column}
+.notif-item{padding:11px 14px;border-bottom:1px solid var(--line);border-inline-start:3px solid var(--cc-blue)}
+.notif-item.bad{border-inline-start-color:var(--bad)} .notif-item.warn{border-inline-start-color:var(--warn)}
+.notif-item .t{font-weight:700;font-size:13px} .notif-item .d{color:var(--muted);font-size:12.5px}
+.notif-empty{padding:22px 14px;text-align:center;color:var(--muted);font-size:13px}
+
+/* component aliases for upcoming phases */
+.cc-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.cc-grid{display:grid;gap:var(--sp-4)}
+.cc-glass{background:var(--cc-glass);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r-md)}
+.cc-empty{padding:30px 16px;text-align:center;color:var(--muted)}
+.cc-skel{height:14px;border-radius:6px;background:linear-gradient(90deg,var(--surface-2),var(--surface-3),var(--surface-2));background-size:200% 100%;animation:sk 1.1s infinite}
+
+/* RTL-ready logical spacing */
+[dir="rtl"] .crumbs .sep{transform:scaleX(-1)}

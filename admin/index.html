@@ -36,12 +36,22 @@
 
 <header class="topbar">
   <button class="iconbtn hamburger" id="burger" aria-label="Menu">☰</button>
-  <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag">Admin</span></div>
+  <button class="iconbtn side-toggle" id="sidebarToggle" type="button" title="Réduire / déplier le menu" aria-label="Réduire le menu">⇤</button>
+  <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag">Control Center</span></div>
   <div class="spacer"></div>
+  <div class="topsearch" role="search"><input id="globalSearch" type="search" placeholder="Rechercher un module…" autocomplete="off" aria-label="Recherche globale"></div>
   <span id="who"></span>
+  <div class="notif-wrap">
+    <button class="iconbtn" id="notifBtn" type="button" title="Notifications" aria-label="Notifications" aria-expanded="false">🔔<span class="dot-badge" id="notifCount" hidden>0</span></button>
+    <div class="notif-panel hidden" id="notifPanel">
+      <div class="notif-head"><b>Alertes système</b><button class="btn sm" id="notifRefresh" type="button">↻</button></div>
+      <div class="notif-list" id="notifList"></div>
+    </div>
+  </div>
   <button class="iconbtn" id="theme" title="Thème clair / sombre">◐</button>
   <button class="iconbtn hidden" id="logout" title="Déconnexion">⎋</button>
 </header>
+<nav class="crumbs" id="crumbs" aria-label="Fil d'ariane"></nav>
 
 <div class="scrim" id="scrim"></div>
 
