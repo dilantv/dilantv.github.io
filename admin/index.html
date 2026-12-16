@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261216h">
+<link rel="stylesheet" href="style.css?v=20261216i">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -81,6 +81,8 @@
     <a class="navlink" data-tab="series"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Séries</a>
     <a class="navlink" data-tab="playlists"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Playlists</a>
     <a class="navlink" data-tab="discovery"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> Content Discovery</a>
+    <a class="navlink" data-tab="wallet"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Portefeuille resellers</a>
+    <a class="navlink" data-tab="sales"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Sales &amp; Marketing AI</a>
 
     <div class="side-group">Sources & serveurs</div>
     <a class="navlink" data-tab="sources"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Sources IPTV</a>
@@ -278,6 +280,31 @@
         </div>
         <div id="disc-agent" style="margin-top:12px"></div>
         <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Audit History</h3><p class="hint">Toutes les décisions de découverte, catégories et playlists.</p></div><button class="btn sm" onclick="loadDiscovery()">↻</button></div><div class="table-wrap" id="disc-audit"></div></div>
+      </section>
+
+      <!-- RESELLER WALLET (ADMIN) -->
+      <section id="tab-wallet" class="tab hidden">
+        <div class="page-head"><div><h1>Portefeuille resellers</h1><p>Soldes prépayés, recharges, grand livre immuable, tarifs de gros et packs. Aucun solde négatif, aucun crédit sans paiement vérifié.</p></div>
+          <div class="row" style="gap:8px"><button class="btn" onclick="walletExport()">⬇ Exporter relevé</button><button class="btn" onclick="loadWalletAdmin()">↻ Actualiser</button></div></div>
+        <div id="wallet-kpis"></div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card cc-glass"><div class="card-head"><div><h3>Classement resellers</h3><p class="hint">Solde, achat, consommation, ventes, revenu et statut.</p></div></div><div class="table-wrap" id="wallet-resellers"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Recharges en attente</h3><p class="hint">Le crédit n'est ajouté qu'après approbation admin.</p></div><button class="btn sm" onclick="loadWalletAdmin()">↻</button></div><div class="table-wrap" id="wallet-recharges"></div></div>
+        </div>
+        <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Grand livre des transactions</h3><p class="hint">Écriture seule : ventes, recharges approuvées, ajustements motivés, ouvertures.</p></div><select id="wallet-ledger-user" onchange="walletLedger()"><option value="0">Tous les resellers</option></select></div><div class="table-wrap" id="wallet-ledger"></div></div>
+        <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Tarifs de gros &amp; prix publics</h3><p class="hint">Source de vérité serveur (Finance Agent). Modifiez une ligne puis enregistrez.</p></div><button class="btn primary sm" onclick="walletPricingSave()">💾 Enregistrer les tarifs</button></div><div id="wallet-pricing"></div></div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card cc-glass"><div class="card-head"><div><h3>Packs de recharge</h3><p class="hint">Montant = crédit portefeuille, pas un prix d'abonnement.</p></div></div><div id="wallet-packs"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Moyens de paiement</h3><p class="hint">Configurables par l'admin ; chaque demande exige une vérification.</p></div></div><div id="wallet-methods"></div></div>
+        </div>
+      </section>
+
+      <!-- SALES & MARKETING AI -->
+      <section id="tab-sales" class="tab hidden">
+        <div class="page-head"><div><h1>Sales &amp; Marketing AI</h1><p>Chief Sales &amp; Marketing Officer (AI) : analyse, prépare et recommande. Finance Agent reste l'autorité financière.</p></div>
+          <button class="btn" onclick="loadSalesAI(SALES.panel||'overview')">↻ Actualiser</button></div>
+        <div class="sales-subnav" id="sales-subnav"></div>
+        <div id="sales-panel"></div>
       </section>
 
       <!-- SOURCES -->
@@ -685,6 +712,9 @@
           <button class="btn" onclick="loadResellerSpace()" title="Actualiser" data-i18n-title="res.refresh">↻</button></div>
         <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
         <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
+        <div class="card cc-glass"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
+        <div class="card cc-glass"><div class="card-head"><div><h3>Simulateur de rentabilité</h3><p class="hint">Simulation uniquement — aucun impact sur le solde réel.</p></div></div><div id="rsv-sim"></div></div>
+        <div class="card cc-glass"><div class="card-head"><div><h3>Performance réelle</h3><p class="hint">Packs achetés, crédit reçu/consommé et ventes réelles par plan et durée.</p></div></div><div id="rsv-perf"></div></div>
         <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
         <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
         <div class="grid cols-2">
@@ -834,6 +864,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261216h"></script>
+<script src="app.js?v=20261216i"></script>
 </body>
 </html>

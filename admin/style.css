@@ -370,3 +370,15 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
 #tab-discovery .card.cc-glass + .card.cc-glass{margin-top:12px}
 #disc-playlists>.card{margin:8px 0;padding:12px}
 #disc-playlists .card-head{padding:0 0 6px}
+
+/* Reseller wallet + Sales AI */
+.wallet-pack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:8px}
+.wallet-pack{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.wallet-pack .big{font-size:22px;font-weight:800;color:var(--accent)}
+.wallet-pack .btn{align-self:flex-start}
+.sales-subnav{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.sales-chart{display:flex;align-items:flex-end;gap:6px;height:150px;padding:8px 2px;overflow-x:auto}
+.sales-chart .bar{flex:0 0 26px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}
+.sales-chart .bar i{display:block;width:16px;background:linear-gradient(180deg,var(--accent2),var(--accent));border-radius:6px 6px 2px 2px;min-height:2px}
+.sales-chart .bar span{font-size:9px;color:var(--muted)}
+#tab-wallet .kpis,#tab-sales .kpis{margin-bottom:4px}

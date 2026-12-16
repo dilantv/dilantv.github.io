@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "discovery", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "store", "ai", "agents", "logs", "security", "version", "profile"];
+const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "discovery", "wallet", "sales", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "store", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -238,7 +238,7 @@ function ccInitNotifs() {
 const CC_LANG = {
   fr: {
     groups: ["Vue d'ensemble","Contenu","Sources & serveurs","Exploitation","Communauté","Business","Intelligence","Communication","Système"],
-    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", discovery:"Content Discovery", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", store:"Store / POS", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
+    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", discovery:"Content Discovery", wallet:"Portefeuille resellers", sales:"Sales & Marketing AI", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", store:"Store / POS", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
     ui: {
       "brand.center":"Control Center","brand.tag":"Control Center",
       "top.search":"Rechercher un module…","top.notif":"Notifications","top.lang":"Langue / direction","top.theme":"Thème clair / sombre","top.logout":"Déconnexion","top.menu":"Menu","top.collapse":"Réduire / déplier le menu",
@@ -255,7 +255,7 @@ const CC_LANG = {
   },
   en: {
     groups: ["Overview","Content","Sources & servers","Operations","Community","Business","Intelligence","Communication","System"],
-    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", discovery:"Content Discovery", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", store:"Store / POS", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
+    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", discovery:"Content Discovery", wallet:"Reseller wallet", sales:"Sales & Marketing AI", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", store:"Store / POS", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
     ui: {
       "brand.center":"Control Center","brand.tag":"Control Center",
       "top.search":"Search a module…","top.notif":"Notifications","top.lang":"Language / direction","top.theme":"Light / dark theme","top.logout":"Sign out","top.menu":"Menu","top.collapse":"Collapse / expand menu",
@@ -272,7 +272,7 @@ const CC_LANG = {
   },
   ar: {
     groups: ["نظرة عامة","المحتوى","المصادر والخوادم","العمليات","المجتمع","الأعمال","الذكاء الاصطناعي","التواصل","النظام"],
-    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", discovery:"مركز اكتشاف المحتوى", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", store:"المتجر / نقاط البيع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
+    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", discovery:"مركز اكتشاف المحتوى", wallet:"محفظة الموزعين", sales:"الذكاء التجاري والتسويقي", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", store:"المتجر / نقاط البيع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
     ui: {
       "brand.center":"مركز التحكم","brand.tag":"مركز التحكم",
       "top.search":"ابحث عن وحدة…","top.notif":"الإشعارات","top.lang":"اللغة / الاتجاه","top.theme":"الوضع الفاتح / الداكن","top.logout":"تسجيل الخروج","top.menu":"القائمة","top.collapse":"طي / توسيع القائمة",
@@ -367,11 +367,358 @@ function nav(name, push = true) {
   }
   closeSidebar();
   try { ccCrumbs(name); } catch (e) {}
-  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, discovery: loadDiscovery, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, store: loadStore, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
+  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, discovery: loadDiscovery, wallet: loadWalletAdmin, sales: loadSalesAI, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, store: loadStore, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
 function closeSidebar() { $("#sidebar").classList.remove("open"); $("#scrim").classList.remove("show"); }
+
+/* ---------- Reseller wallet (admin) ---------- */
+let WALLET = { overview: null, pricing: null, recharges: null };
+async function loadWalletAdmin() {
+  const [ov, pr, rc] = await Promise.all([api("/api/wallet/admin/overview"), api("/api/wallet/admin/pricing"), api("/api/wallet/admin/recharges?status=pending")]);
+  WALLET.overview = ov.ok ? ov : null; WALLET.pricing = pr.ok ? pr : null; WALLET.recharges = rc.ok ? rc : null;
+  walletKpis(); walletResellers(); walletRecharges(); walletPricing(); walletPacks(); walletMethods();
+  const sel = $("#wallet-ledger-user");
+  if (sel && WALLET.overview) {
+    const cur = sel.value;
+    sel.innerHTML = `<option value="0">Tous les resellers</option>` + (WALLET.overview.resellers || []).map(r => `<option value="${r.id}">${esc(r.name || r.email)} (#${r.id})</option>`).join("");
+    sel.value = cur && [...sel.options].some(o => o.value === cur) ? cur : "0";
+  }
+  walletLedger();
+}
+function walletKpis() {
+  const el = $("#wallet-kpis"); if (!el) return;
+  const t = (WALLET.overview && WALLET.overview.totals) || {};
+  el.innerHTML = kpi("Resellers", t.resellers || 0) + kpi("Crédit en circulation", (t.balance || 0) + " DZD", "solde disponible", true) +
+    kpi("Total acheté", (t.purchased || 0) + " DZD", "crédit rechargé") + kpi("Total consommé", (t.consumed || 0) + " DZD") +
+    kpi("Ventes", t.sales || 0) + kpi("Revenu reseller", (t.revenue || 0) + " DZD") +
+    kpi("Recharges en attente", t.pending_recharges || 0, "à vérifier", (t.pending_recharges || 0) > 0);
+}
+function walletResellers() {
+  const el = $("#wallet-resellers"); if (!el) return;
+  const rows = (WALLET.overview && WALLET.overview.resellers) || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Reseller</th><th>Solde</th><th>Acheté</th><th>Consommé</th><th>Ventes</th><th>Revenu</th><th>Tier</th><th>Statut</th><th>Dernière</th><th></th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r.id}</td><td><b>${esc(r.name || r.email)}</b><div class="small muted">${esc(r.email)}</div></td>
+      <td><b>${r.balance} DZD</b></td><td>${r.total_purchased}</td><td>${r.total_consumed}</td><td>${r.sales_count}</td><td>${r.revenue} DZD</td>
+      <td><select onchange="walletTier(${r.id},this.value)">${["bronze","silver","gold"].map(t=>`<option value="${t}" ${r.tier===t?"selected":""}>${t}</option>`).join("")}</select></td>
+      <td>${r.status === "active" ? badge("ACTIF","ok") : badge("SUSPENDU","bad")}</td>
+      <td class="small muted">${r.last_transaction ? fmt(r.last_transaction.ts)+"<br>"+esc(r.last_transaction.type) : "—"}</td>
+      <td class="r nowrap"><button class="btn sm primary" onclick="walletCredit(${r.id})">＋ Crédit</button> <button class="btn sm" onclick="walletCredit(${r.id},'set')">Définir</button> <button class="btn sm ${r.status==='active'?'danger':''}" onclick="walletSuspend(${r.id},'${r.status==='active'?'suspended':'active'}')">${r.status==='active'?'Suspendre':'Réactiver'}</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
+}
+function walletRecharges() {
+  const el = $("#wallet-recharges"); if (!el) return;
+  const rows = (WALLET.recharges && WALLET.recharges.recharges) || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Reseller</th><th>Montant</th><th>Méthode</th><th>Référence</th><th>Date</th><th></th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r.id}</td><td>${esc((r.user_name || "") + " #" + r.user_id)}</td><td><b>${r.credit} DZD</b></td><td>${esc(r.method)}</td><td class="small">${esc(r.reference || "—")}</td><td class="small muted">${fmt(r.requested_at)}</td>
+      <td class="r nowrap"><button class="btn sm primary" onclick="walletApprove(${r.id})">Approuver</button> <button class="btn sm danger" onclick="walletReject(${r.id})">Rejeter</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune demande en attente");
+}
+async function walletLedger() {
+  const el = $("#wallet-ledger"); if (!el) return; el.innerHTML = skel(3);
+  const uid = ($("#wallet-ledger-user") && $("#wallet-ledger-user").value) || "0";
+  const d = await api("/api/wallet/admin/transactions?limit=200&user_id=" + encodeURIComponent(uid));
+  if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
+  const rows = d.transactions || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Date</th><th>Reseller</th><th>Type</th><th>Montant</th><th>Solde après</th><th>Motif</th><th>Réf.</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td>${r.id}</td><td class="small muted">${fmt(r.ts)}</td><td>${esc(r.user_name || ("#" + r.user_id))}</td><td>${badge(esc(r.type), r.direction === "credit" ? "ok" : "warn")}</td><td><b>${r.amount} DZD</b></td><td>${r.balance_after} DZD</td><td class="small">${esc(r.reason || "")}</td><td class="mono small">${esc(r.ref || "")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune transaction");
+}
+function walletPricing() {
+  const el = $("#wallet-pricing"); if (!el) return;
+  const rows = (WALLET.pricing && WALLET.pricing.pricing) || [];
+  if (!rows.length) { el.innerHTML = empty("Tarifs indisponibles"); return; }
+  el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Tier</th><th>Plan</th><th>Durée</th><th>Prix de gros</th><th>Prix public</th><th>Marge</th><th>Actif</th></tr></thead><tbody>` +
+    rows.map(r => `<tr data-tier="${esc(r.tier)}" data-plan="${esc(r.plan)}" data-days="${r.days}"><td><b>${esc(r.tier)}</b></td><td>${esc(r.plan)}</td><td>${r.days} j</td>
+      <td><input type="number" min="0" data-w value="${r.wholesale}" style="width:110px"></td>
+      <td><input type="number" min="0" data-r value="${r.retail}" style="width:110px"></td>
+      <td>${(r.retail - r.wholesale).toFixed(0)} DZD</td>
+      <td><input type="checkbox" data-e ${+r.enabled ? "checked" : ""}></td></tr>`).join("") + `</tbody></table></div>`;
+}
+async function walletPricingSave() {
+  const rows = $$("#wallet-pricing tr[data-tier]");
+  let ok = 0, fail = 0;
+  for (const tr of rows) {
+    const body = { tier: tr.dataset.tier, plan: tr.dataset.plan, days: +tr.dataset.days, wholesale: +tr.querySelector("[data-w]").value, retail: +tr.querySelector("[data-r]").value, enabled: tr.querySelector("[data-e]").checked ? 1 : 0 };
+    const d = await api("/api/wallet/admin/pricing", { method: "POST", body: JSON.stringify(body) });
+    d.ok ? ok++ : fail++;
+  }
+  toast(`Tarifs : ${ok} enregistrés${fail ? (", " + fail + " échecs") : ""}`, fail ? "warn" : "ok");
+  loadWalletAdmin();
+}
+function walletPacks() {
+  const el = $("#wallet-packs"); if (!el) return;
+  const packs = (WALLET.pricing && WALLET.pricing.packs) || [];
+  el.innerHTML = packs.map(p => `<div class="list-row"><span><b>${esc(p.name)}</b><div class="small muted">${+p.enabled ? "Actif" : "Désactivé"} · prix ${p.price} DZD</div></span>
+    <input type="number" value="${p.credit}" data-pack-credit="${p.id}" style="width:110px" title="Crédit portefeuille">
+    <input type="number" value="${p.price}" data-pack-price="${p.id}" style="width:110px" title="Prix payé">
+    <label class="check"><input type="checkbox" data-pack-en ${+p.enabled ? "checked" : ""}> actif</label>
+    <button class="btn sm" onclick="walletPackSave(${p.id})">💾</button></div>`).join("") +
+    `<div class="row" style="margin-top:10px"><input id="wp-name" placeholder="Nouveau pack"><input id="wp-credit" type="number" placeholder="Crédit"><input id="wp-price" type="number" placeholder="Prix"><button class="btn primary sm" onclick="walletPackSave(0)">＋ Ajouter</button></div>`;
+}
+async function walletPackSave(id) {
+  const body = id ? { id, credit: +$(`[data-pack-credit="${id}"]`).value, price: +$(`[data-pack-price="${id}"]`).value, enabled: $(`[data-pack-en="${id}"]`).checked ? 1 : 0, name: (WALLET.pricing.packs.find(x => +x.id === +id) || {}).name }
+    : { name: $("#wp-name").value.trim(), credit: +$("#wp-credit").value, price: +$("#wp-price").value, enabled: 1 };
+  const d = await api("/api/wallet/admin/pack", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Pack enregistré" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) loadWalletAdmin();
+}
+function walletMethods() {
+  const el = $("#wallet-methods"); if (!el) return;
+  const ms = (WALLET.pricing && WALLET.pricing.methods) || [];
+  el.innerHTML = ms.map(m => `<div class="list-row"><span><b>${esc(m.name)}</b><div class="small muted mono">${esc(m.mkey)}</div></span>
+    <label class="check"><input type="checkbox" data-m-en="${m.id}" ${+m.enabled ? "checked" : ""}> actif</label>
+    <label class="check"><input type="checkbox" data-m-proof="${m.id}" ${+m.requires_proof ? "checked" : ""}> preuve</label>
+    <button class="btn sm" onclick="walletMethodSave(${m.id})">💾</button></div>`).join("") +
+    `<div class="row" style="margin-top:10px"><input id="wm-key" placeholder="clé (ex: ccp)"><input id="wm-name" placeholder="Nom"><button class="btn primary sm" onclick="walletMethodSave(0)">＋ Ajouter</button></div>`;
+}
+async function walletMethodSave(id) {
+  const cur = id ? (WALLET.pricing.methods.find(m => +m.id === +id) || {}) : {};
+  const body = id ? { id, mkey: cur.mkey, name: cur.name, enabled: $(`[data-m-en="${id}"]`).checked ? 1 : 0, requires_proof: $(`[data-m-proof="${id}"]`).checked ? 1 : 0, instructions: cur.instructions }
+    : { mkey: $("#wm-key").value.trim(), name: $("#wm-name").value.trim(), enabled: 1, requires_proof: 1 };
+  const d = await api("/api/wallet/admin/method", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Méthode enregistrée" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) loadWalletAdmin();
+}
+function walletCredit(id, mode) {
+  mode = mode || "add";
+  openModal(mode === "set" ? "Définir le solde" : "Créditer le portefeuille",
+    `<label class="f">Montant (DZD)</label><input id="wc-amount" type="number" value="1000"><label class="f">Motif obligatoire</label><input id="wc-reason" placeholder="Ex: recharge espèces reçue"><label class="f">Référence (optionnelle)</label><input id="wc-ref" placeholder="REF-...">`,
+    async () => {
+      const body = { user_id: id, amount: parseFloat($("#wc-amount").value || "0"), mode, reason: $("#wc-reason").value.trim(), ref: $("#wc-ref").value.trim() };
+      const d = await api("/api/wallet/admin/credit", { method: "POST", body: JSON.stringify(body) });
+      toast(d.ok ? ("Solde : " + d.credit + " DZD (réf " + (d.ref || "") + ")") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+      if (d.ok) { closeModal(); loadWalletAdmin(); }
+    }, "Valider");
+}
+async function walletApprove(id) {
+  const d = await api("/api/wallet/admin/recharge/approve", { method: "POST", body: JSON.stringify({ request_id: id, note: "Vérifié par admin" }) });
+  toast(d.ok ? (d.duplicate ? "Déjà approuvée (idempotent)" : "Recharge approuvée") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) loadWalletAdmin();
+}
+async function walletReject(id) {
+  const note = prompt("Motif du rejet :", "Paiement non vérifié") || "Paiement non vérifié";
+  const d = await api("/api/wallet/admin/recharge/reject", { method: "POST", body: JSON.stringify({ request_id: id, note }) });
+  toast(d.ok ? "Recharge rejetée" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) loadWalletAdmin();
+}
+async function walletSuspend(id, status) {
+  const reason = status === "suspended" ? (prompt("Motif de suspension :", "Vérification administrative") || "Vérification administrative") : "Réactivation";
+  const d = await api("/api/wallet/admin/status", { method: "POST", body: JSON.stringify({ user_id: id, status, reason }) });
+  toast(d.ok ? ("Statut : " + d.status) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) loadWalletAdmin();
+}
+async function walletTier(id, tier) {
+  const d = await api("/api/wallet/admin/tier", { method: "POST", body: JSON.stringify({ user_id: id, tier }) });
+  toast(d.ok ? ("Tier : " + tier) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+}
+function walletExport() {
+  const rows = (WALLET.overview && WALLET.overview.resellers) || [];
+  let csv = "id;nom;email;solde;achete;consomme;ventes;revenu;tier;statut\n";
+  rows.forEach(r => { csv += [r.id, r.name, r.email, r.balance, r.total_purchased, r.total_consumed, r.sales_count, r.revenue, r.tier, r.status].map(x => `"${String(x == null ? "" : x).replace(/"/g, '""')}"`).join(";") + "\n"; });
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" })); a.download = "dilantv-reseller-wallets.csv"; a.click();
+  toast("Relevé exporté", "ok");
+}
+
+/* ---------- Reseller wallet (espace revendeur) ---------- */
+let RSV_WALLET = null, RSV_SIM = { packId: 0, items: [] };
+async function loadResellerWallet() {
+  const el = $("#rsv-wallet"); if (!el) return; el.innerHTML = skel(3);
+  const [me, perf] = await Promise.all([api("/api/wallet/me"), api("/api/wallet/performance")]);
+  if (!me.ok) { el.innerHTML = empty(me.error || "Portefeuille indisponible"); return; }
+  RSV_WALLET = me;
+  const w = me.wallet || {}, packs = me.packs || [], methods = me.methods || [];
+  const low = (+w.balance || 0) < 245;
+  $("#rsv-perf").innerHTML = perf.ok ? `<div class="kpis">` + kpi("Packs achetés", perf.packs_purchased) + kpi("Crédit reçu", (perf.credit_received || 0) + " DZD") + kpi("Crédit consommé", (perf.total_consumed || 0) + " DZD") + kpi("Ventes", perf.sales_count || 0) + kpi("Revenu réel", (perf.retail_total || 0) + " DZD", null, true) + kpi("Profit réalisé", (perf.profit_total || 0) + " DZD") + `</div>` +
+    ((perf.by_plan_duration || []).length ? `<div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Plan</th><th>Durée</th><th>Quantité</th><th>Gros</th><th>Revenu réel</th></tr></thead><tbody>` + perf.by_plan_duration.map(x => `<tr><td>${esc(x.plan)}</td><td>${x.days} j</td><td>${x.n}</td><td>${x.ws} DZD</td><td>${x.ret} DZD</td></tr>`).join("") + `</tbody></table></div>` : "") : empty("Performance indisponible");
+  el.innerHTML = `<div class="kpis">` + kpi("Solde disponible", (w.balance || 0) + " DZD", low ? "⚠ recharge recommandée" : "prêt pour vendre", true) + kpi("Total acheté", (me.total_purchased || 0) + " DZD") + kpi("Total consommé", (me.total_consumed || 0) + " DZD") + kpi("Ventes", me.sales_count || 0) + `</div>` +
+    (low ? `<p class="hint" style="color:var(--warn)">Solde faible : le prochain abonnement peut être refusé. Demandez une recharge.</p>` : "") +
+    `<h4 style="margin:12px 0 6px">Packs de recharge</h4><div class="wallet-pack-grid">` +
+    packs.map(p => `<div class="wallet-pack"><b>${esc(p.name)}</b><div class="big">${p.credit} DZD</div><div class="small muted">Prix ${p.price} DZD · crédit portefeuille</div><button class="btn sm primary" onclick="rsvRecharge(${p.id})">Demander</button><button class="btn sm" onclick="rsvSimInit(${p.id})">Simuler</button></div>`).join("") + `</div>` +
+    `<h4 style="margin:12px 0 6px">Demandes en attente</h4>` + ((perf.pending_recharges || []).length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Montant</th><th>Méthode</th><th>Statut</th></tr></thead><tbody>` + perf.pending_recharges.map(r => `<tr><td>${r.id}</td><td>${r.credit} DZD</td><td>${esc(r.method)}</td><td>${statusBadge(r.status)}</td></tr>`).join("") + `</tbody></table></div>` : `<p class="hint">Aucune demande en attente.</p>`) +
+    `<h4 style="margin:12px 0 6px">Historique du grand livre</h4>` + ((perf.transactions || []).length ? `<div class="table-wrap"><table><thead><tr><th>Date</th><th>Type</th><th>Montant</th><th>Solde</th><th>Motif</th><th></th></tr></thead><tbody>` + perf.transactions.map(t => `<tr><td class="small muted">${fmt(t.ts)}</td><td>${esc(t.type)}</td><td><b>${t.amount} DZD</b></td><td>${t.balance_after} DZD</td><td class="small">${esc(t.reason)}</td><td>${t.type === "recharge" ? `<button class="btn sm" onclick="rsvReceipt('${esc(t.ref || "")}')">Reçu</button>` : ""}</td></tr>`).join("") + `</tbody></table></div>` : empty("Aucune transaction"));
+  rsvSimRender();
+}
+function rsvReceipt(ref) {
+  const txt = `DilanTV — Reçu de recharge\nRéférence: ${ref}\nReseller: ${(ME && (ME.name || ME.email)) || ""}\nDate: ${new Date().toLocaleString()}\nMontant crédité: voir portefeuille\n`;
+  const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([txt], { type: "text/plain" })); a.download = "recu-" + String(ref).replace(/[^a-z0-9:\-]/gi, "_") + ".txt"; a.click();
+}
+function rsvRecharge(packId) {
+  const packs = (RSV_WALLET && RSV_WALLET.packs) || [], methods = (RSV_WALLET && RSV_WALLET.methods) || [];
+  const p = packs.find(x => +x.id === +packId) || {};
+  const key = "rq-" + Date.now() + "-" + Math.random().toString(36).slice(2, 8);
+  openModal("Demande de recharge — " + (p.name || ""),
+    `<div class="list-row"><span>Crédit demandé</span><b>${p.credit || 0} DZD</b></div>
+     <label class="f">Moyen de paiement</label><select id="rr-method">${methods.map(m => `<option value="${esc(m.mkey)}">${esc(m.name)}</option>`).join("")}</select>
+     <label class="f">Référence du paiement</label><input id="rr-ref" placeholder="N° transaction / reçu">
+     <label class="f">Preuve (texte ou lien, optionnel)</label><input id="rr-proof" placeholder="Lien screenshot, note…">
+     <p class="hint">Le crédit n'est jamais ajouté automatiquement : un admin doit vérifier puis approuver.</p>
+     <input type="hidden" id="rr-key" value="${key}">`,
+    async () => {
+      const d = await api("/api/wallet/recharge/request", { method: "POST", body: JSON.stringify({ pack_id: packId, method: $("#rr-method").value, reference: $("#rr-ref").value.trim(), proof: $("#rr-proof").value.trim(), idempotency_key: $("#rr-key").value }) });
+      toast(d.ok ? "Demande envoyée — en attente de validation admin" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+      if (d.ok) { closeModal(); loadResellerWallet(); }
+    }, "Envoyer la demande");
+}
+function rsvSimInit(packId) { RSV_SIM = { packId, items: [] }; rsvSimRender(); const el = $("#rsv-sim"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" }); }
+function rsvSimAdd() {
+  const plan = $("#sim-plan").value, days = +$("#sim-days").value, qty = Math.max(1, +$("#sim-qty").value || 1);
+  RSV_SIM.items.push({ plan, days, qty }); rsvSimRender();
+}
+function rsvSimRender() {
+  const el = $("#rsv-sim"); if (!el) return;
+  const packs = (RSV_WALLET && RSV_WALLET.packs) || [];
+  if (!packs.length) { el.innerHTML = empty("Packs indisponibles"); return; }
+  if (!RSV_SIM.packId) RSV_SIM.packId = packs[0].id;
+  el.innerHTML = `<div class="row" style="gap:8px;flex-wrap:wrap"><select id="sim-pack">${packs.map(p => `<option value="${p.id}" ${+p.id === +RSV_SIM.packId ? "selected" : ""}>${esc(p.name)} — ${p.credit} DZD</option>`).join("")}</select>
+    <select id="sim-plan"><option value="standard">Standard</option><option value="pro">Pro</option></select>
+    <select id="sim-days"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option></select>
+    <input id="sim-qty" type="number" value="1" min="1" style="max-width:90px"><button class="btn sm primary" onclick="rsvSimAdd()">＋ Ajouter</button>
+    <button class="btn sm" onclick="rsvSimRun()">Calculer (serveur)</button></div>
+    <div id="sim-items" class="small" style="margin-top:8px">${RSV_SIM.items.map((x, i) => `• ${x.qty}× ${x.plan} ${x.days}j <button class="btn sm ghost" onclick="RSV_SIM.items.splice(${i},1);rsvSimRender()">✕</button>`).join("<br>") || "Aucune combinaison ajoutée."}</div>
+    <div id="sim-result" style="margin-top:8px"></div>`;
+  const sel = $("#sim-pack"); if (sel) sel.onchange = () => { RSV_SIM.packId = +sel.value; };
+}
+async function rsvSimRun() {
+  const el = $("#sim-result"); if (!el) return; el.innerHTML = skel(1);
+  const d = await api("/api/wallet/simulate", { method: "POST", body: JSON.stringify({ pack_id: RSV_SIM.packId, items: RSV_SIM.items }) });
+  if (!d.ok) { el.innerHTML = empty(d.error || "Simulation impossible"); return; }
+  el.innerHTML = `<div class="kpis">` + kpi("Coût de gros", d.total_wholesale + " DZD") + kpi("Revenu potentiel", d.total_retail + " DZD") + kpi("Profit potentiel", d.potential_profit + " DZD", null, true) + kpi("Abonnements", d.subscriptions) + kpi("Crédit restant", d.remaining_credit + " DZD") + `</div>` +
+    (d.over_budget ? `<p class="hint" style="color:var(--bad)">${esc(d.error)}</p>` : "") +
+    `<div class="table-wrap" style="margin-top:8px"><table><thead><tr><th>Plan</th><th>Durée</th><th>Max</th><th>Gros</th><th>Public</th><th>Revenu potentiel</th><th>Profit potentiel</th><th>Reste</th></tr></thead><tbody>` +
+    (d.matrix || []).map(m => `<tr><td>${esc(m.plan)}</td><td>${m.days} j</td><td>${m.max_qty}</td><td>${m.wholesale}</td><td>${m.retail}</td><td>${m.potential_revenue}</td><td><b>${m.potential_profit}</b></td><td>${m.remaining_credit}</td></tr>`).join("") + `</tbody></table></div>
+    <p class="hint">Résultats simulés, distincts des ventes réelles. Aucun débit n'a eu lieu.</p>`;
+}
+
+/* ---------- Sales & Marketing AI ---------- */
+let SALES = { panel: "overview", data: {} };
+async function loadSalesAI(panel) {
+  SALES.panel = panel || SALES.panel || "overview";
+  const [ov, adv, res, fc, cmp, ret, comp, act, cfg] = await Promise.all([
+    api("/api/sales/overview"), api("/api/sales/advisor"), api("/api/sales/resellers"), api("/api/sales/forecast"),
+    api("/api/sales/campaigns"), api("/api/sales/retention"), api("/api/sales/competitors"), api("/api/sales/activity"), api("/api/sales/settings?x=1")
+  ]);
+  SALES.data = { ov, adv, res, fc, cmp, ret, comp, act, cfg };
+  salesSubnav(); salesRender();
+}
+function salesSubnav() {
+  const el = $("#sales-subnav"); if (!el) return;
+  const items = [["overview","Vue d'ensemble"],["advisor","Conseiller AI"],["analytics","Analytique"],["customers","Clients directs"],["resellers","Réseau resellers"],["simulator","Simulateur packs"],["marketing","Studio marketing"],["campaigns","Campagnes"],["retention","Rétention"],["forecast","Prévisions"],["competitors","Concurrence"],["settings","Réglages"],["activity","Activité"]];
+  el.innerHTML = items.map(([k, l]) => `<button class="chip ${SALES.panel===k?"on":""}" onclick="loadSalesAI('${k}')">${esc(l)}</button>`).join("");
+}
+function salesRender() {
+  const el = $("#sales-panel"); if (!el) return;
+  const d = SALES.data, m = (d.ov && d.ov.ok) ? d.ov : {};
+  const cur = m.currency || "DZD";
+  const P = SALES.panel;
+  if (P === "overview" || P === "analytics") {
+    el.innerHTML = `<div class="kpis">` + kpi("Objectif profit", (m.target_profit || 0) + " " + cur) + kpi("Revenu subscription", (m.subscription_revenue || 0) + " " + cur, "direct + gros reseller", true) + kpi("Contribution", (m.contribution || 0) + " " + cur, "objectif " + (m.target_progress || 0) + "%") + kpi("Dépenses période", (m.expenses || 0) + " " + cur) + kpi("Trésorerie recharges", (m.wallet_cash || 0) + " " + cur, "PAS un revenu") + kpi("Ventes", m.sales || 0, (m.direct_sales || 0) + " direct · " + (m.reseller_sales || 0) + " reseller") + kpi("Nouveaux clients", m.new_customers || 0) + kpi("Renouvellements", m.renewals || 0) + kpi("Actifs", m.active_subscriptions || 0) + kpi("Expirent 30j", m.expiring_30 || 0) + kpi("Expirent 7j", m.expiring_7 || 0, null, (m.expiring_7 || 0) > 0) + kpi("Churn", (m.churn_rate || 0) + "%") + kpi("Resellers actifs", (m.active_resellers || 0) + " / " + (m.total_resellers || 0)) + kpi("ARPU", (m.arpu || 0) + " " + cur) + kpi("Capacité", (m.capacity_utilization || 0) + "%", (m.active_subscriptions || 0) + " / " + (m.capacity || 0)) + `</div>` +
+      ((m.series || []).length ? `<div class="card cc-glass" style="margin-top:12px"><h3>Activité par jour</h3><div class="sales-chart">` + m.series.map(x => `<div class="bar"><i style="height:${Math.min(100, (x.rev / Math.max(1, Math.max(...m.series.map(y => +y.rev))) * 100))}%"></i><span>${esc(String(x.d).slice(5))}</span></div>`).join("") + `</div></div>` : "") +
+      `<div class="card cc-glass" style="margin-top:12px"><h3>Définitions</h3>${Object.entries(m.definitions || {}).map(([k, v]) => `<div class="list-row"><span class="mono small">${esc(k)}</span><span class="small">${esc(v)}</span></div>`).join("")}</div>`;
+  } else if (P === "advisor") {
+    const a = (d.adv && d.adv.ok) ? d.adv : {};
+    el.innerHTML = `<div class="card cc-glass"><h3>Recommandations — autonomie niveau ${esc(String(a.autonomy || 1))} (${esc(a.mode || "analysis")})</h3><ul>${(a.recommendations || []).map(x => `<li>${esc(x)}</li>`).join("")}</ul><p class="hint">L'agent ne modifie jamais prix, soldes ni écritures : Finance Agent et l'admin gardent l'autorité.</p></div>` +
+      `<div class="card cc-glass" style="margin-top:12px"><h3>Top resellers</h3>${salesResellerTable(a.top_resellers || [])}</div>`;
+  } else if (P === "customers") {
+    el.innerHTML = `<div class="card cc-glass"><h3>Clients directs / leads</h3><div class="row"><input id="lead-name" placeholder="Nom"><input id="lead-phone" placeholder="Téléphone"><select id="lead-source"><option>facebook</option><option>instagram</option><option>tiktok</option><option>whatsapp</option><option>website</option><option>reseller_referral</option><option>organic</option><option>other</option></select><button class="btn primary sm" onclick="salesLeadAdd()">＋ Ajouter</button></div><div class="table-wrap" id="sales-leads" style="margin-top:8px"></div></div>` + ((d.adv && d.adv.metrics) ? `<div class="card cc-glass" style="margin-top:12px"><h3>Acquisition</h3><div class="kpis">` + kpi("Nouveaux clients", d.adv.metrics.new_customers) + kpi("Renouvellements", d.adv.metrics.renewals) + kpi("Churn", (d.adv.metrics.churn_rate || 0) + "%") + kpi("ARPU", (d.adv.metrics.arpu || 0) + " " + cur) + `</div></div>` : "");
+    salesLeads();
+  } else if (P === "resellers") {
+    el.innerHTML = `<div class="card cc-glass"><h3>Réseau resellers — performance réelle</h3>${salesResellerTable((d.res && d.res.resellers) || [])}</div>`;
+  } else if (P === "simulator") {
+    el.innerHTML = `<div class="card cc-glass"><h3>Comparaison des packs</h3><div id="sales-sim-cards"></div><div class="row" style="margin-top:8px"><input id="sales-sim-user" type="number" placeholder="user_id reseller" style="max-width:180px"><select id="sales-sim-pack"></select><button class="btn sm primary" onclick="salesSimRun()">Calculer</button></div><div id="sales-sim-result" style="margin-top:8px"></div></div>`;
+    salesSimCards();
+  } else if (P === "marketing" || P === "campaigns") {
+    el.innerHTML = `<div class="card cc-glass"><h3>Studio marketing — préparation uniquement</h3><div class="grid cols-2"><div><label class="f">Brief / objectif</label><textarea id="mk-brief" rows="2"></textarea><label class="f">Audience</label><input id="mk-audience" value="Familles algériennes, sport et films"><label class="f">Canal</label><select id="mk-channel"><option>Facebook</option><option>Instagram</option><option>TikTok</option><option>WhatsApp</option><option>Website</option></select></div><div><label class="f">Langue</label><select id="mk-lang"><option value="fr">FR</option><option value="dz">Darija</option><option value="ar">AR</option><option value="en">EN</option></select><label class="f">Budget (DZD)</label><input id="mk-budget" type="number" value="0"><label class="f">Durée (jours)</label><input id="mk-duration" type="number" value="7"></div></div><button class="btn primary" style="margin-top:8px" onclick="salesCampaignGenerate()">Générer un brouillon</button><p class="hint">Aucune publication automatique. Pas de faux témoignages, fausses disponibilités ni fausses promotions.</p></div><div class="card cc-glass" style="margin-top:12px"><h3>Campagnes</h3><div class="table-wrap" id="sales-campaigns"></div></div>`;
+    salesCampaigns();
+  } else if (P === "retention") {
+    const r = (d.ret && d.ret.ok) ? d.ret : {};
+    el.innerHTML = ["30","7","3","expired"].map(k => `<div class="card cc-glass" style="margin-top:12px"><h3>${k === "expired" ? "Expirés" : ("Expirent sous " + k + " jours")} — ${(r.counts && r.counts[k]) || 0}</h3><div class="table-wrap">` + (((r.buckets && r.buckets[k]) || []).length ? `<table><thead><tr><th>Code</th><th>Pack</th><th>Expire</th><th>Message préparé</th></tr></thead><tbody>` + r.buckets[k].map(x => `<tr><td class="mono">${esc(x.code)}</td><td>${esc(x.tier || "")}</td><td class="small">${fmt(x.expires_at)}</td><td class="small">${esc(x.message_fr)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun abonnement dans ce groupe")) + `</div></div>`).join("") + `<p class="hint">Messages préparés, aucun envoi automatique.</p>`;
+  } else if (P === "forecast") {
+    const f = (d.fc && d.fc.forecast) ? d.fc.forecast : {};
+    el.innerHTML = `<div class="card cc-glass"><h3>Prévisions interactives</h3><div class="row" style="gap:8px;flex-wrap:wrap"><input id="fc-target" type="number" placeholder="Objectif profit" value="${f.target_profit || 30000}"><input id="fc-exp" type="number" placeholder="Dépenses" value="${f.expenses || 8242}"><input id="fc-budget" type="number" placeholder="Budget marketing" value="${f.marketing_budget || 0}"><input id="fc-cap" type="number" placeholder="Capacité" value="${f.capacity || 100}"><button class="btn sm primary" onclick="salesForecastRun()">Calculer</button></div><div id="sales-forecast" style="margin-top:8px">${salesForecastHtml(f)}</div></div>`;
+  } else if (P === "competitors") {
+    el.innerHTML = `<div class="card cc-glass"><h3>Veille concurrentielle (sources publiques déclaratives)</h3><div class="row"><input id="cp-name" placeholder="Concurrent"><input id="cp-src" placeholder="URL source publique"><input id="cp-prices" placeholder='Prix JSON {"1m":350}'><button class="btn primary sm" onclick="salesCompetitorAdd()">＋ Noter</button></div><p class="hint">Jamais de scraping de comptes privés ni de contournement d'authentification. La vérification reste déclarative.</p><div class="table-wrap" id="sales-comp" style="margin-top:8px"></div></div>`;
+    salesCompetitors();
+  } else if (P === "settings") {
+    const c = (d.cfg && d.cfg.config) || {};
+    el.innerHTML = `<div class="card cc-glass"><h3>Réglages Sales AI</h3><div class="grid cols-2"><div><label class="f">Objectif profit</label><input id="st-target" type="number" value="${c.target_profit || 30000}"><label class="f">Dépenses mensuelles</label><input id="st-exp" type="number" value="${c.monthly_expenses || 8242}"><label class="f">Capacité clients</label><input id="st-cap" type="number" value="${c.capacity || 100}"></div><div><label class="f">Budget marketing</label><input id="st-budget" type="number" value="${c.marketing_budget || 0}"><label class="f">Autonomie (1 analyse, 2 prépare, 3 exécute approuvé)</label><input id="st-auto" type="number" min="1" max="3" value="${c.autonomy || 1}"><label class="f">Langue</label><input id="st-lang" value="${esc(c.language || "fr")}"></div></div><button class="btn primary" style="margin-top:8px" onclick="salesSettingsSave()">Enregistrer</button></div>`;
+  } else {
+    const a = (d.act && d.act.rows) || [];
+    el.innerHTML = `<div class="card cc-glass"><h3>Activité de l'agent</h3><div class="table-wrap">` + (a.length ? `<table><thead><tr><th>#</th><th>Date</th><th>Type</th><th>Détail</th></tr></thead><tbody>` + a.map(x => `<tr><td>${x.id}</td><td class="small muted">${fmt(x.ts)}</td><td class="mono small">${esc(x.kind)}</td><td class="small">${esc(x.detail)}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune activité")) + `</div></div>`;
+  }
+}
+function salesResellerTable(rows) {
+  if (!rows || !rows.length) return empty("Aucun reseller");
+  return `<div class="table-wrap"><table><thead><tr><th>Reseller</th><th>Solde</th><th>Acheté</th><th>Consommé</th><th>Ventes</th><th>Revenu réel</th><th>Profit</th><th>Moy./sem.</th><th>Pack conseillé</th><th>Action</th></tr></thead><tbody>` +
+    rows.map(r => `<tr><td><b>${esc(r.name || r.email)}</b><div class="small muted">${esc(r.email || "")}</div></td><td><b>${r.balance} DZD</b></td><td>${r.total_purchased}</td><td>${r.total_consumed}</td><td>${r.sales_count}</td><td>${r.retail_revenue != null ? r.retail_revenue : (r.revenue || 0)} DZD</td><td>${r.profit != null ? r.profit : (r.profit_total || 0)} DZD</td><td>${r.avg_sales_week != null ? r.avg_sales_week : "—"}</td><td>${esc(r.recommended_pack || "—")}</td><td class="small">${esc(r.next_action || "")}</td></tr>`).join("") + `</tbody></table></div>`;
+}
+async function salesLeadAdd() {
+  const d = await api("/api/sales/leads", { method: "POST", body: JSON.stringify({ name: $("#lead-name").value.trim(), phone: $("#lead-phone").value.trim(), source: $("#lead-source").value, status: "new" }) });
+  toast(d.ok ? "Lead ajouté" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) salesLeads();
+}
+async function salesLeads() {
+  const el = $("#sales-leads"); if (!el) return;
+  const d = await api("/api/sales/leads");
+  const rows = (d.leads) || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Nom</th><th>Source</th><th>Statut</th><th>Tél.</th><th>Valeur</th></tr></thead><tbody>` + rows.map(x => `<tr><td>${x.id}</td><td>${esc(x.name)}</td><td>${esc(x.source)}</td><td>${statusBadge(x.status)}</td><td>${esc(x.phone || "")}</td><td>${x.value || 0} DZD</td></tr>`).join("") + `</tbody></table>` : empty("Aucun lead");
+}
+async function salesCampaignGenerate() {
+  toast("Génération du brouillon…", "warn");
+  const d = await api("/api/sales/campaigns", { method: "POST", body: JSON.stringify({ brief: $("#mk-brief").value.trim(), audience: $("#mk-audience").value.trim(), channel: $("#mk-channel").value, language: $("#mk-lang").value, budget: +$("#mk-budget").value, duration_days: +$("#mk-duration").value, mode: "prepare" }) });
+  toast(d.ok ? ("Brouillon créé (" + (d.source || "template") + ")") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) salesCampaigns();
+}
+async function salesCampaigns() {
+  const el = $("#sales-campaigns"); if (!el) return;
+  const d = await api("/api/sales/campaigns");
+  const rows = (d.campaigns) || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>#</th><th>Titre</th><th>Canal</th><th>Source</th><th>Statut</th><th>Contenu FR</th><th></th></tr></thead><tbody>` + rows.map(x => `<tr><td>${x.id}</td><td><b>${esc(x.title)}</b></td><td>${esc(x.channel)}</td><td>${esc(x.source)}</td><td>${statusBadge(x.status)}</td><td class="small">${esc((x.content_fr || "").slice(0, 140))}</td><td class="nowrap"><button class="btn sm primary" onclick="salesCampaignStatus(${x.id},'approved')">Approuver</button> <button class="btn sm danger" onclick="salesCampaignStatus(${x.id},'rejected')">Rejeter</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucune campagne");
+}
+async function salesCampaignStatus(id, status) {
+  const d = await api("/api/sales/campaign/status", { method: "POST", body: JSON.stringify({ id, status }) });
+  toast(d.ok ? ("Campagne " + status) : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) salesCampaigns();
+}
+async function salesForecastRun() {
+  const d = await api("/api/sales/forecast", { method: "POST", body: JSON.stringify({ target_profit: +$("#fc-target").value, monthly_expenses: +$("#fc-exp").value, marketing_budget: +$("#fc-budget").value, capacity: +$("#fc-cap").value }) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  $("#sales-forecast").innerHTML = salesForecastHtml(d);
+}
+function salesForecastHtml(f) {
+  if (!f || !f.required_revenue) return "";
+  return `<div class="kpis">` + kpi("Revenu requis", f.required_revenue + " DZD") + kpi("Abonnements reseller", f.required_reseller_subscriptions) + kpi("Abonnements directs", f.required_direct_subscriptions) + kpi("Resellers requis", f.required_resellers) + kpi("Crédit wallet requis", f.required_wallet_credit + " DZD") + kpi("Packs Business", (f.recommended_packs && f.recommended_packs.Business) || 0) + kpi("Capacité", f.capacity_ok ? "OK" : "INSUFFISANTE", f.capacity_warning || "", !f.capacity_ok) + `</div>` +
+    `<p class="hint">Meilleur cas : ${f.best_case.subscriptions} abonnements / ${f.best_case.revenue} DZD · Pire cas : ${f.worst_case.subscriptions} / ${f.worst_case.revenue} DZD (sensibilité ±20 %).</p>` +
+    `<div class="small mono">${(f.formulas || []).map(esc).join("<br>")}</div>`;
+}
+async function salesCompetitorAdd() {
+  let prices = {}; try { prices = JSON.parse($("#cp-prices").value || "{}"); } catch (e) { prices = {}; }
+  const d = await api("/api/sales/competitors", { method: "POST", body: JSON.stringify({ name: $("#cp-name").value.trim(), source_url: $("#cp-src").value.trim(), prices, notes: "" }) });
+  toast(d.ok ? "Observation ajoutée" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) salesCompetitors();
+}
+async function salesCompetitors() {
+  const el = $("#sales-comp"); if (!el) return;
+  const d = await api("/api/sales/competitors");
+  const rows = (d.competitors) || [];
+  el.innerHTML = rows.length ? `<table><thead><tr><th>Concurrent</th><th>Source</th><th>Observé</th><th>Vérifié</th><th>Prix</th></tr></thead><tbody>` + rows.map(x => `<tr><td>${esc(x.name)}</td><td class="small"><a href="${esc(x.source_url)}" target="_blank" rel="noopener">${esc((x.source_url || "").slice(0, 50))}</a></td><td class="small muted">${fmt(x.observed_at)}</td><td>${+x.verified ? badge("Vérifié","ok") : badge("Déclaratif","warn")}</td><td class="mono small">${esc(x.prices_json || "{}")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucune observation");
+}
+async function salesSettingsSave() {
+  const d = await api("/api/sales/settings", { method: "POST", body: JSON.stringify({ sm_target_profit: $("#st-target").value, sm_monthly_expenses: $("#st-exp").value, sm_capacity: $("#st-cap").value, sm_marketing_budget: $("#st-budget").value, sm_autonomy: $("#st-auto").value, sm_language: $("#st-lang").value }) });
+  toast(d.ok ? "Réglages enregistrés" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+}
+async function salesSimCards() {
+  const el = $("#sales-sim-cards"); if (!el) return;
+  const d = await api("/api/wallet/admin/pricing");
+  const packs = (d.packs || []); const sel = $("#sales-sim-pack");
+  if (sel) sel.innerHTML = packs.map(p => `<option value="${p.id}">${esc(p.name)} — ${p.credit} DZD</option>`).join("");
+  el.innerHTML = `<div class="wallet-pack-grid">` + packs.map(p => `<div class="wallet-pack"><b>${esc(p.name)}</b><div class="big">${p.credit} DZD</div><div class="small muted">Prix ${p.price} DZD</div><button class="btn sm" onclick="document.getElementById('sales-sim-pack').value=${p.id};document.getElementById('sales-sim-user').focus()">Simuler ce pack</button></div>`).join("") + `</div>`;
+}
+async function salesSimRun() {
+  const el = $("#sales-sim-result"); if (!el) return; el.innerHTML = skel(1);
+  const uid = +($("#sales-sim-user").value || 0), pack = +($("#sales-sim-pack").value || 0);
+  const d = await api("/api/wallet/simulate", { method: "POST", body: JSON.stringify({ user_id: uid, pack_id: pack, items: [{ plan: "standard", days: 30, qty: 1 }] }) });
+  if (!d.ok) { el.innerHTML = empty(d.error || "Simulation impossible"); return; }
+  el.innerHTML = `<div class="kpis">` + kpi("Coût 1 Standard 30j", (d.matrix && d.matrix[0] && d.matrix[0].wholesale) || 0) + kpi("Max Standard 30j", (d.matrix && d.matrix[0] && d.matrix[0].max_qty) || 0) + kpi("Profit potentiel", (d.matrix && d.matrix[0] && d.matrix[0].potential_profit) || 0, null, true) + `</div><div class="table-wrap"><table><thead><tr><th>Plan</th><th>Durée</th><th>Max</th><th>Gros</th><th>Public</th><th>Profit potentiel</th><th>Reste</th></tr></thead><tbody>` + (d.matrix || []).map(x => `<tr><td>${esc(x.plan)}</td><td>${x.days} j</td><td>${x.max_qty}</td><td>${x.wholesale}</td><td>${x.retail}</td><td><b>${x.potential_profit}</b></td><td>${x.remaining_credit}</td></tr>`).join("") + `</tbody></table></div>`;
+}
 
 /* ---------- Content Discovery Center ---------- */
 let DISC = { state: null, kind: "movie", rows: [], reviews: [] };
@@ -1695,7 +2042,7 @@ async function loadResellerSpace() {
   const d = await api("/api/reseller/pricing");
   RSV_PRICE = d.ok ? d.pricing : null;
   restoreResellerCard();
-  loadResellerDashboard(); loadResellerClients(); loadResellerApp();
+  loadResellerDashboard(); loadResellerClients(); loadResellerApp(); loadResellerWallet();
 }
 function restoreResellerCard() {
   const el = $("#rsv-card"); if (!el) return;
