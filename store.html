@@ -7,9 +7,9 @@
 <meta name="description" content="Boutique officielle d'un revendeur agréé Dilan TV : abonnements, récepteurs et accessoires. Commande directe par WhatsApp.">
 <meta name="theme-color" content="#08091b">
 <meta name="robots" content="noindex,follow">
-<link rel="icon" href="app-icon.png">
-<link rel="apple-touch-icon" href="app-icon.png">
-<link rel="stylesheet" href="assets/css/store.css">
+<link rel="icon" href="/app-icon.png">
+<link rel="apple-touch-icon" href="/app-icon.png">
+<link rel="stylesheet" href="/assets/css/store.css">
 <script>
 (function(){try{var t=localStorage.getItem("dilan_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
 </script>
@@ -17,10 +17,10 @@
 <body>
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="index.html"><img src="app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
+    <a class="brand" href="/"><img src="/app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
     <div style="display:flex;gap:8px;align-items:center">
       <button id="themeBtn" class="link" type="button" aria-label="Thème clair / sombre" title="Thème clair / sombre">🌓</button>
-      <a class="link" href="index.html">← Retour au site</a>
+      <a class="link" href="/">← Retour au site</a>
     </div>
   </header>
 
@@ -42,77 +42,9 @@
 
   <footer class="footer">
     <span>© <span id="year"></span> Dilan TV · Boutique revendeur</span>
-    <span><a href="index.html">Site officiel</a> · <a href="terms.html">Conditions</a> · <a href="privacy.html">Confidentialité</a></span>
+    <span><a href="/">Site officiel</a> · <a href="/terms.html">Conditions</a> · <a href="/privacy.html">Confidentialité</a></span>
   </footer>
 </div>
-
-<script>
-(function(){
-  "use strict";
-  var API = "https://ai.smtn.dz";
-  var params = new URLSearchParams(location.search);
-  var rid = parseInt(params.get("r") || params.get("reseller") || "0", 10);
-  var $ = function(id){ return document.getElementById(id); };
-  function esc(s){ return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
-  function digits(s){ return String(s||"").replace(/[^\d]/g,""); }
-  $("year").textContent = new Date().getFullYear();
-  var tb = document.getElementById("themeBtn");
-  if (tb) tb.addEventListener("click", function(){
-    var n = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-    document.documentElement.setAttribute("data-theme", n);
-    try { localStorage.setItem("dilan_theme", n); } catch(e) {}
-  });
-
-  function fail(msg){
-    $("badge").textContent = "Boutique indisponible";
-    $("shopTitle").innerHTML = "Boutique <span class='grad'>introuvable</span>";
-    $("shopSub").textContent = msg || "Ce lien de revendeur n'est pas valide.";
-    $("shopMeta").innerHTML = "";
-    $("shopActions").innerHTML = '<a class="btn ghost" href="index.html#resellers">Trouver un revendeur</a>';
-    $("grid").innerHTML = '<div class="empty">Aucun produit à afficher. Retournez à l\'annuaire des revendeurs.</div>';
-  }
-
-  if (!rid) { fail("Lien incomplet : il manque l'identifiant du revendeur."); return; }
-
-  fetch(API + "/api/public/store?r=" + encodeURIComponent(rid), {cache:"no-store"})
-    .then(function(r){ return r.json(); })
-    .then(function(d){
-      if (!d || !d.ok) return fail(d && d.error ? "Boutique introuvable." : "");
-      var r = d.reseller || {}, products = d.products || [], cur = d.currency || "DZD";
-      document.title = (r.name || "Revendeur") + " — Boutique Dilan TV";
-      $("shopTitle").innerHTML = "Boutique <span class='grad'>" + esc(r.name || "Dilan TV") + "</span>";
-      $("shopSub").textContent = "Produits et abonnements Dilan TV disponibles chez ce revendeur agréé. Commande et paiement directement avec lui.";
-      var meta = [];
-      if (r.city) meta.push("<span>📍 " + esc(r.city) + "</span>");
-      if (r.phone) meta.push("<span>📞 " + esc(r.phone) + "</span>");
-      if (r.whatsapp) meta.push("<span>💬 WhatsApp disponible</span>");
-      $("shopMeta").innerHTML = meta.join("");
-      var act = [];
-      if (r.whatsapp) act.push('<a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/' + digits(r.whatsapp) + '?text=' + encodeURIComponent("Bonjour " + (r.name||"") + ", je viens de votre boutique Dilan TV.") + '">💬 Contacter sur WhatsApp</a>');
-      if (r.phone) act.push('<a class="btn ghost" href="tel:+' + digits(r.phone) + '">📞 Appeler</a>');
-      if (r.city) act.push('<a class="btn ghost" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(r.city) + '">📍 Localisation</a>');
-      $("shopActions").innerHTML = act.join("");
-
-      if (!products.length) { $("grid").innerHTML = '<div class="empty">Aucun produit publié pour le moment. Contactez le revendeur.</div>'; return; }
-      $("grid").innerHTML = products.map(function(p){
-        var isMain = p.is_main === 1 || p.kind === "dilantv";
-        var wa = r.whatsapp ? ("https://wa.me/" + digits(r.whatsapp) + "?text=" + encodeURIComponent("Bonjour " + (r.name||"") + ", je souhaite commander : " + p.name + " (" + p.price + " " + cur + ").")) : "";
-        var tel = r.phone ? ("tel:+" + digits(r.phone)) : "";
-        var stock = p.serial_tracked ? (p.stock > 0 ? ("En stock · S/N suivi") : "Sur commande") : (p.stock > 0 ? (p.stock + " en stock") : "Disponible sur commande");
-        return '<article class="card' + (isMain ? " main" : "") + '">' +
-          '<div class="kind">' + esc(isMain ? "Abonnement principal" : (p.kind || "produit")) + '</div>' +
-          '<h3>' + esc(p.name) + '</h3>' +
-          '<p class="note">' + esc(p.note || (isMain ? "Chaînes, films, séries et sport — inclus avec l'abonnement DilanTV." : "")) + '</p>' +
-          '<div class="price">' + p.price + ' <small>' + esc(cur) + '</small></div>' +
-          '<div class="stock ' + (p.stock > 0 ? "ok" : "") + '">' + esc(stock) + '</div>' +
-          '<div class="row">' +
-            (wa ? '<a class="btn wa" target="_blank" rel="noopener" href="' + wa + '">💬 Commander</a>' : '') +
-            (tel ? '<a class="btn ghost" href="' + tel + '">📞</a>' : '') +
-          '</div></article>';
-      }).join("");
-    })
-    .catch(function(){ fail("Boutique momentanément indisponible. Réessayez plus tard."); });
-})();
-</script>
+<script src="/assets/js/store.js"></script>
 </body>
 </html>

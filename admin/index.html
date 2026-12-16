@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261216g">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -101,6 +101,7 @@
     <a class="navlink" data-tab="finance"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Finance & tarifs</a>
     <a class="navlink" data-tab="resellers"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Resellers</a>
     <a class="navlink" data-tab="reseller"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg> Espace revendeur</a>
+    <a class="navlink" data-tab="store"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg> Store / POS</a>
 
     <div class="side-group">Intelligence</div>
     <a class="navlink" data-tab="ai"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg> IA (TokenHarbor)</a>
@@ -652,6 +653,10 @@
           </div>
           <button class="btn primary" style="margin-top:10px" onclick="saveContacts()">Enregistrer les contacts</button>
         </div>
+        <div class="card"><h3 data-i18n="store.adminTitle">Store des revendeurs (sync admin)</h3>
+          <p class="hint" data-i18n="store.adminHint">DilanTV est le produit principal : inclus, non supprimable, visible chez tous les revendeurs.</p>
+          <div id="store-admin-body"></div>
+        </div>
       </section>
 
       <!-- ESPACE REVENDEUR -->
@@ -677,6 +682,23 @@
           <div class="card"><h3 data-i18n="res.clientCard">Carte client</h3><div id="rsv-card"></div></div>
         </div>
         <div class="card"><h3 data-i18n="res.myClients">Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
+      </section>
+
+      <!-- STORE / POS -->
+      <section id="tab-store" class="tab hidden">
+        <div class="page-head"><div><h1 data-i18n="store.title">Store / POS</h1><p data-i18n="store.sub">Produits, stock, N° de série, ventes. DilanTV est le produit principal : inclus pour tout revendeur, non supprimable, synchronisé avec l'admin.</p></div>
+          <button class="btn" onclick="loadStore()" title="Actualiser" data-i18n-title="store.refresh">↻</button></div>
+        <div id="store-kpis" class="kpis"></div>
+        <div class="card"><h3 data-i18n="store.shopTitle">Ma boutique — lien client</h3><div id="store-shop"></div></div>
+        <div class="grid cols-2">
+          <div class="card"><h3 data-i18n="store.posTitle">POS — Nouvelle vente</h3><div id="store-pos"></div></div>
+          <div class="card"><div class="card-head"><h3 data-i18n="store.productsTitle">Produits</h3>
+            <button class="btn primary sm" onclick="storeProductModal()" data-i18n="store.addProduct">＋ Ajouter un produit</button></div><div id="store-products"></div></div>
+        </div>
+        <div class="grid cols-2">
+          <div class="card"><h3 data-i18n="store.serialsTitle">N° de série (S/N)</h3><div id="store-serials"></div></div>
+          <div class="card"><h3 data-i18n="store.salesTitle">Dernières ventes</h3><div id="store-sales"></div></div>
+        </div>
       </section>
 
       <!-- SUPPORT -->
@@ -792,6 +814,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261216f"></script>
+<script src="app.js?v=20261216g"></script>
 </body>
 </html>

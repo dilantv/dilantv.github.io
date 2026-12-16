@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="fr" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boutique revendeur — Dilan TV</title>
+<meta name="description" content="Boutique officielle d'un revendeur agréé Dilan TV : abonnements, récepteurs et accessoires. Commande directe par WhatsApp.">
+<meta name="theme-color" content="#08091b">
+<meta name="robots" content="noindex,follow">
+<link rel="icon" href="/app-icon.png">
+<link rel="apple-touch-icon" href="/app-icon.png">
+<link rel="stylesheet" href="/assets/css/store.css">
+<script>
+(function(){try{var t=localStorage.getItem("dilan_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/"><img src="/app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button id="themeBtn" class="link" type="button" aria-label="Thème clair / sombre" title="Thème clair / sombre">🌓</button>
+      <a class="link" href="/">← Retour au site</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <span class="badge" id="badge">Boutique revendeur agréé</span>
+      <h1 id="shopTitle">Boutique <span class="grad">Dilan TV</span></h1>
+      <p class="sub" id="shopSub">Chargement de la boutique…</p>
+      <div class="meta" id="shopMeta"></div>
+      <div class="actions" id="shopActions"></div>
+    </section>
+
+    <section class="section">
+      <h2>Produits disponibles</h2>
+      <p class="lead">Commandez directement auprès du revendeur. DilanTV est le produit principal inclus avec l'abonnement.</p>
+      <div class="grid" id="grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> Dilan TV · Boutique revendeur</span>
+    <span><a href="/">Site officiel</a> · <a href="/terms.html">Conditions</a> · <a href="/privacy.html">Confidentialité</a></span>
+  </footer>
+</div>
+<script src="/assets/js/store.js"></script>
+</body>
+</html>

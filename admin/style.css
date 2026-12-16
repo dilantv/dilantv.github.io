@@ -350,3 +350,17 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
 @media (max-width:560px){
   .notif-panel{position:fixed;inset-inline:10px;top:62px;width:auto;max-height:70vh}
 }
+
+/* ===== Store / POS ===== */
+.combo-wrap{position:relative;flex:1;min-width:180px}
+.combo-list{position:absolute;z-index:60;left:0;right:0;top:calc(100% + 6px);background:var(--surface);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow);max-height:230px;overflow:auto;padding:4px}
+.combo-list[hidden]{display:none!important}
+.combo-item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 11px;border-radius:9px;cursor:pointer;font-size:13px}
+.combo-item:hover,.combo-item.sel{background:var(--brand-soft);color:var(--brand)}
+.combo-item code{background:transparent;padding:0;font-weight:700;color:inherit}
+.combo-empty{padding:10px 11px;color:var(--muted);font-size:12.5px}
+.modal .body.wide{max-width:620px}
+#tab-store .check input,#tab-resellers .check input{width:auto;margin:0;padding:0}
+#store-pos .row > input,#store-pos .row > select{flex:1;min-width:100px}
+#store-shop .row > input,#rsv-idcard .row > input{min-width:160px}

@@ -1,7 +1,7 @@
 /* ================= DilanTV Admin — app logic ================= */
 const API = (window.DILANTV_API || "").replace(/\/+$/, "");
 const BASE = "/admin/";
-const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "ai", "agents", "logs", "security", "version", "profile"];
+const TABS = ["dash", "support", "communication", "channels", "movies", "series", "playlists", "sources", "servers", "sports", "live", "monitoring", "maintenance", "users", "devices", "activation", "finance", "resellers", "reseller", "store", "ai", "agents", "logs", "security", "version", "profile"];
 function tabFromLocation() {
   const rest = location.pathname.replace(/^\/admin\/?/, "").replace(/\/+$/, "").replace(/\.html$/, "");
   if (!rest || rest === "index") {
@@ -54,8 +54,9 @@ function skel(n = 5) { let h = ""; for (let i = 0; i < n; i++) h += `<div style=
 function toast(msg, kind = "") { const t = document.createElement("div"); t.className = "toast " + kind; t.textContent = msg; $("#toasts").appendChild(t); setTimeout(() => { t.style.opacity = "0"; t.style.transition = ".3s"; setTimeout(() => t.remove(), 320); }, 3800); }
 
 let modalOk = null;
-function openModal(title, html, onOk, okLabel = "Valider") {
+function openModal(title, html, onOk, okLabel = "Valider", wide = false) {
   $("#modal-title").textContent = title; $("#modal-content").innerHTML = html;
+  const body = $("#modal .body"); if (body) body.classList.toggle("wide", !!wide);
   $("#modal-ok").textContent = okLabel; $("#modal-ok").classList.remove("danger"); modalOk = onOk; $("#modal").classList.remove("hidden");
 }
 function closeModal() { $("#modal").classList.add("hidden"); modalOk = null; }
@@ -237,7 +238,7 @@ function ccInitNotifs() {
 const CC_LANG = {
   fr: {
     groups: ["Vue d'ensemble","Contenu","Sources & serveurs","Exploitation","Communauté","Business","Intelligence","Communication","Système"],
-    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
+    tabs: { dash:"Tableau de bord", support:"Support & tickets", communication:"Annonces & modèles", channels:"Chaînes", movies:"Films", series:"Séries", playlists:"Playlists", sources:"Sources IPTV", servers:"Serveurs", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Utilisateurs", devices:"Appareils", activation:"Activation", finance:"Finance & tarifs", resellers:"Resellers", reseller:"Espace revendeur", store:"Store / POS", ai:"IA (TokenHarbor)", agents:"AI Center", logs:"Journaux", security:"Sécurité", version:"App / Version", profile:"Mon profil" },
     ui: {
       "brand.center":"Control Center","brand.tag":"Control Center",
       "top.search":"Rechercher un module…","top.notif":"Notifications","top.lang":"Langue / direction","top.theme":"Thème clair / sombre","top.logout":"Déconnexion","top.menu":"Menu","top.collapse":"Réduire / déplier le menu",
@@ -248,12 +249,13 @@ const CC_LANG = {
       "dash.emptyChart":"Aucune série d'activité disponible.","dash.noAlerts":"Aucune alerte","dash.nominal":"Tout est nominal.","dash.noActions":"Aucune action journalisée","dash.noAgents":"Aucun agent configuré","dash.noAgentsHint":"Données réelles uniquement.","dash.pendingAlert":"{n} approbation(s) en attente","dash.actionRequired":"Action requise avant exécution.","dash.view":"Voir","dash.foot":"Sur {d} jours : {l} action(s) admin · {t} test(s) de flux · {s} événement(s) sécurité.","dash.serverUnavailable":"Santé des serveurs indisponible","dash.noServer":"Aucun serveur",
       "quick.users":"Utilisateurs","quick.usersSub":"Comptes & rôles","quick.channels":"Chaînes","quick.channelsSub":"Live & sources","quick.servers":"Serveurs","quick.serversSub":"Santé & capacité","quick.security":"Sécurité","quick.securitySub":"Sessions & audit","quick.monitoring":"Monitoring","quick.monitoringSub":"Tests & latence","quick.ai":"IA & Opik","quick.aiSub":"Agents & observabilité",
       "res.title":"Espace revendeur","res.sub":"Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.","res.refresh":"Actualiser","res.myCard":"Ma carte reseller","res.myDash":"Mon tableau de bord","res.contact":"Contact support (recharge de crédit)","res.app":"App Android (pour tes clients)","res.newAccess":"Nouvel accès client","res.d30":"1 mois","res.d90":"3 mois","res.d180":"6 mois","res.d365":"12 mois","res.dcustom":"Jours…","res.days":"jours","res.calc":"Calculer le prix","res.generate":"Générer l'accès + carte","res.clientCard":"Carte client","res.myClients":"Mes clients",
-      "res.creditLeft":"Crédit restant","res.creditForAccess":"pour acheter des accès","res.sales":"Ventes","res.totalBought":"Total acheté (gros)","res.margin":"Marge cumulée","res.creditOk":"Tu peux générer des accès.","res.creditNone":"Crédit épuisé.","res.credit":"Crédit","res.marginLabel":"Marge","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Télécharger / Partager","res.standardFeatures":"Standard","res.proFeatures":"Pack Pro","res.appHint":"Donne le lien APK + le code d'activation au client. L'app inclut chaînes, films, séries, sport et (en Pro) Watch Together + Live Creator TikTok.","res.noCard":"Aucune carte pour l'instant. Choisis la durée, clique « Calculer le prix » puis « Générer l'accès + carte ». La dernière carte générée reste affichée ici.","res.noContact":"Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.","res.email":"Email","res.phone":"Téléphone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Localisation","res.openWhatsapp":"Ouvrir WhatsApp","res.calcServer":"Calcul serveur…","res.publicPrice":"Prix public (grille)","res.wholesalePrice":"Prix de gros (ton achat)","res.yourMargin":"Ta marge","res.quoteNote":"Prix serveur exact — identique à la carte générée.","res.creditExhausted":"Crédit épuisé","res.needCredit":"Il te faut {need} DZD (crédit : {credit}). Contacte-nous pour recharger :","res.creditInsufficient":"Crédit insuffisant — contacte-nous","res.accessCreated":"Accès créé : {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Jours","res.expire":"Expire","res.statusCol":"Statut","res.note":"Note","res.noneClients":"Aucun client","res.urlXtream":"URL Xtream","res.username":"Utilisateur","res.password":"Mot de passe","res.playlist":"Playlist M3U","res.public":"Prix public","res.wholesale":"Prix de gros","res.duration":"Durée : {d} jours · {p} {cur} (gros {w})","res.copied":"Copié","res.copiedLink":"Lien copié"
+      "res.creditLeft":"Crédit restant","res.creditForAccess":"pour acheter des accès","res.sales":"Ventes","res.totalBought":"Total acheté (gros)","res.margin":"Marge cumulée","res.creditOk":"Tu peux générer des accès.","res.creditNone":"Crédit épuisé.","res.credit":"Crédit","res.marginLabel":"Marge","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Télécharger / Partager","res.standardFeatures":"Standard","res.proFeatures":"Pack Pro","res.appHint":"Donne le lien APK + le code d'activation au client. L'app inclut chaînes, films, séries, sport et (en Pro) Watch Together + Live Creator TikTok.","res.noCard":"Aucune carte pour l'instant. Choisis la durée, clique « Calculer le prix » puis « Générer l'accès + carte ». La dernière carte générée reste affichée ici.","res.noContact":"Aucun contact configuré — l'admin doit les saisir dans Business → Resellers → Contacts.","res.email":"Email","res.phone":"Téléphone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Localisation","res.openWhatsapp":"Ouvrir WhatsApp","res.calcServer":"Calcul serveur…","res.publicPrice":"Prix public (grille)","res.wholesalePrice":"Prix de gros (ton achat)","res.yourMargin":"Ta marge","res.quoteNote":"Prix serveur exact — identique à la carte générée.","res.creditExhausted":"Crédit épuisé","res.needCredit":"Il te faut {need} DZD (crédit : {credit}). Contacte-nous pour recharger :","res.creditInsufficient":"Crédit insuffisant — contacte-nous","res.accessCreated":"Accès créé : {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Jours","res.expire":"Expire","res.statusCol":"Statut","res.note":"Note","res.noneClients":"Aucun client","res.urlXtream":"URL Xtream","res.username":"Utilisateur","res.password":"Mot de passe","res.playlist":"Playlist M3U","res.public":"Prix public","res.wholesale":"Prix de gros","res.duration":"Durée : {d} jours · {p} {cur} (gros {w})","res.copied":"Copié","res.copiedLink":"Lien copié",
+      "store.title":"Store / POS","store.sub":"Produits, stock, N° de série, ventes. DilanTV est le produit principal : inclus pour tout revendeur, non supprimable, synchronisé avec l'admin.","store.refresh":"Actualiser","store.shopTitle":"Ma boutique — lien client","store.posTitle":"POS — Nouvelle vente","store.productsTitle":"Produits","store.addProduct":"＋ Ajouter un produit","store.serialsTitle":"N° de série (S/N)","store.salesTitle":"Dernières ventes","store.adminTitle":"Store des revendeurs (sync admin)","store.adminHint":"DilanTV est le produit principal : inclus, non supprimable, visible chez tous les revendeurs."
     }
   },
   en: {
     groups: ["Overview","Content","Sources & servers","Operations","Community","Business","Intelligence","Communication","System"],
-    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
+    tabs: { dash:"Dashboard", support:"Support & tickets", communication:"Announcements & templates", channels:"Channels", movies:"Movies", series:"Series", playlists:"Playlists", sources:"IPTV sources", servers:"Servers", sports:"Sports", live:"Live Creator", monitoring:"Monitoring", maintenance:"Maintenance", users:"Users", devices:"Devices", activation:"Activation", finance:"Finance & pricing", resellers:"Resellers", reseller:"Reseller area", store:"Store / POS", ai:"AI (TokenHarbor)", agents:"AI Center", logs:"Logs", security:"Security", version:"App / Version", profile:"My profile" },
     ui: {
       "brand.center":"Control Center","brand.tag":"Control Center",
       "top.search":"Search a module…","top.notif":"Notifications","top.lang":"Language / direction","top.theme":"Light / dark theme","top.logout":"Sign out","top.menu":"Menu","top.collapse":"Collapse / expand menu",
@@ -264,12 +266,13 @@ const CC_LANG = {
       "dash.emptyChart":"No activity series available.","dash.noAlerts":"No alerts","dash.nominal":"Everything is nominal.","dash.noActions":"No logged actions","dash.noAgents":"No agent configured","dash.noAgentsHint":"Real data only.","dash.pendingAlert":"{n} pending approval(s)","dash.actionRequired":"Action required before execution.","dash.view":"View","dash.foot":"Over {d} days: {l} admin action(s) · {t} stream test(s) · {s} security event(s).","dash.serverUnavailable":"Server health unavailable","dash.noServer":"No server",
       "quick.users":"Users","quick.usersSub":"Accounts & roles","quick.channels":"Channels","quick.channelsSub":"Live & sources","quick.servers":"Servers","quick.serversSub":"Health & capacity","quick.security":"Security","quick.securitySub":"Sessions & audit","quick.monitoring":"Monitoring","quick.monitoringSub":"Tests & latency","quick.ai":"AI & Opik","quick.aiSub":"Agents & observability",
       "res.title":"Reseller area","res.sub":"Create a client access (Android or Xtream) with wholesale price and virtual card.","res.refresh":"Refresh","res.myCard":"My reseller card","res.myDash":"My dashboard","res.contact":"Support contact (credit top-up)","res.app":"Android app (for your clients)","res.newAccess":"New client access","res.d30":"1 month","res.d90":"3 months","res.d180":"6 months","res.d365":"12 months","res.dcustom":"Days…","res.days":"days","res.calc":"Calculate price","res.generate":"Generate access + card","res.clientCard":"Client card","res.myClients":"My clients",
-      "res.creditLeft":"Remaining credit","res.creditForAccess":"to buy accesses","res.sales":"Sales","res.totalBought":"Total purchased (wholesale)","res.margin":"Cumulative margin","res.creditOk":"You can generate accesses.","res.creditNone":"Credit exhausted.","res.credit":"Credit","res.marginLabel":"Margin","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Download / Share","res.standardFeatures":"Standard","res.proFeatures":"Pro pack","res.appHint":"Give the APK link + activation code to the client. The app includes channels, movies, series, sports and (in Pro) Watch Together + TikTok Live Creator.","res.noCard":"No card yet. Choose duration, click “Calculate price” then “Generate access + card”. The last generated card stays displayed here.","res.noContact":"No contact configured — the admin must fill them in Business → Resellers → Contacts.","res.email":"Email","res.phone":"Phone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Location","res.openWhatsapp":"Open WhatsApp","res.calcServer":"Server calculation…","res.publicPrice":"Public price (grid)","res.wholesalePrice":"Wholesale price (your cost)","res.yourMargin":"Your margin","res.quoteNote":"Exact server price — identical to the generated card.","res.creditExhausted":"Credit exhausted","res.needCredit":"You need {need} DZD (credit: {credit}). Contact us to top up:","res.creditInsufficient":"Insufficient credit — contact us","res.accessCreated":"Access created: {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Days","res.expire":"Expires","res.statusCol":"Status","res.note":"Note","res.noneClients":"No clients","res.urlXtream":"Xtream URL","res.username":"Username","res.password":"Password","res.playlist":"M3U playlist","res.public":"Public price","res.wholesale":"Wholesale price","res.duration":"Duration: {d} days · {p} {cur} (wholesale {w})","res.copied":"Copied","res.copiedLink":"Link copied"
+      "res.creditLeft":"Remaining credit","res.creditForAccess":"to buy accesses","res.sales":"Sales","res.totalBought":"Total purchased (wholesale)","res.margin":"Cumulative margin","res.creditOk":"You can generate accesses.","res.creditNone":"Credit exhausted.","res.credit":"Credit","res.marginLabel":"Margin","res.version":"Version","res.apk":"APK","res.downloadShare":"⬇ Download / Share","res.standardFeatures":"Standard","res.proFeatures":"Pro pack","res.appHint":"Give the APK link + activation code to the client. The app includes channels, movies, series, sports and (in Pro) Watch Together + TikTok Live Creator.","res.noCard":"No card yet. Choose duration, click “Calculate price” then “Generate access + card”. The last generated card stays displayed here.","res.noContact":"No contact configured — the admin must fill them in Business → Resellers → Contacts.","res.email":"Email","res.phone":"Phone","res.whatsapp":"WhatsApp","res.telegram":"Telegram","res.location":"Location","res.openWhatsapp":"Open WhatsApp","res.calcServer":"Server calculation…","res.publicPrice":"Public price (grid)","res.wholesalePrice":"Wholesale price (your cost)","res.yourMargin":"Your margin","res.quoteNote":"Exact server price — identical to the generated card.","res.creditExhausted":"Credit exhausted","res.needCredit":"You need {need} DZD (credit: {credit}). Contact us to top up:","res.creditInsufficient":"Insufficient credit — contact us","res.accessCreated":"Access created: {code}","res.code":"Code","res.pack":"Pack","res.daysCol":"Days","res.expire":"Expires","res.statusCol":"Status","res.note":"Note","res.noneClients":"No clients","res.urlXtream":"Xtream URL","res.username":"Username","res.password":"Password","res.playlist":"M3U playlist","res.public":"Public price","res.wholesale":"Wholesale price","res.duration":"Duration: {d} days · {p} {cur} (wholesale {w})","res.copied":"Copied","res.copiedLink":"Link copied",
+      "store.title":"Store / POS","store.sub":"Products, stock, serial numbers, sales. DilanTV is the main product: included for every reseller, non-deletable, synced with the admin.","store.refresh":"Refresh","store.shopTitle":"My shop — client link","store.posTitle":"POS — New sale","store.productsTitle":"Products","store.addProduct":"＋ Add product","store.serialsTitle":"Serial numbers (S/N)","store.salesTitle":"Latest sales","store.adminTitle":"Reseller stores (admin sync)","store.adminHint":"DilanTV is the main product: included, non-deletable, visible in every reseller store."
     }
   },
   ar: {
     groups: ["نظرة عامة","المحتوى","المصادر والخوادم","العمليات","المجتمع","الأعمال","الذكاء الاصطناعي","التواصل","النظام"],
-    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
+    tabs: { dash:"لوحة التحكم", support:"الدعم والتذاكر", communication:"الإعلانات والقوالب", channels:"القنوات", movies:"الأفلام", series:"المسلسلات", playlists:"قوائم التشغيل", sources:"مصادر IPTV", servers:"الخوادم", sports:"الرياضة", live:"بث مباشر", monitoring:"المراقبة", maintenance:"الصيانة", users:"المستخدمون", devices:"الأجهزة", activation:"التنشيط", finance:"المالية والأسعار", resellers:"الموزعون", reseller:"فضاء الموزع", store:"المتجر / نقاط البيع", ai:"الذكاء (TokenHarbor)", agents:"مركز الذكاء", logs:"السجلات", security:"الأمان", version:"التطبيق / الإصدار", profile:"ملفي" },
     ui: {
       "brand.center":"مركز التحكم","brand.tag":"مركز التحكم",
       "top.search":"ابحث عن وحدة…","top.notif":"الإشعارات","top.lang":"اللغة / الاتجاه","top.theme":"الوضع الفاتح / الداكن","top.logout":"تسجيل الخروج","top.menu":"القائمة","top.collapse":"طي / توسيع القائمة",
@@ -280,7 +283,8 @@ const CC_LANG = {
       "dash.emptyChart":"لا توجد بيانات نشاط متاحة.","dash.noAlerts":"لا توجد تنبيهات","dash.nominal":"كل شيء طبيعي.","dash.noActions":"لا توجد إجراءات مسجلة","dash.noAgents":"لا يوجد وكيل مُعد","dash.noAgentsHint":"بيانات حقيقية فقط.","dash.pendingAlert":"{n} موافقة معلقة","dash.actionRequired":"إجراء مطلوب قبل التنفيذ.","dash.view":"عرض","dash.foot":"خلال {d} يوماً: {l} إجراء مشرف · {t} اختبار بث · {s} حدث أمان.","dash.serverUnavailable":"حالة الخوادم غير متاحة","dash.noServer":"لا يوجد خادم",
       "quick.users":"المستخدمون","quick.usersSub":"الحسابات والأدوار","quick.channels":"القنوات","quick.channelsSub":"البث والمصادر","quick.servers":"الخوادم","quick.serversSub":"الحالة والسعة","quick.security":"الأمان","quick.securitySub":"الجلسات والتدقيق","quick.monitoring":"المراقبة","quick.monitoringSub":"الاختبارات وزمن الاستجابة","quick.ai":"الذكاء وOpik","quick.aiSub":"الوكلاء والمراقبة",
       "res.title":"فضاء الموزع","res.sub":"أنشئ وصولاً للعميل (Android أو Xtream) بسعر الجملة وببطاقة افتراضية.","res.refresh":"تحديث","res.myCard":"بطاقة الموزع","res.myDash":"لوحة التحكم","res.contact":"التواصل مع الدعم (شحن الرصيد)","res.app":"تطبيق Android (لعملائك)","res.newAccess":"وصول عميل جديد","res.d30":"شهر واحد","res.d90":"3 أشهر","res.d180":"6 أشهر","res.d365":"12 شهراً","res.dcustom":"أيام…","res.days":"أيام","res.calc":"احسب السعر","res.generate":"إنشاء الوصول + البطاقة","res.clientCard":"بطاقة العميل","res.myClients":"عملائي",
-      "res.creditLeft":"الرصيد المتبقي","res.creditForAccess":"لشراء أوصول","res.sales":"المبيعات","res.totalBought":"إجمالي الشراء (جملة)","res.margin":"الهامش المتراكم","res.creditOk":"يمكنك إنشاء أوصول.","res.creditNone":"الرصيد منتهٍ.","res.credit":"الرصيد","res.marginLabel":"الهامش","res.version":"الإصدار","res.apk":"APK","res.downloadShare":"⬇ تحميل / مشاركة","res.standardFeatures":"قياسي","res.proFeatures":"باقة Pro","res.appHint":"أعطِ رابط APK ورمز التفعيل للعميل. التطبيق يشمل القنوات والأفلام والمسلسلات والرياضة و(في Pro) Watch Together وLive Creator TikTok.","res.noCard":"لا توجد بطاقة بعد. اختر المدة ثم «احسب السعر» ثم «إنشاء الوصول + البطاقة». تبقى آخر بطاقة هنا.","res.noContact":"لا توجد جهة اتصال مُعدة — على المشرف إدخالها في الأعمال → الموزعون → جهات الاتصال.","res.email":"البريد","res.phone":"الهاتف","res.whatsapp":"واتساب","res.telegram":"تيليغرام","res.location":"الموقع","res.openWhatsapp":"فتح واتساب","res.calcServer":"حساب الخادم…","res.publicPrice":"السعر العام (الشبكة)","res.wholesalePrice":"سعر الجملة (تكلفتك)","res.yourMargin":"هامشك","res.quoteNote":"سعر الخادم الدقيق — مطابق للبطاقة المُنشأة.","res.creditExhausted":"الرصيد منتهٍ","res.needCredit":"تحتاج {need} دج (الرصيد: {credit}). تواصل معنا للشحن:","res.creditInsufficient":"رصيد غير كافٍ — تواصل معنا","res.accessCreated":"تم إنشاء الوصول: {code}","res.code":"الرمز","res.pack":"الباقة","res.daysCol":"الأيام","res.expire":"ينتهي","res.statusCol":"الحالة","res.note":"ملاحظة","res.noneClients":"لا يوجد عملاء","res.urlXtream":"رابط Xtream","res.username":"المستخدم","res.password":"كلمة المرور","res.playlist":"قائمة M3U","res.public":"السعر العام","res.wholesale":"سعر الجملة","res.duration":"المدة: {d} يوماً · {p} {cur} (جملة {w})","res.copied":"تم النسخ","res.copiedLink":"تم نسخ الرابط"
+      "res.creditLeft":"الرصيد المتبقي","res.creditForAccess":"لشراء أوصول","res.sales":"المبيعات","res.totalBought":"إجمالي الشراء (جملة)","res.margin":"الهامش المتراكم","res.creditOk":"يمكنك إنشاء أوصول.","res.creditNone":"الرصيد منتهٍ.","res.credit":"الرصيد","res.marginLabel":"الهامش","res.version":"الإصدار","res.apk":"APK","res.downloadShare":"⬇ تحميل / مشاركة","res.standardFeatures":"قياسي","res.proFeatures":"باقة Pro","res.appHint":"أعطِ رابط APK ورمز التفعيل للعميل. التطبيق يشمل القنوات والأفلام والمسلسلات والرياضة و(في Pro) Watch Together وLive Creator TikTok.","res.noCard":"لا توجد بطاقة بعد. اختر المدة ثم «احسب السعر» ثم «إنشاء الوصول + البطاقة». تبقى آخر بطاقة هنا.","res.noContact":"لا توجد جهة اتصال مُعدة — على المشرف إدخالها في الأعمال → الموزعون → جهات الاتصال.","res.email":"البريد","res.phone":"الهاتف","res.whatsapp":"واتساب","res.telegram":"تيليغرام","res.location":"الموقع","res.openWhatsapp":"فتح واتساب","res.calcServer":"حساب الخادم…","res.publicPrice":"السعر العام (الشبكة)","res.wholesalePrice":"سعر الجملة (تكلفتك)","res.yourMargin":"هامشك","res.quoteNote":"سعر الخادم الدقيق — مطابق للبطاقة المُنشأة.","res.creditExhausted":"الرصيد منتهٍ","res.needCredit":"تحتاج {need} دج (الرصيد: {credit}). تواصل معنا للشحن:","res.creditInsufficient":"رصيد غير كافٍ — تواصل معنا","res.accessCreated":"تم إنشاء الوصول: {code}","res.code":"الرمز","res.pack":"الباقة","res.daysCol":"الأيام","res.expire":"ينتهي","res.statusCol":"الحالة","res.note":"ملاحظة","res.noneClients":"لا يوجد عملاء","res.urlXtream":"رابط Xtream","res.username":"المستخدم","res.password":"كلمة المرور","res.playlist":"قائمة M3U","res.public":"السعر العام","res.wholesale":"سعر الجملة","res.duration":"المدة: {d} يوماً · {p} {cur} (جملة {w})","res.copied":"تم النسخ","res.copiedLink":"تم نسخ الرابط",
+      "store.title":"المتجر / نقاط البيع","store.sub":"المنتجات والمخزون والأرقام التسلسلية والمبيعات. DilanTV هو المنتج الرئيسي: مشمول لكل موزع، غير قابل للحذف، ومتزامن مع المشرف.","store.refresh":"تحديث","store.shopTitle":"متجري — رابط العميل","store.posTitle":"نقطة البيع — بيع جديد","store.productsTitle":"المنتجات","store.addProduct":"＋ إضافة منتج","store.serialsTitle":"الأرقام التسلسلية (S/N)","store.salesTitle":"آخر المبيعات","store.adminTitle":"متاجر الموزعين (مزامنة المشرف)","store.adminHint":"DilanTV هو المنتج الرئيسي: مشمول، غير قابل للحذف، ومرئي لدى جميع الموزعين."
     }
   }
 };
@@ -363,7 +367,7 @@ function nav(name, push = true) {
   }
   closeSidebar();
   try { ccCrumbs(name); } catch (e) {}
-  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
+  const fn = { dash: loadDash, support: loadSupport, communication: loadComm, users: loadUsers, devices: loadDevices, channels: loadChannels, movies: loadMovies, series: loadSeries, playlists: loadPlaylists, sources: loadSources, servers: loadServers, sports: loadSports, live: loadLive, monitoring: loadMonitoring, maintenance: loadMaint, logs: loadLogs, ai: loadAI, agents: loadAgents, activation: loadActivation, finance: loadFinance, resellers: loadResellers, reseller: loadResellerSpace, store: loadStore, security: loadSecurity, version: loadVersion, profile: loadProfile }[name];
   if (fn) fn();
 }
 function openSidebar() { $("#sidebar").classList.add("open"); $("#scrim").classList.add("show"); }
@@ -1346,11 +1350,11 @@ function applyRole() {
   const nw = document.querySelector(".notif-wrap"); if (nw) nw.classList.toggle("hidden", !admin);
   const lw = document.querySelector(".lang-wrap"); if (lw) lw.classList.remove("hidden");
   const gname = g => { if (!g.dataset.lblFr) g.dataset.lblFr = g.textContent.trim(); return g.dataset.lblFr; };
-  show("finance", admin); show("resellers", admin); show("reseller", admin || reseller);
+  show("finance", admin); show("resellers", admin); show("reseller", admin || reseller); show("store", reseller && !admin);
   const groups = document.querySelectorAll(".side-group");
   groups.forEach(g => { const n = gname(g); if (n === "Business") g.classList.toggle("hidden", !admin && !reseller); });
   if (reseller) {
-    document.querySelectorAll(".navlink").forEach(a => { const t = a.dataset.tab; if (t !== "reseller" && t !== "profile") a.classList.add("hidden"); });
+    document.querySelectorAll(".navlink").forEach(a => { const t = a.dataset.tab; if (t !== "reseller" && t !== "store" && t !== "profile") a.classList.add("hidden"); });
     groups.forEach(g => { const n = gname(g); if (n !== "" && n !== "Business" && n !== "Système") g.classList.add("hidden"); });
   }
 }
@@ -1401,6 +1405,7 @@ async function loadResellers() {
       <td><b>${r.credit} DZD</b></td><td>${r.sales}</td><td>${r.public_total} DZD</td><td>${r.wholesale_total} DZD</td>
       <td class="r nowrap"><button class="btn sm" onclick="editReseller(${r.id})">Modifier</button> <button class="btn sm primary" onclick="creditReseller(${r.id})">＋ Crédit</button> <button class="btn sm danger" onclick="deleteReseller(${r.id})">Suppr.</button></td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller");
   loadContacts();
+  loadStoreAdmin();
 }
 function editReseller(id) {
   const r = RESELLERS.find(x => x.id === id);
@@ -1408,7 +1413,9 @@ function editReseller(id) {
   const soc = r.social && typeof r.social === "object" ? r.social : {};
   const v = (x) => esc(x == null ? "" : x);
   const chk = (x) => x ? "checked" : "";
+  const slug = r.shop_slug || "";
   const html = `<div class="grid cols-2">
+    <div><label class="f">Lien boutique (slug)</label><input id="er-slug" value="${v(slug)}" placeholder="nom-de-la-boutique" oninput="document.getElementById('er-slug-prev').textContent=this.value.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')"><div class="small muted" style="margin-top:4px">https://dilantv.github.io/<b id="er-slug-prev">${v(slug)}</b></div></div>
     <div><label class="f">Nom affiché</label><input id="er-name" value="${v(r.name)}"></div>
     <div><label class="f">Nom commercial / société</label><input id="er-biz" value="${v(r.business_name)}"></div>
     <div><label class="f">Téléphone</label><input id="er-phone" value="${v(r.phone)}"></div>
@@ -1446,6 +1453,7 @@ async function saveReseller(id) {
     logo: $("#er-logo").value.trim(), mapsUrl: $("#er-maps").value.trim(), openingHours: $("#er-hours").value.trim(),
     latitude: parseFloat($("#er-lat").value || "0") || 0, longitude: parseFloat($("#er-lng").value || "0") || 0,
     website: $("#er-web").value.trim(), social, description: $("#er-desc").value.trim(),
+    shopSlug: $("#er-slug").value.trim(),
     available: $("#er-avail").checked ? 1 : 0, authorized: $("#er-auth").checked ? 1 : 0, active: $("#er-active").checked ? 1 : 0
   };
   const pw = $("#er-pass").value; if (pw) body.password = pw;
@@ -1550,7 +1558,8 @@ function renderResellerIdentity(d) {
       <button class="btn sm" onclick="copyTxt('${esc(me.whatsapp || "")}')">⧉ ${esc(t('res.whatsapp'))}</button>
       ${me.whatsapp ? `<a class="btn sm" target="_blank" rel="noopener" href="https://wa.me/${String(me.whatsapp).replace(/[^0-9]/g, "")}">💬 ${esc(t('res.openWhatsapp'))}</a>` : ""}
       ${me.location ? `<a class="btn sm" target="_blank" rel="noopener" href="https://maps.google.com/?q=${encodeURIComponent(me.location)}">📍 ${esc(t('res.location'))}</a>` : ""}
-    </div>`;
+    </div>
+    ${me.shop_slug ? `<div class="row" style="margin-top:8px"><span class="small muted">${esc(t('store.shopTitle'))} :</span><input value="https://dilantv.github.io/${esc(me.shop_slug)}" readonly style="flex:1" onclick="this.select()"><button class="btn sm" onclick="copyTxt('https://dilantv.github.io/${esc(me.shop_slug)}')">⧉ Copier</button><a class="btn sm primary" target="_blank" rel="noopener" href="https://dilantv.github.io/${esc(me.shop_slug)}">Ouvrir</a></div>` : ""}`;
 }
 function renderContacts(c) {
   const el = $("#rsv-contacts"); if (!el) return;
@@ -1634,6 +1643,253 @@ async function loadResellerClients() {
     let has = false; try { has = !!localStorage.getItem("dt_rsv_card"); } catch (e) {}
     if (!has) showClientCard(rows[0].code, rows[0].tier || "standard", parseInt(rows[0].days, 10) || 0, parseInt(rows[0].expires_at, 10) || 0, 0);
   }
+}
+
+/* ---------- Store / POS (reseller) + Store admin (sync/settings) ---------- */
+let STORE = { products: [], sales: [], settings: null, main: null };
+let POS_CART = [];
+let POS_SELECTED_SERIAL = "", POS_LAST_PRODUCT = "", POS_SEARCH_TIMER = null;
+function shopPublicUrl(slug) { slug = String(slug || "").trim(); return slug ? "https://dilantv.github.io/" + encodeURIComponent(slug) : ""; }
+async function loadStore() {
+  const pos = $("#store-pos"); if (pos && !STORE.products.length) pos.innerHTML = skel(3);
+  const [p, s, sum] = await Promise.all([api("/api/store/products"), api("/api/store/sales"), api("/api/store/summary")]);
+  if (!p.ok) { toast(p.error || "Store indisponible", "bad"); return; }
+  STORE.products = p.products || []; STORE.sales = (s.ok && s.sales) || [];
+  STORE.settings = sum.settings || {}; STORE.main = sum.main || null;
+  renderStoreKpis(sum.summary || {});
+  renderStoreShop(); renderStorePos(); renderStoreProducts(); renderStoreSales(); loadStoreSerials();
+}
+function renderStoreKpis(x) {
+  const el = $("#store-kpis"); if (!el) return;
+  const c = (STORE.settings && STORE.settings.store_currency) || "DZD";
+  el.innerHTML = kpi("CA aujourd'hui", (x.today_total || 0) + " " + c, (x.today_count || 0) + " vente(s)", true) +
+    kpi("CA total", (x.sales_total || 0) + " " + c, (x.sales_count || 0) + " ventes") +
+    kpi("Marge", (x.margin_total || 0) + " " + c) + kpi("Produits", x.products || 0, (x.low_stock || 0) + " stock faible");
+}
+function renderStoreShop() {
+  const el = $("#store-shop"); if (!el) return;
+  const slug = (ME && ME.shop_slug) || "";
+  if (!slug) { el.innerHTML = empty("Lien boutique indisponible — recharge la page."); return; }
+  const url = shopPublicUrl(slug);
+  el.innerHTML = `<p class="hint">Partage ce lien à tes clients : ils voient tes produits, les prix et commandent sur WhatsApp.</p>
+    <div class="row"><input value="${esc(url)}" readonly style="flex:1" onclick="this.select()">
+      <button class="btn sm" onclick="copyTxt('${esc(url)}')">⧉ Copier</button>
+      <a class="btn sm primary" href="${esc(url)}" target="_blank" rel="noopener">Ouvrir</a></div>
+    <div class="small muted" style="margin-top:6px">DilanTV (produit principal) est toujours affiché en premier.</div>`;
+}
+function renderStorePos() {
+  const el = $("#store-pos"); if (!el) return;
+  if (!STORE.products.length) { el.innerHTML = empty("Aucun produit — ajoute un produit ci-contre."); return; }
+  el.innerHTML = `
+    <label class="f">Choisir un produit <span class="muted small">(ou scanner un S/N)</span></label>
+    <div class="combo-wrap">
+      <input id="pos-search" placeholder="🔍 Produit ou N° de série (scanner / 2-3 caractères)" autocomplete="off"
+             oninput="posSearchInput()" onkeydown="posSearchKey(event)" onblur="setTimeout(()=>{const l=document.getElementById('pos-search-list'); if(l) l.hidden=true;},180)">
+      <div id="pos-search-list" class="combo-list" hidden></div>
+    </div>
+    <label class="f">Produit sélectionné</label>
+    <select id="pos-product" onchange="posToggle()">${STORE.products.filter(p => p.active !== 0).map(p => `<option value="${p.id}">${esc(p.name)}${p.is_main ? " (principal)" : ""}</option>`).join("")}</select>
+    <div id="pos-serial-line" class="list-row" style="margin-top:8px;display:none"><span>S/N sélectionné</span><b><code id="pos-serial-val"></code></b><button class="btn sm" type="button" onclick="posClearSerial()">✕</button></div>
+    <div id="pos-main" hidden><label class="f">Pack & durée (DilanTV)</label><div class="row"><select id="pos-tier" onchange="posToggle()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
+      <select id="pos-days" onchange="posToggle()"><option value="30">1 mois</option><option value="90">3 mois</option><option value="180">6 mois</option><option value="365">12 mois</option></select></div></div>
+    <div class="row" style="margin-top:8px"><input id="pos-qty" type="number" value="1" min="1" style="max-width:90px" oninput="posTotal()">
+      <input id="pos-price" type="number" readonly style="max-width:130px" title="Prix automatique"></div>
+    <div class="small muted" id="pos-total" style="margin-top:4px"></div>
+    <label class="f">Client</label><input id="pos-name" placeholder="nom du client"><input id="pos-phone" placeholder="téléphone">
+    <label class="f">Paiement</label><select id="pos-pay"><option value="cash">Espèces</option><option value="card">Carte</option><option value="transfer">Virement</option></select>
+    <div class="row" style="margin-top:12px">
+      <button class="btn primary" style="flex:1;justify-content:center" onclick="posAdd()">＋ Ajouter au panier</button>
+    </div>
+    <div id="pos-cart" style="margin-top:12px"></div>
+    <div id="pos-result" class="small" style="margin-top:10px"></div>`;
+  POS_LAST_PRODUCT = ""; posToggle(); renderPosCart();
+}
+function posToggle() {
+  const sel = $("#pos-product"); if (!sel) return;
+  const p = STORE.products.find(x => String(x.id) === String(sel.value));
+  if (String(sel.value) !== POS_LAST_PRODUCT) { POS_LAST_PRODUCT = String(sel.value); POS_SELECTED_SERIAL = ""; posClearSerial(); }
+  const box = $("#pos-main"); if (box) box.hidden = !(p && (p.is_main || p.kind === "dilantv"));
+  const pr = $("#pos-price"); if (pr && p) pr.value = p.price;
+  posTotal();
+}
+function posRefProducts(list) {
+  const sel = $("#pos-product"); if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = list.map(p => `<option value="${p.id}">${esc(p.name)}${p.is_main ? " (principal)" : ""}</option>`).join("");
+  if (list.some(p => String(p.id) === String(cur))) sel.value = cur;
+  posToggle();
+}
+function posSearchInput() { clearTimeout(POS_SEARCH_TIMER); POS_SEARCH_TIMER = setTimeout(posSearch, 200); }
+async function posSearch() {
+  const input = $("#pos-search"), list = $("#pos-search-list");
+  if (!input || !list) return;
+  const q = String(input.value || "").trim();
+  if (q.length < 2) { list.hidden = true; posRefProducts(STORE.products.filter(p => p.active !== 0)); return; }
+  const ql = q.toLowerCase();
+  const prods = STORE.products.filter(p => p.active !== 0 && (p.name || "").toLowerCase().indexOf(ql) >= 0);
+  posRefProducts(prods.length ? prods : STORE.products.filter(p => p.active !== 0));
+  const d = await api("/api/store/serials?status=in_stock&q=" + encodeURIComponent(q));
+  const serials = (d.ok && d.serials) ? d.serials : [];
+  let html = "";
+  if (prods.length) html += prods.slice(0, 6).map(p => '<div class="combo-item" data-kind="product" data-pid="' + p.id + '" onmousedown="event.preventDefault()" onclick="posPickProduct(parseInt(this.dataset.pid,10))"><span>📦 ' + esc(p.name) + '</span><span class="small muted">' + esc(p.price) + '</span></div>').join("");
+  if (serials.length) html += serials.slice(0, 12).map(r => '<div class="combo-item" data-kind="serial" data-pid="' + (parseInt(r.product_id, 10) || 0) + '" data-serial="' + esc(r.serial) + '" onmousedown="event.preventDefault()" onclick="posPickSerial(this.dataset.serial, parseInt(this.dataset.pid,10))"><code>🏷 ' + esc(r.serial) + '</code><span class="small muted">' + esc(r.product_name || "") + '</span></div>').join("");
+  if (!html) html = '<div class="combo-empty">Aucun produit ni S/N pour « ' + esc(q) + ' »</div>';
+  list.innerHTML = html; list.hidden = false;
+}
+function posPickProduct(id) {
+  const sel = $("#pos-product"); if (sel) sel.value = String(id);
+  const l = $("#pos-search-list"); if (l) l.hidden = true;
+  posToggle();
+}
+function posPickSerial(serial, pid) {
+  if (pid) posPickProduct(pid);
+  POS_SELECTED_SERIAL = serial;
+  const line = $("#pos-serial-line"), val = $("#pos-serial-val");
+  if (val) val.textContent = serial; if (line) line.style.display = "";
+  const l = $("#pos-search-list"); if (l) l.hidden = true;
+}
+function posClearSerial() { POS_SELECTED_SERIAL = ""; const line = $("#pos-serial-line"); if (line) line.style.display = "none"; }
+function posSearchKey(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+    const v = String((($("#pos-search") || {}).value) || "").trim();
+    if (!v) return;
+    posSearch().then(() => {
+      const first = document.querySelector("#pos-search-list .combo-item");
+      if (!first) return;
+      if (first.dataset.kind === "serial") { posPickSerial(first.dataset.serial || "", parseInt(first.dataset.pid || "0", 10)); return; }
+      if (first.dataset.kind === "product") posPickProduct(parseInt(first.dataset.pid || "0", 10));
+    });
+    return;
+  }
+  if (e.key === "Escape") { const l = $("#pos-search-list"); if (l) l.hidden = true; }
+}
+function posTotal() {
+  const p = STORE.products.find(x => String(x.id) === String(($("#pos-product") || {}).value));
+  const qty = parseInt(($("#pos-qty") || {}).value || "1", 10) || 1;
+  const price = parseFloat(($("#pos-price") || {}).value || "0") || 0;
+  const tot = $("#pos-total"); if (tot) tot.textContent = "Total : " + (price * qty) + " " + ((STORE.settings && STORE.settings.store_currency) || "DZD");
+  if (p && p.is_main && $("#pos-price")) { const pr = $("#pos-price"); if (pr.dataset.auto !== "0") pr.value = p.price; }
+}
+function posCartKey() { return "c" + Date.now() + Math.random().toString(36).slice(2, 6); }
+function posAdd() {
+  const p = STORE.products.find(x => String(x.id) === String(($("#pos-product") || {}).value));
+  if (!p) return toast("Choisis un produit", "bad");
+  const qty = Math.max(1, parseInt(($("#pos-qty") || {}).value || "1", 10) || 1);
+  const unit = parseFloat(($("#pos-price") || {}).value || p.price || 0) || 0;
+  if (p.serial_tracked && !POS_SELECTED_SERIAL) return toast("Scanne/sélectionne le N° de série", "bad");
+  const line = { key: posCartKey(), product_id: p.id, name: p.name, qty: qty, unit_price: unit, serial: POS_SELECTED_SERIAL, is_main: !!(p.is_main || p.kind === "dilantv") };
+  if (line.is_main) { line.tier = ($("#pos-tier") || {}).value || "standard"; line.days = parseInt(($("#pos-days") || {}).value || "30", 10) || 30; }
+  POS_CART.push(line);
+  POS_SELECTED_SERIAL = ""; posClearSerial();
+  const se = $("#pos-search"); if (se) se.value = "";
+  const q = $("#pos-qty"); if (q) q.value = "1";
+  renderPosCart(); toast("Ajouté au panier", "ok");
+}
+function posRemove(key) { POS_CART = POS_CART.filter(x => x.key !== key); renderPosCart(); }
+function renderPosCart() {
+  const el = $("#pos-cart"); if (!el) return;
+  const cur = (STORE.settings && STORE.settings.store_currency) || "DZD";
+  if (!POS_CART.length) { el.innerHTML = '<p class="hint" style="margin:0">Panier vide — ajoute un ou plusieurs produits.</p>'; return; }
+  const total = POS_CART.reduce((s, x) => s + x.unit_price * x.qty, 0);
+  el.innerHTML = `<div class="table-wrap"><table><thead><tr><th>Produit</th><th>Qté</th><th>Prix</th><th>S/N</th><th>Total</th><th></th></tr></thead><tbody>` +
+    POS_CART.map(x => `<tr><td class="small">${esc(x.name)}${x.is_main ? ' <span class="badge ok">' + esc((x.tier || "standard").toUpperCase()) + " " + x.days + "j</span>" : ""}</td><td>${x.qty}</td><td>${x.unit_price}</td><td><code>${esc(x.serial || "—")}</code></td><td><b>${x.unit_price * x.qty} ${cur}</b></td><td class="r"><button class="btn sm danger" onclick="posRemove('${x.key}')">✕</button></td></tr>`).join("") +
+    `</tbody></table></div>` +
+    `<div class="row" style="margin-top:10px;justify-content:space-between"><b>Total panier : ${total} ${cur}</b><button class="btn primary" onclick="posCheckout()">💳 Encaisser le panier</button></div>`;
+}
+async function posCheckout() {
+  if (!POS_CART.length) return toast("Panier vide", "bad");
+  const body = { items: POS_CART.map(x => ({ product_id: x.product_id, qty: x.qty, unit_price: x.unit_price, serial: x.serial, tier: x.tier, days: x.days })),
+    customer_name: ($("#pos-name") || {}).value || "", customer_phone: ($("#pos-phone") || {}).value || "", payment: ($("#pos-pay") || {}).value || "cash" };
+  const d = await api("/api/store/sales", { method: "POST", body: JSON.stringify(body) });
+  if (!d.ok) {
+    if (d.code === "CREDIT_REQUIRED") {
+      const c = d.contacts || {};
+      $("#pos-result").innerHTML = '<span class="bad">Crédit insuffisant : ' + esc(d.needed) + ' requis (crédit ' + esc(d.credit != null ? d.credit : 0) + '). Contacte-nous' + (c.contact_whatsapp ? ' : ' + esc(c.contact_whatsapp) : '') + '.</span>';
+    } else $("#pos-result").innerHTML = '<span class="bad">' + esc(d.error || "Erreur") + '</span>';
+    toast(d.error || "Erreur", "bad"); return;
+  }
+  const cur = (STORE.settings && STORE.settings.store_currency) || "DZD";
+  const codes = (d.sales || []).filter(s => s.code).map(s => s.code);
+  $("#pos-result").innerHTML = '✅ Vente enregistrée — ' + (d.sales || []).length + ' produit(s), total <b>' + esc(d.total) + ' ' + cur + '</b>' +
+    (codes.length ? '<br>Codes DilanTV : <b>' + codes.map(esc).join(", ") + '</b>' : '');
+  POS_CART = []; POS_SELECTED_SERIAL = ""; loadStore();
+}
+function renderStoreProducts() {
+  const el = $("#store-products"); if (!el) return;
+  el.innerHTML = STORE.products.length ? `<table><thead><tr><th>Produit</th><th>Type</th><th>Prix</th><th>Stock</th><th>S/N</th><th></th></tr></thead><tbody>` +
+    STORE.products.map(p => `<tr><td>${esc(p.name)}${p.is_main ? ' <span class="badge ok">PRINCIPAL</span>' : ""}</td><td>${esc(p.kind)}</td><td>${p.price}</td><td>${p.stock}</td><td>${p.serial_tracked ? "oui" : "—"}</td>
+      <td class="r nowrap">${(p.locked || p.is_main) ? '<span class="small muted">inclus</span>' : `<button class="btn sm" onclick="storeProductModal(${p.id})">Éditer</button> <button class="btn sm danger" onclick="storeDelProduct(${p.id})">✕</button>`}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun produit");
+}
+function storeProductModal(id) {
+  const p = id ? (STORE.products.find(x => x.id === id) || {}) : {};
+  openModal(id ? "Éditer le produit" : "Nouveau produit",
+    `<label class="f">Nom</label><input id="sp-name" value="${esc(p.name || "")}">
+     <label class="f">Type</label><select id="sp-kind">${["receiver","accessory","iptv","subscription","other"].map(k => `<option value="${k}" ${p.kind === k ? "selected" : ""}>${k}</option>`).join("")}</select>
+     <div class="grid cols-2"><div><label class="f">Prix vente</label><input id="sp-price" type="number" value="${p.price || 0}"></div><div><label class="f">Coût</label><input id="sp-cost" type="number" value="${p.cost || 0}"></div></div>
+     <div class="grid cols-2"><div><label class="f">Stock</label><input id="sp-stock" type="number" value="${p.stock || 0}"></div><div><label class="f">Suivi S/N</label><label class="check"><input id="sp-serial" type="checkbox" ${p.serial_tracked ? "checked" : ""}> activer</label></div></div>`,
+    async () => {
+      const body = { name: $("#sp-name").value.trim(), kind: $("#sp-kind").value, price: parseFloat($("#sp-price").value || "0") || 0, cost: parseFloat($("#sp-cost").value || "0") || 0, stock: parseInt($("#sp-stock").value || "0", 10) || 0, serial_tracked: $("#sp-serial").checked ? 1 : 0 };
+      if (!body.name) { toast("Nom requis", "bad"); return; }
+      const d = id ? await api("/api/store/products/" + id, { method: "PUT", body: JSON.stringify(body) }) : await api("/api/store/products", { method: "POST", body: JSON.stringify(body) });
+      toast(d.ok ? "Enregistré" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); if (d.ok) { closeModal(); loadStore(); }
+    }, "Enregistrer", true);
+}
+function storeDelProduct(id) { confirmBox("Supprimer ce produit ?", async () => { const d = await api("/api/store/products/" + id, { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadStore(); }); }
+let SER_Q = "", SER_TIMER = null;
+function serSearch(v) { SER_Q = String(v || ""); clearTimeout(SER_TIMER); SER_TIMER = setTimeout(() => loadStoreSerials(), 220); }
+async function loadStoreSerials() {
+  const el = $("#store-serials"); if (!el) return;
+  if (!el.dataset.ready || el.dataset.n !== String(STORE.products.length)) {
+    el.dataset.ready = "1"; el.dataset.n = String(STORE.products.length);
+    el.innerHTML = `<div class="row"><input id="ser-search" placeholder="🔍 Scanner / 2-3 caractères du S/N" autocomplete="off" oninput="serSearch(this.value)" style="flex:1" value="${esc(SER_Q)}">
+        <select id="ser-status" onchange="loadStoreSerials()"><option value="">Tous les statuts</option><option value="in_stock">En stock</option><option value="sold">Vendus</option></select></div>
+      <div class="row" style="margin-top:8px"><select id="ser-product">${STORE.products.filter(p => !p.is_main).map(p => `<option value="${p.id}">${esc(p.name)}</option>`).join("") || `<option value="">—</option>`}</select>
+        <input id="ser-text" placeholder="SN-001, SN-002… (ajout en lot)" style="flex:1"><button class="btn sm primary" onclick="storeAddSerials()">Ajouter</button></div>
+      <div id="ser-rows" style="margin-top:10px"></div>`;
+    const st = $("#ser-status"); if (st) st.value = "";
+  }
+  const d = await api("/api/store/serials?q=" + encodeURIComponent(SER_Q) + "&status=" + encodeURIComponent(($("#ser-status") || {}).value || ""));
+  const rows = (d.ok && d.serials) || [];
+  const box = $("#ser-rows");
+  if (box) box.innerHTML = rows.length ? `<div class="table-wrap"><table><thead><tr><th>Produit</th><th>S/N</th><th>Statut</th><th></th></tr></thead><tbody>` +
+    rows.slice(0, 60).map(r => `<tr><td class="small">${esc(r.product_name || (STORE.products.find(p => p.id === r.product_id) || {}).name || "#" + r.product_id)}</td><td><code>${esc(r.serial)}</code></td><td>${r.status === "sold" ? badge("vendu") : badge("en stock", "ok")}</td><td class="r"><button class="btn sm danger" onclick="storeDelSerial(${r.id})">✕</button></td></tr>`).join("") + `</tbody></table></div>` : empty(SER_Q ? "Aucun S/N pour « " + SER_Q + " »" : "Aucun N° de série");
+}
+async function storeAddSerials() {
+  const pid = parseInt(($("#ser-product") || {}).value || "0", 10);
+  if (!pid) return toast("Ajoute d'abord un produit", "bad");
+  const d = await api("/api/store/serials", { method: "POST", body: JSON.stringify({ product_id: pid, serials: ($("#ser-text") || {}).value || "" }) });
+  toast(d.ok ? (d.added + " S/N ajoutés") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) { const t = $("#ser-text"); if (t) t.value = ""; loadStoreSerials(); }
+}
+async function storeDelSerial(id) { const d = await api("/api/store/serials/" + id, { method: "DELETE" }); toast(d.ok ? "Supprimé" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); loadStoreSerials(); }
+function renderStoreSales() {
+  const el = $("#store-sales"); if (!el) return;
+  el.innerHTML = STORE.sales.length ? `<div class="table-wrap"><table><thead><tr><th>#</th><th>Produit</th><th>Qté</th><th>Total</th><th>Client</th><th>Code</th><th>Quand</th></tr></thead><tbody>` +
+    STORE.sales.slice(0, 40).map(v => `<tr><td>${v.id}</td><td class="small">${esc(v.product_name)}</td><td>${v.qty}</td><td>${v.total}</td><td class="small">${esc(v.customer_name || "")}</td><td>${v.code ? "<code>" + esc(v.code) + "</code>" : "—"}</td><td class="small muted">${fmt(v.ts)}</td></tr>`).join("") + `</tbody></table></div>` : empty("Aucune vente");
+}
+async function loadStoreAdmin() {
+  const el = $("#store-admin-body"); if (!el) return; el.innerHTML = skel(3);
+  const d = await api("/api/store/overview");
+  if (!d.ok) { el.innerHTML = empty(d.error); return; }
+  const s = d.settings || {}, main = d.main || {}, tot = d.totals || {};
+  el.innerHTML = `<div class="row" style="flex-wrap:wrap">
+      <label class="check"><input type="checkbox" id="st-enabled" ${s.store_enabled === "1" ? "checked" : ""}> Store activé</label>
+      <label class="check"><input type="checkbox" id="st-custom" ${s.store_allow_custom === "1" ? "checked" : ""}> Autoriser produits personnalisés</label>
+      <label class="check"><input type="checkbox" id="st-free" ${s.store_main_free === "1" ? "checked" : ""}> DilanTV inclus gratuitement</label>
+      <input id="st-currency" value="${esc(s.store_currency || "DZD")}" style="max-width:90px" title="Devise">
+      <input id="st-mainprice" type="number" value="${main.price || 0}" style="max-width:120px" title="Prix DilanTV">
+      <button class="btn primary" onclick="saveStoreSettings()">Enregistrer</button></div>
+    <div class="kpis" style="margin-top:14px">${kpi("Ventes totales", tot.sales || 0)}${kpi("Chiffre d'affaires", (tot.revenue || 0) + " " + (s.store_currency || ""))}${kpi("Produits", tot.products || 0)}${kpi("S/N", tot.serials || 0)}</div>
+    <div class="table-wrap" style="margin-top:12px">${(d.resellers || []).length ? `<table><thead><tr><th>Reseller</th><th>Boutique</th><th>Ventes</th><th>CA</th><th>Marge</th><th>Produits</th></tr></thead><tbody>` +
+      d.resellers.map(r => `<tr><td>${esc(r.name || r.email)}</td><td>${r.shop_slug ? `<a href="${esc(shopPublicUrl(r.shop_slug))}" target="_blank" rel="noopener"><code>/${esc(r.shop_slug)}</code></a>` : "—"}</td><td>${r.sales_count || 0}</td><td>${r.sales_total || 0}</td><td>${r.margin_total || 0}</td><td>${r.products || 0}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun reseller")}</div>
+    <p class="hint" style="margin-top:8px">DilanTV est le produit principal : il apparaît chez tous les revendeurs, inclus (free) et non supprimable.</p>`;
+}
+async function saveStoreSettings() {
+  const body = { store_enabled: $("#st-enabled").checked ? "1" : "0", store_allow_custom: $("#st-custom").checked ? "1" : "0", store_main_free: $("#st-free").checked ? "1" : "0", store_currency: $("#st-currency").value.trim(), main_price: parseFloat($("#st-mainprice").value || "0") || 0 };
+  const d = await api("/api/store/settings", { method: "POST", body: JSON.stringify(body) });
+  toast(d.ok ? "Réglages Store enregistrés" : (d.error || "Erreur"), d.ok ? "ok" : "bad");
+  if (d.ok) { loadStoreAdmin(); if (ME && ME.role === "reseller") loadStore(); }
 }
 
 async function loadActivation() {
