@@ -492,3 +492,5 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
   border:1px solid rgba(120,180,255,.35);
   -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   box-shadow:0 18px 48px rgba(2,8,24,.5),inset 0 1px 0 rgba(255,255,255,.12)}
+.tv-glass .dash-poster-static{cursor:default}
+.tv-glass .dash-poster-static:hover .dash-poster-img{border-color:rgba(120,180,255,.18);box-shadow:0 10px 30px rgba(2,8,24,.45)}

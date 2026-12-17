@@ -2406,8 +2406,8 @@ async function loadResellerCinema() {
           <h2>${esc(heroM.name)}</h2>
           <div class="small muted">${esc(heroM.category || "")}${y ? " · " + y : ""}</div>
           <div class="row" style="margin-top:14px">
-            <button class="btn primary" onclick="rsvPlaylistStudioFocus()">▶ Composer une playlist</button>
-            <button class="btn" onclick="loadResellerClients()">Mes clients</button>
+            <button class="btn primary" onclick="rsvScrollTo('#studio-reseller')">▶ Composer une playlist</button>
+            <button class="btn" onclick="rsvScrollTo('#rsv-clients')">Mes clients</button>
           </div>
         </div>`;
     }
@@ -2416,16 +2416,16 @@ async function loadResellerCinema() {
     const list = movies.slice(1, 13);
     row.innerHTML = list.length ? list.map(m => {
       const y = yearOf(m);
-      return `<button class="dash-poster" onclick="rsvPlaylistStudioFocus()" title="${esc(m.name)}">
+      return `<div class="dash-poster dash-poster-static" title="${esc(m.name)}">
         <span class="dash-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
         <span class="dash-poster-name">${esc(m.name)}</span>
-        <span class="dash-poster-meta">${y}</span></button>`;
+        <span class="dash-poster-meta">${y}</span></div>`;
     }).join("") : empty("Aucun film");
     if (meta) meta.textContent = (d && d.total) ? (d.total + " films · du plus récent au plus ancien") : "";
   }
 }
-function rsvPlaylistStudioFocus() {
-  const el = $("#studio-reseller");
+function rsvScrollTo(sel) {
+  const el = $(sel);
   if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
 }
 function restoreResellerCard() {
