@@ -1809,6 +1809,7 @@ async function studioLoad(mount, apiBase) {
   STUDIO[mount] = { apiBase, cats, byCat, catOrder, catSel: new Set(catOrder), chanOrder, chanSel,
     active: catOrder[0] || "", canSave: !!(ME && (ME.role === "admin" || ME.role === "owner")) };
   studioRender(mount);
+  try { if (mount === "studio-reseller") rsvPlaylistInfo(); } catch (e) {}
 }
 function studioRender(mount) {
   const el = $("#" + mount), S = STUDIO[mount]; if (!el || !S) return;
@@ -1921,6 +1922,15 @@ async function studioBuild(mount, btn) {
   if (dl) { const blob = new Blob([d.content || ""], { type: "audio/x-mpegurl" }); dl.href = URL.createObjectURL(blob); dl.download = name + ".m3u"; dl.classList.remove("hidden"); }
   toast("Playlist générée : " + (d.entries || 0) + " chaînes" + (d.saved ? " · sauvegardée (version)" : ""), "ok");
 }
+/* sélection courante d'un Studio (catégories ordonnées + chaînes cochées) */
+function studioSelection(mount) {
+  const S = STUDIO[mount]; if (!S) return { categories: [], channels: [] };
+  const cats = S.catOrder.filter(c => S.catSel.has(c));
+  const chans = [];
+  for (const c of cats) { const sel = S.chanSel[c] || new Set(); for (const id of (S.chanOrder[c] || [])) if (sel.has(id)) chans.push(id); }
+  return { categories: cats, channels: chans };
+}
+
 /* --- lecteur de test : propre, sans barre de commandes --- */
 let SP = { hls: null, mpeg: null };
 function studioLoadScript(src) {
@@ -2418,11 +2428,32 @@ async function rsvQuote() {
     <div class="list-row"><span>${esc(t("res.yourMargin"))}</span><b>${q.margin} ${q.currency}</b></div>
     <p class="hint" style="margin-top:6px">${esc(t("res.quoteNote"))}</p>`;
 }
+/* playlist liée à un nouvel accès client (défaut ou personnalisée via le Studio) */
+function rsvPlaylistMode() { const el = $("#rsv-playlist"); return el ? el.value : "default"; }
+function rsvPlaylistInfo() {
+  const el = $("#rsv-playlist-info"); if (!el) return;
+  if (rsvPlaylistMode() !== "custom") { el.textContent = "Le client recevra tout le catalogue."; return; }
+  const sel = studioSelection("studio-reseller");
+  el.textContent = "Sélection actuelle : " + sel.categories.length + " catégorie(s), " + sel.channels.length + " chaîne(s).";
+}
+function rsvConfigurePlaylist() {
+  const s = $("#rsv-playlist"); if (s) s.value = "custom";
+  rsvPlaylistInfo();
+  const el = $("#studio-reseller"); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  toast("Coche les catégories/chaînes dans le Studio, puis génère l'accès.", "ok");
+}
+function rsvPlaylistPayload() {
+  if (rsvPlaylistMode() !== "custom") return { playlist_mode: "default", playlist_categories: [], playlist_channels: [], playlist_name: "" };
+  const sel = studioSelection("studio-reseller");
+  return { playlist_mode: "custom", playlist_categories: sel.categories, playlist_channels: sel.channels, playlist_name: "Studio revendeur" };
+}
 async function rsvCreate() {
   const tier = $("#rsv-tier").value, kind = $("#rsv-kind").value;
   const rawDays = $("#rsv-days").value !== "" ? $("#rsv-days").value : $("#rsv-dur").value;
   const days = rawDays === "0" ? 0 : (parseInt(rawDays, 10) || 30);
-  const d = await api("/api/reseller/create", { method: "POST", body: JSON.stringify({ kind, tier, days, unlimited: days === 0 }) });
+  const pl = rsvPlaylistPayload();
+  const body = Object.assign({ kind, tier, days, unlimited: days === 0 }, pl);
+  const d = await api("/api/reseller/create", { method: "POST", body: JSON.stringify(body) });
   if (!d.ok) {
     if (d.code === "CREDIT_REQUIRED") {
       const c = d.contacts || {};
@@ -2444,14 +2475,17 @@ function rsvCard(d, save) {
   const el = $("#rsv-card"); if (!el) return;
   const a = d.access || {}, pr = d.price || {};
   const row = (label, val) => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px"><span style="opacity:.75;font-size:11px">${label}</span><span style="font-family:monospace">${esc(val)}</span><button class="btn sm" onclick="copyTxt('${esc(val).replace(/'/g, "\\'")}')">⧉</button></div>`;
+  const pl = d.playlist || null;
+  const plLine = pl ? `<div style="margin-top:8px;font-size:11px;opacity:.85">Playlist : <b>${pl.mode === "custom" ? "Personnalisée" : "Par défaut"}</b>${pl.mode === "custom" ? " · " + (pl.channels || 0) + " chaîne(s)" : ""}</div>` : "";
   el.innerHTML = `<div style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#eaf6ff;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · ${d.tier === "pro" ? "PACK PRO" : "STANDARD"}</b><span class="badge ok">${d.kind === "android" ? "ANDROID" : "XTREAM"}</span></div>
       <div style="font-family:monospace;font-size:18px;margin-top:12px;letter-spacing:2px">${esc(d.code)}</div>
       <div style="margin-top:10px;font-size:12px;opacity:.85">${esc(t("res.duration", { d: (+d.days === 0 ? "Illimité" : d.days), p: pr.public || "", cur: pr.currency || "", w: pr.wholesale || "" }))}</div>
       <div style="margin-top:12px;font-size:11px;opacity:.8">URL ${esc(a.url || "")} · ${esc(t("res.username"))} ${esc(a.username || "")} · ${esc(t("res.password"))} ${esc(a.password || "")}</div>
     </div>
+    ${plLine}
     ${row(esc(t("res.urlXtream")), a.url || "")}${row(esc(t("res.username")), a.username || "")}${row(esc(t("res.password")), a.password || "")}${row(esc(t("res.playlist")), a.m3u || "")}${row(esc(t("res.public")), (pr.public || "") + " " + (pr.currency || ""))}${row(esc(t("res.wholesale")), (pr.wholesale || "") + " " + (pr.currency || ""))}`;
-  if (save !== false) { try { localStorage.setItem("dt_rsv_card", JSON.stringify({ code: d.code, kind: d.kind, tier: d.tier, days: d.days, expires_at: d.expires_at, access: a, price: pr, app: d.app || null })); } catch (e) {} }
+  if (save !== false) { try { localStorage.setItem("dt_rsv_card", JSON.stringify({ code: d.code, kind: d.kind, tier: d.tier, days: d.days, expires_at: d.expires_at, access: a, price: pr, app: d.app || null, playlist: pl })); } catch (e) {} }
 }
 function showClientCard(code, tier, days, expires, scroll) {
   const host = "https://ai.smtn.dz";

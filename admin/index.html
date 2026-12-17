@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217e">
+<link rel="stylesheet" href="style.css?v=20261217f">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -750,6 +750,14 @@
               <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()" data-i18n-ph="res.days">
               <button class="btn" onclick="rsvQuote()" data-i18n="res.calc">Calculer le prix</button>
             </div>
+            <div class="row" style="margin-top:8px">
+              <select id="rsv-playlist" onchange="rsvPlaylistInfo()">
+                <option value="default">Playlist : par défaut (tout le catalogue)</option>
+                <option value="custom">Playlist : personnalisée (Studio)</option>
+              </select>
+              <button class="btn" onclick="rsvConfigurePlaylist()">Configurer dans le Studio</button>
+            </div>
+            <div id="rsv-playlist-info" class="small muted" style="margin-top:4px"></div>
             <div id="rsv-quote" style="margin-top:12px"></div>
             <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()" data-i18n="res.generate">Générer l'accès + carte</button>
           </div>
@@ -888,6 +896,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261217e"></script>
+<script src="app.js?v=20261217f"></script>
 </body>
 </html>
