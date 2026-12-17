@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217h">
+<link rel="stylesheet" href="style.css?v=20261217i">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -145,7 +145,7 @@
     <!-- ============ APP ============ -->
     <div id="app" class="hidden">
       <!-- DASHBOARD -->
-      <section id="tab-dash" class="tab hidden">
+      <section id="tab-dash" class="tab hidden tv-glass">
         <div class="page-head">
           <div><h1 data-i18n="dash.title">Tableau de bord</h1><p data-i18n="dash.sub">Vue exécutive · métriques réelles issues de la base et des journaux.</p></div>
           <div class="cc-toolbar" style="margin:0">
@@ -730,9 +730,12 @@
       </section>
 
       <!-- ESPACE REVENDEUR -->
-      <section id="tab-reseller" class="tab hidden">
+      <section id="tab-reseller" class="tab hidden tv-glass">
         <div class="page-head"><div><h1 data-i18n="res.title">Espace revendeur</h1><p data-i18n="res.sub">Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
           <button class="btn" onclick="loadResellerSpace()" title="Actualiser" data-i18n-title="res.refresh">↻</button></div>
+        <div id="rsv-hero" class="dash-hero"></div>
+        <div class="dash-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
+        <div id="rsv-new" class="dash-row"></div>
         <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
         <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
         <div class="card cc-glass"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
@@ -899,6 +902,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261217h"></script>
+<script src="app.js?v=20261217i"></script>
 </body>
 </html>

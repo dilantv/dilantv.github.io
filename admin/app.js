@@ -2381,7 +2381,52 @@ async function loadResellerSpace() {
   RSV_PRICE = d.ok ? d.pricing : null;
   restoreResellerCard();
   loadResellerDashboard(); loadResellerClients(); loadResellerApp(); loadResellerWallet();
+  loadResellerCinema();
   if ($("#studio-reseller")) studioLoad("studio-reseller", "/api/reseller/studio");
+}
+/* Bandeau « À la une » + nouveautés du panneau revendeur (même style player TV). */
+async function loadResellerCinema() {
+  const hero = $("#rsv-hero"), row = $("#rsv-new"), meta = $("#rsv-new-meta");
+  if (!hero && !row) return;
+  let d;
+  try { d = await api("/api/reseller/highlights"); } catch (e) { d = { ok: false }; }
+  const movies = (d && d.ok && d.movies) ? d.movies : [];
+  const yearOf = (m) => { const y = Number(m && m.year) || 0; if (y) return String(y); const t = /\((\d{4})\)/.exec((m && m.name) || ""); return t ? t[1] : ""; };
+  const safeImg = (u) => String(u || "").replace(/['"\\\n\r<>]/g, "");
+  const heroM = movies[0] || null;
+  if (hero) {
+    if (!heroM) { hero.innerHTML = empty("Aucun film à la une"); }
+    else {
+      const y = yearOf(heroM);
+      hero.innerHTML = `
+        <div class="dash-hero-bg" style="background-image:url('${safeImg(heroM.logo)}')"></div>
+        <div class="dash-hero-scrim"></div>
+        <div class="dash-hero-body">
+          <span class="badge info">À LA UNE</span>
+          <h2>${esc(heroM.name)}</h2>
+          <div class="small muted">${esc(heroM.category || "")}${y ? " · " + y : ""}</div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn primary" onclick="rsvPlaylistStudioFocus()">▶ Composer une playlist</button>
+            <button class="btn" onclick="loadResellerClients()">Mes clients</button>
+          </div>
+        </div>`;
+    }
+  }
+  if (row) {
+    const list = movies.slice(1, 13);
+    row.innerHTML = list.length ? list.map(m => {
+      const y = yearOf(m);
+      return `<button class="dash-poster" onclick="rsvPlaylistStudioFocus()" title="${esc(m.name)}">
+        <span class="dash-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
+        <span class="dash-poster-name">${esc(m.name)}</span>
+        <span class="dash-poster-meta">${y}</span></button>`;
+    }).join("") : empty("Aucun film");
+    if (meta) meta.textContent = (d && d.total) ? (d.total + " films · du plus récent au plus ancien") : "";
+  }
+}
+function rsvPlaylistStudioFocus() {
+  const el = $("#studio-reseller");
+  if (el) { try { el.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {} }
 }
 function restoreResellerCard() {
   const el = $("#rsv-card"); if (!el) return;
@@ -2421,7 +2466,7 @@ function renderResellerIdentity(d) {
   const el = $("#rsv-idcard"); if (!el) return;
   const s = (d && d.stats) || {};
   const me = ME || {};
-  el.innerHTML = `<div style="background:linear-gradient(135deg,#0b3d2e,#14634a,#1f8f66);color:#eafff5;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
+  el.innerHTML = `<div style="background:linear-gradient(135deg,rgba(15,64,107,.96),rgba(18,66,114,.9) 45%,rgba(34,211,238,.62));color:#eafff5;border-radius:16px;padding:18px;border:1px solid rgba(120,180,255,.35);box-shadow:0 18px 48px rgba(2,8,24,.5),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%)">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · RESELLER</b><span class="badge ok">${esc(me.role || "reseller")}</span></div>
       <div style="margin-top:10px;font-size:15px"><b>${esc(me.name || me.email || "")}</b></div>
       <div style="font-size:11px;opacity:.85">${esc(me.email || "")} · ID #${esc(me.id || "")}</div>
