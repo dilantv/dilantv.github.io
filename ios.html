@@ -331,6 +331,7 @@ main{padding:14px 16px 96px;max-width:1300px;width:100%;margin:0 auto}
 }
 </style>
 </head>
+<body>
 <div class="side" id="side">
   <div class="sidebrand"><img src="logo.png" alt=""><div><b>DilanTV</b><small>IPTV · PREMIUM</small></div></div>
   <div class="expiry" id="expiry">⚠ Abonnement — vérification…</div>
@@ -883,8 +884,9 @@ main{padding:14px 16px 96px;max-width:1300px;width:100%;margin:0 auto}
   $("themeBtn2").onclick=function(){ var d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     document.documentElement.setAttribute("data-theme",d); localStorage.setItem("dilan_theme",d); syncThemeIcon(); };
   function syncThemeIcon(){
+    var el=$("themeIcon"); if(!el) return;
     var light=document.documentElement.getAttribute("data-theme")==="light";
-    $("themeIcon").innerHTML = light
+    el.innerHTML = light
       ? '<path d="M12 8a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.2 5.2l1.8 1.8M17 17l1.8 1.8M18.8 5.2L17 7M7 17l-1.8 1.8"/>'
       : '<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>';
   }
