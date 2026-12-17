@@ -1106,8 +1106,39 @@ async function loadDevices() {
 
 /* ---------- channels ---------- */
 let chCatsLoaded = false;
+let chCatList = [];
+async function loadChannelCats() {
+  const set = new Set();
+  try { const c = await api("/api/channels"); if (c.ok) (c.channels || []).forEach(x => { if (x.category) set.add(x.category); }); } catch (e) {}
+  try { const d = await api("/api/categories"); if (d.ok) (d.master_categories || []).forEach(x => { if (x) set.add(x); }); } catch (e) {}
+  chCatList = [...set].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  chCatsLoaded = true;
+}
+function chCatOptions(selected) {
+  const cur = selected || "";
+  let html = chCatList.map(x => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
+  if (cur && !chCatList.includes(cur)) html = `<option selected>${esc(cur)}</option>` + html;
+  return html + `<option value="__new__">＋ Nouvelle catégorie…</option>`;
+}
+function fillChannelCatSelect(selected) {
+  const sel = $("#m-cat"); if (!sel) return;
+  sel.innerHTML = chCatOptions(selected);
+  if (selected) sel.value = selected;
+}
+async function chAddCategory() {
+  const name = prompt("Nouvelle catégorie :", "");
+  if (!name || !name.trim()) return null;
+  const d = await api("/api/categories", { method: "POST", body: JSON.stringify({ name: name.trim() }) });
+  if (!d.ok) { toast(d.error || "Erreur", "bad"); return null; }
+  const nm = (d.category && d.category.name) || name.trim();
+  chCatList = [...new Set(chCatList.concat([nm]))].sort((a, b) => a.localeCompare(b));
+  fillChannelCatSelect(nm);
+  toast("Catégorie ajoutée", "ok");
+  return nm;
+}
 async function loadChannels() {
-  if (!chCatsLoaded) { const c = await api("/api/channels"); if (c.ok) { const cats = [...new Set((c.channels || []).map(x => x.category).filter(Boolean))].sort(); $("#ch-cat").innerHTML = `<option value="">Toutes catégories</option>` + cats.map(x => `<option>${esc(x)}</option>`).join(""); chCatsLoaded = true; } }
+  if (!chCatsLoaded) await loadChannelCats();
+  const sel = $("#ch-cat"); if (sel) sel.innerHTML = `<option value="">Toutes catégories</option>` + chCatList.map(x => `<option>${esc(x)}</option>`).join("");
   chFetch();
 }
 function chSearch() { state.ch.q = $("#ch-q").value.trim(); state.ch.cat = $("#ch-cat").value; state.ch.page = 1; chFetch(); }
@@ -1138,13 +1169,20 @@ async function secureChannel(id, restore) {
 function channelForm(c = {}) {
   return `<label class="f">Nom</label><input id="m-name" value="${esc(c.name || "")}">
     <label class="f">URL du flux</label><input id="m-url" value="${esc(c.url || "")}" placeholder="https://…/index.m3u8">
-    <div class="row" style="gap:10px"><div style="flex:1"><label class="f">Catégorie</label><input id="m-cat" value="${esc(c.category || "")}"></div>
-    <div style="flex:1"><label class="f">Logo (URL)</label><input id="m-logo" value="${esc(c.logo || "")}"></div></div>
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="f">Catégorie</label>
+        <div class="row" style="gap:6px;align-items:center">
+          <select id="m-cat" style="flex:1" onchange="if(this.value==='__new__'){chAddCategory();}">${chCatOptions(c.category || "")}</select>
+          <button class="btn sm" type="button" onclick="chAddCategory()" title="Ajouter une catégorie">＋</button>
+        </div>
+      </div>
+      <div style="flex:1"><label class="f">Logo (URL)</label><input id="m-logo" value="${esc(c.logo || "")}"></div>
+    </div>
     <label class="check" style="margin-top:12px"><input type="checkbox" id="m-active" ${c.active === 0 ? "" : "checked"}> Chaîne active</label>`;
 }
 function openChannelModal() {
   openModal("Nouvelle chaîne", channelForm(), async () => {
-    const body = { name: $("#m-name").value.trim(), url: $("#m-url").value.trim(), category: $("#m-cat").value.trim(), logo: $("#m-logo").value.trim(), active: $("#m-active").checked };
+    const body = { name: $("#m-name").value.trim(), url: $("#m-url").value.trim(), category: (($("#m-cat").value === "__new__") ? "" : $("#m-cat").value.trim()), logo: $("#m-logo").value.trim(), active: $("#m-active").checked };
     if (!body.name) return toast("Nom requis", "bad");
     const d = await api("/api/channels", { method: "POST", body: JSON.stringify(body) });
     if (!d.ok) return toast(d.error || "Erreur", "bad");
@@ -1153,7 +1191,7 @@ function openChannelModal() {
 }
 function editChannel(c) {
   openModal("Éditer la chaîne", channelForm(c), async () => {
-    const body = { id: c.id, name: $("#m-name").value.trim(), url: $("#m-url").value.trim(), category: $("#m-cat").value.trim(), logo: $("#m-logo").value.trim(), active: $("#m-active").checked };
+    const body = { id: c.id, name: $("#m-name").value.trim(), url: $("#m-url").value.trim(), category: (($("#m-cat").value === "__new__") ? "" : $("#m-cat").value.trim()), logo: $("#m-logo").value.trim(), active: $("#m-active").checked };
     const d = await api("/api/channels", { method: "PUT", body: JSON.stringify(body) });
     if (!d.ok) return toast(d.error || "Erreur", "bad");
     toast("Enregistré", "ok"); closeModal(); chFetch();
