@@ -2502,8 +2502,13 @@ async function loadResellerClients() {
   const d = await api("/api/reseller/clients");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const rows = d.clients || [];
-  el.innerHTML = rows.length ? `<table><thead><tr><th>${esc(t("res.code"))}</th><th>${esc(t("res.pack"))}</th><th>${esc(t("res.daysCol"))}</th><th>${esc(t("res.expire"))}</th><th>${esc(t("res.statusCol"))}</th><th>${esc(t("res.note"))}</th></tr></thead><tbody>` +
-    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${+c.days === 0 ? "∞" : c.days}</td><td>${+c.days === 0 ? "illimité" : (c.expires_at ? fmt(c.expires_at) : "—")}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty(t("res.noneClients"));
+  const plCell = (c) => {
+    if ((c.playlist_mode || "default") !== "custom") return badge("Par défaut", "");
+    let n = 0; try { n = (JSON.parse(c.playlist_channels || "[]") || []).length; } catch (e) {}
+    return badge((c.playlist_name ? c.playlist_name + " · " : "Perso · ") + n + " ch.", "info");
+  };
+  el.innerHTML = rows.length ? `<table><thead><tr><th>${esc(t("res.code"))}</th><th>${esc(t("res.pack"))}</th><th>${esc(t("res.daysCol"))}</th><th>${esc(t("res.expire"))}</th><th>${esc(t("res.statusCol"))}</th><th>Playlist</th><th>${esc(t("res.note"))}</th></tr></thead><tbody>` +
+    rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${+c.days === 0 ? "∞" : c.days}</td><td>${+c.days === 0 ? "illimité" : (c.expires_at ? fmt(c.expires_at) : "—")}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td>${plCell(c)}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty(t("res.noneClients"));
   if (rows.length) {
     let has = false; try { has = !!localStorage.getItem("dt_rsv_card"); } catch (e) {}
     if (!has) showClientCard(rows[0].code, rows[0].tier || "standard", parseInt(rows[0].days, 10) || 0, parseInt(rows[0].expires_at, 10) || 0, 0);
