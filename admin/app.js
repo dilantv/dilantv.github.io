@@ -969,9 +969,9 @@ async function loadDashCinema() {
     else {
       const y = yearOf(heroM.name);
       hero.innerHTML = `
-        <div class="dash-hero-bg" style="background-image:url('${safeImg(heroM.logo)}')"></div>
-        <div class="dash-hero-scrim"></div>
-        <div class="dash-hero-body">
+        <div class="tv-hero-bg" style="background-image:url('${safeImg(heroM.logo)}')"></div>
+        <div class="tv-hero-scrim"></div>
+        <div class="tv-hero-body">
           <span class="badge info">À LA UNE</span>
           <h2>${esc(heroM.name)}</h2>
           <div class="small muted">${esc(heroM.category || "")}${y ? " · " + y : ""}</div>
@@ -987,10 +987,10 @@ async function loadDashCinema() {
     const list = movies.slice(1, 13);
     row.innerHTML = list.length ? list.map(m => {
       const y = yearOf(m.name);
-      return `<button class="dash-poster" onclick="nav('movies')" title="${esc(m.name)}">
-        <span class="dash-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
-        <span class="dash-poster-name">${esc(m.name)}</span>
-        <span class="dash-poster-meta">${y}</span></button>`;
+      return `<button class="tv-poster" onclick="nav('movies')" title="${esc(m.name)}">
+        <span class="tv-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
+        <span class="tv-poster-name">${esc(m.name)}</span>
+        <span class="tv-poster-meta">${y}</span></button>`;
     }).join("") : empty("Aucun film");
     if (meta) meta.textContent = (d && d.total) ? (d.total + " films · du plus récent au plus ancien") : "";
   }
@@ -2399,9 +2399,9 @@ async function loadResellerCinema() {
     else {
       const y = yearOf(heroM);
       hero.innerHTML = `
-        <div class="dash-hero-bg" style="background-image:url('${safeImg(heroM.logo)}')"></div>
-        <div class="dash-hero-scrim"></div>
-        <div class="dash-hero-body">
+        <div class="tv-hero-bg" style="background-image:url('${safeImg(heroM.logo)}')"></div>
+        <div class="tv-hero-scrim"></div>
+        <div class="tv-hero-body">
           <span class="badge info">À LA UNE</span>
           <h2>${esc(heroM.name)}</h2>
           <div class="small muted">${esc(heroM.category || "")}${y ? " · " + y : ""}</div>
@@ -2416,10 +2416,10 @@ async function loadResellerCinema() {
     const list = movies.slice(1, 13);
     row.innerHTML = list.length ? list.map(m => {
       const y = yearOf(m);
-      return `<div class="dash-poster dash-poster-static" title="${esc(m.name)}">
-        <span class="dash-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
-        <span class="dash-poster-name">${esc(m.name)}</span>
-        <span class="dash-poster-meta">${y}</span></div>`;
+      return `<div class="tv-poster tv-poster-static" title="${esc(m.name)}">
+        <span class="tv-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
+        <span class="tv-poster-name">${esc(m.name)}</span>
+        <span class="tv-poster-meta">${y}</span></div>`;
     }).join("") : empty("Aucun film");
     if (meta) meta.textContent = (d && d.total) ? (d.total + " films · du plus récent au plus ancien") : "";
   }

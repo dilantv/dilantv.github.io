@@ -447,25 +447,28 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
 .tv-glass .quick:hover{background:rgba(59,130,246,.2)}
 .tv-glass .badge.info{background:rgba(34,211,238,.16);color:#67e8f9}
 
-.tv-glass .dash-hero{position:relative;overflow:hidden;border-radius:20px;min-height:250px;margin-bottom:16px;
+.tv-glass .tv-hero{position:relative;overflow:hidden;border-radius:20px;min-height:250px;margin-bottom:16px;
   border:1px solid rgba(120,180,255,.18);box-shadow:0 22px 60px rgba(2,8,24,.55)}
-.tv-glass .dash-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;
+.tv-glass .tv-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;
   opacity:.6;filter:saturate(1.15) contrast(1.05);background-color:rgba(20,40,70,.6)}
-.tv-glass .dash-hero-scrim{position:absolute;inset:0;
+.tv-glass .tv-hero-scrim{position:absolute;inset:0;
   background:linear-gradient(90deg,rgba(5,12,26,.96) 8%,rgba(5,12,26,.62) 52%,rgba(5,12,26,.12)),
              linear-gradient(0deg,rgba(5,12,26,.92),transparent 62%)}
-.tv-glass .dash-hero-body{position:relative;padding:24px;max-width:660px}
-.tv-glass .dash-hero-body h2{margin:10px 0 6px;font-size:30px;line-height:1.1;letter-spacing:-.5px}
-.tv-glass .dash-hero-body .row{gap:8px}
-.tv-glass .dash-section-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 8px}
-.tv-glass .dash-section-head h3{margin:0;font-size:15px}
-.tv-glass .dash-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
-.tv-glass .dash-poster{flex:0 0 134px;background:transparent;border:none;padding:0;cursor:pointer;text-align:left;color:#eaf2ff;font:inherit}
-.tv-glass .dash-poster-img{display:block;height:192px;border-radius:12px;background-size:cover;background-position:center;
+.tv-glass .tv-hero-body{position:relative;padding:24px;max-width:660px}
+.tv-glass .tv-hero-body h2{margin:10px 0 6px;font-size:30px;line-height:1.1;letter-spacing:-.5px}
+.tv-glass .tv-hero-body .row{gap:8px}
+.tv-glass .tv-section-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 8px}
+.tv-glass .tv-section-head h3{margin:0;font-size:15px}
+.tv-glass .tv-row{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;padding:4px 0 12px;background:transparent;border:0;border-radius:0;scrollbar-width:thin;scrollbar-color:rgba(120,180,255,.35) transparent}
+.tv-glass .tv-row::-webkit-scrollbar{height:6px}
+.tv-glass .tv-row::-webkit-scrollbar-thumb{background:rgba(120,180,255,.32);border-radius:99px}
+.tv-glass .tv-row::-webkit-scrollbar-track{background:transparent}
+.tv-glass .tv-poster{display:block;flex:0 0 134px;background:transparent;border:none;padding:0;cursor:pointer;text-align:left;color:#eaf2ff;font:inherit}
+.tv-glass .tv-poster-img{display:block;height:192px;border-radius:12px;background-size:cover;background-position:center;
   border:1px solid rgba(120,180,255,.18);box-shadow:0 10px 30px rgba(2,8,24,.45);background-color:rgba(30,58,95,.5)}
-.tv-glass .dash-poster:hover .dash-poster-img{border-color:rgba(120,180,255,.5);box-shadow:0 14px 34px rgba(37,99,235,.35)}
-.tv-glass .dash-poster-name{display:block;margin-top:7px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tv-glass .dash-poster-meta{display:block;font-size:11px;color:#9fb6d8}
+.tv-glass .tv-poster:hover .tv-poster-img{border-color:rgba(120,180,255,.5);box-shadow:0 14px 34px rgba(37,99,235,.35)}
+.tv-glass .tv-poster-name{display:block;margin-top:7px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv-glass .tv-poster-meta{display:block;font-size:11px;color:#9fb6d8}
 
 /* ---------- Verre bleu : lisibilité des contenus (tables, champs, liens) ---------- */
 .tv-glass .table-wrap{border-color:rgba(120,180,255,.18);background:rgba(8,18,38,.35)}
@@ -492,5 +495,5 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
   border:1px solid rgba(120,180,255,.35);
   -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
   box-shadow:0 18px 48px rgba(2,8,24,.5),inset 0 1px 0 rgba(255,255,255,.12)}
-.tv-glass .dash-poster-static{cursor:default}
-.tv-glass .dash-poster-static:hover .dash-poster-img{border-color:rgba(120,180,255,.18);box-shadow:0 10px 30px rgba(2,8,24,.45)}
+.tv-glass .tv-poster-static{cursor:default}
+.tv-glass .tv-poster-static:hover .tv-poster-img{border-color:rgba(120,180,255,.18);box-shadow:0 10px 30px rgba(2,8,24,.45)}

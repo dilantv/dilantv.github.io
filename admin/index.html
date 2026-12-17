@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217j">
+<link rel="stylesheet" href="style.css?v=20261217k">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -156,9 +156,9 @@
             <button class="btn" onclick="loadDash()">↻ <span data-i18n="dash.refresh">Actualiser</span></button>
           </div>
         </div>
-        <div id="dash-hero" class="dash-hero"></div>
-        <div class="dash-section-head"><h3>Nouveautés</h3><span class="small muted" id="dash-new-meta"></span></div>
-        <div id="dash-new" class="dash-row"></div>
+        <div id="dash-hero" class="tv-hero"></div>
+        <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="dash-new-meta"></span></div>
+        <div id="dash-new" class="tv-row"></div>
         <div class="kpis" id="dash-kpis"></div>
         <div class="grid dash-main" style="margin-top:16px">
           <div class="card cc-glass dash-chart-card">
@@ -733,9 +733,9 @@
       <section id="tab-reseller" class="tab hidden tv-glass">
         <div class="page-head"><div><h1 data-i18n="res.title">Espace revendeur</h1><p data-i18n="res.sub">Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
           <button class="btn" onclick="loadResellerSpace()" title="Actualiser" data-i18n-title="res.refresh">↻</button></div>
-        <div id="rsv-hero" class="dash-hero"></div>
-        <div class="dash-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
-        <div id="rsv-new" class="dash-row"></div>
+        <div id="rsv-hero" class="tv-hero"></div>
+        <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
+        <div id="rsv-new" class="tv-row"></div>
         <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
         <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
         <div class="card cc-glass"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
@@ -902,6 +902,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261217j"></script>
+<script src="app.js?v=20261217k"></script>
 </body>
 </html>
