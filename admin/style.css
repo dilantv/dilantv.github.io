@@ -328,6 +328,17 @@ body.is-login .crumbs{display:none}
 
 body.is-login .notif-wrap,body.is-login .topsearch,body.is-login #crumbs{display:none}
 
+/* ===== Écran de connexion : aucune navigation ne doit être visible =====
+   La sidebar est hors de #app : la masquer explicitement évite qu'un
+   visiteur non authentifié (admin comme revendeur) voie le menu. */
+body.is-login .sidebar,
+body.is-login #sidebar,
+body.is-login .scrim,
+body.is-login .side-toggle,
+body.is-login .hamburger{display:none!important}
+body.is-login .layout{min-height:calc(100vh - 56px);display:block}
+body.is-login .main{max-width:100%}
+
 /* ===== Notification dropdown (list) ===== */
 .notif-panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 45px rgba(2,6,20,.35);z-index:200;width:min(94vw,390px);max-height:min(70vh,460px);overflow:hidden;display:flex;flex-direction:column}
 .notif-panel.hidden{display:none}

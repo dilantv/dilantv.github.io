@@ -88,8 +88,8 @@ async function api(path, opts = {}) {
 }
 
 /* ---------- auth ---------- */
-function showLogin() { document.body.classList.add("is-login"); $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); }
-function showApp() { document.body.classList.remove("is-login"); $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden"); }
+function showLogin() { document.body.classList.add("is-login"); $("#login").classList.remove("hidden"); $("#app").classList.add("hidden"); $("#logout").classList.add("hidden"); var sb = $("#sidebar"); if (sb) sb.classList.add("hidden"); }
+function showApp() { document.body.classList.remove("is-login"); $("#login").classList.add("hidden"); $("#app").classList.remove("hidden"); $("#logout").classList.remove("hidden"); var sb = $("#sidebar"); if (sb) sb.classList.remove("hidden"); }
 async function boot() {
   try {
     const me = await api("/api/auth/me");
