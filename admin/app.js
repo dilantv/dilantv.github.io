@@ -2002,12 +2002,23 @@ async function studioBuild(mount, btn) {
   if (dl) { const blob = new Blob([d.content || ""], { type: "audio/x-mpegurl" }); dl.href = URL.createObjectURL(blob); dl.download = name + ".m3u"; dl.classList.remove("hidden"); }
   toast("Playlist générée : " + (d.entries || 0) + " chaînes" + (d.saved ? " · sauvegardée (version)" : ""), "ok");
 }
-/* sélection courante d'un Studio (catégories ordonnées + chaînes cochées) */
+/* sélection courante d'un Studio.
+   Une catégorie cochée EN ENTIER part en catégorie (pas en liste d'IDs : le
+   catalogue peut dépasser 60 000 chaînes). Seules les catégories partiellement
+   cochées envoient leurs chaînes choisies. */
 function studioSelection(mount) {
   const S = STUDIO[mount]; if (!S) return { categories: [], channels: [] };
-  const cats = S.catOrder.filter(c => S.catSel.has(c));
-  const chans = [];
-  for (const c of cats) { const sel = S.chanSel[c] || new Set(); for (const id of (S.chanOrder[c] || [])) if (sel.has(id)) chans.push(id); }
+  const cats = []; const chans = [];
+  const meta = {}; for (const x of (S.cats || [])) meta[x.name] = x;
+  for (const c of S.catOrder) {
+    if (!S.catSel.has(c)) continue;
+    const list = S.byCat[c] || [];
+    const total = Math.max(list.length, (meta[c] && meta[c].count) || 0);
+    const sel = S.chanSel[c] || new Set();
+    const picked = (S.chanOrder[c] || []).filter(id => sel.has(id));
+    if (picked.length >= total) cats.push(c);
+    else for (const id of picked) chans.push(id);
+  }
   return { categories: cats, channels: chans };
 }
 
@@ -2601,7 +2612,7 @@ function rsvCard(d, save) {
   const a = d.access || {}, pr = d.price || {};
   const row = (label, val) => `<div style="display:flex;justify-content:space-between;gap:8px;align-items:center;margin-top:6px"><span style="opacity:.75;font-size:11px">${label}</span><span style="font-family:monospace">${esc(val)}</span><button class="btn sm" onclick="copyTxt('${esc(val).replace(/'/g, "\\'")}')">⧉</button></div>`;
   const pl = d.playlist || null;
-  const plLine = pl ? `<div style="margin-top:8px;font-size:11px;opacity:.85">Playlist : <b>${pl.mode === "custom" ? "Personnalisée" : "Par défaut"}</b>${pl.mode === "custom" ? " · " + (pl.channels || 0) + " chaîne(s)" : ""}</div>` : "";
+  const plLine = pl ? `<div style="margin-top:8px;font-size:11px;opacity:.85">Playlist : <b>${pl.mode === "custom" ? "Personnalisée" : "Par défaut"}</b>${pl.mode === "custom" ? " · " + (pl.categories || 0) + " catégorie(s)" + ((pl.channels || 0) > 0 ? " · " + pl.channels + " chaîne(s)" : "") : ""}</div>` : "";
   el.innerHTML = `<div style="background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);color:#eaf6ff;border-radius:16px;padding:18px;box-shadow:0 10px 30px #0006">
       <div style="display:flex;justify-content:space-between;align-items:center"><b style="letter-spacing:1px">DilanTV · ${d.tier === "pro" ? "PACK PRO" : "STANDARD"}</b><span class="badge ok">${d.kind === "android" ? "ANDROID" : "XTREAM"}</span></div>
       <div style="font-family:monospace;font-size:18px;margin-top:12px;letter-spacing:2px">${esc(d.code)}</div>
@@ -2629,8 +2640,10 @@ async function loadResellerClients() {
   const rows = d.clients || [];
   const plCell = (c) => {
     if ((c.playlist_mode || "default") !== "custom") return badge("Par défaut", "");
-    let n = 0; try { n = (JSON.parse(c.playlist_channels || "[]") || []).length; } catch (e) {}
-    return badge((c.playlist_name ? c.playlist_name + " · " : "Perso · ") + n + " ch.", "info");
+    let n = 0, k = 0;
+    try { n = (JSON.parse(c.playlist_channels || "[]") || []).length; } catch (e) {}
+    try { k = (JSON.parse(c.playlist_categories || "[]") || []).length; } catch (e) {}
+    return badge((c.playlist_name ? c.playlist_name + " · " : "Perso · ") + (n > 0 ? n + " ch." : k + " cat."), "info");
   };
   el.innerHTML = rows.length ? `<table><thead><tr><th>${esc(t("res.code"))}</th><th>${esc(t("res.pack"))}</th><th>${esc(t("res.daysCol"))}</th><th>${esc(t("res.expire"))}</th><th>${esc(t("res.statusCol"))}</th><th>Playlist</th><th>${esc(t("res.note"))}</th></tr></thead><tbody>` +
     rows.map(c => `<tr style="cursor:pointer" title="Afficher la carte client" onclick="showClientCard('${esc(c.code)}','${esc(c.tier || "standard")}',${parseInt(c.days, 10) || 0},${parseInt(c.expires_at, 10) || 0},1)"><td><code>${esc(c.code)}</code></td><td>${c.tier === "pro" ? "PRO" : "standard"}</td><td>${+c.days === 0 ? "∞" : c.days}</td><td>${+c.days === 0 ? "illimité" : (c.expires_at ? fmt(c.expires_at) : "—")}</td><td>${statusBadge(c.active ? (c.expires_at && c.expires_at < Date.now()/1000 ? "EXPIRE" : "ACTIF") : "INACTIF")}</td><td>${plCell(c)}</td><td class="small">${esc(c.note)}</td></tr>`).join("") + `</tbody></table>` : empty(t("res.noneClients"));
