@@ -1517,8 +1517,9 @@ async function uniFetch() {
 }
 async function loadDups() {
   const d = await api("/api/aggregator/duplicates"); if (!d.ok) return toast(d.error || "Erreur", "bad");
-  const body = `<p class="small muted">${d.multiSource} chaîne(s) multi-sources · ${d.groups} groupe(s) de variantes</p>` +
-    ((d.sample || []).length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Sources</th></tr></thead><tbody>` + d.sample.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${badge(r.srcs, "ok")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun doublon"));
+  const body = `<p class="small muted">${d.multiSource} chaîne(s) multi-sources · ${d.groups} groupe(s) de variantes` +
+    (d.placeholders ? ` · ${d.placeholders} coquille(s) fournisseur ignorée(s)` : "") + `</p>` +
+    ((d.sample || []).length ? `<table><thead><tr><th>ID</th><th>Nom</th><th>Catégorie</th><th>Sources</th></tr></thead><tbody>` + d.sample.map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td class="small">${esc(r.category || "")}</td><td>${badge(r.srcs, "ok")}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun doublon"));
   openModal("Doublons / recouvrements", body, () => closeModal(), "Fermer");
 }
 
