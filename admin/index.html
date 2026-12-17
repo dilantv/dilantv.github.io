@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217m">
+<link rel="stylesheet" href="style.css?v=20261217n">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -741,19 +741,6 @@
           <button class="btn" onclick="rsvScrollTo('#studio-reseller')">Playlist Studio</button>
           <button class="btn" onclick="loadResellerSpace()">↻ Actualiser</button>
         </div>
-        <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
-        <div id="rsv-new" class="tv-row"></div>
-        <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
-        <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
-        <div class="card cc-glass" id="rsv-wallet-card"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
-        <div class="card cc-glass">
-          <div class="card-head"><div><h3>Playlist Studio</h3><p class="hint">Compose une playlist pour tes clients : coche les catégories, positionne leur ordre, choisis/ordonne les chaînes et teste-les dans le lecteur intégré.</p></div></div>
-          <div id="studio-reseller"></div>
-        </div>
-        <div class="card cc-glass"><div class="card-head"><div><h3>Simulateur de rentabilité</h3><p class="hint">Simulation uniquement — aucun impact sur le solde réel.</p></div></div><div id="rsv-sim"></div></div>
-        <div class="card cc-glass"><div class="card-head"><div><h3>Performance réelle</h3><p class="hint">Packs achetés, crédit reçu/consommé et ventes réelles par plan et durée.</p></div></div><div id="rsv-perf"></div></div>
-        <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
-        <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
         <div class="grid cols-2" id="rsv-new-access">
           <div class="card"><h3 data-i18n="res.newAccess">Nouvel accès client</h3>
             <div class="row">
@@ -777,6 +764,19 @@
           <div class="card"><h3 data-i18n="res.clientCard">Carte client</h3><div id="rsv-card"></div></div>
         </div>
         <div class="card"><h3 data-i18n="res.myClients">Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
+        <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
+        <div id="rsv-new" class="tv-row"></div>
+        <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
+        <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
+        <div class="card cc-glass" id="rsv-wallet-card"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
+        <div class="card cc-glass">
+          <div class="card-head"><div><h3>Playlist Studio</h3><p class="hint">Compose une playlist pour tes clients : coche les catégories, positionne leur ordre, choisis/ordonne les chaînes et teste-les dans le lecteur intégré.</p></div></div>
+          <div id="studio-reseller"></div>
+        </div>
+        <div class="card cc-glass"><div class="card-head"><div><h3>Simulateur de rentabilité</h3><p class="hint">Simulation uniquement — aucun impact sur le solde réel.</p></div></div><div id="rsv-sim"></div></div>
+        <div class="card cc-glass"><div class="card-head"><div><h3>Performance réelle</h3><p class="hint">Packs achetés, crédit reçu/consommé et ventes réelles par plan et durée.</p></div></div><div id="rsv-perf"></div></div>
+        <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
+        <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
       </section>
 
       <!-- STORE / POS -->
@@ -909,6 +909,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261217m"></script>
+<script src="app.js?v=20261217n"></script>
 </body>
 </html>
