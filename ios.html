@@ -700,33 +700,27 @@ main{padding:14px 16px 96px;max-width:1300px;width:100%;margin:0 auto}
     $("cats").innerHTML=""; $("list").innerHTML=""; $("status").textContent="";
     var action=m==="live"?"get_live_categories":m==="movie"?"get_vod_categories":"get_series_categories";
     var my=++seq; $("status").textContent="Chargement des catégories…";
-    api(action).then(function(d){ if(my!==seq)return; cats=Array.isArray(d)?d:[]; renderCats();
+    api(action).then(function(d){ if(my!==seq)return; cats=Array.isArray(d)?d:[]; cats.sort(function(a,b){ return catLabel(a.category_name).localeCompare(catLabel(b.category_name),"fr",{sensitivity:"base"}); }); renderCats();
       $("status").textContent=cats.length+" catégories"; if(cats.length) selectCat(cats[0].category_id);
     }).catch(function(e){ if(my===seq) $("status").textContent="Erreur : "+e.message; });
   }
-  function catIcon(name){
-    var u=(name||"").toUpperCase();
-    if(u.indexOf("ALGER")>=0) return "🇩🇿";
-    if(u.indexOf("FRANCE")>=0) return "🇫🇷";
-    if(u.indexOf("SPORT")>=0) return "⚽";
-    if(u.indexOf("CINEMA")>=0||u.indexOf("FILM")>=0) return "🎬";
-    if(u.indexOf("ENFANT")>=0||u.indexOf("KIDS")>=0) return "🧸";
-    if(u.indexOf("NEWS")>=0||u.indexOf("INFO")>=0) return "📰";
-    if(u.indexOf("MUSIC")>=0) return "🎵";
-    if(u.indexOf("ARAB")>=0||u.indexOf("MENA")>=0) return "🌍";
-    return "🌐";
+  function catLabel(name){
+    var s=String(name==null?"":name).replace(/[\u200B-\u200F\uFEFF\uFE0E\uFE0F]/g,"");
+    s=s.replace(/^[^\p{L}\p{N}]+/u,"").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0E\uFE0F]+$/u,"");
+    s=s.replace(/\s+/g," ").trim();
+    return s||String(name==null?"":name).trim();
   }
   function renderCats(){
     var box=$("cats"); box.innerHTML="";
     var all=document.createElement("button");
     all.className="chip"+(catId===""?" on":"");
-    all.textContent="🌐 Toutes";
+    all.textContent="Toutes";
     all.onclick=function(){ selectCat(""); };
     box.appendChild(all);
-    cats.forEach(function(c){
+    cats.slice().sort(function(a,b){ return catLabel(a.category_name).localeCompare(catLabel(b.category_name),"fr",{sensitivity:"base"}); }).forEach(function(c){
       var b=document.createElement("button");
       b.className="chip"+(String(c.category_id)===String(catId)?" on":"");
-      b.textContent=catIcon(c.category_name)+" "+(c.category_name||"Catégorie");
+      b.textContent=catLabel(c.category_name)||"Catégorie";
       b.onclick=function(){ selectCat(c.category_id); };
       box.appendChild(b);
     });

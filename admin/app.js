@@ -1107,17 +1107,29 @@ async function loadDevices() {
 /* ---------- channels ---------- */
 let chCatsLoaded = false;
 let chCatList = [];
+/** Libellé de catégorie sans emoji / logo de tête (même règle que l'app). */
+function catLabel(name) {
+  let s = String(name == null ? "" : name).replace(/[\u200B-\u200F\uFEFF\uFE0E\uFE0F]/g, "");
+  s = s.replace(/^[^\p{L}\p{N}]+/u, "").replace(/[\u{1F000}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\uFE0E\uFE0F]+$/u, "");
+  s = s.replace(/\s+/g, " ").trim();
+  return s || String(name == null ? "" : name).trim();
+}
 async function loadChannelCats() {
   const set = new Set();
-  try { const c = await api("/api/channels"); if (c.ok) (c.channels || []).forEach(x => { if (x.category) set.add(x.category); }); } catch (e) {}
-  try { const d = await api("/api/categories"); if (d.ok) (d.master_categories || []).forEach(x => { if (x) set.add(x); }); } catch (e) {}
-  chCatList = [...set].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  try {
+    const d = await api("/api/categories");
+    if (d.ok) {
+      (d.master || []).forEach(x => { if (x && x.name) set.add(x.name); });
+      (d.categories || []).forEach(x => { if (x.category) set.add(catLabel(x.category)); });
+    }
+  } catch (e) {}
+  chCatList = [...set].filter(Boolean).sort((a, b) => a.localeCompare(b, "fr", { sensitivity: "base" }));
   chCatsLoaded = true;
 }
 function chCatOptions(selected) {
   const cur = selected || "";
-  let html = chCatList.map(x => `<option${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
-  if (cur && !chCatList.includes(cur)) html = `<option selected>${esc(cur)}</option>` + html;
+  let html = chCatList.map(x => `<option value="${esc(x)}"${x === cur ? " selected" : ""}>${esc(x)}</option>`).join("");
+  if (cur && !chCatList.includes(cur)) html = `<option value="${esc(cur)}" selected>${esc(cur)}</option>` + html;
   return html + `<option value="__new__">＋ Nouvelle catégorie…</option>`;
 }
 function fillChannelCatSelect(selected) {
@@ -1199,6 +1211,45 @@ function editChannel(c) {
 }
 function editChannelById(id) { const c = state.ch.byId && state.ch.byId[id]; if (c) editChannel(c); }
 function delChannel(id) { confirmBox("Supprimer cette chaîne ?", async () => { const d = await api("/api/channels?id=" + id, { method: "DELETE" }); toast(d.ok ? "Supprimée" : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); chFetch(); }); }
+
+/* ---------- gestion des catégories (ajouter / modifier) ---------- */
+async function openCategoryManager() {
+  openModal("Gérer les catégories", `<div id="catmgr"><div class="small muted">Chargement…</div></div>`, () => closeModal(), "Fermer");
+  await catMgrReload();
+}
+async function catMgrReload() {
+  const el = $("#catmgr"); if (!el) return;
+  el.innerHTML = `<div class="small muted">Chargement…</div>`;
+  const d = await api("/api/categories");
+  if (!d.ok) { el.innerHTML = empty(d.error || "erreur"); return; }
+  const rows = (d.master || []).slice();
+  if (!rows.length) (d.master_categories || []).forEach(n => rows.push({ name: n, raw: n, n: 0 }));
+  el.innerHTML = `
+    <p class="small muted">${rows.length} catégorie(s) · triées A→Z · sans icône dans le nom. Modifier renomme aussi les chaînes et les playlists personnalisées qui l'utilisent.</p>
+    <div class="row" style="margin:8px 0 12px">
+      <input id="catmgr-new" placeholder="Nouvelle catégorie…" style="flex:1" onkeydown="if(event.key==='Enter')catMgrAdd()">
+      <button class="btn primary" onclick="catMgrAdd()">＋ Ajouter</button>
+    </div>
+    <div class="table-wrap"><table><thead><tr><th>Catégorie</th><th>Chaînes</th><th class="r">Action</th></tr></thead><tbody>
+    ${rows.map(c => `<tr><td><strong>${esc(catLabel(c.name))}</strong></td><td>${c.n != null ? c.n : "—"}</td><td class="r"><button class="btn sm" onclick="catMgrRename(${esc(JSON.stringify(c.cat_id || ""))},${esc(JSON.stringify(c.raw || c.name || ""))})">Modifier</button></td></tr>`).join("")}
+    </tbody></table></div>`;
+}
+async function catMgrAdd() {
+  const inp = $("#catmgr-new"); const name = ((inp && inp.value) || "").trim();
+  if (!name) return toast("Nom requis", "bad");
+  const d = await api("/api/categories", { method: "POST", body: JSON.stringify({ name }) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  toast(d.existing ? "Catégorie déjà présente" : "Catégorie ajoutée", "ok");
+  chCatsLoaded = false; await catMgrReload();
+}
+async function catMgrRename(catId, oldName) {
+  const name = prompt("Nouveau nom de la catégorie :", catLabel(oldName));
+  if (!name || !name.trim()) return;
+  const d = await api("/api/categories", { method: "PUT", body: JSON.stringify({ cat_id: catId || "", old_name: oldName || "", name: name.trim(), scope: "channels" }) });
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  toast("Catégorie renommée" + (d.affected ? " · " + d.affected + " chaîne(s)" : ""), "ok");
+  chCatsLoaded = false; await catMgrReload();
+}
 
 /* ---------- catégories / doublons ---------- */
 async function openCategories() {
