@@ -419,3 +419,50 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
 .studio-row.off{opacity:.5}
 .studio-row .studio-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .studio-row .check{margin:0;min-width:0;flex:1;display:flex;gap:8px;align-items:center}
+
+/* ---------- Dashboard « player TV » : verre bleu translucide ---------- */
+#tab-dash{
+  color:#eaf2ff;border-radius:20px;padding:18px;
+  border:1px solid rgba(120,180,255,.12);
+  background:
+    radial-gradient(1200px 520px at 12% -12%, rgba(37,99,235,.38), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, rgba(34,211,238,.16), transparent 55%),
+    linear-gradient(160deg,#071127,#081a33 55%,#0a1e3b);
+}
+#tab-dash .card,#tab-dash .kpi,#tab-dash .cc-glass{
+  background:linear-gradient(160deg,rgba(31,58,96,.55),rgba(14,30,56,.5));
+  border:1px solid rgba(120,180,255,.16);
+  box-shadow:0 14px 40px rgba(2,8,24,.45),inset 0 1px 0 rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border-radius:16px;color:#eaf2ff;
+}
+#tab-dash h1,#tab-dash h2,#tab-dash h3,#tab-dash .kpi .v{color:#f2f7ff}
+#tab-dash .muted,#tab-dash .hint,#tab-dash .kpi .k,#tab-dash .kpi .s,#tab-dash .small{color:#9fb6d8}
+#tab-dash .btn{background:rgba(59,130,246,.14);border-color:rgba(120,180,255,.28);color:#eaf2ff}
+#tab-dash .btn:hover{background:rgba(59,130,246,.24)}
+#tab-dash .btn.primary{background:linear-gradient(135deg,#2563eb,#22d3ee);color:#fff;border:none}
+#tab-dash .seg{background:rgba(10,22,45,.5);border:1px solid rgba(120,180,255,.18)}
+#tab-dash .quick{background:rgba(31,58,96,.4);border:1px solid rgba(120,180,255,.16);color:#eaf2ff}
+#tab-dash .quick span{color:#9fb6d8}
+#tab-dash .quick:hover{background:rgba(59,130,246,.2)}
+#tab-dash .badge.info{background:rgba(34,211,238,.16);color:#67e8f9}
+
+#tab-dash .dash-hero{position:relative;overflow:hidden;border-radius:20px;min-height:250px;margin-bottom:16px;
+  border:1px solid rgba(120,180,255,.18);box-shadow:0 22px 60px rgba(2,8,24,.55)}
+#tab-dash .dash-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 30%;
+  opacity:.6;filter:saturate(1.15) contrast(1.05);background-color:rgba(20,40,70,.6)}
+#tab-dash .dash-hero-scrim{position:absolute;inset:0;
+  background:linear-gradient(90deg,rgba(5,12,26,.96) 8%,rgba(5,12,26,.62) 52%,rgba(5,12,26,.12)),
+             linear-gradient(0deg,rgba(5,12,26,.92),transparent 62%)}
+#tab-dash .dash-hero-body{position:relative;padding:24px;max-width:660px}
+#tab-dash .dash-hero-body h2{margin:10px 0 6px;font-size:30px;line-height:1.1;letter-spacing:-.5px}
+#tab-dash .dash-hero-body .row{gap:8px}
+#tab-dash .dash-section-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 8px}
+#tab-dash .dash-section-head h3{margin:0;font-size:15px}
+#tab-dash .dash-row{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 14px;scrollbar-width:thin}
+#tab-dash .dash-poster{flex:0 0 134px;background:transparent;border:none;padding:0;cursor:pointer;text-align:left;color:#eaf2ff;font:inherit}
+#tab-dash .dash-poster-img{display:block;height:192px;border-radius:12px;background-size:cover;background-position:center;
+  border:1px solid rgba(120,180,255,.18);box-shadow:0 10px 30px rgba(2,8,24,.45);background-color:rgba(30,58,95,.5)}
+#tab-dash .dash-poster:hover .dash-poster-img{border-color:rgba(120,180,255,.5);box-shadow:0 14px 34px rgba(37,99,235,.35)}
+#tab-dash .dash-poster-name{display:block;margin-top:7px;font-size:12px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tab-dash .dash-poster-meta{display:block;font-size:11px;color:#9fb6d8}

@@ -955,8 +955,49 @@ function renderDashChart() {
     { logs: 0, tests: 0, security: 0 });
   if (foot) foot.textContent = t('dash.foot', { d: rows.length, l: sum.logs, t: sum.tests, s: sum.security });
 }
+async function loadDashCinema() {
+  const hero = $("#dash-hero"), row = $("#dash-new"), meta = $("#dash-new-meta");
+  if (!hero && !row) return;
+  let d;
+  try { d = await api("/api/movies?limit=13"); } catch (e) { d = { ok: false }; }
+  const movies = (d && d.ok && d.rows) ? d.rows : [];
+  const yearOf = (n) => { const m = /\((\d{4})\)/.exec(n || ""); return m ? m[1] : ""; };
+  const safeImg = (u) => String(u || "").replace(/['"\\\n\r<>]/g, "");
+  const heroM = movies[0] || null;
+  if (hero) {
+    if (!heroM) { hero.innerHTML = empty("Aucun film à la une"); }
+    else {
+      const y = yearOf(heroM.name);
+      hero.innerHTML = `
+        <div class="dash-hero-bg" style="background-image:url('${safeImg(heroM.logo)}')"></div>
+        <div class="dash-hero-scrim"></div>
+        <div class="dash-hero-body">
+          <span class="badge info">À LA UNE</span>
+          <h2>${esc(heroM.name)}</h2>
+          <div class="small muted">${esc(heroM.category || "")}${y ? " · " + y : ""}</div>
+          <div class="row" style="margin-top:14px">
+            <button class="btn primary" onclick="nav('movies')">▶ Voir les films</button>
+            <button class="btn" onclick="nav('series')">Séries</button>
+            <button class="btn" onclick="nav('channels')">Chaînes</button>
+          </div>
+        </div>`;
+    }
+  }
+  if (row) {
+    const list = movies.slice(1, 13);
+    row.innerHTML = list.length ? list.map(m => {
+      const y = yearOf(m.name);
+      return `<button class="dash-poster" onclick="nav('movies')" title="${esc(m.name)}">
+        <span class="dash-poster-img" style="background-image:url('${safeImg(m.logo)}')"></span>
+        <span class="dash-poster-name">${esc(m.name)}</span>
+        <span class="dash-poster-meta">${y}</span></button>`;
+    }).join("") : empty("Aucun film");
+    if (meta) meta.textContent = (d && d.total) ? (d.total + " films · du plus récent au plus ancien") : "";
+  }
+}
 async function loadDash() {
   const box = $("#dash-kpis");
+  loadDashCinema();
   box.innerHTML = `<div class="kpi"><div class="skel" style="width:60%"></div></div>`.repeat(8);
   let d;
   try { d = await api("/api/dashboard"); } catch (e) { d = { ok: false, error: "Service indisponible" }; }
