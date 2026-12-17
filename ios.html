@@ -11,7 +11,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="logo.png">
 <link rel="apple-touch-icon" href="app-icon.png">
-<script>/* theme boot — follows the landing page choice (an in-app theme overrides it) */(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("dilan_theme")||"dark");}catch(e){}})();</script>
+<script>/* theme boot — interface StreamPlus bleu nuit */ (function(){try{document.documentElement.setAttribute("data-theme","dark");localStorage.setItem("dilan_theme","dark");}catch(e){}})();</script>
 <style>
   :root{
     --bg:#08091b; --bg2:#0b0d24; --panel:rgba(255,255,255,.06); --panel2:#141833; --line:rgba(255,255,255,.11);
@@ -224,17 +224,145 @@
   body.t3{--bg:#f7f3e6;--panel:rgba(0,0,0,.05);--line:rgba(30,122,78,.30);--txt:#1e2a22;--muted:#5c6b5f;--a1:#1e7a4e;--a2:#8a6d1f;--a3:#b08a2e;--field:#fff;--btn:#fff}
   body.t4{--bg:#0a1530;--line:rgba(43,108,255,.32);--txt:#f3f6ff;--muted:#9aa6cc;--a1:#2b6cff;--a2:#d4af37;--a3:#f0e6c8}
 </style>
-</head>
-<body>
 
+<style id="streamplus">
+/* ===== DilanTV — interface StreamPlus bleu nuit (référence) ===== */
+:root{
+  --bg:#05080f;--bg2:#0a1124;--panel:rgba(13,22,45,.82);--panel2:#0c1730;
+  --line:rgba(46,125,255,.24);--txt:#f4f8ff;--muted:#8fa6cc;
+  --a1:#2e7dff;--a2:#22b8e6;--a3:#4da3ff;--ok:#22c55e;--warn:#f5a742;--bad:#e11d48;
+  --field:#0a1730;--btn:#10224a;
+}
+html,body{background:
+  radial-gradient(1200px 700px at 8% 0%,rgba(46,125,255,.18),transparent 60%),
+  radial-gradient(900px 600px at 100% 10%,rgba(34,184,230,.12),transparent 60%),
+  linear-gradient(160deg,#05080f,#070d1b 55%,#05080f)!important;color:var(--txt)}
+body{display:flex;min-height:100vh;padding:0!important}
+.side{display:none;width:236px;flex:none;padding:18px 14px;background:linear-gradient(180deg,#0b142c,#080d1b);
+  border-right:1px solid rgba(46,125,255,.14);position:sticky;top:0;height:100vh;overflow:auto}
+.sidebrand{display:flex;align-items:center;gap:10px;padding:4px 6px 14px}
+.sidebrand img{width:38px;height:38px;border-radius:10px}
+.sidebrand b{font-size:21px;letter-spacing:.2px;background:linear-gradient(90deg,#4da3ff,#22b8e6);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.sidebrand small{display:block;font-size:9px;color:var(--muted);letter-spacing:.16em}
+.expiry{font-size:10px;color:#ff8a9b;background:rgba(225,29,72,.08);border:1px solid rgba(225,29,72,.28);
+  border-radius:10px;padding:8px 9px;margin:2px 4px 14px;line-height:1.35}
+.sidenav{display:flex;flex-direction:column;gap:3px}
+.sideitem{display:flex;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;border:0;background:none;
+  color:#c9d7f2;font-size:14px;text-align:left;cursor:pointer}
+.sideitem .si{width:20px;text-align:center;font-size:15px;color:#9db2d8;flex:none}
+.sideitem.on{background:linear-gradient(95deg,#2e7dff,#1c5fe0);color:#fff;box-shadow:0 8px 24px rgba(46,125,255,.28)}
+.sideitem.on .si{color:#fff}
+.sideitem:hover{background:rgba(46,125,255,.12)}
+.premium{margin-top:14px;background:linear-gradient(140deg,#2b2410,#1b1a12);border:1px solid rgba(245,197,66,.45);
+  border-radius:12px;padding:10px;display:flex;align-items:center;gap:9px;cursor:pointer}
+.premium .cr{color:#f5c542;font-size:18px}
+.premium b{font-size:12px;color:#ffe9a8;display:block}
+.premium small{font-size:9px;color:#b9a76a}
+.content{flex:1;min-width:0;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:30;display:flex;align-items:center;gap:10px;padding:12px 16px;
+  background:rgba(5,8,15,.86);backdrop-filter:blur(14px);border-bottom:1px solid rgba(46,125,255,.14)}
+.searchpill{flex:1;display:flex;align-items:center;gap:10px;background:rgba(10,23,48,.8);
+  border:1px solid rgba(46,125,255,.24);border-radius:999px;padding:10px 16px;color:var(--muted);
+  font-size:13px;cursor:pointer;max-width:640px;min-width:0}
+.searchpill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.clockpill{font-size:11px;font-weight:700;color:#eaf2ff;background:rgba(10,23,48,.8);
+  border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 12px;white-space:nowrap}
+header .iconbtn{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.16);
+  background:rgba(10,23,48,.7);color:#9cc8ff}
+main{padding:14px 16px 96px;max-width:1300px;width:100%;margin:0 auto}
+.hero{position:relative;border-radius:20px;overflow:hidden;border:1px solid rgba(46,125,255,.28);
+  background:
+   radial-gradient(700px 300px at 80% 40%,rgba(34,184,230,.22),transparent 65%),
+   radial-gradient(600px 320px at 20% 10%,rgba(46,125,255,.25),transparent 65%),
+   linear-gradient(120deg,#0a1a33,#070d1b);min-height:180px;padding:18px;margin:4px 0 14px;
+  display:flex;flex-direction:column;justify-content:flex-end;gap:6px}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,8,15,.82),rgba(5,8,15,.25),rgba(5,8,15,.05));pointer-events:none}
+.hero-body{position:relative;z-index:2;max-width:640px}
+.hero-tag{align-self:flex-start;font-size:9px;font-weight:800;letter-spacing:.14em;padding:4px 10px;
+  border-radius:999px;background:rgba(225,29,72,.18);border:1px solid rgba(225,29,72,.6);color:#fff}
+.hero h2{font-size:24px;line-height:1.15;margin:8px 0 2px;font-weight:800}
+.hero p{margin:0;color:#b7c6e2;font-size:13px}
+.hero-cta{margin-top:12px;align-self:flex-start;border:0;border-radius:999px;padding:10px 18px;
+  font-weight:800;font-size:13px;color:#fff;background:linear-gradient(95deg,#2e7dff,#22b8e6);
+  cursor:pointer;box-shadow:0 10px 26px rgba(46,125,255,.25)}
+.hero-dots{position:absolute;left:18px;bottom:12px;display:flex;gap:5px;z-index:3}
+.hero-dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35);display:block}
+.hero-dots i.on{width:18px;background:#2e7dff}
+.cats{padding:4px 0 12px;gap:8px;top:60px;background:linear-gradient(180deg,rgba(5,8,15,.95),rgba(5,8,15,0))}
+.chip{background:rgba(10,23,48,.8);border:1px solid rgba(46,125,255,.24);color:#c9d7f2;
+  padding:8px 14px;border-radius:999px;font-size:12px}
+.chip.on{background:linear-gradient(95deg,#2e7dff,#22b8e6);color:#fff;border-color:transparent;
+  box-shadow:0 8px 20px rgba(46,125,255,.24);font-weight:700}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.row{position:relative;display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;
+  border-radius:14px;background:linear-gradient(160deg,rgba(14,26,51,.92),rgba(10,18,38,.92));
+  border:1px solid rgba(46,125,255,.2);min-height:0}
+.row:active{border-color:#22b8e6;box-shadow:0 0 0 2px rgba(34,184,230,.35)}
+.thumb{width:100%;height:88px;object-fit:contain;border-radius:9px;background:linear-gradient(135deg,#111f3e,#0a1226);padding:6px}
+.thumb.poster{width:100%;height:170px;object-fit:cover;padding:0}
+.meta{min-width:0}
+.meta b{font-size:11px;font-weight:600;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;
+  -webkit-box-orient:vertical;overflow:hidden}
+.meta small{font-size:10px;color:var(--muted)}
+.badge{position:absolute;right:11px;top:11px;font-size:8px;padding:2px 7px;border-radius:6px;
+  background:rgba(5,10,22,.8);border:1px solid rgba(255,255,255,.2);color:#fff}
+.badge.live{color:#fff;border-color:rgba(34,197,94,.5)}
+.badge.movie,.badge.series{color:#fff}
+.chev{display:none}
+.status{font-size:11px;color:var(--muted)}
+.bottomnav{position:fixed;left:0;right:0;bottom:0;z-index:35;display:flex;justify-content:space-around;
+  gap:2px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(6,11,24,.94);
+  border-top:1px solid rgba(46,125,255,.18);backdrop-filter:blur(14px)}
+.bottomnav button{flex:1;border:0;background:none;color:#8fa6cc;font-size:10px;display:flex;
+  flex-direction:column;align-items:center;gap:3px;padding:5px 2px;cursor:pointer}
+.bottomnav button.on{color:#4da3ff}
+.bottomnav .bi{font-size:16px}
+@media(min-width:980px){
+  .side{display:flex;flex-direction:column}
+  .bottomnav{display:none}
+  header{padding:14px 22px}
+  header .logoimg,header .brand{display:none}
+  main{padding:18px 22px 40px}
+}
+@media(max-width:600px){
+  .hero h2{font-size:20px}.hero{min-height:160px}
+  .list{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<div class="side" id="side">
+  <div class="sidebrand"><img src="logo.png" alt=""><div><b>DilanTV</b><small>IPTV · PREMIUM</small></div></div>
+  <div class="expiry" id="expiry">⚠ Abonnement — vérification…</div>
+  <nav class="sidenav">
+    <button class="sideitem on" data-mode="live" data-nav="live"><span class="si">▣</span> Direct TV</button>
+    <button class="sideitem" id="navHomeSide" data-nav="home"><span class="si">⌂</span> Accueil</button>
+    <button class="sideitem" data-mode="movie" data-nav="movie"><span class="si">▤</span> Films</button>
+    <button class="sideitem" data-mode="series" data-nav="series"><span class="si">▥</span> Séries</button>
+    <button class="sideitem" id="navSportsSide" data-nav="sports"><span class="si">◉</span> Sports</button>
+    <button class="sideitem" id="navSearchSide" data-nav="search"><span class="si">⌕</span> Recherche</button>
+    <button class="sideitem" id="navWatchSide" data-nav="watch"><span class="si">⌘</span> Watch Together</button>
+    <button class="sideitem" id="navFavSide" data-nav="fav"><span class="si">♡</span> Mes favoris</button>
+    <button class="sideitem" id="navSetSide" data-nav="settings"><span class="si">⚙</span> Paramètres</button>
+    <button class="sideitem" id="navAboutSide" data-nav="about"><span class="si">ⓘ</span> À propos</button>
+  </nav>
+  <div style="flex:1"></div>
+  <div class="premium" id="premiumCard"><span class="cr">♛</span><div><b>DilanTV Premium</b><small>Expérience sans limites</small></div><span style="margin-left:auto;color:#f5c542">›</span></div>
+</div>
+
+<div class="content">
 <header>
-  <button class="backbtn hidden" id="backBtn" aria-label="Retour"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="backbtn hidden" id="backBtn" aria-label="Retour">‹</button>
   <img src="logo.png" class="logoimg" alt="Dilan TV">
   <div class="brand"><b>Dilan TV</b><span id="sub">DIRECT · FILMS · SÉRIES · SPORTS</span></div>
-  <button class="iconbtn" id="searchBtn" aria-label="Rechercher"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/><path d="M16.2 16.2L21 21"/></svg></button>
-  <button class="iconbtn" id="themeBtn2" aria-label="Thème"><svg class="i" id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button>
-  <button class="iconbtn acc" id="installBtn" aria-label="Installer"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7.5 11L12 15.5 16.5 11"/><path d="M5 20h14"/></svg></button>
+  <button class="searchpill" id="topSearch"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4a7 7 0 1 1 0 14 7 7 0 0 1 0-14z"/><path d="M16.2 16.2L21 21"/></svg><span>Rechercher une chaîne…</span></button>
+  <span class="clockpill" id="clock">--:--</span>
+  <button class="iconbtn" id="searchBtn" aria-label="Rechercher">⌕</button>
+  <button class="iconbtn hidden" id="themeBtn2" aria-label="Thème">☾</button>
+  <button class="iconbtn acc" id="installBtn" aria-label="Installer">⤓</button>
+  <button class="iconbtn" id="gearBtn" aria-label="Paramètres">⚙</button>
 </header>
+
 
 <main>
   <!-- ACCUEIL -->
@@ -285,6 +413,15 @@
 
   <!-- CATALOGUE -->
   <section id="browseScreen" class="hidden">
+    <div class="hero" id="hero">
+      <div class="hero-tag" id="heroTag">DIRECT</div>
+      <div class="hero-body">
+        <h2 id="heroTitle">Regardez la TV en direct</h2>
+        <p id="heroSub">Vos chaînes préférées, en haute qualité</p>
+        <button class="hero-cta" id="heroCta">▶ Regarder maintenant</button>
+      </div>
+      <div class="hero-dots"><i class="on"></i><i></i><i></i><i></i><i></i></div>
+    </div>
     <div class="cats" id="cats"></div>
     <div class="status" id="status"></div>
     <div class="list" id="list"></div>
@@ -301,6 +438,15 @@
     <div class="list" id="qlist"></div>
   </section>
 </main>
+<nav class="bottomnav" id="bottomnav">
+  <button data-mode="live" data-nav="live"><span class="bi">▣</span>Direct</button>
+  <button id="navHomeBottom" data-nav="home"><span class="bi">⌂</span>Accueil</button>
+  <button data-mode="movie" data-nav="movie"><span class="bi">▤</span>Films</button>
+  <button data-mode="series" data-nav="series"><span class="bi">▥</span>Séries</button>
+  <button id="navSportsBottom" data-nav="sports"><span class="bi">◉</span>Sports</button>
+  <button id="navSearchBottom" data-nav="search"><span class="bi">⌕</span>Recherche</button>
+</nav>
+</div>
 
 <!-- LECTEUR -->
 <div class="modal hidden" id="player">
@@ -390,7 +536,17 @@
 
   // ---------------------------------------------------------------- helpers
   function show(id){ ["homeScreen","browseScreen","searchScreen"].forEach(function(x){$(x).classList.add("hidden")}); $(id).classList.remove("hidden"); }
-  function setSub(t){ $("sub").textContent=t; }
+  function setSub(t){ var e=$("sub"); if(e) e.textContent=t; }
+  function markNav(key){ document.querySelectorAll("[data-nav]").forEach(function(b){ b.classList.toggle("on", b.getAttribute("data-nav")===key); }); }
+  function setHero(m){
+    var tag=$("heroTag"), t=$("heroTitle"), sub=$("heroSub"), cta=$("heroCta"); if(!t) return;
+    if(m==="movie"){ tag.textContent="FILMS"; t.textContent="Les films à la demande";
+      sub.textContent="Du plus récent au plus ancien"; cta.textContent="▶ Voir les films"; }
+    else if(m==="series"){ tag.textContent="SÉRIES"; t.textContent="Vos séries préférées";
+      sub.textContent="Saisons et épisodes, du plus récent au plus ancien"; cta.textContent="▶ Explorer les séries"; }
+    else { tag.textContent="DIRECT"; t.textContent="Regardez la TV en direct";
+      sub.textContent="Vos chaînes préférées, en haute qualité"; cta.textContent="▶ Regarder maintenant"; }
+  }
   function stat(t,bad){ $("pstat").textContent=t; $("pdot").className="dot"+(bad?" bad":""); }
   function pstate(msg){ var s=$("pstate"); if(msg){ s.textContent=msg; s.classList.add("on"); } else s.classList.remove("on"); }
 
@@ -438,7 +594,10 @@
     try{
       var exp=j.user_info&&parseInt(j.user_info.exp_date,10);
       if(exp && exp>100000){ var d=new Date(exp*1000);
-        $("hello").textContent="Dilan TV · Abonnement jusqu'au "+d.toLocaleDateString(); }
+        $("hello").textContent="Dilan TV · Abonnement jusqu'au "+d.toLocaleDateString();
+        var days=Math.max(0,Math.ceil((exp*1000-Date.now())/86400000));
+        var ex=$("expiry"); if(ex) ex.innerHTML="⚠ Abonnement expire dans <b>"+days+" j</b><br>("+d.toLocaleDateString()+") — renouvelable";
+      } else { var ex2=$("expiry"); if(ex2) ex2.textContent="⚠ Abonnement actif — renouvelable"; }
     }catch(e){}
     checkUpdate();
   }
@@ -450,10 +609,11 @@
   }
 
   // ---------------------------------------------------------------- navigation
-  function showHome(){ stopPlayback(); show("homeScreen"); $("backBtn").classList.add("hidden"); setSub("DIRECT · FILMS · SÉRIES · SPORTS"); }
+  function showHome(){ stopPlayback(); show("homeScreen"); markNav("home"); $("backBtn").classList.add("hidden"); setSub("DIRECT · FILMS · SÉRIES · SPORTS"); }
   function openBrowse(m){
     if(!base) return;
     mode=m; catId=""; items=[]; cats=[]; show("browseScreen"); $("backBtn").classList.remove("hidden");
+    markNav(m); setHero(m);
     setSub(m==="live"?"DIRECT":m==="movie"?"FILMS":"SÉRIES");
     $("cats").innerHTML=""; $("list").innerHTML=""; $("status").textContent="";
     var action=m==="live"?"get_live_categories":m==="movie"?"get_vod_categories":"get_series_categories";
@@ -462,12 +622,29 @@
       $("status").textContent=cats.length+" catégories"; if(cats.length) selectCat(cats[0].category_id);
     }).catch(function(e){ if(my===seq) $("status").textContent="Erreur : "+e.message; });
   }
+  function catIcon(name){
+    var u=(name||"").toUpperCase();
+    if(u.indexOf("ALGER")>=0) return "🇩🇿";
+    if(u.indexOf("FRANCE")>=0) return "🇫🇷";
+    if(u.indexOf("SPORT")>=0) return "⚽";
+    if(u.indexOf("CINEMA")>=0||u.indexOf("FILM")>=0) return "🎬";
+    if(u.indexOf("ENFANT")>=0||u.indexOf("KIDS")>=0) return "🧸";
+    if(u.indexOf("NEWS")>=0||u.indexOf("INFO")>=0) return "📰";
+    if(u.indexOf("MUSIC")>=0) return "🎵";
+    if(u.indexOf("ARAB")>=0||u.indexOf("MENA")>=0) return "🌍";
+    return "🌐";
+  }
   function renderCats(){
     var box=$("cats"); box.innerHTML="";
+    var all=document.createElement("button");
+    all.className="chip"+(catId===""?" on":"");
+    all.textContent="🌐 Toutes";
+    all.onclick=function(){ selectCat(""); };
+    box.appendChild(all);
     cats.forEach(function(c){
       var b=document.createElement("button");
       b.className="chip"+(String(c.category_id)===String(catId)?" on":"");
-      b.textContent=c.category_name||"Catégorie";
+      b.textContent=catIcon(c.category_name)+" "+(c.category_name||"Catégorie");
       b.onclick=function(){ selectCat(c.category_id); };
       box.appendChild(b);
     });
@@ -476,7 +653,8 @@
     catId=id; renderCats(); stopPlayback();
     var my=++seq; $("list").innerHTML='<div class="spin"></div>'; $("status").textContent="Chargement…";
     var action=mode==="live"?"get_live_streams":mode==="movie"?"get_vod_streams":"get_series";
-    api(action,"&category_id="+enc(id)).then(function(d){ if(my!==seq)return;
+    var extra=id?("&category_id="+enc(id)):"";
+    api(action,extra).then(function(d){ if(my!==seq)return;
       items=Array.isArray(d)?d:[]; renderItems();
       $("status").textContent=items.length+" "+(mode==="live"?"chaînes":mode==="movie"?"films":"séries");
     }).catch(function(e){ if(my===seq) $("list").innerHTML='<div class="empty">Erreur : '+e.message+'</div>'; });
@@ -489,7 +667,13 @@
   function renderItems(){
     var box=$("list"); box.innerHTML="";
     if(!items.length){ box.innerHTML='<div class="empty">Aucun résultat.</div>'; return; }
-    items.forEach(function(raw){ box.appendChild(row(info(raw), mode)); });
+    var shown=items.slice(0,300);
+    shown.forEach(function(raw){ box.appendChild(row(info(raw), mode)); });
+    if(items.length>shown.length){
+      var more=document.createElement("div"); more.className="empty";
+      more.textContent="+ "+(items.length-shown.length)+" autres — choisissez une catégorie pour affiner";
+      box.appendChild(more);
+    }
   }
   function svg(name){ // reusable chevron
     return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 5l7 7-7 7"/></svg>';
@@ -501,7 +685,7 @@
     im.onerror=function(){ im.style.visibility="hidden"; };
     var m=document.createElement("div"); m.className="meta";
     var b=document.createElement("b"); b.textContent=it.name;
-    var s=document.createElement("small"); s.textContent=kind==="live"?"Chaîne en direct":kind==="movie"?"Film":"Série";
+    var s=document.createElement("small"); s.textContent=kind==="live"?"● En direct":kind==="movie"?"Film":"Série";
     m.appendChild(b); m.appendChild(s);
     var bd=document.createElement("span"); bd.className="badge "+kind; bd.textContent=kind==="live"?"LIVE":kind==="movie"?"FILM":"SÉRIE";
     var ch=document.createElement("span"); ch.className="chev"; ch.innerHTML=svg();
@@ -651,6 +835,50 @@
   $("sportsCard").onclick=function(){ location.href="sports.html"; };
   $("homeSearch").onclick=openSearch;
   $("searchBtn").onclick=openSearch;
+  if($("topSearch")) $("topSearch").onclick=openSearch;
+
+  function openAbout(){
+    alert("DilanTV · Direct, Films, Séries, Sport\n\nhttps://dilantv.github.io/\n\nSupport : dilantv@gmail.com\nWhatsApp / Téléphone : +213 550 49 39 83");
+  }
+  function openFavorites(){
+    alert("Mes favoris\n\nVos favoris apparaîtront ici. Utilisez la recherche pour retrouver rapidement une chaîne, un film ou une série.");
+    openSearch();
+  }
+  function openPremium(){
+    fetch("https://ai.smtn.dz/api/pro/offer",{cache:"no-store"})
+      .then(function(r){return r.json()})
+      .then(function(j){
+        var lines=(j.plans||[]).map(function(p){ return "• "+p.label+" — "+p.price+" "+(j.currency||"DA"); }).join("\n");
+        var c=j.contact||{};
+        alert("DilanTV Premium / Pack Pro\n\nWatch Together + Live Creator\n\n"+
+          (lines||"Tarifs sur demande")+"\n\nWhatsApp : "+(c.whatsapp||"https://wa.me/+213550493983")+
+          "\nTéléphone : "+(c.phone||"+213 550 49 39 83"));
+      })
+      .catch(function(){ alert("DilanTV Premium — contactez-nous sur WhatsApp : https://wa.me/+213550493983"); });
+  }
+  function goSports(){ location.href="sports.html"; }
+  if($("navHomeSide")) $("navHomeSide").onclick=showHome;
+  if($("navHomeBottom")) $("navHomeBottom").onclick=showHome;
+  if($("navSportsSide")) $("navSportsSide").onclick=goSports;
+  if($("navSportsBottom")) $("navSportsBottom").onclick=goSports;
+  if($("navSearchSide")) $("navSearchSide").onclick=openSearch;
+  if($("navSearchBottom")) $("navSearchBottom").onclick=openSearch;
+  if($("navWatchSide")) $("navWatchSide").onclick=function(){ location.href="watch.html"; };
+  if($("navFavSide")) $("navFavSide").onclick=openFavorites;
+  if($("navSetSide")) $("navSetSide").onclick=function(){ location.href="index.html#settings"; };
+  if($("navAboutSide")) $("navAboutSide").onclick=openAbout;
+  if($("premiumCard")) $("premiumCard").onclick=openPremium;
+  if($("gearBtn")) $("gearBtn").onclick=function(){ location.href="index.html#settings"; };
+  if($("heroCta")) $("heroCta").onclick=function(){
+    if(!items.length){ $("status").textContent="Chargement du catalogue…"; return; }
+    var it=info(items[0]);
+    if(mode==="series") openSeries(it); else play(it, mode);
+  };
+  function tickClock(){
+    var c=$("clock"); if(!c) return; var d=new Date();
+    c.textContent=("0"+d.getHours()).slice(-2)+":"+("0"+d.getMinutes()).slice(-2);
+  }
+  tickClock(); setInterval(tickClock,15000);
   $("backBtn").onclick=function(){ showHome(); };
   $("themeBtn2").onclick=function(){ var d=document.documentElement.getAttribute("data-theme")==="dark"?"light":"dark";
     document.documentElement.setAttribute("data-theme",d); localStorage.setItem("dilan_theme",d); syncThemeIcon(); };
