@@ -1578,6 +1578,7 @@ async function loadServers() {
       (rk.length ? `<table><thead><tr><th>Rang</th><th>Serveur</th><th>Score</th><th>Fiabilité</th><th>API moy.</th><th>Rôle</th><th></th></tr></thead><tbody>` +
         rk.map(s => `<tr><td>#${s.rank}</td><td>${esc(s.name)}</td><td><b>${s.score}</b></td><td>${s.reliability}%</td><td>${s.avg_api_ms} ms</td><td>${roleBadge(s.role)}</td><td class="r">${s.locked ? badge("verrouillé") : `<button class="btn sm" onclick="serverLock(${s.id},1)">Verrouiller</button>`}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun serveur secondaire"));
   }
+  loadSmartMode();
 }
 function serverForm(s = {}) {
   const roles = ["primary", "reserve", "backup1", "backup2", "backup3", "backup4", "backup5", "disabled"];
@@ -1705,6 +1706,82 @@ async function serverLock(id, locked) {
   const d = await api("/api/servers/lock", { method: "POST", body: JSON.stringify({ id, locked: !!locked }) });
   toast(d.ok ? (locked ? "Position verrouillée" : "Position déverrouillée") : (d.error || "Erreur"), d.ok ? "ok" : "bad");
   loadServers();
+}
+
+/* ---------- Smart Mode 2.0 : décision temps réel ---------- */
+const SMART_ROLE_META = {
+  PRIMARY:        { label: "PRIMARY",        kind: "ok" },
+  BEST_PERFORMER: { label: "Best performer", kind: "info" },
+  STANDBY:        { label: "Standby",        kind: "" },
+  OVERLOADED:     { label: "Surchargé",      kind: "warn" },
+  UNHEALTHY:      { label: "Indisponible",   kind: "bad" },
+  RECOVERING:     { label: "Reprise (test)", kind: "warn" }
+};
+function smartRoleBadge(r) { const m = SMART_ROLE_META[r] || { label: r || "—", kind: "" }; return badge(m.label, m.kind); }
+function fmtKbps(v) { return v == null ? "—" : (v >= 1000 ? (v / 1000).toFixed(1) + " Mb/s" : Math.round(v) + " kb/s"); }
+async function loadSmartMode() {
+  const k = $("#smart-kpis"), tb = $("#smart-servers"), tl = $("#smart-timeline");
+  if (!k) return;
+  k.innerHTML = ""; tb.innerHTML = skel(4); tl.innerHTML = "";
+  let d;
+  try { d = await api("/api/smart/status"); } catch (e) { d = { ok: false }; }
+  if (!d || !d.ok) { tb.innerHTML = empty((d && d.error) || "Smart Mode indisponible"); tl.innerHTML = ""; return; }
+  const sm = d.smart_mode === "smart";
+  k.innerHTML =
+    kpi("Mode", sm ? "Smart" : "Manuel", sm ? "décision automatique" : "priorité manuelle", sm) +
+    kpi("Serveurs sains", (d.healthy_servers || 0) + " / " + (d.total_servers || 0), "sur l'ensemble du parc") +
+    kpi("Latence primaire", d.latency_ms != null ? d.latency_ms + " ms" : "—", d.jitter_ms != null ? "jitter " + d.jitter_ms + " ms" : "jitter inconnu") +
+    kpi("Débit mesuré (primaire seul)", fmtKbps(d.measured_throughput_kbps), "pas d'agrégation multi-serveurs");
+  const rows = d.servers || [];
+  tb.innerHTML = rows.length
+    ? `<table><thead><tr><th>Rôle dynamique</th><th>Serveur</th><th>Score</th><th>Latence</th><th>Jitter</th><th>Débit mesuré</th><th>Dispo.</th><th>Verrou</th></tr></thead><tbody>` +
+      rows.map(s => `<tr>
+        <td>${smartRoleBadge(s.role)}</td>
+        <td><strong>${esc(s.name)}</strong>${s.id === d.primary ? ' <span class="badge ok">en service</span>' : ""}</td>
+        <td><b>${s.score != null ? s.score : "—"}</b></td>
+        <td>${s.latency_ms != null ? s.latency_ms + " ms" : "—"}</td>
+        <td>${s.jitter_ms != null ? s.jitter_ms + " ms" : '<span class="muted">inconnu</span>'}</td>
+        <td>${fmtKbps(s.throughput_kbps)}${s.throughput_source === "measured" ? ' <span class="badge info">mesuré</span>' : (s.throughput_kbps == null ? ' <span class="muted small">inconnu</span>' : "")}</td>
+        <td>${s.availability != null ? Math.round(s.availability * 100) + "%" : '<span class="muted">—</span>'}</td>
+        <td>${s.locked ? '🔒' : '<span class="muted">—</span>'}</td>
+      </tr>`).join("") + `</tbody></table>` +
+      `<div class="small muted" style="margin-top:8px">« Débit mesuré (primaire seul) » = mesure du serveur en service uniquement. Ce n'est pas une somme : aucune agrégation de bande passante n'est revendiquée.</div>`
+    : empty("Aucun serveur");
+  const hist = d.timeline || [];
+  tl.innerHTML = hist.length
+    ? hist.map(e => {
+        const det = e.detail || {};
+        const isProm = e.kind === "promote";
+        const label = isProm ? "Promotion" : (e.kind === "failover_required" ? "Bascule" : (e.kind || "info"));
+        const to = det.server != null ? det.server : (e.server_id || null);
+        const from = det.from != null ? "#" + det.from + " → " : "";
+        return `<div class="list-row">${badge(label, isProm ? "ok" : "warn")}<span>${esc(det.reason || "")}</span>` +
+          `<span class="small muted" style="margin-left:auto">${from}#${to != null ? to : "—"}${det.score != null ? " · score " + det.score : ""} · ${ago(e.ts)}</span></div>`;
+      }).join("")
+    : empty("Aucune bascule enregistrée");
+  state.smart = d;
+}
+async function smartPreview(btn) {
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  const d = await api("/api/smart/apply", { method: "POST", body: JSON.stringify({ dry_run: true }) });
+  if (btn) { btn.disabled = false; btn.textContent = "Aperçu (dry-run)"; }
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  const ch = (d.applied && d.applied.changed) || [];
+  toast(ch.length ? ("Aperçu : " + ch.map(c => "#" + c.server + " → " + c.to).join(", ")) : ("Aucun changement (" + ((d.applied && d.applied.reason) || "à jour") + ")"), ch.length ? "ok" : "");
+  loadSmartMode();
+}
+async function smartApply(btn) {
+  const cur = (state.smart && state.smart.primary_name) || "le serveur en service";
+  confirmBox("Appliquer la décision Smart ?\n" + cur + " pourra être rétrogradé et un autre serveur promu, d'après les mesures réelles confirmées.", async () => {
+    btn = btn || document.querySelector('#tab-servers .btn.primary');
+    if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+    const d = await api("/api/smart/apply", { method: "POST", body: JSON.stringify({ dry_run: false }) });
+    if (btn) { btn.disabled = false; btn.textContent = "Appliquer la promotion"; }
+    if (!d.ok) { toast(d.error || "Erreur", "bad"); return; }
+    const ch = (d.applied && d.applied.changed) || [];
+    toast(ch.length ? ("Appliqué : " + ch.map(c => "#" + c.server + " → " + c.to).join(", ")) : ("Aucun changement (" + ((d.applied && d.applied.reason) || "à jour") + ")"), ch.length ? "ok" : "");
+    closeModal(); loadServers();
+  });
 }
 
 /* ---------- monitoring ---------- */

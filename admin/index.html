@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217a">
+<link rel="stylesheet" href="style.css?v=20261217c">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -369,6 +369,21 @@
         <div class="card"><div class="kpis" id="servers-sum"></div></div>
         <div class="card"><div class="table-wrap" id="servers"></div></div>
         <div class="card"><h3>Rôles &amp; Smart Mode</h3><div class="table-wrap" id="servers-rank"></div></div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Smart Mode 2.0 — décision en temps réel</h3>
+              <p class="hint">Rôles dynamiques calculés à partir des mesures <b>réelles</b> (latence, démarrage, débit <b>mesuré</b>). Le serveur PRIMARY configuré n'a aucune priorité permanente. Un flux = un serveur : pas d'agrégation de bande passante.</p>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn sm" onclick="smartPreview(this)">Aperçu (dry-run)</button>
+              <button class="btn sm primary" onclick="smartApply(this)">Appliquer la promotion</button>
+            </div>
+          </div>
+          <div class="kpis" id="smart-kpis"></div>
+          <div class="table-wrap" id="smart-servers" style="margin-top:14px"></div>
+          <div style="margin-top:16px"><h3>Journal des bascules</h3><div id="smart-timeline"></div></div>
+        </div>
       </section>
 
       <!-- LIVE CREATOR -->
@@ -865,6 +880,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261217a"></script>
+<script src="app.js?v=20261217c"></script>
 </body>
 </html>
