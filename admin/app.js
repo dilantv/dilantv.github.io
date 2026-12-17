@@ -741,6 +741,7 @@ async function loadDiscovery() {
   discRenderAudit(au);
   await discLoadKind(DISC.kind || "movie");
   await discLoadReview();
+  if ($("#studio-admin")) studioLoad("studio-admin", "/api/discovery/studio");
 }
 function discRenderOverview(st) {
   const el = $("#disc-overview"); if (!el) return;
@@ -1784,6 +1785,204 @@ async function smartApply(btn) {
   });
 }
 
+/* ---------- Playlist Studio (générateur pro + lecteur de test) ---------- */
+const STUDIO = {};
+const LANG_HINTS = [[/^(ar|arab|arabic|beur)\b/i, "AR"], [/^(fr|french|franc)\b/i, "FR"],
+  [/^(en|eng|english|uk|us|usa|gb)\b/i, "EN"], [/^(es|esp|spanish)\b/i, "ES"],
+  [/^(de|ger|deutsch)\b/i, "DE"], [/^(it|ita|ital)\b/i, "IT"], [/^(tr|turk)\b/i, "TR"],
+  [/^(pt|port)\b/i, "PT"], [/^(nl|dut)\b/i, "NL"], [/^(ru|rus)\b/i, "RU"]];
+function studioLangOf(name, cat) {
+  const s = ((cat || "") + " " + (name || "")).trim();
+  for (const [re, tag] of LANG_HINTS) if (re.test(s)) return tag;
+  return "";
+}
+async function studioLoad(mount, apiBase) {
+  const el = $("#" + mount); if (!el) return;
+  el.innerHTML = skel(5);
+  let d; try { d = await api(apiBase); } catch (e) { d = { ok: false }; }
+  if (!d || !d.ok) { el.innerHTML = empty((d && d.error) || "Studio indisponible"); return; }
+  const cats = d.categories || [], chans = d.channels || [];
+  const byCat = {}; for (const c of chans) { (byCat[c.category] = byCat[c.category] || []).push(c); }
+  const catOrder = cats.map(c => c.name);
+  const chanOrder = {}, chanSel = {};
+  for (const c of cats) { const list = (byCat[c.name] || []).map(x => x.id); chanOrder[c.name] = list.slice(); chanSel[c.name] = new Set(list); }
+  STUDIO[mount] = { apiBase, cats, byCat, catOrder, catSel: new Set(catOrder), chanOrder, chanSel,
+    active: catOrder[0] || "", canSave: !!(ME && (ME.role === "admin" || ME.role === "owner")) };
+  studioRender(mount);
+}
+function studioRender(mount) {
+  const el = $("#" + mount), S = STUDIO[mount]; if (!el || !S) return;
+  const selCats = S.catOrder.filter(c => S.catSel.has(c));
+  el.innerHTML = `
+    <div class="grid cols-2">
+      <div>
+        <div class="row" style="justify-content:space-between"><h3>Catégories</h3>
+          <span class="small muted">${selCats.length}/${S.catOrder.length} cochées</span></div>
+        <div class="row" style="margin:6px 0"><button class="btn sm" onclick="studioSelectAll('${mount}',true)">Tout cocher</button>
+          <button class="btn sm" onclick="studioSelectAll('${mount}',false)">Tout décocher</button></div>
+        <div class="studio-list" id="${mount}-cats"></div>
+      </div>
+      <div>
+        <div class="row" style="justify-content:space-between"><h3>Chaînes</h3>
+          <select id="${mount}-catsel" onchange="studioSetCat('${mount}',this.value)" style="max-width:60%">
+            ${selCats.map(c => `<option ${c === S.active ? "selected" : ""}>${esc(c)}</option>`).join("") || `<option>(aucune catégorie cochée)</option>`}
+          </select></div>
+        <div class="studio-list" id="${mount}-chans" style="margin-top:6px"></div>
+      </div>
+    </div>
+    <div class="row" style="margin-top:12px">
+      <input id="${mount}-name" placeholder="nom de la playlist" style="max-width:240px">
+      <button class="btn primary" onclick="studioBuild('${mount}', this)">Générer la playlist</button>
+      <a id="${mount}-dl" class="btn hidden" download>⬇ Télécharger .m3u</a>
+    </div>
+    <div class="table-wrap" style="margin-top:12px"><pre id="${mount}-out" class="mono small" style="white-space:pre-wrap;max-height:320px;overflow:auto;margin:0;padding:12px"></pre></div>`;
+  studioRenderCats(mount);
+  studioRenderChans(mount);
+}
+function studioRenderCats(mount) {
+  const S = STUDIO[mount]; const el = $("#" + mount + "-cats"); if (!S || !el) return;
+  el.innerHTML = S.catOrder.map((c, i) => {
+    const n = (S.byCat[c] || []).length;
+    const on = S.catSel.has(c);
+    return `<div class="studio-row ${on ? "" : "off"}">
+      <label class="check" style="margin:0"><input type="checkbox" ${on ? "checked" : ""} onchange="studioCatToggle('${mount}',${esc(JSON.stringify(c))},this.checked)"> <span>${esc(c)}</span></label>
+      <span class="small muted">${n}</span>
+      <span class="row" style="margin-left:auto;gap:4px">
+        <button class="btn sm" ${i === 0 ? "disabled" : ""} onclick="studioCatMove('${mount}',${i},-1)">↑</button>
+        <button class="btn sm" ${i === S.catOrder.length - 1 ? "disabled" : ""} onclick="studioCatMove('${mount}',${i},1)">↓</button>
+      </span></div>`;
+  }).join("") || empty("Aucune catégorie");
+}
+function studioRenderChans(mount) {
+  const S = STUDIO[mount]; const el = $("#" + mount + "-chans"); if (!S || !el) return;
+  const cat = S.active;
+  if (!cat || !S.catSel.has(cat)) { el.innerHTML = empty("Coche une catégorie pour voir ses chaînes"); return; }
+  const list = (S.byCat[cat] || []); const order = S.chanOrder[cat] || [];
+  const pos = {}; order.forEach((id, i) => pos[id] = i);
+  const sorted = list.slice().sort((a, b) => (pos[a.id] ?? 1e9) - (pos[b.id] ?? 1e9));
+  const sel = S.chanSel[cat] || new Set();
+  el.innerHTML = sorted.map((c) => {
+    const i = order.indexOf(c.id); const on = sel.has(c.id); const lg = studioLangOf(c.name, cat);
+    return `<div class="studio-row ${on ? "" : "off"}">
+      <label class="check" style="margin:0"><input type="checkbox" ${on ? "checked" : ""} onchange="studioChanToggle('${mount}',${esc(JSON.stringify(cat))},${c.id},this.checked)"> <span class="studio-name" title="${esc(c.name)}">${esc(c.name)}</span></label>
+      ${lg ? `<span class="badge info">${lg}</span>` : ""}
+      <span class="row" style="margin-left:auto;gap:4px">
+        <button class="btn sm" title="Tester cette chaîne" onclick="studioTest('${mount}',${c.id},${esc(JSON.stringify(c.name))})">▶</button>
+        <button class="btn sm" ${i <= 0 ? "disabled" : ""} onclick="studioChanMove('${mount}',${esc(JSON.stringify(cat))},${c.id},-1)">↑</button>
+        <button class="btn sm" ${i < 0 || i >= order.length - 1 ? "disabled" : ""} onclick="studioChanMove('${mount}',${esc(JSON.stringify(cat))},${c.id},1)">↓</button>
+      </span></div>`;
+  }).join("") || empty("Aucune chaîne");
+}
+function studioSelectAll(mount, on) {
+  const S = STUDIO[mount]; if (!S) return;
+  S.catSel = on ? new Set(S.catOrder) : new Set();
+  if (!S.catSel.has(S.active)) S.active = S.catOrder.find(c => S.catSel.has(c)) || "";
+  studioRender(mount);
+}
+function studioCatToggle(mount, name, on) {
+  const S = STUDIO[mount]; if (!S) return;
+  if (on) S.catSel.add(name); else S.catSel.delete(name);
+  if (!S.catSel.has(S.active)) S.active = S.catOrder.find(c => S.catSel.has(c)) || "";
+  studioRenderCats(mount); studioRenderChans(mount);
+}
+function studioCatMove(mount, index, dir) {
+  const S = STUDIO[mount]; if (!S) return;
+  const j = index + dir; if (j < 0 || j >= S.catOrder.length) return;
+  const a = S.catOrder; [a[index], a[j]] = [a[j], a[index]];
+  studioRenderCats(mount);
+}
+function studioSetCat(mount, cat) { const S = STUDIO[mount]; if (!S) return; S.active = cat; studioRenderChans(mount); }
+function studioChanToggle(mount, cat, id, on) {
+  const S = STUDIO[mount]; if (!S) return;
+  const set = S.chanSel[cat] || (S.chanSel[cat] = new Set());
+  if (on) set.add(id); else set.delete(id);
+  studioRenderChans(mount);
+}
+function studioChanMove(mount, cat, id, dir) {
+  const S = STUDIO[mount]; if (!S) return;
+  const order = S.chanOrder[cat] || (S.chanOrder[cat] = []);
+  const i = order.indexOf(id); if (i < 0) return;
+  const j = i + dir; if (j < 0 || j >= order.length) return;
+  [order[i], order[j]] = [order[j], order[i]];
+  studioRenderChans(mount);
+}
+async function studioBuild(mount, btn) {
+  const S = STUDIO[mount]; if (!S) return;
+  const cats = S.catOrder.filter(c => S.catSel.has(c));
+  const order = {};
+  for (const c of cats) { const sel = S.chanSel[c] || new Set(); order[c] = (S.chanOrder[c] || []).filter(id => sel.has(id)); }
+  const name = (($("#" + mount + "-name") || {}).value || "studio").trim() || "studio";
+  if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span>'; }
+  const d = await api(S.apiBase + "/build", { method: "POST", body: JSON.stringify({ categories: cats, channel_order: order, name, save: S.canSave, base_url: location.origin }) });
+  if (btn) { btn.disabled = false; btn.textContent = "Générer la playlist"; }
+  if (!d.ok) return toast(d.error || "Erreur", "bad");
+  const out = $("#" + mount + "-out"); if (out) out.textContent = d.content || "";
+  const dl = $("#" + mount + "-dl");
+  if (dl) { const blob = new Blob([d.content || ""], { type: "audio/x-mpegurl" }); dl.href = URL.createObjectURL(blob); dl.download = name + ".m3u"; dl.classList.remove("hidden"); }
+  toast("Playlist générée : " + (d.entries || 0) + " chaînes" + (d.saved ? " · sauvegardée (version)" : ""), "ok");
+}
+/* --- lecteur de test : propre, sans barre de commandes --- */
+let SP = { hls: null, mpeg: null };
+function studioLoadScript(src) {
+  return new Promise((res, rej) => {
+    if (document.querySelector('script[data-src="' + src + '"]')) return res();
+    const s = document.createElement("script"); s.src = src; s.async = true; s.dataset.src = src;
+    s.onload = () => res(); s.onerror = () => rej(new Error("échec chargement " + src));
+    document.head.appendChild(s);
+  });
+}
+function studioStopPlayer() {
+  try { if (SP.hls) SP.hls.destroy(); if (SP.mpeg) SP.mpeg.destroy(); } catch (e) {}
+  const v = $("#sp-video"); if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} }
+  SP = { hls: null, mpeg: null };
+}
+async function studioTest(mount, id, name) {
+  const S = STUDIO[mount]; if (!S) return;
+  const d = await api(S.apiBase + "/preview?id=" + id);
+  if (!d.ok) return toast(d.error || "Flux indisponible", "bad");
+  studioPlayer(d.url, d.kind, d.name || name);
+}
+function studioPlayer(url, kind, name) {
+  const html = `<div style="position:relative;background:#000;border-radius:12px;overflow:hidden">
+      <video id="sp-video" playsinline muted style="width:100%;max-height:62vh;display:block;background:#000"></video>
+      <div id="sp-status" style="position:absolute;left:10px;top:10px"></div>
+    </div>
+    <div class="small muted" style="margin-top:8px">${esc(name || "")} · <b>clic</b> = lecture/pause (son) · <b>double-clic</b> = plein écran</div>`;
+  studioStopPlayer();
+  openModal("Test de la chaîne", html, () => { studioStopPlayer(); closeModal(); }, "Fermer", true);
+  const mo = new MutationObserver(() => { if ($("#modal").classList.contains("hidden")) { studioStopPlayer(); mo.disconnect(); } });
+  try { mo.observe($("#modal"), { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
+  studioStart(url, kind);
+}
+async function studioStart(url, kind) {
+  const v = $("#sp-video"), st = $("#sp-status"); if (!v) return;
+  v.addEventListener("click", () => { if (v.paused) { v.muted = false; v.play().catch(() => {}); } else v.pause(); });
+  v.addEventListener("dblclick", () => { if (v.requestFullscreen) v.requestFullscreen(); });
+  v.addEventListener("playing", () => { if (st) st.innerHTML = '<span class="badge ok">LIVE</span>'; });
+  v.addEventListener("waiting", () => { if (st) st.innerHTML = '<span class="badge warn">tampon…</span>'; });
+  v.addEventListener("error", () => { if (st) st.innerHTML = '<span class="badge bad">flux indisponible</span>'; });
+  try {
+    if (kind === "hls") {
+      if (!window.Hls) await studioLoadScript("/vendor/hls.min.js");
+      if (window.Hls && Hls.isSupported()) {
+        SP.hls = new Hls({ lowLatencyMode: true });
+        SP.hls.loadSource(url); SP.hls.attachMedia(v);
+        SP.hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
+        SP.hls.on(Hls.Events.ERROR, (e, data) => { if (data && data.fatal && st) st.innerHTML = '<span class="badge bad">flux indisponible</span>'; });
+      } else if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = url; v.play().catch(() => {}); }
+      else throw new Error("HLS non supporté par ce navigateur");
+    } else {
+      if (!window.mpegts) await studioLoadScript("/vendor/mpegts.min.js");
+      if (window.mpegts && mpegts.getFeatureList().mseLivePlayback) {
+        SP.mpeg = mpegts.createPlayer({ type: "mse", isLive: true, url }, { enableWorker: true, liveBufferLatencyChasing: true });
+        SP.mpeg.attachMediaElement(v); SP.mpeg.load();
+        SP.mpeg.on(mpegts.Events.ERROR, () => { if (st) st.innerHTML = '<span class="badge bad">flux indisponible</span>'; });
+        v.play().catch(() => {});
+      } else { v.src = url; v.play().catch(() => {}); }
+    }
+  } catch (e) { if (st) st.innerHTML = '<span class="badge bad">' + esc(String(e.message || e)) + '</span>'; }
+}
+
 /* ---------- monitoring ---------- */
 async function runMonitoringTest(btn) {
   if (btn) { btn.disabled = true; btn.innerHTML = '<span class="spinner"></span> Test…'; }
@@ -2131,6 +2330,7 @@ async function loadResellerSpace() {
   RSV_PRICE = d.ok ? d.pricing : null;
   restoreResellerCard();
   loadResellerDashboard(); loadResellerClients(); loadResellerApp(); loadResellerWallet();
+  if ($("#studio-reseller")) studioLoad("studio-reseller", "/api/reseller/studio");
 }
 function restoreResellerCard() {
   const el = $("#rsv-card"); if (!el) return;
