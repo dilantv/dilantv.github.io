@@ -1616,7 +1616,7 @@ async function exportPlaylist() {
 }
 function restoreLast() { confirmBox("Restaurer la dernière réconciliation (annule les secours/chaînes ajoutés par le dernier run) ?", async () => { const d = await api("/api/aggregator/restore", { method: "POST", body: "{}" }); toast(d.ok ? ("Restauré : -" + (d.removed_backups || 0) + " secours, -" + (d.removed_channels || 0) + " chaînes") : (d.error || "Erreur"), d.ok ? "ok" : "bad"); closeModal(); loadAgg(); loadRec(); }); }
 async function openServerCatalog(id) {
-  state.catSrv = { id, page: 1 };
+  state.catSrv = { id, page: 1, rows: [] };
   openModal("Catalogue du serveur #" + id,
     `<div class="row" style="gap:8px"><input id="cat-q" placeholder="Rechercher…" oninput="catalogLoad(1)" style="flex:1"><input id="cat-cat" placeholder="catégorie" oninput="catalogLoad(1)" style="max-width:150px"></div><div id="cat-res" style="margin-top:10px">${skel(4)}</div>`,
     () => closeModal(), "Fermer");
@@ -1629,11 +1629,54 @@ async function catalogLoad(page) {
   const el = $("#cat-res"); if (!el) return;
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   const pages = Math.max(1, Math.ceil(d.total / 40));
+  state.catSrv.rows = d.rows || [];
   el.innerHTML = `<div class="small muted">${esc(d.server.name)} · ${d.total} chaîne(s) · ${(d.categories || []).length} catégories · ${d.state ? ("état " + (d.state.status || "—")) : ""}</div>
     <table><thead><tr><th>#</th><th>Nom</th><th>Catégorie</th><th>Qualité</th><th>EPG</th><th>Lié</th><th></th></tr></thead><tbody>` +
-    (d.rows || []).map(r => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${esc(r.quality || "—")}</td><td class="small">${esc(r.tvg_id || "—")}</td><td>${r.matched ? badge(r.sources + " src", "ok") : badge("non")}</td><td class="r">${r.channel_id ? `<button class="btn sm" onclick="openChannelMgr(${r.channel_id})">Gérer</button>` : ""}</td></tr>`).join("") +
+    state.catSrv.rows.map((r, i) => `<tr><td>${r.id}</td><td>${esc(r.name)}</td><td>${esc(r.category)}</td><td>${esc(r.quality || "—")}</td><td class="small">${esc(r.tvg_id || "—")}</td><td>${r.channel_id ? badge("#" + r.channel_id, "ok") : badge("non")}</td><td class="r nowrap">${r.preview ? `<button class="btn sm" title="Aperçu" onclick="catalogPreview(${i})">▶</button>` : ""} <button class="btn sm primary" onclick="catalogAssign(${id},${i})">Utiliser</button>${r.channel_id ? ` <button class="btn sm" onclick="openChannelMgr(${r.channel_id})">Gérer</button>` : ""}</td></tr>`).join("") +
     `</tbody></table><div class="pager"><span>page ${d.page}/${pages}</span><button class="btn sm" ${d.page <= 1 ? "disabled" : ""} onclick="catalogLoad(${d.page - 1})">‹</button><button class="btn sm" ${d.page >= pages ? "disabled" : ""} onclick="catalogLoad(${d.page + 1})">›</button></div>`;
 }
+function catalogPreview(i) {
+  const r = state.catSrv && state.catSrv.rows ? state.catSrv.rows[i] : null;
+  if (!r || !r.preview) return toast("Aperçu indisponible", "bad");
+  studioPlayer(r.preview, r.kind || "ts", r.name || "");
+}
+let AS = null;
+function catalogAssign(sid, i) {
+  const r = state.catSrv && state.catSrv.rows ? state.catSrv.rows[i] : null;
+  if (!r) return;
+  AS = { sid, row: r };
+  const cid = r.channel_id || "";
+  openModal("Utiliser ce flux — " + (r.name || ""),
+    `<div class="small muted">Serveur #${sid} · ${esc(r.category || "")} · qualité ${esc(r.quality || "—")}</div>
+     <div class="row" style="gap:8px;margin-top:10px"><button class="btn sm" onclick="AS&&AS.row&&studioPlayer(AS.row.preview,AS.row.kind||'ts',AS.row.name||'')">▶ Aperçu</button></div>
+     <label class="f">Chaîne master cible</label>
+     <div class="row" style="gap:6px"><input id="as-q" placeholder="Rechercher une chaîne…" oninput="asSearch()" style="flex:1"><input id="as-cid" type="number" min="1" value="${cid}" placeholder="ID"><button class="btn sm" onclick="asSearch()">🔍</button></div>
+     <div id="as-res" class="small" style="margin-top:6px;max-height:170px;overflow:auto"></div>
+     <label class="f">Action</label>
+     <select id="as-mode"><option value="primary">Remplacer l'URL principale</option><option value="backup">Ajouter comme secours</option></select>
+     <p class="hint">Le flux est testé avant affectation. L'ancienne URL est conservée dans l'historique.</p>`,
+    async () => {
+      const channel_id = Number($("#as-cid").value || 0);
+      if (!channel_id) return toast("Choisis une chaîne master", "bad");
+      const mode = $("#as-mode").value;
+      const d = await api("/api/aggregator/catalog/apply", { method: "POST", body: JSON.stringify({ server_id: AS.sid, stream_id: AS.row.stream_id, ext: AS.row.ext, mode, channel_id }) });
+      if (!d.ok) return toast(d.error || "Erreur", "bad");
+      toast(mode === "primary" ? "URL principale mise à jour" : "Secours ajouté", "ok");
+      closeModal();
+    }, "Utiliser");
+  if (cid) api("/api/aggregator/channel?id=" + cid).then(d => { const el = $("#as-res"); if (el && d && d.ok && d.channel) el.innerHTML = `<div class="small muted">Chaîne liée : #${cid} ${esc(d.channel.name)}</div>`; }).catch(() => {});
+}
+async function asSearch() {
+  const q = $("#as-q") ? $("#as-q").value.trim() : ""; const el = $("#as-res"); if (!el || q.length < 2) return;
+  const d = await api("/api/aggregator/channels?" + new URLSearchParams({ q, limit: 15, page: 1 }));
+  if (!el) return;
+  if (!d.ok) { el.innerHTML = empty(d.error || "Erreur"); return; }
+  const rows = d.rows || [];
+  el.innerHTML = rows.length ? rows.map(r => `<div class="row" style="justify-content:space-between;padding:4px 0;border-bottom:1px solid var(--line)"><span>#${r.id} · ${esc(r.name)}</span><button class="btn sm" onclick="asPick(${r.id},${esc(JSON.stringify(r.name))})">Choisir</button></div>`).join("") : `<div class="small muted">Aucune chaîne</div>`;
+}
+function asPick(id, name) { const el = $("#as-cid"); if (el) el.value = id; const res = $("#as-res"); if (res) res.innerHTML = `<div class="small muted">Chaîne sélectionnée : #${id} ${esc(name)}</div>`; }
+function chmPreviewSrc(i) { const d = CHM && CHM.data ? CHM.data : null; const s = d && d.sources ? d.sources[i] : null; if (!s || !s.preview) return toast("Aperçu indisponible", "bad"); studioPlayer(s.preview, s.kind || "ts", (d.channel && d.channel.name) || s.name || ""); }
+function chmPreviewBk(i) { const d = CHM && CHM.data ? CHM.data : null; const b = d && d.backups ? d.backups[i] : null; if (!b || !b.preview) return toast("Aperçu indisponible", "bad"); studioPlayer(b.preview, b.kind || "ts", (d.channel && d.channel.name) || ""); }
 let CHM = null;
 async function openChannelMgr(id) { openModal("Gérer la chaîne", `<div id="chm">${skel(3)}</div>`, () => closeModal(), "Fermer"); chmLoad(id); }
 async function chmLoad(id) {
@@ -1660,10 +1703,10 @@ function renderCHM() {
       <button class="btn sm" onclick="chmFind()">Trouver des correspondances</button>
       <button class="btn sm" onclick="chmAddVerified()">Ajouter les secours vérifiés</button>
     </div>`;
-  h += `<h3 style="margin-top:16px">Sources (tous les serveurs)</h3><table><thead><tr><th>Serveur</th><th>Rôle</th><th>Santé</th><th>URL (masquée)</th><th></th></tr></thead><tbody>` +
-    (d.sources || []).map(s => `<tr><td>${esc(s.name)}</td><td>${roleBadge(s.role)}</td><td>${statusBadge(s.health)}</td><td class="tr small">${esc((s.url || "").slice(0, 40))}</td><td class="r nowrap">${s.is_primary ? badge("primary", "ok") : `<button class="btn sm" onclick="chmSetPrimary(${s.server_id})">Définir primary</button>`}</td></tr>`).join("") + `</tbody></table>`;
+  h += `<h3 style="margin-top:16px">Sources (tous les serveurs)</h3><table><thead><tr><th>Serveur</th><th>Rôle</th><th>Santé</th><th>URL (masquée)</th><th>Aperçu</th><th></th></tr></thead><tbody>` +
+    (d.sources || []).map((s, i) => `<tr><td>${esc(s.name)}</td><td>${roleBadge(s.role)}</td><td>${statusBadge(s.health)}</td><td class="tr small">${esc((s.url || "").slice(0, 40))}</td><td>${s.preview ? `<button class="btn sm" onclick="chmPreviewSrc(${i})">▶</button>` : ""}</td><td class="r nowrap">${s.is_primary ? badge("primary", "ok") : `<button class="btn sm" onclick="chmSetPrimary(${s.server_id})">Définir primary</button>`}</td></tr>`).join("") + `</tbody></table>`;
   h += `<h3 style="margin-top:16px">Ordre des secours</h3>`;
-  if (CHM.backups.length) h += `<table><tbody>` + CHM.backups.map((sid, i) => { const s = (d.sources || []).find(x => x.server_id === sid) || {}; return `<tr><td>${i + 1}</td><td>${esc(s.name || ("#" + sid))}</td><td class="r nowrap"><button class="btn sm" ${i === 0 ? "disabled" : ""} onclick="chmMove(${i},-1)">↑</button> <button class="btn sm" ${i === CHM.backups.length - 1 ? "disabled" : ""} onclick="chmMove(${i},1)">↓</button> <button class="btn sm danger" onclick="chmRemove(${i})">✕</button></td></tr>`; }).join("") + `</tbody></table>`;
+  if (CHM.backups.length) h += `<table><tbody>` + CHM.backups.map((sid, i) => { const s = (d.sources || []).find(x => x.server_id === sid) || {}; const bk = (d.backups || [])[i] || {}; return `<tr><td>${i + 1}</td><td>${esc(s.name || ("#" + sid))}</td><td>${bk.preview ? `<button class="btn sm" onclick="chmPreviewBk(${i})">▶</button>` : ""}</td><td class="r nowrap"><button class="btn sm" ${i === 0 ? "disabled" : ""} onclick="chmMove(${i},-1)">↑</button> <button class="btn sm" ${i === CHM.backups.length - 1 ? "disabled" : ""} onclick="chmMove(${i},1)">↓</button> <button class="btn sm danger" onclick="chmRemove(${i})">✕</button></td></tr>`; }).join("") + `</tbody></table>`;
   else h += empty("Aucun secours défini");
   const avail = (d.sources || []).filter(s => !s.is_primary && CHM.backups.indexOf(s.server_id) < 0);
   if (avail.length) h += `<div class="row" style="margin-top:10px;gap:8px"><select id="chm-add">${avail.map(s => `<option value="${s.server_id}">${esc(s.name)}</option>`).join("")}</select><button class="btn primary" onclick="chmAdd()">Ajouter en secours</button></div>`;
