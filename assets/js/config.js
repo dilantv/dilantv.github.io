@@ -27,13 +27,13 @@ DILANTV.MAP_ENABLED = true;
 
 /* Built-in download defaults. Merged over by data/downloads.json and the API. */
 DILANTV.DOWNLOADS = {
-  version: "1.213",
+  version: "1.214",
   releaseDate: "2026-12-18",
   fileSize: 6669584,                         /* bytes */
   minimumAndroidVersion: "5.0",
   status: "available",                       /* available | coming_soon | maintenance */
-  sha256: "b76119b06947f43f82e81a8d9aaa743e0ec47697924db9bc4786448a4be89439",
-  releaseNotes: "",
+  sha256: "43fc6852ba50bcd959b32edb712869a223aa5c373d3bc39550b7f995ebafca48",
+  releaseNotes: "Navigation TV fiable, lecteur plein écran paysage, installation iOS simplifiée",
 
   androidApkUrl: "DilanTV.apk",              /* direct APK (relative or absolute) */
   androidTvApkUrl: "DilanTV.apk",            /* same build, TV install path */
