@@ -1,50 +1,35 @@
 <!doctype html>
-<html lang="fr" dir="ltr">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Boutique revendeur — Dilan TV</title>
-<meta name="description" content="Boutique officielle d'un revendeur agréé Dilan TV : abonnements, récepteurs et accessoires. Commande directe par WhatsApp.">
-<meta name="theme-color" content="#08091b">
-<meta name="robots" content="noindex,follow">
-<link rel="icon" href="/app-icon.png">
-<link rel="apple-touch-icon" href="/app-icon.png">
-<link rel="stylesheet" href="/assets/css/store.css">
-<script>
-(function(){try{var t=localStorage.getItem("dilan_theme")||"dark";document.documentElement.setAttribute("data-theme",t);}catch(e){document.documentElement.setAttribute("data-theme","dark");}})();
-</script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Page introuvable — Dilan TV</title>
+<meta name="theme-color" content="#05080f">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.png">
+<script>(function(){try{document.documentElement.setAttribute("data-theme",localStorage.getItem("dilan_theme")||"dark");}catch(e){}})();</script>
+<style>
+:root{--bg:#05080f;--bg2:#0a1124;--panel:rgba(13,22,45,.86);--line:rgba(46,125,255,.24);--txt:#f4f8ff;--muted:#8fa6cc;--a1:#2e7dff;--a2:#22b8e6}
+[data-theme="light"]{--bg:#eff4ff;--bg2:#e7eeff;--panel:#fff;--line:rgba(10,132,200,.18);--txt:#11163a;--muted:#5a6484;--a1:#0a84c8;--a2:#2e7dff}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:radial-gradient(900px 500px at 8% -10%,rgba(46,125,255,.18),transparent 60%),radial-gradient(700px 460px at 100% 4%,rgba(34,184,230,.10),transparent 60%),linear-gradient(160deg,var(--bg),var(--bg2));color:var(--txt);font:16px/1.7 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding:24px}
+.box{max-width:520px;text-align:center}
+.box img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 10px 26px rgba(46,125,255,.35))}
+h1{font-size:clamp(30px,6vw,52px);letter-spacing:-.04em;line-height:1.05;margin:18px 0 10px;background:linear-gradient(100deg,#fff,#bfe2ff 55%,#22b8e6);-webkit-background-clip:text;background-clip:text;color:transparent}
+[data-theme="light"] h1{background:linear-gradient(100deg,#11163a,#2e7dff 55%,#0a84c8);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{color:var(--muted);margin:0 auto 22px;max-width:420px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+a{display:inline-flex;align-items:center;justify-content:center;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;background:linear-gradient(105deg,var(--a1),var(--a2));color:#fff;box-shadow:0 10px 30px rgba(46,125,255,.30)}
+a.ghost{background:rgba(10,23,48,.7);border:1px solid var(--line);color:var(--txt);box-shadow:none}
+[data-theme="light"] a.ghost{background:#fff}
+</style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top">
-    <a class="brand" href="/"><img src="/app-icon.png" alt="Dilan TV"><span>Dilan <b>TV</b></span></a>
-    <div style="display:flex;gap:8px;align-items:center">
-      <button id="themeBtn" class="link" type="button" aria-label="Thème clair / sombre" title="Thème clair / sombre">🌓</button>
-      <a class="link" href="/">← Retour au site</a>
-    </div>
-  </header>
-
-  <main>
-    <section class="hero">
-      <span class="badge" id="badge">Boutique revendeur agréé</span>
-      <h1 id="shopTitle">Boutique <span class="grad">Dilan TV</span></h1>
-      <p class="sub" id="shopSub">Chargement de la boutique…</p>
-      <div class="meta" id="shopMeta"></div>
-      <div class="actions" id="shopActions"></div>
-    </section>
-
-    <section class="section">
-      <h2>Produits disponibles</h2>
-      <p class="lead">Commandez directement auprès du revendeur. DilanTV est le produit principal inclus avec l'abonnement.</p>
-      <div class="grid" id="grid"></div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <span>© <span id="year"></span> Dilan TV · Boutique revendeur</span>
-    <span><a href="/">Site officiel</a> · <a href="/terms">Conditions</a> · <a href="/privacy">Confidentialité</a></span>
-  </footer>
+<div class="box">
+  <img src="/logo.png" alt="Dilan TV">
+  <h1>Page introuvable</h1>
+  <p>Le lien est peut-être ancien ou la page a été déplacée. Retourne à l’accueil ou ouvre directement l’application.</p>
+  <div class="actions"><a href="/">← Accueil</a><a class="ghost" href="/ios">Ouvrir l’application</a></div>
 </div>
-<script src="/assets/js/store.js"></script>
 </body>
 </html>
