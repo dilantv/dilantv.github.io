@@ -16,7 +16,7 @@ let ME = null;
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const state = { ch: { q: "", cat: "", page: 1, rows: [] }, mv: { q: "", cat: "", page: 1 }, sr: { q: "", cat: "", page: 1 }, cat: { dup: [], aliases: [] } };
+const state = { ch: { q: "", cat: "", page: 1, rows: [] }, mv: { q: "", cat: "", page: 1 }, sr: { q: "", cat: "", page: 1, byId: {}, episodes: [], currentId: 0, currentName: "" }, cat: { dup: [], aliases: [] } };
 const PER = 25;
 
 /* ---------- utils ---------- */
@@ -1290,6 +1290,34 @@ async function doMerge(mappings, applyDetected) {
 }
 
 /* ---------- movies ---------- */
+function movieForm() {
+  const yr = new Date().getFullYear();
+  return `<label class="f">Titre</label><input id="mv-f-name" placeholder="Nom du film">
+    <label class="f">URL du flux</label><input id="mv-f-url" placeholder="https://…/film.mp4">
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="f">Catégorie</label><input id="mv-f-cat" placeholder="ex. ACTION"></div>
+      <div style="flex:1"><label class="f">Année</label><input id="mv-f-year" type="number" min="1900" max="2100" value="${yr}"></div>
+    </div>
+    <label class="f">Affiche (URL)</label><input id="mv-f-logo" placeholder="https://…/poster.jpg">
+    <label class="f">Extension</label><input id="mv-f-ext" value="mp4" placeholder="mp4">`;
+}
+function openMovieModal() {
+  openModal("Nouveau film", movieForm(), async () => {
+    const body = {
+      name: $("#mv-f-name").value.trim(),
+      url: $("#mv-f-url").value.trim(),
+      category: $("#mv-f-cat").value.trim(),
+      year: Number($("#mv-f-year").value || 0),
+      logo: $("#mv-f-logo").value.trim(),
+      ext: $("#mv-f-ext").value.trim() || "mp4"
+    };
+    if (!body.name) return toast("Titre requis", "bad");
+    if (!body.url) return toast("URL du flux requise", "bad");
+    const d = await api("/api/movies", { method: "POST", body: JSON.stringify(body) });
+    if (!d.ok) return toast(d.error || "Erreur", "bad");
+    toast("Film ajouté", "ok"); closeModal(); mvFetch();
+  }, "Ajouter");
+}
 function mvSearch() { state.mv.q = $("#mv-q").value.trim(); state.mv.cat = $("#mv-cat").value.trim(); state.mv.page = 1; mvFetch(); }
 async function loadMovies() { mvFetch(); }
 async function mvFetch() {
@@ -1306,6 +1334,67 @@ async function mvFetch() {
 function mvPage(d) { state.mv.page += d; mvFetch(); }
 
 /* ---------- series ---------- */
+function seriesForm() {
+  const yr = new Date().getFullYear();
+  return `<label class="f">Titre</label><input id="sr-f-name" placeholder="Nom de la série">
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="f">Catégorie</label><input id="sr-f-cat" placeholder="ex. DRAMA"></div>
+      <div style="flex:1"><label class="f">Année</label><input id="sr-f-year" type="number" min="1900" max="2100" value="${yr}"></div>
+    </div>
+    <label class="f">Affiche (URL)</label><input id="sr-f-cover" placeholder="https://…/cover.jpg">
+    <label class="f">Synopsis</label><textarea id="sr-f-plot" rows="3" placeholder="Résumé de la série"></textarea>`;
+}
+function openSeriesModal() {
+  openModal("Nouvelle série", seriesForm(), async () => {
+    const body = {
+      name: $("#sr-f-name").value.trim(),
+      category: $("#sr-f-cat").value.trim(),
+      year: Number($("#sr-f-year").value || 0),
+      cover: $("#sr-f-cover").value.trim(),
+      plot: $("#sr-f-plot").value.trim()
+    };
+    if (!body.name) return toast("Titre requis", "bad");
+    const d = await api("/api/series", { method: "POST", body: JSON.stringify(body) });
+    if (!d.ok) return toast(d.error || "Erreur", "bad");
+    toast("Série créée — ajoute le premier épisode", "ok"); closeModal();
+    await srFetch();
+    openEpisodeModal({ series_id: d.id, series_name: body.name, season: 1, num: 1 });
+  }, "Ajouter");
+}
+function openEpisodeModal(opts = {}) {
+  const sid = Number(opts.series_id || state.sr.currentId || 0);
+  const sname = opts.series_name || state.sr.currentName || ("#" + sid);
+  if (!sid) return toast("Ouvre d'abord une série pour ajouter un épisode", "bad");
+  const eps = (opts.series_id && opts.series_id !== state.sr.currentId) ? [] : (state.sr.episodes || []);
+  let season = Number(opts.season || 0);
+  let num = Number(opts.num || 0);
+  if (!season) season = eps.length ? Math.max(...eps.map(e => Number(e.season) || 1)) : 1;
+  if (!num) num = Math.max(0, ...eps.filter(e => (Number(e.season) || 1) === season).map(e => Number(e.num) || 0)) + 1;
+  const html = `<label class="f">Série</label><input value="${esc(sname)}" disabled>
+    <div class="row" style="gap:10px">
+      <div style="flex:1"><label class="f">Saison</label><input id="ep-f-season" type="number" min="1" value="${season}"></div>
+      <div style="flex:1"><label class="f">N° épisode</label><input id="ep-f-num" type="number" min="1" value="${num}"></div>
+    </div>
+    <label class="f">Titre (optionnel)</label><input id="ep-f-title" placeholder="ex. Épisode ${num}">
+    <label class="f">URL du flux</label><input id="ep-f-url" placeholder="https://…/episode.mp4">
+    <label class="f">Extension</label><input id="ep-f-ext" value="mp4" placeholder="mp4">`;
+  openModal("Ajouter un épisode — " + sname, html, async () => {
+    const body = {
+      series_id: sid,
+      season: Math.max(1, Number($("#ep-f-season").value || 1)),
+      num: Math.max(0, Number($("#ep-f-num").value || 0)),
+      title: $("#ep-f-title").value.trim(),
+      url: $("#ep-f-url").value.trim(),
+      ext: $("#ep-f-ext").value.trim() || "mp4"
+    };
+    if (!body.url) return toast("URL du flux requise", "bad");
+    const d = await api("/api/episodes", { method: "POST", body: JSON.stringify(body) });
+    if (!d.ok) return toast(d.error || "Erreur", "bad");
+    toast("Épisode ajouté", "ok"); closeModal();
+    state.sr.currentId = sid; state.sr.currentName = sname;
+    await loadEpisodes(sid, sname); srFetch();
+  }, "Ajouter");
+}
 function srSearch() { state.sr.q = $("#sr-q").value.trim(); state.sr.cat = $("#sr-cat").value.trim(); state.sr.page = 1; srFetch(); }
 async function loadSeries() { srFetch(); }
 async function srFetch() {
@@ -1322,12 +1411,14 @@ async function srFetch() {
 }
 function srPage(d) { state.sr.page += d; srFetch(); }
 async function loadEpisodes(sid, name) {
+  state.sr.currentId = sid; state.sr.currentName = name;
   $("#sr-detail-card").classList.remove("hidden");
   $("#sr-detail-title").textContent = "Épisodes — " + name;
   $("#sr-detail-hint").textContent = "Chargement…"; $("#sr-episodes").innerHTML = skel(3);
   const d = await api("/api/episodes?series_id=" + sid);
-  if (!d.ok) { $("#sr-episodes").innerHTML = empty(d.error); return; }
+  if (!d.ok) { state.sr.episodes = []; $("#sr-episodes").innerHTML = empty(d.error); return; }
   const rows = d.rows || [];
+  state.sr.episodes = rows;
   $("#sr-detail-hint").textContent = rows.length + " épisode(s)";
   $("#sr-episodes").innerHTML = rows.length ? `<table><thead><tr><th>Saison</th><th>N°</th><th>Titre</th><th>Flux</th></tr></thead><tbody>` +
     rows.map(e => `<tr><td>${e.season}</td><td>${e.num}</td><td>${esc(e.title)}</td><td class="tr" title="${esc(e.url)}">${esc((e.url || "").slice(0, 60))}</td></tr>`).join("") + `</tbody></table>` : empty("Aucun épisode");

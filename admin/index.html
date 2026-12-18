@@ -233,7 +233,8 @@
 
       <!-- MOVIES -->
       <section id="tab-movies" class="tab hidden">
-        <div class="page-head"><div><h1>Films</h1><p>Vidéo à la demande.</p></div></div>
+        <div class="page-head"><div><h1>Films</h1><p>Vidéo à la demande.</p></div>
+          <button class="btn primary" onclick="openMovieModal()">+ Nouveau film</button></div>
         <div class="card">
           <div class="toolbar"><input id="mv-q" placeholder="Rechercher un film…" oninput="mvSearch()">
             <input id="mv-cat" placeholder="Catégorie" oninput="mvSearch()"></div>
@@ -246,7 +247,10 @@
       <!-- SERIES -->
       <section id="tab-series" class="tab hidden">
         <div class="page-head"><div><h1>Séries</h1><p>Séries et épisodes.</p></div>
-          <button class="btn primary" onclick="syncEpisodes()">⇄ Synchroniser les épisodes</button></div>
+          <div class="row" style="gap:8px">
+            <button class="btn primary" onclick="openSeriesModal()">+ Nouvelle série</button>
+            <button class="btn" onclick="syncEpisodes()">⇄ Synchroniser les épisodes</button>
+          </div></div>
         <div class="card">
           <div class="toolbar"><input id="sr-q" placeholder="Rechercher une série…" oninput="srSearch()">
             <input id="sr-cat" placeholder="Catégorie" oninput="srSearch()"></div>
@@ -254,7 +258,11 @@
           <div class="table-wrap" id="series"></div>
           <div class="pager" id="sr-pager"></div>
         </div>
-        <div class="card hidden" id="sr-detail-card"><h3 id="sr-detail-title">Épisodes</h3>
+        <div class="card hidden" id="sr-detail-card">
+          <div class="row" style="justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+            <h3 id="sr-detail-title" style="margin:0">Épisodes</h3>
+            <button class="btn primary sm" onclick="openEpisodeModal()">+ Ajouter un épisode</button>
+          </div>
           <p class="hint" id="sr-detail-hint"></p><div class="table-wrap" id="sr-episodes"></div></div>
       </section>
 
@@ -934,6 +942,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261218devices"></script>
+<script src="app.js?v=20261218vodadd"></script>
 </body>
 </html>
