@@ -500,3 +500,79 @@ button.notif-item:hover,.notif-item:focus-visible{background:var(--surface-2);ou
   box-shadow:0 18px 48px rgba(2,8,24,.5),inset 0 1px 0 rgba(255,255,255,.12)}
 .tv-glass .tv-poster-static{cursor:default}
 .tv-glass .tv-poster-static:hover .tv-poster-img{border-color:rgba(120,180,255,.18);box-shadow:0 10px 30px rgba(2,8,24,.45)}
+
+/* ===== StreamPlus redesign — panneau admin & espace revendeur ===== */
+[data-theme="dark"]{
+  --cc-bg:#05080f; --cc-surface:#0c162c; --cc-surface-2:#101d38; --cc-surface-3:#16264a;
+  --cc-line:rgba(120,180,255,.16); --cc-text:#eaf2ff; --cc-muted:#9fb6d8;
+  --cc-cyan:#22b8e6; --cc-blue:#2e7dff; --cc-violet:#6f7dff;
+}
+[data-theme="dark"] body{
+  background:
+    radial-gradient(1200px 520px at 12% -12%, rgba(46,125,255,.24), transparent 60%),
+    radial-gradient(900px 420px at 100% 0%, rgba(34,184,230,.14), transparent 55%),
+    linear-gradient(160deg,#05080f,#081226 55%,#0a1730);
+  background-attachment:fixed;
+}
+[data-theme="dark"] .topbar{background:rgba(6,12,26,.82);border-bottom-color:rgba(120,180,255,.14);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+[data-theme="dark"] .sidebar{background:rgba(6,12,26,.78);border-right-color:rgba(120,180,255,.12);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+[data-theme="dark"] .navlink{border-radius:12px}
+[data-theme="dark"] .navlink:hover{background:rgba(46,125,255,.14)}
+[data-theme="dark"] .navlink.on{background:linear-gradient(135deg,#2e7dff,#22b8e6);color:#fff;border-color:transparent;box-shadow:0 10px 26px rgba(46,125,255,.32)}
+[data-theme="dark"] .navlink.on .ic{opacity:1}
+[data-theme="dark"] .card,[data-theme="dark"] .kpi{
+  background:linear-gradient(160deg,rgba(14,26,51,.86),rgba(10,18,38,.86));
+  border-color:rgba(46,125,255,.22);
+  box-shadow:0 14px 40px rgba(2,8,24,.45),inset 0 1px 0 rgba(255,255,255,.05);
+  -webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);
+  border-radius:16px;
+}
+[data-theme="dark"] .btn{border-color:rgba(120,180,255,.28);background:rgba(59,130,246,.14);color:#eaf2ff}
+[data-theme="dark"] .btn:hover{background:rgba(59,130,246,.26)}
+[data-theme="dark"] .btn.primary{background:linear-gradient(135deg,#2e7dff,#22b8e6);border:none;color:#fff;box-shadow:0 10px 26px rgba(46,125,255,.28)}
+[data-theme="dark"] .kpi.accent{background:linear-gradient(135deg,#2e7dff,#22b8e6);border:none}
+[data-theme="dark"] input,[data-theme="dark"] select,[data-theme="dark"] textarea{background:rgba(10,22,45,.55);border-color:rgba(120,180,255,.22);color:#eaf2ff}
+[data-theme="dark"] input::placeholder{color:#7f95b8}
+[data-theme="dark"] .table-wrap{background:rgba(8,18,38,.35);border-color:rgba(120,180,255,.18)}
+[data-theme="dark"] th{background:rgba(10,22,45,.62);color:#9fb6d8;border-bottom-color:rgba(120,180,255,.16)}
+[data-theme="dark"] td{border-bottom-color:rgba(120,180,255,.12)}
+[data-theme="dark"] tbody tr:hover{background:rgba(46,125,255,.08)}
+[data-theme="dark"] .login-card{background:linear-gradient(160deg,rgba(14,26,51,.9),rgba(10,18,38,.9));border-color:rgba(46,125,255,.22);box-shadow:0 24px 70px rgba(2,8,24,.6)}
+[data-theme="dark"] .crumbs{color:#9fb6d8}
+[data-theme="dark"] .topsearch input{background:rgba(10,22,45,.55);border-color:rgba(120,180,255,.22)}
+[data-theme="dark"] .iconbtn{background:rgba(59,130,246,.14);border-color:rgba(120,180,255,.24);color:#eaf2ff}
+[data-theme="dark"] .modal .body{background:linear-gradient(160deg,#0e1a33,#0a1226);border-color:rgba(46,125,255,.25)}
+[data-theme="dark"] .toast{background:#0e1a33;border-color:rgba(46,125,255,.25);color:#eaf2ff}
+[data-theme="dark"] .side-foot{border-top-color:rgba(120,180,255,.14)}
+[data-theme="dark"] .brand .tag{background:rgba(59,130,246,.18);color:#bfe3ff}
+[data-theme="dark"] a{color:#7dd3fc}
+
+/* Espace revendeur : navigation par sections, style StreamPlus */
+.tv-glass .rsv-subnav{
+  display:flex;gap:8px;overflow-x:auto;padding:10px 4px;margin:2px -4px 14px;scrollbar-width:none;
+  position:sticky;top:58px;z-index:30;
+  background:rgba(5,8,15,.97);
+  -webkit-backdrop-filter:blur(18px) saturate(140%);backdrop-filter:blur(18px) saturate(140%);
+  border-bottom:1px solid rgba(120,180,255,.16);
+  box-shadow:0 12px 28px rgba(2,8,24,.45);
+  border-radius:0 0 14px 14px;
+}
+.tv-glass .rsv-subnav::-webkit-scrollbar{display:none}
+.tv-glass .rsv-subnav button{
+  flex:0 0 auto;border:1px solid rgba(120,180,255,.2);background:rgba(16,29,56,.7);color:#bfd3f2;
+  border-radius:999px;padding:8px 15px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer;
+  transition:background .15s ease,color .15s ease,border-color .15s ease,box-shadow .15s ease;
+}
+.tv-glass .rsv-subnav button:hover{background:rgba(46,125,255,.16);color:#fff}
+.tv-glass .rsv-subnav button.on{
+  background:linear-gradient(135deg,#2e7dff,#22b8e6);color:#fff;border-color:transparent;
+  box-shadow:0 8px 22px rgba(46,125,255,.35);
+}
+.tv-glass .rsv-sec{animation:rsvIn .18s ease}
+@keyframes rsvIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@media (max-width:720px){.tv-glass .rsv-subnav{top:56px}}
+@media (prefers-reduced-motion:reduce){.tv-glass .rsv-sec{animation:none}}
+
+.tv-glass #rsv-dash{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px}
+.tv-glass #rsv-dash .hint{grid-column:1/-1;margin:0}
+@media (max-width:420px){.tv-glass #rsv-dash{grid-template-columns:1fr 1fr}.tv-glass #rsv-dash .kpi .v{font-size:20px}}

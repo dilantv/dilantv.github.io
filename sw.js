@@ -1,4 +1,4 @@
-const CACHE = "dilantv-ios-v14";
+const CACHE = "dilantv-ios-v15";
 const SHELL = ["ios.html", "islamic.js", "sports.html", "manifest.webmanifest", "logo.png", "app-icon.png"];
 
 self.addEventListener("install", (e) => {

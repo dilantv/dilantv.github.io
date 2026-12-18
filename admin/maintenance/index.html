@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <base href="/admin/">
@@ -9,54 +9,116 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=20261217r">
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <symbol id="i-grid" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+  <symbol id="i-tv" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12.5" rx="2"/><path d="M8 21h8M12 18.5V21"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4.5" width="18" height="15" rx="2"/><path d="M7.5 4.5v15M16.5 4.5v15M3 9.5h4.5M3 14.5h4.5M16.5 9.5H21M16.5 14.5H21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="6" rx="1.5"/><rect x="3" y="14.5" width="18" height="6" rx="1.5"/><path d="M7.5 9.5v5M16.5 9.5v5"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.7" cy="6" r="1.2"/><circle cx="3.7" cy="12" r="1.2"/><circle cx="3.7" cy="18" r="1.2"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 13.5a4 4 0 0 0 5.7 0l2.3-2.3a4 4 0 0 0-5.7-5.7l-1.3 1.3"/><path d="M13.5 10.5a4 4 0 0 0-5.7 0l-2.3 2.3a4 4 0 0 0 5.7 5.7l1.3-1.3"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3.5" width="18" height="6.5" rx="1.8"/><rect x="3" y="14" width="18" height="6.5" rx="1.8"/><path d="M6.5 6.75h.01M6.5 17.25h.01M10 6.75h4M10 17.25h4"/></symbol>
+  <symbol id="i-ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7.2l3.4 2.4-1.3 4h-4.2l-1.3-4z"/><path d="M12 3v4.2M20.4 9.6l-5 0M17 20.2l-2.9-4.2M7 20.2l2.9-4.2M3.6 9.6l5 0"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7.5-4.6-7.5-9.6A4.4 4.4 0 0 1 12 7.4a4.4 4.4 0 0 1 7.5 3C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-wrench" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0 5.9 5.9L11 21.8l-3.8-3.8z"/><path d="M6.5 3.5l3.2 3.2M3.5 6.5l3.2 3.2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.8"/><path d="M4.5 20.5a7.5 7.5 0 0 1 15 0"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 5.5h3M11 18.8h2"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M17 6l2.5 2.5M14.5 8.5L17 11"/></symbol>
+  <symbol id="i-cpu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><rect x="9.5" y="9.5" width="5" height="5" rx="1"/><path d="M9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/></symbol>
+  <symbol id="i-live" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2"/><path d="M8.5 8a5 5 0 0 0 0 8M15.5 8a5 5 0 0 1 0 8"/><path d="M5.5 5a9 9 0 0 0 0 14M18.5 5a9 9 0 0 1 0 14"/></symbol>
+  <symbol id="i-sparkles" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9z"/><path d="M18 15l.9 2.1 2.1.9-2.1.9L18 21l-.9-2.1-2.1-.9 2.1-.9z"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7.5 3v5.4c0 4.4-3.1 8.2-7.5 9.6-4.4-1.4-7.5-5.2-7.5-9.6V6z"/><path d="M9 12l2.2 2.2L15.5 10"/></symbol>
+  <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 4.5c3.5-1.2 6 .3 6 .3s.4 2.6-1.2 6c-1.4 3-4 5.2-6.3 6.3l-2.6-2.6z"/><path d="M9.4 14.6L5 19M9.5 9.5l5 5"/><circle cx="15" cy="8.5" r="1.4"/></symbol>
+</svg>
+
 <header class="topbar">
-  <button class="iconbtn hamburger" id="burger" aria-label="Menu">☰</button>
-  <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag">Admin</span></div>
+  <button class="iconbtn hamburger" id="burger" aria-label="Menu" data-i18n-aria="top.menu">☰</button>
+  <button class="iconbtn side-toggle" id="sidebarToggle" type="button" title="Réduire / déplier le menu" aria-label="Réduire le menu" data-i18n-title="top.collapse" data-i18n-aria="top.collapse">⇤</button>
+  <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag" data-i18n="brand.center">Control Center</span></div>
   <div class="spacer"></div>
+  <div class="topsearch" role="search"><input id="globalSearch" type="search" placeholder="Rechercher un module…" autocomplete="off" aria-label="Recherche globale" data-i18n-ph="top.search" data-i18n-aria="top.search"></div>
   <span id="who"></span>
-  <button class="iconbtn" id="theme" title="Thème clair / sombre">◐</button>
-  <button class="iconbtn hidden" id="logout" title="Déconnexion">⎋</button>
+  <div class="notif-wrap">
+    <button class="iconbtn" id="notifBtn" type="button" title="Notifications" aria-label="Notifications" aria-haspopup="true" aria-controls="notifPanel" aria-expanded="false" data-i18n-title="top.notif" data-i18n-aria="top.notif">🔔<span class="dot-badge" id="notifCount" hidden>0</span></button>
+    <div class="notif-panel hidden" id="notifPanel" role="menu" aria-labelledby="notifBtn">
+      <div class="notif-head">
+        <b data-i18n="notif.title">Alertes système</b>
+        <div class="notif-actions">
+          <span class="notif-total" id="notifHeadCount" hidden></span>
+          <button class="btn sm" id="notifRefresh" type="button" title="Actualiser" aria-label="Actualiser" data-i18n-title="notif.refresh" data-i18n-aria="notif.refresh">↻</button>
+        </div>
+      </div>
+      <div class="notif-list" id="notifList" role="list"></div>
+      <div class="notif-foot" id="notifFoot" hidden></div>
+    </div>
+  </div>
+  <div class="lang-wrap">
+    <button class="iconbtn" id="langBtn" type="button" title="Langue / direction" aria-label="Langue" aria-haspopup="true" aria-expanded="false" data-i18n-title="top.lang" data-i18n-aria="top.lang">FR</button>
+    <div class="lang-menu hidden" id="langMenu" role="menu">
+      <button type="button" role="menuitem" data-lang="fr"><span>FR</span> Français</button>
+      <button type="button" role="menuitem" data-lang="en"><span>EN</span> English</button>
+      <button type="button" role="menuitem" data-lang="ar"><span>AR</span> العربية</button>
+    </div>
+  </div>
+  <button class="iconbtn" id="theme" title="Thème clair / sombre" data-i18n-title="top.theme">◐</button>
+  <button class="iconbtn hidden" id="logout" title="Déconnexion" data-i18n-title="top.logout">⎋</button>
 </header>
+<nav class="crumbs" id="crumbs" aria-label="Fil d'ariane"></nav>
 
 <div class="scrim" id="scrim"></div>
 
 <div class="layout">
-  <aside class="sidebar" id="sidebar">
+  <aside class="sidebar hidden" id="sidebar">
     <div class="side-group">Vue d'ensemble</div>
-    <a class="navlink" data-tab="dash"><span class="i">📊</span> Tableau de bord</a>
+    <a class="navlink" data-tab="dash"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg> Tableau de bord</a>
 
     <div class="side-group">Contenu</div>
-    <a class="navlink" data-tab="channels"><span class="i">📺</span> Chaînes</a>
-    <a class="navlink" data-tab="movies"><span class="i">🎬</span> Films</a>
-    <a class="navlink" data-tab="series"><span class="i">📼</span> Séries</a>
-    <a class="navlink" data-tab="playlists"><span class="i">📃</span> Playlists</a>
+    <a class="navlink" data-tab="channels"><svg class="ic" aria-hidden="true"><use href="#i-tv"/></svg> Chaînes</a>
+    <a class="navlink" data-tab="movies"><svg class="ic" aria-hidden="true"><use href="#i-film"/></svg> Films</a>
+    <a class="navlink" data-tab="series"><svg class="ic" aria-hidden="true"><use href="#i-layers"/></svg> Séries</a>
+    <a class="navlink" data-tab="playlists"><svg class="ic" aria-hidden="true"><use href="#i-list"/></svg> Playlists</a>
+    <a class="navlink" data-tab="discovery"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> Content Discovery</a>
+    <a class="navlink" data-tab="wallet"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Portefeuille resellers</a>
+    <a class="navlink" data-tab="sales"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> Sales &amp; Marketing AI</a>
 
     <div class="side-group">Sources & serveurs</div>
-    <a class="navlink" data-tab="sources"><span class="i">🔗</span> Sources IPTV</a>
-    <a class="navlink" data-tab="servers"><span class="i">🛰️</span> Serveurs</a>
-    <a class="navlink" data-tab="sports"><span class="i">⚽</span> Sports</a>
+    <a class="navlink" data-tab="sources"><svg class="ic" aria-hidden="true"><use href="#i-link"/></svg> Sources IPTV</a>
+    <a class="navlink" data-tab="servers"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Serveurs</a>
+    <a class="navlink" data-tab="sports"><svg class="ic" aria-hidden="true"><use href="#i-ball"/></svg> Sports</a>
+
+    <a class="navlink" data-tab="live"><svg class="ic" aria-hidden="true"><use href="#i-live"/></svg> Live Creator</a>
 
     <div class="side-group">Exploitation</div>
-    <a class="navlink" data-tab="monitoring"><span class="i">❤️</span> Monitoring</a>
-    <a class="navlink" data-tab="maintenance"><span class="i">🛠️</span> Maintenance</a>
+    <a class="navlink" data-tab="monitoring"><svg class="ic" aria-hidden="true"><use href="#i-heart"/></svg> Monitoring</a>
+    <a class="navlink" data-tab="maintenance"><svg class="ic" aria-hidden="true"><use href="#i-wrench"/></svg> Maintenance</a>
 
     <div class="side-group">Communauté</div>
-    <a class="navlink" data-tab="users"><span class="i">👤</span> Utilisateurs</a>
-    <a class="navlink" data-tab="devices"><span class="i">📱</span> Appareils</a>
-    <a class="navlink" data-tab="activation"><span class="i">🔑</span> Activation</a>
+    <a class="navlink" data-tab="users"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Utilisateurs</a>
+    <a class="navlink" data-tab="devices"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg> Appareils</a>
+    <a class="navlink" data-tab="activation"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg> Activation</a>
+
+    <div class="side-group">Business</div>
+    <a class="navlink" data-tab="finance"><svg class="ic" aria-hidden="true"><use href="#i-server"/></svg> Finance & tarifs</a>
+    <a class="navlink" data-tab="resellers"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Resellers</a>
+    <a class="navlink" data-tab="reseller"><svg class="ic" aria-hidden="true"><use href="#i-key"/></svg> Espace revendeur</a>
+    <a class="navlink" data-tab="store"><svg class="ic" aria-hidden="true"><use href="#i-grid"/></svg> Store / POS</a>
 
     <div class="side-group">Intelligence</div>
-    <a class="navlink" data-tab="ai"><span class="i">🤖</span> IA (TokenHarbor)</a>
-    <a class="navlink" data-tab="agents"><span class="i">🧠</span> AI Center</a>
+    <a class="navlink" data-tab="ai"><svg class="ic" aria-hidden="true"><use href="#i-cpu"/></svg> IA (TokenHarbor)</a>
+    <a class="navlink" data-tab="agents"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> AI Center</a>
+
+    <div class="side-group">Communication</div>
+    <a class="navlink" data-tab="support"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Support &amp; tickets</a>
+    <a class="navlink" data-tab="communication"><svg class="ic" aria-hidden="true"><use href="#i-sparkles"/></svg> Annonces &amp; modèles</a>
 
     <div class="side-group">Système</div>
-    <a class="navlink" data-tab="logs"><span class="i">📝</span> Journaux</a>
-    <a class="navlink" data-tab="security"><span class="i">🔒</span> Sécurité</a>
-    <a class="navlink" data-tab="version"><span class="i">🚀</span> App / Version</a>
-    <a class="navlink" data-tab="profile"><span class="i">👤</span> Mon profil</a>
+    <a class="navlink" data-tab="logs"><svg class="ic" aria-hidden="true"><use href="#i-file"/></svg> Journaux</a>
+    <a class="navlink" data-tab="security"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg> Sécurité</a>
+    <a class="navlink" data-tab="version"><svg class="ic" aria-hidden="true"><use href="#i-rocket"/></svg> App / Version</a>
+    <a class="navlink" data-tab="profile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg> Mon profil</a>
 
     <div class="side-foot">API<br><code id="apibase"></code></div>
   </aside>
@@ -65,13 +127,16 @@
     <!-- ============ LOGIN ============ -->
     <section id="login" class="login-wrap">
       <div class="login-card">
-        <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag">Admin</span></div>
-        <h2>Connexion administrateur</h2>
-        <p class="muted small" style="margin:0 0 10px">Gestion IPTV · contenu · serveurs · abonnements</p>
-        <label class="f">Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
-        <label class="f">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
+        <div class="brand"><img class="brand-logo" src="logo-header.png" alt="DilanTV"><span class="tag" data-i18n="login.tag">Admin</span></div>
+        <h2 data-i18n="login.title">Connexion administrateur</h2>
+        <p class="muted small" style="margin:0 0 10px" data-i18n="login.sub">Gestion IPTV · contenu · serveurs · abonnements</p>
+        <div class="login-lang" role="group" aria-label="Langue">
+          <button type="button" data-lang="fr">FR</button><button type="button" data-lang="en">EN</button><button type="button" data-lang="ar">AR</button>
+        </div>
+        <label class="f" data-i18n="login.email">Email</label><input id="email" type="email" autocomplete="username" placeholder="admin@exemple.com">
+        <label class="f" data-i18n="login.password">Mot de passe</label><input id="password" type="password" autocomplete="current-password" placeholder="••••••••">
         <div class="row" style="margin-top:16px">
-          <button class="btn primary" style="flex:1;justify-content:center" onclick="login()">Se connecter</button>
+          <button class="btn primary" style="flex:1;justify-content:center" onclick="login()" data-i18n="login.submit">Se connecter</button>
         </div>
         <p id="logmsg" class="small" style="color:var(--bad);margin-top:12px"></p>
       </div>
@@ -80,25 +145,67 @@
     <!-- ============ APP ============ -->
     <div id="app" class="hidden">
       <!-- DASHBOARD -->
-      <section id="tab-dash" class="tab hidden">
-        <div class="page-head"><div><h1>Tableau de bord</h1><p>Métriques réelles issues de la base D1.</p></div>
-          <button class="btn" onclick="loadDash()">↻ Actualiser</button></div>
+      <section id="tab-dash" class="tab hidden tv-glass">
+        <div class="page-head">
+          <div><h1 data-i18n="dash.title">Tableau de bord</h1><p data-i18n="dash.sub">Vue exécutive · métriques réelles issues de la base et des journaux.</p></div>
+          <div class="cc-toolbar" style="margin:0">
+            <div class="seg" id="dash-period">
+              <button class="seg-btn on" data-days="7" onclick="setDashPeriod(7)" data-i18n="dash.d7">7 jours</button>
+              <button class="seg-btn" data-days="14" onclick="setDashPeriod(14)" data-i18n="dash.d14">14 jours</button>
+            </div>
+            <button class="btn" onclick="loadDash()">↻ <span data-i18n="dash.refresh">Actualiser</span></button>
+          </div>
+        </div>
+        <div id="dash-hero" class="tv-hero"></div>
+        <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="dash-new-meta"></span></div>
+        <div id="dash-new" class="tv-row"></div>
         <div class="kpis" id="dash-kpis"></div>
+        <div class="grid dash-main" style="margin-top:16px">
+          <div class="card cc-glass dash-chart-card">
+            <div class="card-head"><div><h3 data-i18n="dash.activity">Activité sur 14 jours</h3><p class="hint" data-i18n="dash.activityHint">Actions admin, tests de flux et événements sécurité.</p></div>
+              <div class="chart-legend"><span><i class="lg blue"></i><span data-i18n="dash.legendAdmin">Admin</span></span><span><i class="lg cyan"></i><span data-i18n="dash.legendTests">Tests</span></span><span><i class="lg amber"></i><span data-i18n="dash.legendSec">Sécurité</span></span></div></div>
+            <div id="dash-chart" class="chart"></div>
+            <div id="dash-chart-foot" class="small muted"></div>
+          </div>
+          <div class="card cc-glass">
+            <h3 data-i18n="dash.alerts">Alertes</h3><p class="hint" data-i18n="dash.alertsHint">Dérivées de l'état réel du système.</p>
+            <div id="dash-alerts" class="dash-alerts"></div>
+          </div>
+        </div>
         <div class="grid cols-2" style="margin-top:16px">
-          <div class="card"><h3>Alertes</h3><p class="hint">Dérivées de l'état réel du système.</p><div id="dash-alerts"></div></div>
-          <div class="card"><h3>Santé des serveurs</h3><p class="hint">Dernier état connu.</p><div id="dash-health"></div></div>
+          <div class="card cc-glass"><h3 data-i18n="dash.health">Santé des serveurs</h3><p class="hint" data-i18n="dash.healthHint">Dernier état connu par serveur.</p><div id="dash-health"></div></div>
+          <div class="card cc-glass"><h3 data-i18n="dash.quick">Actions rapides</h3><p class="hint" data-i18n="dash.quickHint">Accès direct aux opérations courantes.</p>
+            <div class="quick-grid">
+              <button class="quick" onclick="nav('users')"><b>👥 <span data-i18n="quick.users">Utilisateurs</span></b><span data-i18n="quick.usersSub">Comptes &amp; rôles</span></button>
+              <button class="quick" onclick="nav('channels')"><b>📺 <span data-i18n="quick.channels">Chaînes</span></b><span data-i18n="quick.channelsSub">Live &amp; sources</span></button>
+              <button class="quick" onclick="nav('servers')"><b>🖥️ <span data-i18n="quick.servers">Serveurs</span></b><span data-i18n="quick.serversSub">Santé &amp; capacité</span></button>
+              <button class="quick" onclick="nav('security')"><b>🛡️ <span data-i18n="quick.security">Sécurité</span></b><span data-i18n="quick.securitySub">Sessions &amp; audit</span></button>
+              <button class="quick" onclick="nav('monitoring')"><b>📈 <span data-i18n="quick.monitoring">Monitoring</span></b><span data-i18n="quick.monitoringSub">Tests &amp; latence</span></button>
+              <button class="quick" onclick="nav('ai')"><b>🤖 <span data-i18n="quick.ai">IA &amp; Opik</span></b><span data-i18n="quick.aiSub">Agents &amp; observabilité</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3 data-i18n="dash.recent">Activité récente</h3><p class="hint" data-i18n="dash.recentHint">Dernières actions administrateur journalisées.</p><div id="dash-recent"></div></div>
+          <div class="card cc-glass"><h3 data-i18n="dash.agents">Agents IA</h3><p class="hint" data-i18n="dash.agentsHint">État réel des agents et approbations en attente.</p><div id="dash-agents"></div></div>
         </div>
       </section>
 
       <!-- USERS -->
       <section id="tab-users" class="tab hidden">
-        <div class="page-head"><div><h1>Utilisateurs</h1><p>Comptes et rôles.</p></div></div>
-        <div class="card"><h3>Créer un utilisateur</h3>
+        <div class="page-head"><div><h1>Utilisateurs</h1><p>Comptes, rôles, suspension et sécurité des accès.</p></div>
+          <button class="btn" onclick="loadUsers()">↻ Actualiser</button></div>
+        <div class="card cc-glass"><h3>Créer un utilisateur</h3>
           <div class="row"><input id="u-email" placeholder="email"><input id="u-pass" type="password" placeholder="mot de passe">
-            <select id="u-role"><option value="user">user</option><option value="admin">admin</option></select>
+            <select id="u-role"><option value="user">user</option><option value="admin">admin</option><option value="reseller">reseller</option></select>
             <button class="btn primary" onclick="addUser()">Créer</button></div>
         </div>
-        <div class="card"><div class="table-wrap" id="users"></div></div>
+        <div class="card cc-glass">
+          <div class="toolbar"><input id="u-q" placeholder="Rechercher email / nom…" oninput="renderUsers()">
+            <select id="u-filter" onchange="renderUsers()"><option value="">Tous rôles</option><option value="admin">Admin</option><option value="reseller">Reseller</option><option value="user">Utilisateur</option><option value="suspended">Suspendu</option></select>
+            <span class="small muted" id="u-count"></span></div>
+          <div class="table-wrap" id="users"></div>
+        </div>
       </section>
 
       <!-- DEVICES -->
@@ -112,7 +219,8 @@
       <section id="tab-channels" class="tab hidden">
         <div class="page-head"><div><h1>Chaînes</h1><p>Live — ajout, édition, activation.</p></div>
           <div class="row" style="gap:8px">
-            <button class="btn" onclick="openCategories()">🏷️ Catégories / doublons</button>
+            <button class="btn" onclick="openCategoryManager()">🏷️ Gérer les catégories</button>
+            <button class="btn" onclick="openCategories()">🔀 Doublons</button>
             <button class="btn primary" onclick="openChannelModal()">+ Nouvelle chaîne</button>
           </div></div>
         <div class="card">
@@ -157,6 +265,54 @@
           <div class="row"><input id="p-name" placeholder="nom"><input id="p-url" placeholder="https://…/playlist.m3u">
             <button class="btn primary" onclick="addPlaylist()">Ajouter</button></div></div>
         <div class="card"><div class="table-wrap" id="playlists"></div></div>
+      </section>
+
+      <!-- CONTENT DISCOVERY CENTER -->
+      <section id="tab-discovery" class="tab hidden">
+        <div class="page-head"><div><h1>Content Discovery Center</h1><p>Découverte autonome des films, séries et chaînes TV — validation, catégories préservées, revue et playlists versionnées.</p></div>
+          <div class="row" style="gap:8px"><button class="btn" onclick="discSelftest()">✓ Tests serveur</button><button class="btn" onclick="loadDiscovery()">↻ Actualiser</button></div></div>
+        <div id="disc-overview"></div>
+        <div class="card cc-glass" style="margin-top:12px">
+          <div class="card-head"><div><h3>Films, séries &amp; chaînes découverts</h3><p class="hint">Rien n'est écrit en base avant validation ; les doublons et catégories inconnues sont bloqués.</p></div>
+            <div class="row" style="gap:6px"><button class="btn sm disc-kind on" data-kind="movie" onclick="discLoadKind('movie')">Films</button><button class="btn sm disc-kind" data-kind="series" onclick="discLoadKind('series')">Séries</button><button class="btn sm disc-kind" data-kind="channel" onclick="discLoadKind('channel')">Chaînes TV</button></div></div>
+          <div class="toolbar"><input id="disc-q" placeholder="Rechercher un titre découvert…" oninput="discLoadKind(DISC.kind)"><span class="small muted">Validation manuelle ou auto-approbation contrôlée</span></div>
+          <div class="table-wrap" id="disc-items"></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card cc-glass"><div class="card-head"><div><h3>File de revue admin</h3><p class="hint">Catégories inconnues, flux non vérifiés : aucune création implicite.</p></div><button class="btn sm" onclick="discLoadReview()">↻</button></div><div class="table-wrap" id="disc-review"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Playlist Manager</h3><p class="hint">Format M3U conservé, versions horodatées, rollback sans perte d'historique.</p></div><button class="btn primary sm" onclick="discPlaylistBuild()">＋ Générer</button></div><div id="disc-playlists"></div></div>
+        </div>
+        <div class="card cc-glass" style="margin-top:12px">
+          <div class="card-head"><div><h3>Playlist Studio (pro)</h3><p class="hint">Coche les catégories, positionne leur ordre, choisis/ordonne les chaînes et teste-les dans un lecteur intégré. Un flux = un test réel (proxy same-origin, sans CORS).</p></div></div>
+          <div id="studio-admin"></div>
+        </div>
+        <div id="disc-agent" style="margin-top:12px"></div>
+        <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Audit History</h3><p class="hint">Toutes les décisions de découverte, catégories et playlists.</p></div><button class="btn sm" onclick="loadDiscovery()">↻</button></div><div class="table-wrap" id="disc-audit"></div></div>
+      </section>
+
+      <!-- RESELLER WALLET (ADMIN) -->
+      <section id="tab-wallet" class="tab hidden">
+        <div class="page-head"><div><h1>Portefeuille resellers</h1><p>Soldes prépayés, recharges, grand livre immuable, tarifs de gros et packs. Aucun solde négatif, aucun crédit sans paiement vérifié.</p></div>
+          <div class="row" style="gap:8px"><button class="btn" onclick="walletExport()">⬇ Exporter relevé</button><button class="btn" onclick="loadWalletAdmin()">↻ Actualiser</button></div></div>
+        <div id="wallet-kpis"></div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card cc-glass"><div class="card-head"><div><h3>Classement resellers</h3><p class="hint">Solde, achat, consommation, ventes, revenu et statut.</p></div></div><div class="table-wrap" id="wallet-resellers"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Recharges en attente</h3><p class="hint">Le crédit n'est ajouté qu'après approbation admin.</p></div><button class="btn sm" onclick="loadWalletAdmin()">↻</button></div><div class="table-wrap" id="wallet-recharges"></div></div>
+        </div>
+        <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Grand livre des transactions</h3><p class="hint">Écriture seule : ventes, recharges approuvées, ajustements motivés, ouvertures.</p></div><select id="wallet-ledger-user" onchange="walletLedger()"><option value="0">Tous les resellers</option></select></div><div class="table-wrap" id="wallet-ledger"></div></div>
+        <div class="card cc-glass" style="margin-top:12px"><div class="card-head"><div><h3>Tarifs de gros &amp; prix publics</h3><p class="hint">Source de vérité serveur (Finance Agent). Modifiez une ligne puis enregistrez.</p></div><button class="btn primary sm" onclick="walletPricingSave()">💾 Enregistrer les tarifs</button></div><div id="wallet-pricing"></div></div>
+        <div class="grid cols-2" style="margin-top:12px">
+          <div class="card cc-glass"><div class="card-head"><div><h3>Packs de recharge</h3><p class="hint">Montant = crédit portefeuille, pas un prix d'abonnement.</p></div></div><div id="wallet-packs"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Moyens de paiement</h3><p class="hint">Configurables par l'admin ; chaque demande exige une vérification.</p></div></div><div id="wallet-methods"></div></div>
+        </div>
+      </section>
+
+      <!-- SALES & MARKETING AI -->
+      <section id="tab-sales" class="tab hidden">
+        <div class="page-head"><div><h1>Sales &amp; Marketing AI</h1><p>Chief Sales &amp; Marketing Officer (AI) : analyse, prépare et recommande. Finance Agent reste l'autorité financière.</p></div>
+          <button class="btn" onclick="loadSalesAI(SALES.panel||'overview')">↻ Actualiser</button></div>
+        <div class="sales-subnav" id="sales-subnav"></div>
+        <div id="sales-panel"></div>
       </section>
 
       <!-- SOURCES -->
@@ -221,6 +377,99 @@
         <div class="card"><div class="kpis" id="servers-sum"></div></div>
         <div class="card"><div class="table-wrap" id="servers"></div></div>
         <div class="card"><h3>Rôles &amp; Smart Mode</h3><div class="table-wrap" id="servers-rank"></div></div>
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Smart Mode 2.0 — décision en temps réel</h3>
+              <p class="hint">Rôles dynamiques calculés à partir des mesures <b>réelles</b> (latence, démarrage, débit <b>mesuré</b>). Le serveur PRIMARY configuré n'a aucune priorité permanente. Un flux = un serveur : pas d'agrégation de bande passante.</p>
+            </div>
+            <div class="row" style="gap:8px;flex-wrap:wrap">
+              <button class="btn sm" onclick="smartPreview(this)">Aperçu (dry-run)</button>
+              <button class="btn sm primary" onclick="smartApply(this)">Appliquer la promotion</button>
+            </div>
+          </div>
+          <div class="kpis" id="smart-kpis"></div>
+          <div class="table-wrap" id="smart-servers" style="margin-top:14px"></div>
+          <div style="margin-top:16px"><h3>Journal des bascules</h3><div id="smart-timeline"></div></div>
+        </div>
+      </section>
+
+      <!-- LIVE CREATOR -->
+      <section id="tab-live" class="tab hidden">
+        <div class="page-head"><div><h1>Live Creator</h1><p>Studio de diffusion : droits, sources, sortie RTMP(S) TikTok LIVE, production OBS/FFmpeg.</p></div>
+          <button class="btn" onclick="loadLive()">↻ Actualiser</button></div>
+
+        <div class="card">
+          <div class="row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+            <h3 style="margin:0">Studio — aperçu local</h3>
+            <div class="row" style="gap:8px">
+              <button class="btn" onclick="lcPreviewStart()">▶ Activer caméra/micro</button>
+              <button class="btn" onclick="lcPreviewStop()">■ Arrêter l'aperçu</button>
+            </div>
+          </div>
+          <div class="row" style="gap:12px;margin-top:10px;align-items:flex-start;flex-wrap:wrap">
+            <div style="flex:1;min-width:260px">
+              <div style="position:relative;background:#000;border-radius:12px;overflow:hidden;aspect-ratio:16/9">
+                <video id="lc-video" autoplay muted playsinline style="width:100%;height:100%;object-fit:cover"></video>
+                <div id="lc-preview-off" class="small muted" style="position:absolute;inset:0;display:grid;place-items:center">Aperçu désactivé</div>
+              </div>
+              <div class="row" style="gap:8px;margin-top:8px">
+                <select id="lc-cam" onchange="lcPreviewRestart()" style="flex:1"></select>
+                <select id="lc-mic" onchange="lcPreviewRestart()" style="flex:1"></select>
+              </div>
+              <div class="row" style="margin-top:8px;align-items:center;gap:8px">
+                <span class="small muted">Micro</span>
+                <div style="flex:1;height:8px;background:#1b2531;border-radius:99px;overflow:hidden"><div id="lc-level" style="height:100%;width:0;background:linear-gradient(90deg,#20e3ff,#8b5cf6)"></div></div>
+                <span class="small muted" id="lc-dev">—</span>
+              </div>
+              <p class="small muted" style="margin-top:8px">L'aperçu reste local au navigateur. La diffusion RTMP réelle est produite par <b>OBS</b> ou <b>FFmpeg</b> : un navigateur ne produit pas de sortie RTMP fiable.</p>
+            </div>
+            <div style="flex:1;min-width:260px">
+              <label class="f">Source autorisée</label>
+              <select id="lc-source" onchange="lcSourceChanged()"></select>
+              <div id="lc-perm" class="small" style="margin-top:6px"></div>
+              <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap">
+                <input id="lc-label" placeholder="Libellé (ex. Studio salon)" style="flex:1">
+                <select id="lc-kind">
+                  <option value="own_content">Mon contenu DilanTV</option>
+                  <option value="camera" selected>Caméra / micro</option>
+                  <option value="screen">Écran</option>
+                  <option value="licensed_channel">Chaîne sous licence</option>
+                  <option value="external_feed">Flux externe approuvé</option>
+                </select>
+                <button class="btn" onclick="lcAddSource()">+ Source</button>
+              </div>
+              <label class="f">Format</label>
+              <div class="row" style="gap:8px">
+                <select id="lc-layout" onchange="lcLayoutChanged()"><option value="9:16">Portrait 9:16 (TikTok)</option><option value="16:9">Paysage 16:9</option></select>
+                <select id="lc-res"><option>1080x1920</option><option>720x1280</option><option>1920x1080</option><option>1280x720</option></select>
+              </div>
+              <div class="row" style="gap:8px;margin-top:8px">
+                <input id="lc-br" type="number" min="500" max="20000" step="100" value="3500" placeholder="bitrate kbps">
+                <input id="lc-fps" type="number" min="10" max="60" value="30" placeholder="fps">
+              </div>
+              <label class="f">Serveur RTMP(S) fourni par TikTok</label>
+              <input id="lc-rtmp" placeholder="rtmps://… (TikTok LIVE Studio)">
+              <label class="f">Clé de flux (chiffrée au repos, jamais renvoyée)</label>
+              <input id="lc-key" type="password" placeholder="clé fournie par TikTok">
+              <div class="row" style="gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button class="btn" onclick="lcSaveSession()">Enregistrer la session</button>
+                <button class="btn" onclick="lcTest()">Tester la connexion</button>
+                <button class="btn primary" onclick="lcStart()">▶ Démarrer</button>
+                <button class="btn danger" onclick="lcStop()">■ Arrêter</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card"><h3>État de la session</h3><div class="kpis" id="lc-state"></div>
+          <div class="table-wrap" id="lc-prod" style="margin-top:10px"></div></div>
+
+        <div class="card"><h3>Sources &amp; droits de rediffusion</h3>
+          <p class="hint">Une source tierce reste bloquée jusqu'à validation explicite de l'administrateur.</p>
+          <div class="table-wrap" id="lc-sources"></div></div>
+
+        <div class="card"><h3>TikTok LIVE — conditions réelles</h3><div id="lc-policy" class="small" style="display:grid;gap:8px"></div></div>
       </section>
 
       <!-- MONITORING -->
@@ -240,6 +489,16 @@
       <section id="tab-maintenance" class="tab hidden">
         <div class="page-head"><div><h1>Maintenance</h1><p>Cycles exécutés par les agents / le cron.</p></div>
           <button class="btn primary" onclick="runMaintenance()">▶ Lancer un cycle</button></div>
+        <div class="card">
+          <h3>Audit qualité des flux (audio / vidéo)</h3>
+          <p class="hint">Détecte les flux sans audio, sans vidéo ou en HEVC et force le gateway à basculer vers une source valide.</p>
+          <div class="row">
+            <button class="btn primary" onclick="auditScan()">Scanner un lot (20)</button>
+            <button class="btn" onclick="namesClean()">Nettoyer les noms automatiquement</button>
+          </div>
+          <div id="audit-sum" style="margin-top:12px"></div>
+          <div class="table-wrap" id="audit-list"></div>
+        </div>
         <div class="card"><div class="table-wrap" id="maint"></div></div>
       </section>
 
@@ -260,8 +519,11 @@
           <div class="card">
             <h3>Identité</h3>
             <div id="pf-info"></div>
-            <label class="f" style="margin-top:10px">Nom affiché</label>
-            <div class="row"><input id="pf-name" placeholder="Nom"><button class="btn primary" onclick="saveProfileName()">Enregistrer</button></div>
+            <label class="f" style="margin-top:10px">Nom affiché</label><input id="pf-name" placeholder="Nom">
+            <label class="f">Téléphone</label><input id="pf-phone" placeholder="+213 …">
+            <label class="f">Localisation (ville / pays)</label><input id="pf-location" placeholder="Alger, Algérie">
+            <label class="f">WhatsApp</label><input id="pf-whatsapp" placeholder="+213 …">
+            <div class="row" style="margin-top:12px"><button class="btn primary" onclick="saveProfileName()">Enregistrer</button></div>
           </div>
           <div class="card">
             <h3>Mot de passe</h3>
@@ -352,6 +614,7 @@
           <label class="f">API Base URL — doit finir par /v1 (ex. https://tokenharbor.ai/v1)</label><input id="ai-base" placeholder="https://tokenharbor.ai/v1" spellcheck="false">
           <label class="f">Clé API (jamais renvoyée au navigateur)</label>
           <div class="row"><input id="ai-key" type="password" placeholder="thk_live_…" style="flex:1" autocomplete="off" spellcheck="false"><button class="btn" type="button" onclick="toggleKey()" id="ai-eye" title="Afficher / masquer">👁</button></div>
+          <label class="f">Chemin de l'endpoint (défaut /chat/completions)</label><input id="ai-path" placeholder="/chat/completions" spellcheck="false">
           <label class="f">Modèle par défaut</label><select id="ai-model"></select>
           <div class="row" style="margin-top:14px">
             <button class="btn primary" onclick="saveAI()">Enregistrer</button>
@@ -393,33 +656,265 @@
           <div class="row">
             <select id="act-plan" onchange="actPlan()">
               <option value="30">1 mois (30 j)</option><option value="90">3 mois (90 j)</option>
-              <option value="365">1 an (365 j)</option><option value="0">Illimité</option>
+              <option value="365">1 an (365 j)</option><option value="0">Illimité (comme 5475341387)</option>
               <option value="custom">Personnalisé…</option></select>
             <input id="act-days" type="number" placeholder="jours" style="max-width:120px">
             <input id="act-code" placeholder="code (vide = généré)">
             <input id="act-note" placeholder="note / client">
+            <select id="act-tier" title="Pack inclus dans ce code">
+              <option value="standard">Standard</option>
+              <option value="pro">Pack Pro</option>
+            </select>
             <button class="btn primary" onclick="addActivation()">Créer</button>
+            <button class="btn" onclick="quickUnlimited()" title="Crée un code sans expiration, pack Pro, comme 5475341387">Code illimité</button>
           </div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px">Pack Pro — modules inclus</h3>
+          <p class="hint">Ces modules sont réservés aux codes d'activation au pack <b>Pro</b>. Le serveur refuse l'accès aux codes Standard (402 PRO_REQUIRED), même si l'application les affiche.</p>
+          <div class="row" style="gap:10px;flex-wrap:wrap">
+            <span class="badge ok">Watch Together</span>
+            <span class="badge ok">Live Creator (sortie TikTok)</span>
+            <span class="badge">Chat vocal de salle (prévu)</span>
+          </div>
+          <p class="small muted" style="margin-top:8px">Un code Standard garde : chaînes, films, séries, replay, sport. Le pack se change à tout moment sans recréer le code.</p>
+        </div>
+        <div class="card">
+          <h3>Générateur d'accès Xtream</h3>
+          <p class="hint">Même catalogue, mêmes catégories. Le serveur répartit automatiquement les flux sur les serveurs disponibles (capacité = somme des serveurs).</p>
+          <div class="row">
+            <input id="xt-code" placeholder="code d'activation (ex. 5475341387)">
+            <button class="btn primary" onclick="genXtream()">Générer</button>
+            <button class="btn" onclick="copyXtream()">Copier</button>
+          </div>
+          <div id="xt-out" class="small" style="margin-top:12px"></div>
+        </div>
+        <div class="card">
+          <h3>Capacité du gateway</h3>
+          <p class="hint">Flux simultanés possibles = somme des connexions autorisées par serveur. Un serveur plein est évité automatiquement.</p>
+          <div id="gw-state"></div>
         </div>
         <div class="card"><div class="table-wrap" id="activations"></div></div>
       </section>
 
+      <!-- FINANCE -->
+      <section id="tab-finance" class="tab hidden">
+        <div class="page-head"><div><h1>Finance & tarifs</h1><p>Coûts (VPS, domaine, fournisseur) → prix public, prix de gros reseller et marge.</p></div>
+          <button class="btn" onclick="loadFinance()">↻ Recalculer</button></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Coûts & objectif</h3><div id="fin-form"></div>
+            <button class="btn primary" style="margin-top:12px" onclick="saveFinance()">Enregistrer & recalculer</button></div>
+          <div class="card"><h3>Agent finance</h3><div id="fin-agent"></div></div>
+        </div>
+        <div class="card"><h3>Grille de prix</h3><div class="table-wrap" id="fin-table"></div></div>
+      </section>
+
+      <!-- RESELLERS -->
+      <section id="tab-resellers" class="tab hidden">
+        <div class="page-head"><div><h1>Resellers</h1><p>Programme revendeur : achat au prix de gros, revente avec marge.</p></div></div>
+        <div class="card cc-glass"><h3>Résumé du réseau</h3><div id="rs-dash"></div></div>
+        <div class="card cc-glass"><h3>Resellers</h3><div class="table-wrap" id="rs-list"></div></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Nouveau reseller</h3>
+            <div class="row"><input id="rs-email" placeholder="email"><input id="rs-pass" type="password" placeholder="mot de passe"><input id="rs-name" placeholder="nom / société"><button class="btn primary" onclick="createReseller()">Créer</button></div>
+            <p class="hint">Le reseller se connecte au panneau et ne voit que son espace + ses clients.</p></div>
+          <div class="card"><h3>Contacts (affichés au reseller sans crédit)</h3>
+            <div><label class="f">Email</label><input id="ct-email"><label class="f">Téléphone</label><input id="ct-phone"><label class="f">WhatsApp</label><input id="ct-whatsapp"><label class="f">Telegram</label><input id="ct-telegram"></div>
+            <button class="btn primary" style="margin-top:10px" onclick="saveContacts()">Enregistrer les contacts</button>
+          </div>
+        </div>
+        <div class="card"><h3 data-i18n="store.adminTitle">Store des revendeurs (sync admin)</h3>
+          <p class="hint" data-i18n="store.adminHint">DilanTV est le produit principal : inclus, non supprimable, visible chez tous les revendeurs.</p>
+          <div id="store-admin-body"></div>
+        </div>
+      </section>
+
+      <!-- ESPACE REVENDEUR -->
+      <section id="tab-reseller" class="tab hidden tv-glass">
+        <div class="page-head"><div><h1 data-i18n="res.title">Espace revendeur</h1><p data-i18n="res.sub">Génère un accès client (Android ou Xtream) avec prix de gros et carte virtuelle.</p></div>
+          <button class="btn" onclick="loadResellerSpace()" title="Actualiser" data-i18n-title="res.refresh">↻</button></div>
+        <div id="rsv-hero" class="tv-hero"></div>
+        <div class="rsv-quick">
+          <button class="btn primary" onclick="rsvGo('access')">＋ <span data-i18n="rsv.secAccess">Nouvel accès</span></button>
+          <button class="btn" onclick="rsvGo('clients')"><span data-i18n="rsv.secClients">Mes clients</span></button>
+          <button class="btn" onclick="rsvGo('wallet')"><span data-i18n="rsv.secWallet">Portefeuille</span></button>
+          <button class="btn" onclick="rsvGo('studio')"><span data-i18n="rsv.secStudio">Playlist Studio</span></button>
+          <button class="btn" onclick="loadResellerSpace()">↻ <span data-i18n="res.refresh">Actualiser</span></button>
+        </div>
+        <nav class="rsv-subnav" id="rsv-subnav" role="tablist" aria-label="Espace revendeur">
+          <button type="button" role="tab" class="on" data-rsec="overview" data-i18n="rsv.secOverview">Vue d'ensemble</button>
+          <button type="button" role="tab" data-rsec="access" data-i18n="rsv.secAccess">Nouvel accès</button>
+          <button type="button" role="tab" data-rsec="clients" data-i18n="rsv.secClients">Mes clients</button>
+          <button type="button" role="tab" data-rsec="wallet" data-i18n="rsv.secWallet">Portefeuille</button>
+          <button type="button" role="tab" data-rsec="studio" data-i18n="rsv.secStudio">Playlist Studio</button>
+          <button type="button" role="tab" data-rsec="perf" data-i18n="rsv.secPerf">Performance</button>
+          <button type="button" role="tab" data-rsec="contact" data-i18n="rsv.secContact">Support &amp; App</button>
+        </nav>
+        <div class="rsv-sec" data-rsec="overview">
+          <div class="grid cols-2">
+            <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
+            <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
+          </div>
+          <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
+          <div id="rsv-new" class="tv-row"></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="access">
+          <div class="grid cols-2" id="rsv-new-access">
+            <div class="card"><h3 data-i18n="res.newAccess">Nouvel accès client</h3>
+              <div class="row">
+                <select id="rsv-kind"><option value="xtream">Xtream (receiver)</option><option value="android">Android (app)</option></select>
+                <select id="rsv-tier" onchange="rsvQuote()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
+                <select id="rsv-dur" onchange="rsvDur()"><option value="30" data-i18n="res.d30">1 mois</option><option value="90" data-i18n="res.d90">3 mois</option><option value="180" data-i18n="res.d180">6 mois</option><option value="365" data-i18n="res.d365">12 mois</option><option value="0" data-i18n="res.dunlimited">Illimité</option><option value="custom" data-i18n="res.dcustom">Jours…</option></select>
+                <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()" data-i18n-ph="res.days">
+                <button class="btn" onclick="rsvQuote()" data-i18n="res.calc">Calculer le prix</button>
+              </div>
+              <div class="row" style="margin-top:8px">
+                <select id="rsv-playlist" onchange="rsvPlaylistInfo()">
+                  <option value="default">Playlist : par défaut (tout le catalogue)</option>
+                  <option value="custom">Playlist : personnalisée (Studio)</option>
+                </select>
+                <button class="btn" onclick="rsvConfigurePlaylist()">Configurer dans le Studio</button>
+              </div>
+              <div id="rsv-playlist-info" class="small muted" style="margin-top:4px"></div>
+              <div id="rsv-quote" style="margin-top:12px"></div>
+              <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()" data-i18n="res.generate">Générer l'accès + carte</button>
+            </div>
+            <div class="card"><h3 data-i18n="res.clientCard">Carte client</h3><div id="rsv-card"></div></div>
+          </div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="clients">
+          <div class="card"><h3 data-i18n="res.myClients">Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="wallet">
+          <div class="card cc-glass" id="rsv-wallet-card"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="studio">
+          <div class="card cc-glass">
+            <div class="card-head"><div><h3>Playlist Studio</h3><p class="hint">Compose une playlist pour tes clients : coche les catégories, positionne leur ordre, choisis/ordonne les chaînes et teste-les dans le lecteur intégré.</p></div></div>
+            <div id="studio-reseller"></div>
+          </div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="perf">
+          <div class="card cc-glass"><div class="card-head"><div><h3>Simulateur de rentabilité</h3><p class="hint">Simulation uniquement — aucun impact sur le solde réel.</p></div></div><div id="rsv-sim"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Performance réelle</h3><p class="hint">Packs achetés, crédit reçu/consommé et ventes réelles par plan et durée.</p></div></div><div id="rsv-perf"></div></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="contact">
+          <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
+          <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
+        </div>
+      </section>
+
+      <!-- STORE / POS -->
+      <section id="tab-store" class="tab hidden">
+        <div class="page-head"><div><h1 data-i18n="store.title">Store / POS</h1><p data-i18n="store.sub">Produits, stock, N° de série, ventes. DilanTV est le produit principal : inclus pour tout revendeur, non supprimable, synchronisé avec l'admin.</p></div>
+          <button class="btn" onclick="loadStore()" title="Actualiser" data-i18n-title="store.refresh">↻</button></div>
+        <div id="store-kpis" class="kpis"></div>
+        <div class="card"><h3 data-i18n="store.shopTitle">Ma boutique — lien client</h3><div id="store-shop"></div></div>
+        <div class="grid cols-2">
+          <div class="card"><h3 data-i18n="store.posTitle">POS — Nouvelle vente</h3><div id="store-pos"></div></div>
+          <div class="card"><div class="card-head"><h3 data-i18n="store.productsTitle">Produits</h3>
+            <button class="btn primary sm" onclick="storeProductModal()" data-i18n="store.addProduct">＋ Ajouter un produit</button></div><div id="store-products"></div></div>
+        </div>
+        <div class="grid cols-2">
+          <div class="card"><h3 data-i18n="store.serialsTitle">N° de série (S/N)</h3><div id="store-serials"></div></div>
+          <div class="card"><h3 data-i18n="store.salesTitle">Dernières ventes</h3><div id="store-sales"></div></div>
+        </div>
+      </section>
+
+      <!-- SUPPORT -->
+      <section id="tab-support" class="tab hidden">
+        <div class="page-head"><div><h1>Support &amp; tickets</h1><p>Boîte de réception unifiée : demandes, réponses, priorités et statuts.</p></div>
+          <button class="btn primary" onclick="openTicketModal()">+ Nouveau ticket</button></div>
+        <div class="grid cols-2">
+          <div class="card cc-glass"><h3>Filtres</h3>
+            <div class="row">
+              <select id="tk-status" onchange="loadSupport()"><option value="">Tous statuts</option><option value="new">Nouveau</option><option value="open">Ouvert</option><option value="in_progress">En cours</option><option value="waiting_user">En attente client</option><option value="resolved">Résolu</option><option value="closed">Fermé</option></select>
+              <select id="tk-priority" onchange="loadSupport()"><option value="">Toutes priorités</option><option value="urgent">Urgente</option><option value="high">Haute</option><option value="normal">Normale</option><option value="low">Basse</option></select>
+              <input id="tk-q" placeholder="Rechercher…" oninput="loadSupport()">
+            </div>
+          </div>
+          <div class="card cc-glass"><h3>Résumé</h3><div id="tk-summary"></div></div>
+        </div>
+        <div class="card cc-glass"><div class="table-wrap" id="tk-list"></div></div>
+      </section>
+
+      <!-- COMMUNICATION -->
+      <section id="tab-communication" class="tab hidden">
+        <div class="page-head"><div><h1>Annonces &amp; modèles</h1><p>Diffusion multilingue aux utilisateurs et réponses types.</p></div></div>
+        <div class="grid cols-2">
+          <div class="card cc-glass"><h3 id="an-form-title">Nouvelle annonce</h3>
+            <input type="hidden" id="an-id">
+            <label class="f">Titre</label><input id="an-title" placeholder="Titre de l'annonce">
+            <div class="grid cols-2" style="gap:10px">
+              <div><label class="f">Audience</label><select id="an-audience"><option value="all">Tous</option><option value="resellers">Revendeurs</option><option value="admins">Administrateurs</option><option value="users">Utilisateurs</option></select></div>
+              <div><label class="f">Statut</label><select id="an-status"><option value="draft">Brouillon</option><option value="published">Publiée</option><option value="scheduled">Planifiée</option></select></div>
+            </div>
+            <label class="f">Message (FR)</label><textarea id="an-fr" rows="3"></textarea>
+            <label class="f">Message (AR)</label><textarea id="an-ar" rows="2" dir="rtl"></textarea>
+            <label class="f">Message (EN)</label><textarea id="an-en" rows="2"></textarea>
+            <div class="row" style="margin-top:10px"><button class="btn primary" onclick="saveAnnouncement()">Publier / enregistrer</button><button class="btn ghost" onclick="resetAnnouncement()">Réinitialiser</button></div>
+          </div>
+          <div class="card cc-glass"><h3>Annonces</h3><div id="an-list"></div></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Nouveau modèle</h3>
+            <div class="row"><input id="tp-name" placeholder="Nom"><select id="tp-lang"><option value="fr">FR</option><option value="ar">AR</option><option value="en">EN</option></select><select id="tp-cat"><option value="general">Général</option><option value="billing">Facturation</option><option value="technical">Technique</option><option value="sales">Commercial</option></select></div>
+            <label class="f">Sujet</label><input id="tp-subject">
+            <label class="f">Corps</label><textarea id="tp-body" rows="3"></textarea>
+            <button class="btn primary" style="margin-top:10px" onclick="saveTemplate()">Enregistrer le modèle</button>
+          </div>
+          <div class="card cc-glass"><h3>Modèles enregistrés</h3><div id="tp-list"></div></div>
+        </div>
+      </section>
+
       <!-- SECURITY -->
       <section id="tab-security" class="tab hidden">
-        <div class="page-head"><div><h1>Sécurité</h1><p>Rôles, audit, sauvegarde.</p></div></div>
+        <div class="page-head"><div><h1>Sécurité</h1><p>Identités, rôles et permissions, sessions actives, événements et audit.</p></div>
+          <button class="btn" onclick="loadSecurity()">↻ Actualiser</button></div>
         <div class="grid cols-2">
-          <div class="card"><h3>Compte connecté</h3><div id="sec-overview"></div></div>
-          <div class="card"><h3>Sauvegarde</h3><p class="hint">Export JSON des tables de configuration (sans secrets).</p>
+          <div class="card cc-glass"><h3>Compte connecté</h3><div id="sec-overview"></div></div>
+          <div class="card cc-glass"><h3>Sauvegarde</h3><p class="hint">Export JSON des tables de configuration (sans secrets).</p>
             <button class="btn" onclick="exportBackup()">⬇ Télécharger la sauvegarde</button></div>
         </div>
-        <div class="card"><h3>Dernières actions administrateur</h3><div class="table-wrap" id="sec-audit"></div></div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Sessions actives</h3><p class="hint">Révoquez une session ouverte immédiatement.</p><div id="sec-sessions"></div></div>
+          <div class="card cc-glass"><h3>Rôles &amp; permissions</h3><p class="hint">Contrôle serveur : chaque action vérifie la permission requise.</p><div id="sec-roles"></div></div>
+        </div>
+        <div class="grid cols-2" style="margin-top:16px">
+          <div class="card cc-glass"><h3>Événements sécurité</h3>
+            <div class="toolbar" style="margin-bottom:8px"><select id="sec-level" onchange="loadSecEvents()"><option value="">Tous niveaux</option><option value="high">Élevé</option><option value="warning">Avertissement</option><option value="info">Information</option></select></div>
+            <div id="sec-events" style="max-height:320px;overflow:auto"></div>
+          </div>
+          <div class="card cc-glass"><h3>Dernières actions administrateur</h3><div class="table-wrap" id="sec-audit"></div></div>
+        </div>
       </section>
 
       <!-- VERSION -->
       <section id="tab-version" class="tab hidden">
-        <div class="page-head"><div><h1>App / Version</h1><p>Dernière version publiée aux clients.</p></div></div>
-        <div class="card"><div class="table-wrap" id="version"></div>
-          <p class="small muted" style="margin-top:10px">L'APK est publié via le pipeline GitHub Pages.</p></div>
+        <div class="page-head"><div><h1>App / Version &amp; téléchargements</h1><p>Dernière version publiée et métadonnées du centre de téléchargement.</p></div>
+          <button class="btn" onclick="loadVersion()">↻ Actualiser</button></div>
+        <div class="card"><h3>Version publiée</h3><div class="table-wrap" id="version"></div>
+          <p class="small muted" style="margin-top:10px">L'APK et les métadonnées alimentent <code>/api/public/downloads</code> et la page d'accueil.</p></div>
+        <div class="card"><h3>Centre de téléchargement</h3>
+          <div class="grid cols-2">
+            <div><label class="f">Code de version (entier)</label><input id="dl-code" type="number" min="1" placeholder="174"></div>
+            <div><label class="f">Version affichée</label><input id="dl-version" placeholder="1.174"></div>
+            <div><label class="f">URL APK Android</label><input id="dl-apk" placeholder="https://ai.smtn.dz/DilanTV.apk"></div>
+            <div><label class="f">URL APK Android TV / box</label><input id="dl-tv" placeholder="https://ai.smtn.dz/DilanTV.apk"></div>
+            <div><label class="f">URL application web</label><input id="dl-web" placeholder="ios.html"></div>
+            <div><label class="f">URL iPhone / iPad</label><input id="dl-ios" placeholder="ios.html"></div>
+            <div><label class="f">URL espace revendeur</label><input id="dl-reseller" placeholder="https://ai.smtn.dz/admin/reseller"></div>
+            <div><label class="f">Nom du fichier</label><input id="dl-filename" placeholder="DilanTV.apk"></div>
+            <div><label class="f">Taille (octets)</label><input id="dl-size" type="number" min="0" placeholder="6611953"></div>
+            <div><label class="f">Date de publication</label><input id="dl-date" type="date"></div>
+            <div><label class="f">Android minimum</label><input id="dl-min" placeholder="5.0"></div>
+            <div><label class="f">Statut</label><select id="dl-status"><option value="available">Disponible</option><option value="coming_soon">Bientôt disponible</option><option value="maintenance">En maintenance</option></select></div>
+          </div>
+          <label class="f">SHA-256 de l'APK</label><input id="dl-sha" placeholder="Empreinte SHA-256 (64 caractères hex)">
+          <label class="f">Notes de version (affichées)</label><textarea id="dl-notes" rows="2" placeholder="Nouveautés de cette version"></textarea>
+          <button class="btn primary" style="margin-top:12px" onclick="saveDownloads()">Enregistrer les téléchargements</button>
+          <p class="small muted" style="margin-top:8px">Modifier l'URL ou la version met à jour la dernière entrée <code>app_versions</code> utilisée par l'application. Les champs vides restent masqués côté public.</p>
+        </div>
       </section>
     </div>
   </main>
@@ -439,6 +934,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=20261217r"></script>
 </body>
 </html>

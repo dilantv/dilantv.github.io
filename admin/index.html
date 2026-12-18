@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <base href="/admin/">
@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261217p">
+<link rel="stylesheet" href="style.css?v=20261217r">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -712,17 +712,16 @@
       <!-- RESELLERS -->
       <section id="tab-resellers" class="tab hidden">
         <div class="page-head"><div><h1>Resellers</h1><p>Programme revendeur : achat au prix de gros, revente avec marge.</p></div></div>
-        <div class="card"><h3>Nouveau reseller</h3>
-          <div class="row"><input id="rs-email" placeholder="email"><input id="rs-pass" type="password" placeholder="mot de passe"><input id="rs-name" placeholder="nom / société"><button class="btn primary" onclick="createReseller()">Créer</button></div>
-          <p class="hint">Le reseller se connecte au panneau et ne voit que son espace + ses clients.</p></div>
-        <div class="card"><h3>Résumé</h3><div id="rs-dash"></div></div>
-        <div class="card"><h3>Resellers</h3><div class="table-wrap" id="rs-list"></div></div>
-        <div class="card"><h3>Contacts (affichés au reseller sans crédit)</h3>
-          <div class="grid cols-2">
-            <div><label class="f">Email</label><input id="ct-email"><label class="f">Téléphone</label><input id="ct-phone"></div>
-            <div><label class="f">WhatsApp</label><input id="ct-whatsapp"><label class="f">Telegram</label><input id="ct-telegram"></div>
+        <div class="card cc-glass"><h3>Résumé du réseau</h3><div id="rs-dash"></div></div>
+        <div class="card cc-glass"><h3>Resellers</h3><div class="table-wrap" id="rs-list"></div></div>
+        <div class="grid cols-2">
+          <div class="card"><h3>Nouveau reseller</h3>
+            <div class="row"><input id="rs-email" placeholder="email"><input id="rs-pass" type="password" placeholder="mot de passe"><input id="rs-name" placeholder="nom / société"><button class="btn primary" onclick="createReseller()">Créer</button></div>
+            <p class="hint">Le reseller se connecte au panneau et ne voit que son espace + ses clients.</p></div>
+          <div class="card"><h3>Contacts (affichés au reseller sans crédit)</h3>
+            <div><label class="f">Email</label><input id="ct-email"><label class="f">Téléphone</label><input id="ct-phone"><label class="f">WhatsApp</label><input id="ct-whatsapp"><label class="f">Telegram</label><input id="ct-telegram"></div>
+            <button class="btn primary" style="margin-top:10px" onclick="saveContacts()">Enregistrer les contacts</button>
           </div>
-          <button class="btn primary" style="margin-top:10px" onclick="saveContacts()">Enregistrer les contacts</button>
         </div>
         <div class="card"><h3 data-i18n="store.adminTitle">Store des revendeurs (sync admin)</h3>
           <p class="hint" data-i18n="store.adminHint">DilanTV est le produit principal : inclus, non supprimable, visible chez tous les revendeurs.</p>
@@ -736,48 +735,73 @@
           <button class="btn" onclick="loadResellerSpace()" title="Actualiser" data-i18n-title="res.refresh">↻</button></div>
         <div id="rsv-hero" class="tv-hero"></div>
         <div class="rsv-quick">
-          <button class="btn primary" onclick="rsvScrollTo('#rsv-new-access')">＋ Nouvel accès</button>
-          <button class="btn" onclick="rsvScrollTo('#rsv-wallet-card')">Portefeuille</button>
-          <button class="btn" onclick="rsvScrollTo('#rsv-clients')">Mes clients</button>
-          <button class="btn" onclick="rsvScrollTo('#studio-reseller')">Playlist Studio</button>
-          <button class="btn" onclick="loadResellerSpace()">↻ Actualiser</button>
+          <button class="btn primary" onclick="rsvGo('access')">＋ <span data-i18n="rsv.secAccess">Nouvel accès</span></button>
+          <button class="btn" onclick="rsvGo('clients')"><span data-i18n="rsv.secClients">Mes clients</span></button>
+          <button class="btn" onclick="rsvGo('wallet')"><span data-i18n="rsv.secWallet">Portefeuille</span></button>
+          <button class="btn" onclick="rsvGo('studio')"><span data-i18n="rsv.secStudio">Playlist Studio</span></button>
+          <button class="btn" onclick="loadResellerSpace()">↻ <span data-i18n="res.refresh">Actualiser</span></button>
         </div>
-        <div class="grid cols-2" id="rsv-new-access">
-          <div class="card"><h3 data-i18n="res.newAccess">Nouvel accès client</h3>
-            <div class="row">
-              <select id="rsv-kind"><option value="xtream">Xtream (receiver)</option><option value="android">Android (app)</option></select>
-              <select id="rsv-tier" onchange="rsvQuote()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
-              <select id="rsv-dur" onchange="rsvDur()"><option value="30" data-i18n="res.d30">1 mois</option><option value="90" data-i18n="res.d90">3 mois</option><option value="180" data-i18n="res.d180">6 mois</option><option value="365" data-i18n="res.d365">12 mois</option><option value="0" data-i18n="res.dunlimited">Illimité</option><option value="custom" data-i18n="res.dcustom">Jours…</option></select>
-              <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()" data-i18n-ph="res.days">
-              <button class="btn" onclick="rsvQuote()" data-i18n="res.calc">Calculer le prix</button>
-            </div>
-            <div class="row" style="margin-top:8px">
-              <select id="rsv-playlist" onchange="rsvPlaylistInfo()">
-                <option value="default">Playlist : par défaut (tout le catalogue)</option>
-                <option value="custom">Playlist : personnalisée (Studio)</option>
-              </select>
-              <button class="btn" onclick="rsvConfigurePlaylist()">Configurer dans le Studio</button>
-            </div>
-            <div id="rsv-playlist-info" class="small muted" style="margin-top:4px"></div>
-            <div id="rsv-quote" style="margin-top:12px"></div>
-            <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()" data-i18n="res.generate">Générer l'accès + carte</button>
+        <nav class="rsv-subnav" id="rsv-subnav" role="tablist" aria-label="Espace revendeur">
+          <button type="button" role="tab" class="on" data-rsec="overview" data-i18n="rsv.secOverview">Vue d'ensemble</button>
+          <button type="button" role="tab" data-rsec="access" data-i18n="rsv.secAccess">Nouvel accès</button>
+          <button type="button" role="tab" data-rsec="clients" data-i18n="rsv.secClients">Mes clients</button>
+          <button type="button" role="tab" data-rsec="wallet" data-i18n="rsv.secWallet">Portefeuille</button>
+          <button type="button" role="tab" data-rsec="studio" data-i18n="rsv.secStudio">Playlist Studio</button>
+          <button type="button" role="tab" data-rsec="perf" data-i18n="rsv.secPerf">Performance</button>
+          <button type="button" role="tab" data-rsec="contact" data-i18n="rsv.secContact">Support &amp; App</button>
+        </nav>
+        <div class="rsv-sec" data-rsec="overview">
+          <div class="grid cols-2">
+            <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
+            <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
           </div>
-          <div class="card"><h3 data-i18n="res.clientCard">Carte client</h3><div id="rsv-card"></div></div>
+          <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
+          <div id="rsv-new" class="tv-row"></div>
         </div>
-        <div class="card"><h3 data-i18n="res.myClients">Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
-        <div class="tv-section-head"><h3>Nouveautés</h3><span class="small muted" id="rsv-new-meta"></span></div>
-        <div id="rsv-new" class="tv-row"></div>
-        <div class="card"><h3 data-i18n="res.myCard">Ma carte reseller</h3><div id="rsv-idcard"></div></div>
-        <div class="card"><h3 data-i18n="res.myDash">Mon tableau de bord</h3><div id="rsv-dash"></div></div>
-        <div class="card cc-glass" id="rsv-wallet-card"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
-        <div class="card cc-glass">
-          <div class="card-head"><div><h3>Playlist Studio</h3><p class="hint">Compose une playlist pour tes clients : coche les catégories, positionne leur ordre, choisis/ordonne les chaînes et teste-les dans le lecteur intégré.</p></div></div>
-          <div id="studio-reseller"></div>
+        <div class="rsv-sec hidden" data-rsec="access">
+          <div class="grid cols-2" id="rsv-new-access">
+            <div class="card"><h3 data-i18n="res.newAccess">Nouvel accès client</h3>
+              <div class="row">
+                <select id="rsv-kind"><option value="xtream">Xtream (receiver)</option><option value="android">Android (app)</option></select>
+                <select id="rsv-tier" onchange="rsvQuote()"><option value="standard">Standard</option><option value="pro">Pack Pro</option></select>
+                <select id="rsv-dur" onchange="rsvDur()"><option value="30" data-i18n="res.d30">1 mois</option><option value="90" data-i18n="res.d90">3 mois</option><option value="180" data-i18n="res.d180">6 mois</option><option value="365" data-i18n="res.d365">12 mois</option><option value="0" data-i18n="res.dunlimited">Illimité</option><option value="custom" data-i18n="res.dcustom">Jours…</option></select>
+                <input id="rsv-days" type="number" placeholder="jours" style="max-width:110px" oninput="rsvQuote()" data-i18n-ph="res.days">
+                <button class="btn" onclick="rsvQuote()" data-i18n="res.calc">Calculer le prix</button>
+              </div>
+              <div class="row" style="margin-top:8px">
+                <select id="rsv-playlist" onchange="rsvPlaylistInfo()">
+                  <option value="default">Playlist : par défaut (tout le catalogue)</option>
+                  <option value="custom">Playlist : personnalisée (Studio)</option>
+                </select>
+                <button class="btn" onclick="rsvConfigurePlaylist()">Configurer dans le Studio</button>
+              </div>
+              <div id="rsv-playlist-info" class="small muted" style="margin-top:4px"></div>
+              <div id="rsv-quote" style="margin-top:12px"></div>
+              <button class="btn primary" style="margin-top:10px" onclick="rsvCreate()" data-i18n="res.generate">Générer l'accès + carte</button>
+            </div>
+            <div class="card"><h3 data-i18n="res.clientCard">Carte client</h3><div id="rsv-card"></div></div>
+          </div>
         </div>
-        <div class="card cc-glass"><div class="card-head"><div><h3>Simulateur de rentabilité</h3><p class="hint">Simulation uniquement — aucun impact sur le solde réel.</p></div></div><div id="rsv-sim"></div></div>
-        <div class="card cc-glass"><div class="card-head"><div><h3>Performance réelle</h3><p class="hint">Packs achetés, crédit reçu/consommé et ventes réelles par plan et durée.</p></div></div><div id="rsv-perf"></div></div>
-        <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
-        <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
+        <div class="rsv-sec hidden" data-rsec="clients">
+          <div class="card"><h3 data-i18n="res.myClients">Mes clients</h3><div class="table-wrap" id="rsv-clients"></div></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="wallet">
+          <div class="card cc-glass" id="rsv-wallet-card"><div class="card-head"><div><h3>Portefeuille prépayé</h3><p class="hint">Solde disponible, recharges, historique et alertes. Le crédit n'est ajouté qu'après validation admin.</p></div><button class="btn sm" onclick="loadResellerWallet()">↻</button></div><div id="rsv-wallet"></div></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="studio">
+          <div class="card cc-glass">
+            <div class="card-head"><div><h3>Playlist Studio</h3><p class="hint">Compose une playlist pour tes clients : coche les catégories, positionne leur ordre, choisis/ordonne les chaînes et teste-les dans le lecteur intégré.</p></div></div>
+            <div id="studio-reseller"></div>
+          </div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="perf">
+          <div class="card cc-glass"><div class="card-head"><div><h3>Simulateur de rentabilité</h3><p class="hint">Simulation uniquement — aucun impact sur le solde réel.</p></div></div><div id="rsv-sim"></div></div>
+          <div class="card cc-glass"><div class="card-head"><div><h3>Performance réelle</h3><p class="hint">Packs achetés, crédit reçu/consommé et ventes réelles par plan et durée.</p></div></div><div id="rsv-perf"></div></div>
+        </div>
+        <div class="rsv-sec hidden" data-rsec="contact">
+          <div class="card"><h3 data-i18n="res.contact">Contact support (recharge de crédit)</h3><div id="rsv-contacts"></div></div>
+          <div class="card"><h3 data-i18n="res.app">App Android (pour tes clients)</h3><div id="rsv-app"></div></div>
+        </div>
       </section>
 
       <!-- STORE / POS -->
@@ -910,6 +934,6 @@
 </div>
 
 <script src="config.js"></script>
-<script src="app.js?v=20261217p"></script>
+<script src="app.js?v=20261217r"></script>
 </body>
 </html>
