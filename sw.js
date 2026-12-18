@@ -1,4 +1,4 @@
-const CACHE = "dilantv-ios-v16";
+const CACHE = "dilantv-ios-v17";
 const SHELL = ["ios.html", "islamic.js", "sports.html", "watch.html", "manifest.webmanifest", "logo.png", "app-icon.png"];
 const BYPASS = ["/v/", "/live/", "/movie/", "/series/", "/hlsproxy", "/player_api.php", "/panel_api.php",
   "/get.php", "/playlist.m3u", "/search.json", "/api/", "/panel.json", "/version.json", "/activate/", "/sports/"];

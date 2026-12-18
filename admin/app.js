@@ -1106,8 +1106,8 @@ async function loadDevices() {
   const d = await api("/api/devices");
   if (!d.ok) { el.innerHTML = empty(d.error); return; }
   if (!d.devices.length) { el.innerHTML = empty("Aucun appareil"); return; }
-  el.innerHTML = `<table><thead><tr><th>ID</th><th>Utilisateur</th><th>Nom</th><th>Plateforme</th><th>Version</th><th>Dernière activité</th></tr></thead><tbody>` +
-    d.devices.map(x => `<tr><td>${x.id}</td><td>${esc(x.user_id)}</td><td>${esc(x.name)}</td><td>${esc(x.platform)}</td><td>${esc(x.app_version)}</td><td class="small muted">${fmt(x.last_seen)} <span class="muted">(${ago(x.last_seen)})</span></td></tr>`).join("") + `</tbody></table>`;
+  el.innerHTML = `<table><thead><tr><th>Code / client</th><th>Appareil</th><th>Plateforme</th><th>Version</th><th>IP</th><th>Dernière activité</th></tr></thead><tbody>` +
+    d.devices.map(x => `<tr><td class="mono">${esc(x.user_id)}</td><td class="small" title="${esc(x.device_id || "")}">${esc((x.device_id || x.name || "—").slice(0, 24))}</td><td>${esc(x.platform || "—")}</td><td>${esc(x.app_version || "—")}</td><td class="small muted">${esc(x.ip || "—")}</td><td class="small muted">${fmt(x.last_seen)} <span class="muted">(${ago(x.last_seen)})</span></td></tr>`).join("") + `</tbody></table>`;
 }
 
 /* ---------- channels ---------- */
