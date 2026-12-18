@@ -27,7 +27,7 @@ DILANTV.MAP_ENABLED = true;
 
 /* Built-in download defaults. Merged over by data/downloads.json and the API. */
 DILANTV.DOWNLOADS = {
-  version: "1.212",
+  version: "1.213",
   releaseDate: "2026-12-18",
   fileSize: 6669584,                         /* bytes */
   minimumAndroidVersion: "5.0",
