@@ -1293,13 +1293,50 @@ async function doMerge(mappings, applyDetected) {
 function movieForm() {
   const yr = new Date().getFullYear();
   return `<label class="f">Titre</label><input id="mv-f-name" placeholder="Nom du film">
-    <label class="f">URL du flux</label><input id="mv-f-url" placeholder="https://…/film.mp4">
+    <label class="f">Fichier video (optionnel — remplace l'URL)</label><input id="mv-f-file" type="file" accept=".mp4,.mkv,.webm,.mov,.m4v,.avi,.ts,video/*">
+    <p class="hint" id="mv-f-progress"></p>
+    <label class="f">ou URL du flux</label><input id="mv-f-url" placeholder="https://…/film.mp4">
     <div class="row" style="gap:10px">
       <div style="flex:1"><label class="f">Catégorie</label><input id="mv-f-cat" placeholder="ex. ACTION"></div>
       <div style="flex:1"><label class="f">Année</label><input id="mv-f-year" type="number" min="1900" max="2100" value="${yr}"></div>
     </div>
     <label class="f">Affiche (URL)</label><input id="mv-f-logo" placeholder="https://…/poster.jpg">
     <label class="f">Extension</label><input id="mv-f-ext" value="mp4" placeholder="mp4">`;
+}
+async function uploadMovieFile(file, meta, onProgress) {
+  const init = await api("/api/movies/upload/init", { method: "POST", body: JSON.stringify({ name: file.name, size: file.size }) });
+  if (!init.ok) throw new Error(init.error || "initialisation de l'envoi impossible");
+  const id = init.upload_id;
+  const chunk = Number(init.chunk_size) || 2 * 1024 * 1024;
+  let sent = 0;
+  for (let off = 0, i = 0; off < file.size; off += chunk, i++) {
+    const buf = await file.slice(off, off + chunk).arrayBuffer();
+    let res = null, lastErr = "";
+    for (let attempt = 0; attempt < 3; attempt++) {
+      res = await raw("/api/movies/upload/chunk", {
+        method: "POST",
+        headers: {
+          "content-type": "application/octet-stream",
+          "x-upload-id": id,
+          "x-chunk-index": String(i)
+        },
+        body: buf
+      });
+      if (res && res.body && res.body.ok) break;
+      lastErr = (res && res.body && res.body.error) || "morceau rejete";
+      await new Promise(r => setTimeout(r, 700 * (attempt + 1)));
+    }
+    if (!res || !res.body || !res.body.ok) throw new Error(lastErr || ("echec du morceau " + (i + 1)));
+    sent += buf.byteLength;
+    onProgress(Math.min(99, Math.round(sent * 100 / Math.max(1, file.size))));
+  }
+  const fin = await api("/api/movies/upload/finish", {
+    method: "POST",
+    body: JSON.stringify({ upload_id: id, name: meta.name, category: meta.category, year: meta.year, logo: meta.logo })
+  });
+  if (!fin.ok) throw new Error(fin.error || "assemblage du fichier impossible");
+  onProgress(100);
+  return fin;
 }
 function openMovieModal() {
   openModal("Nouveau film", movieForm(), async () => {
@@ -1311,7 +1348,25 @@ function openMovieModal() {
       logo: $("#mv-f-logo").value.trim(),
       ext: $("#mv-f-ext").value.trim() || "mp4"
     };
+    const fi = $("#mv-f-file");
+    const file = fi && fi.files && fi.files[0];
+    if (file && !body.name) body.name = file.name.replace(/\.[^.]+$/, "");
     if (!body.name) return toast("Titre requis", "bad");
+    if (file) {
+      const btn = $("#modal-ok"), prog = $("#mv-f-progress");
+      btn.disabled = true; const old = btn.textContent; btn.textContent = "Envoi…";
+      if (prog) prog.textContent = "Preparation de l'envoi…";
+      try {
+        await uploadMovieFile(file, body, pct => { if (prog) prog.textContent = "Envoi " + pct + " %"; });
+        toast("Film ajouté", "ok"); closeModal(); mvFetch();
+      } catch (e) {
+        if (prog) prog.textContent = "";
+        toast("Echec upload : " + (e && e.message ? e.message : e), "bad");
+      } finally {
+        btn.disabled = false; btn.textContent = old;
+      }
+      return;
+    }
     if (!body.url) return toast("URL du flux requise", "bad");
     const d = await api("/api/movies", { method: "POST", body: JSON.stringify(body) });
     if (!d.ok) return toast(d.error || "Erreur", "bad");
