@@ -27,18 +27,18 @@ DILANTV.MAP_ENABLED = true;
 
 /* Built-in download defaults. Merged over by data/downloads.json and the API. */
 DILANTV.DOWNLOADS = {
-  version: "1.174",
-  releaseDate: "2026-12-14",
-  fileSize: 6611953,                         /* bytes */
+  version: "1.212",
+  releaseDate: "2026-12-18",
+  fileSize: 6669584,                         /* bytes */
   minimumAndroidVersion: "5.0",
   status: "available",                       /* available | coming_soon | maintenance */
-  sha256: "6182c64c1057c0ffdef01ff608e7c2e366f0d677e35e6095cf24a9c70aebd26d",
+  sha256: "b76119b06947f43f82e81a8d9aaa743e0ec47697924db9bc4786448a4be89439",
   releaseNotes: "",
 
   androidApkUrl: "DilanTV.apk",              /* direct APK (relative or absolute) */
   androidTvApkUrl: "DilanTV.apk",            /* same build, TV install path */
-  webAppUrl: "ios.html",                     /* web-app / PWA entry */
-  iosUrl: "ios.html",                        /* iOS PWA entry (Safari) */
+  webAppUrl: "ios",                     /* web-app / PWA entry */
+  iosUrl: "ios",                        /* iOS PWA entry (Safari) */
   resellerAppUrl: "https://ai.smtn.dz/admin/reseller", /* espace revendeur reel (panneau ai.smtn.dz) */
 
   /* Per-target overrides — optional. Any key here wins over the shared value

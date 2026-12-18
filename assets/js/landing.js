@@ -14,7 +14,7 @@
   function initTheme() {
     var saved = store("dilan_theme");
     var sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    document.documentElement.setAttribute("data-theme", saved || (sysDark ? "dark" : "light"));
+    document.documentElement.setAttribute("data-theme", saved || "dark");
     var btn = $("#themeBtn");
     if (btn) btn.addEventListener("click", function () {
       var next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
@@ -148,7 +148,7 @@
     if (!sheet) return;
     var lastFocus = null;
     function renderSheet() {
-      var app = (window.DILANTV.DOWNLOADS && DILANTV.DOWNLOADS.iosUrl) || "ios.html";
+      var app = (window.DILANTV.DOWNLOADS && DILANTV.DOWNLOADS.iosUrl) || "ios";
       var installed = isStandalone() || store("dilan_installed") === "1";
       var html = "";
       if (installed) {

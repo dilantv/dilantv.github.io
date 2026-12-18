@@ -2083,16 +2083,25 @@ function studioSelection(mount) {
 let SP = { hls: null, mpeg: null };
 function studioLoadScript(src) {
   return new Promise((res, rej) => {
-    if (document.querySelector('script[data-src="' + src + '"]')) return res();
+    const ex = document.querySelector('script[data-src="' + src + '"]');
+    if (ex) {
+      if (ex.dataset.loaded === "1") return res();
+      ex.addEventListener("load", () => res(), { once: true });
+      ex.addEventListener("error", () => rej(new Error("échec chargement " + src)), { once: true });
+      return;
+    }
     const s = document.createElement("script"); s.src = src; s.async = true; s.dataset.src = src;
-    s.onload = () => res(); s.onerror = () => rej(new Error("échec chargement " + src));
+    s.onload = () => { s.dataset.loaded = "1"; res(); };
+    s.onerror = () => rej(new Error("échec chargement " + src));
     document.head.appendChild(s);
   });
 }
+function studioStatus(html) { const st = $("#sp-status"); if (st) st.innerHTML = html; }
 function studioStopPlayer() {
   try { if (SP.hls) SP.hls.destroy(); if (SP.mpeg) SP.mpeg.destroy(); } catch (e) {}
+  if (SP.timer) { clearTimeout(SP.timer); SP.timer = 0; }
   const v = $("#sp-video"); if (v) { try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {} }
-  SP = { hls: null, mpeg: null };
+  SP = { hls: null, mpeg: null, timer: 0, attempt: 0, url: "", kind: "" };
 }
 async function studioTest(mount, id, name) {
   const S = STUDIO[mount]; if (!S) return;
@@ -2101,44 +2110,115 @@ async function studioTest(mount, id, name) {
   studioPlayer(d.url, d.kind, d.name || name);
 }
 function studioPlayer(url, kind, name) {
-  const html = `<div style="position:relative;background:#000;border-radius:12px;overflow:hidden">
-      <video id="sp-video" playsinline muted style="width:100%;max-height:62vh;display:block;background:#000"></video>
+  const html = `<div style="position:relative;background:#000;border-radius:12px;overflow:hidden;min-height:180px">
+      <video id="sp-video" playsinline autoplay style="width:100%;max-height:62vh;min-height:180px;display:block;background:#000"></video>
       <div id="sp-status" style="position:absolute;left:10px;top:10px"></div>
     </div>
-    <div class="small muted" style="margin-top:8px">${esc(name || "")} · <b>clic</b> = lecture/pause (son) · <b>double-clic</b> = plein écran</div>`;
+    <div class="small muted" style="margin-top:8px">${esc(name || "")} · <b>clic</b> = son / lecture-pause · <b>double-clic</b> = plein écran · bascule automatique de source</div>`;
   studioStopPlayer();
   openModal("Test de la chaîne", html, () => { studioStopPlayer(); closeModal(); }, "Fermer", true);
   const mo = new MutationObserver(() => { if ($("#modal").classList.contains("hidden")) { studioStopPlayer(); mo.disconnect(); } });
   try { mo.observe($("#modal"), { attributes: true, attributeFilter: ["class"] }); } catch (e) {}
   studioStart(url, kind);
 }
-async function studioStart(url, kind) {
-  const v = $("#sp-video"), st = $("#sp-status"); if (!v) return;
-  v.addEventListener("click", () => { if (v.paused) { v.muted = false; v.play().catch(() => {}); } else v.pause(); });
-  v.addEventListener("dblclick", () => { if (v.requestFullscreen) v.requestFullscreen(); });
-  v.addEventListener("playing", () => { if (st) st.innerHTML = '<span class="badge ok">LIVE</span>'; });
-  v.addEventListener("waiting", () => { if (st) st.innerHTML = '<span class="badge warn">tampon…</span>'; });
-  v.addEventListener("error", () => { if (st) st.innerHTML = '<span class="badge bad">flux indisponible</span>'; });
-  try {
-    if (kind === "hls") {
-      if (!window.Hls) await studioLoadScript("/vendor/hls.min.js");
-      if (window.Hls && Hls.isSupported()) {
-        SP.hls = new Hls({ lowLatencyMode: true });
-        SP.hls.loadSource(url); SP.hls.attachMedia(v);
-        SP.hls.on(Hls.Events.MANIFEST_PARSED, () => v.play().catch(() => {}));
-        SP.hls.on(Hls.Events.ERROR, (e, data) => { if (data && data.fatal && st) st.innerHTML = '<span class="badge bad">flux indisponible</span>'; });
-      } else if (v.canPlayType("application/vnd.apple.mpegurl")) { v.src = url; v.play().catch(() => {}); }
-      else throw new Error("HLS non supporté par ce navigateur");
-    } else {
-      if (!window.mpegts) await studioLoadScript("/vendor/mpegts.min.js");
-      if (window.mpegts && mpegts.getFeatureList().mseLivePlayback) {
-        SP.mpeg = mpegts.createPlayer({ type: "mse", isLive: true, url }, { enableWorker: true, liveBufferLatencyChasing: true });
-        SP.mpeg.attachMediaElement(v); SP.mpeg.load();
-        SP.mpeg.on(mpegts.Events.ERROR, () => { if (st) st.innerHTML = '<span class="badge bad">flux indisponible</span>'; });
-        v.play().catch(() => {});
-      } else { v.src = url; v.play().catch(() => {}); }
+function studioPlay() {
+  const v = $("#sp-video"); if (!v) return;
+  // Démarrage avec son ; les navigateurs peuvent refuser : on relance en muet
+  // puis un clic sur l'image active le son (geste utilisateur).
+  v.muted = false;
+  const p = v.play();
+  if (p && p.catch) p.catch(() => {
+    v.muted = true;
+    const q = v.play(); if (q && q.catch) q.catch(() => {});
+  });
+}
+function studioWithB(url, b) {
+  if (!b) return url;
+  return url + (url.indexOf("?") >= 0 ? "&" : "?") + "b=" + b;
+}
+function studioRetry(reason) {
+  const v = $("#sp-video"); if (!v || !SP.url) return;
+  if (SP.attempt >= 5) {
+    studioStatus('<span class="badge bad">flux indisponible — aucune source ne répond</span>');
+    if (SP.timer) { clearTimeout(SP.timer); SP.timer = 0; }
+    return;
+  }
+  SP.attempt++;
+  studioStatus('<span class="badge warn">changement de source… ' + SP.attempt + '/5</span>');
+  try { if (SP.hls) SP.hls.destroy(); if (SP.mpeg) SP.mpeg.destroy(); } catch (e) {}
+  SP.hls = null; SP.mpeg = null;
+  try { v.pause(); v.removeAttribute("src"); v.load(); } catch (e) {}
+  setTimeout(() => { if (SP.url && !$("#modal").classList.contains("hidden")) studioAttach(); }, 400 * SP.attempt);
+}
+function studioArmWatchdog() {
+  const v = $("#sp-video"); if (!v) return;
+  if (SP.timer) clearTimeout(SP.timer);
+  SP.timer = setTimeout(() => {
+    if (!SP.url) return;
+    if (v.readyState < 2 || v.currentTime <= 0) studioRetry("délai");
+  }, 13000);
+}
+function studioAttach() {
+  const v = $("#sp-video"); if (!v || !SP.url) return;
+  const url = studioWithB(SP.url, SP.attempt);
+  const kind = SP.kind;
+  studioStatus('<span class="badge">connexion…</span>');
+  studioArmWatchdog();
+  const loaded = () => { if (SP.timer) { clearTimeout(SP.timer); SP.timer = 0; } };
+  v.addEventListener("playing", loaded, { once: true });
+  if (kind === "hls") {
+    if (!window.Hls) {
+      studioLoadScript("/vendor/hls.min.js").then(() => studioAttach(), (e) => studioStatus('<span class="badge bad">' + esc(String(e.message || e)) + "</span>"));
+      return;
     }
-  } catch (e) { if (st) st.innerHTML = '<span class="badge bad">' + esc(String(e.message || e)) + '</span>'; }
+    if (Hls.isSupported()) {
+      SP.hls = new Hls({ enableWorker: false, lowLatencyMode: true, backBufferLength: 30 });
+      SP.hls.loadSource(url); SP.hls.attachMedia(v);
+      SP.hls.on(Hls.Events.MANIFEST_PARSED, () => { studioPlay(); });
+      SP.hls.on(Hls.Events.ERROR, (e, data) => { if (data && data.fatal) studioRetry("hls"); });
+    } else if (v.canPlayType("application/vnd.apple.mpegurl")) {
+      v.src = url; studioPlay();
+    } else {
+      studioStatus('<span class="badge bad">HLS non supporté par ce navigateur</span>');
+    }
+    return;
+  }
+  if (!window.mpegts) {
+    studioLoadScript("/vendor/mpegts.min.js").then(() => studioAttach(), (e) => studioStatus('<span class="badge bad">' + esc(String(e.message || e)) + "</span>"));
+    return;
+  }
+  if (mpegts.getFeatureList().mseLivePlayback) {
+    SP.mpeg = mpegts.createPlayer({ type: "mpegts", isLive: true, url }, {
+      enableWorker: false, enableStashBuffer: true, stashInitialSize: 256 * 1024,
+      lazyLoad: false, autoCleanupSourceBuffer: true, reuseRedirectedURL: true,
+      liveBufferLatencyChasing: true, liveBufferLatencyMaxLatency: 4.0, liveBufferLatencyMinRemain: 0.5
+    });
+    SP.mpeg.attachMediaElement(v);
+    SP.mpeg.on(mpegts.Events.ERROR, () => { if (v.currentTime <= 0) studioRetry("mpegts"); });
+    SP.mpeg.load();
+    const p = SP.mpeg.play(); if (p && p.catch) p.catch(() => {});
+    studioPlay();
+  } else {
+    v.src = url; studioPlay();
+  }
+}
+async function studioStart(url, kind) {
+  const v = $("#sp-video"); if (!v) return;
+  studioStopPlayer();
+  SP.url = url || ""; SP.kind = kind || "ts"; SP.attempt = 0;
+  if (!SP.url) { studioStatus('<span class="badge bad">aucune URL de flux</span>'); return; }
+  if (!v.dataset.bound) {
+    v.dataset.bound = "1";
+    v.addEventListener("click", () => {
+      if (v.paused) { v.muted = false; const p = v.play(); if (p && p.catch) p.catch(() => {}); }
+      else v.pause();
+    });
+    v.addEventListener("dblclick", () => { if (v.requestFullscreen) v.requestFullscreen(); });
+    v.addEventListener("playing", () => studioStatus('<span class="badge ok">LIVE</span>' + (v.muted ? ' <span class="badge warn">muet — cliquez pour le son</span>' : "")));
+    v.addEventListener("waiting", () => studioStatus('<span class="badge warn">tampon…</span>'));
+    v.addEventListener("error", () => studioRetry("native"));
+  }
+  studioAttach();
 }
 
 /* ---------- monitoring ---------- */
